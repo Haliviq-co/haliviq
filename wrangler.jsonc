@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "haliviq",
+  "main": ".open-next/worker.js",
+  "account_id": "63f897904a36c00fcc0279cffc07f0d8",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "haliviq" }],
+  "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "c0ea7113306540deaa7b5defb2d3687a" }, { "binding": "NEXT_TAG_CACHE_KV", "id": "c0ea7113306540deaa7b5defb2d3687a" }],
+  "observability": { "enabled": true },
+  "workers_dev": true,
+  "preview_urls": false
+}

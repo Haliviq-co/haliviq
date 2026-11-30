@@ -3,7 +3,8 @@ import { type Lang } from '@/lib/i18n'
 import CaseStudiesPageClient from './CaseStudiesPageClient'
 import { alt } from '@/lib/seo'
 
-export async function generateMetadata({ params }: { params: { lang: Lang } }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
+  const params = await props.params;
   const isEN = params.lang === 'en'
   const title = isEN
     ? 'Web & App Case Studies in Thailand | Haliviq'
@@ -21,6 +22,7 @@ export async function generateMetadata({ params }: { params: { lang: Lang } }): 
   }
 }
 
-export default function Page({ params }: { params: { lang: Lang } }) {
+export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
+  const params = await props.params;
   return <CaseStudiesPageClient params={params} />
 }

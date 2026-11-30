@@ -108,7 +108,8 @@ export async function generateStaticParams() {
   return langs.flatMap((lang) => caseStudies.map((c) => ({ lang, slug: c.slug })))
 }
 
-export async function generateMetadata({ params }: { params: { lang: Lang; slug: string } }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ lang: Lang; slug: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const lang = (params.lang === 'en' ? 'en' : 'th') as Lang
   const study = getCaseStudy(params.slug)
   if (!study) return {}
@@ -136,7 +137,8 @@ export async function generateMetadata({ params }: { params: { lang: Lang; slug:
   }
 }
 
-export default function Page({ params }: { params: { lang: Lang; slug: string } }) {
+export default async function Page(props: { params: Promise<{ lang: Lang; slug: string }> }) {
+  const params = await props.params;
   const lang = (params.lang === 'en' ? 'en' : 'th') as Lang
   const tr = t[lang] as any
   const study = getCaseStudy(params.slug)

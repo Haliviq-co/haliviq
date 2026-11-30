@@ -13,7 +13,8 @@ export async function generateStaticParams() {
   return [{ lang: 'th' }, { lang: 'en' }]
 }
 
-export async function generateMetadata({ params }: { params: { lang: Lang } }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
+  const params = await props.params;
   const isEN = params.lang === 'en'
   const title = isEN ? 'Industries We Serve | Digital Solutions | Haliviq' : 'อุตสาหกรรมที่เราให้บริการ | โซลูชันดิจิทัล | Haliviq'
   const description = isEN
@@ -190,7 +191,8 @@ function IndustryVisual({ slug }: { slug: string }) {
   }
 }
 
-export default function Page({ params }: { params: { lang: Lang } }) {
+export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
+  const params = await props.params;
   const lang = (params.lang === 'en' ? 'en' : 'th') as Lang
   const isEN = lang === 'en'
   const tr = t[lang] as any

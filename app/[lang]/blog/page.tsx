@@ -1,7 +1,8 @@
 import type { Lang } from '@/lib/i18n'
 import BlogClient from './BlogClient'
 
-export default function Page({ params }: { params: { lang: Lang } }) {
+export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
+  const params = await props.params;
   const lang = (params.lang === 'en' ? 'en' : 'th') as Lang
   const isEN = lang === 'en'
   return (

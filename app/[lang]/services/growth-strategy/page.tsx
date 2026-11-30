@@ -7,7 +7,8 @@ export async function generateStaticParams() {
   return [{ lang: 'th' }, { lang: 'en' }]
 }
 
-export async function generateMetadata({ params }: { params: { lang: Lang } }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
+  const params = await props.params;
   const isEN = params.lang === 'en'
   const title = isEN
     ? 'Growth Strategy Consulting for Thai Startups | Haliviq'
@@ -25,7 +26,8 @@ export async function generateMetadata({ params }: { params: { lang: Lang } }): 
   }
 }
 
-export default function Page({ params }: { params: { lang: Lang } }) {
+export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
+  const params = await props.params;
   const isEN = params.lang === 'en'
   const badge    = isEN ? 'Strategy / Growth Strategy'  : 'กลยุทธ์ / Growth Strategy'
   const title    = isEN ? 'Grow Faster'  : 'เติบโตเร็วขึ้น'

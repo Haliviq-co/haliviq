@@ -8,7 +8,8 @@ export async function generateStaticParams() {
   return [{ lang: 'th' }, { lang: 'en' }]
 }
 
-export async function generateMetadata({ params }: { params: { lang: Lang } }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
+  const params = await props.params;
   const isEN = params.lang === 'en'
   const title = isEN ? 'AI + ERP: 8 Ways to Cut Repeated Work | Haliviq' : 'AI + ERP 8 บริการลดงานซ้ำในองค์กร | Haliviq'
   const description = isEN
@@ -18,7 +19,8 @@ export async function generateMetadata({ params }: { params: { lang: Lang } }): 
   return { title, description, alternates: alt(url), openGraph: { title, description, url }, twitter: { card: 'summary_large_image', title, description } }
 }
 
-export default function Page({ params }: { params: { lang: Lang } }) {
+export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
+  const params = await props.params;
   const isEN = params.lang === 'en'
 
   const badge = 'AI + ERP'

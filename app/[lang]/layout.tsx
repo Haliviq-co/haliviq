@@ -11,7 +11,8 @@ export async function generateStaticParams() {
   return [{ lang: 'th' }, { lang: 'en' }]
 }
 
-export async function generateMetadata({ params }: { params: { lang: Lang } }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const isEN = params.lang === 'en'
   return {
     ...siteMetadata,
@@ -22,7 +23,13 @@ export async function generateMetadata({ params }: { params: { lang: Lang } }): 
   }
 }
 
-export default function LangLayout({ children, params }: { children: React.ReactNode; params: { lang: Lang } }) {
+export default async function LangLayout(props: { children: React.ReactNode; params: Promise<{ lang: string }> }) {
+  const params = await props.params;
+
+  const {
+    children
+  } = props;
+
   const lang = (params.lang === 'en' ? 'en' : 'th') as Lang
   return (
     <SiteDocument lang={lang}>

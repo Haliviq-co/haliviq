@@ -17,7 +17,8 @@ export function generateStaticParams() {
   return ['en', 'th'].flatMap((lang) => tilNotes.map((n) => ({ lang, slug: n.slug })))
 }
 
-export function generateMetadata({ params }: { params: { lang: string; slug: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ lang: string; slug: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const n = getTil(params.slug)
   if (!n) return {}
   const lang = params.lang === 'en' ? 'en' : 'th'
@@ -37,7 +38,8 @@ const card = { background: 'rgb(var(--fg) / 0.035)', border: '1px solid rgb(var(
 const h2s = { color: 'var(--ink)', fontWeight: 600, fontSize: 'clamp(1.25rem,2.2vw,1.6rem)', lineHeight: 1.5, marginTop: '2.75rem', marginBottom: '1rem' } as const
 const ps = { color: 'rgb(var(--fg) / 0.75)', fontSize: '1.02rem', lineHeight: 1.95, marginBottom: '1.1rem' } as const
 
-export default function Page({ params }: { params: { lang: Lang; slug: string } }) {
+export default async function Page(props: { params: Promise<{ lang: Lang; slug: string }> }) {
+  const params = await props.params;
   const n = getTil(params.slug)
   if (!n) notFound()
   const lang = (params.lang === 'en' ? 'en' : 'th') as Lang

@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import type { Lang } from '@/lib/i18n'
 import { alt } from '@/lib/seo'
 
-export async function generateMetadata({ params }: { params: { lang: Lang } }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const isEN = params.lang === 'en'
   const title = isEN ? 'Blog | Product, UX Design & AI Insights | Haliviq' : 'บทความ | Product, UX Design และ AI | Haliviq'
   const description = isEN

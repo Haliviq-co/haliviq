@@ -21,12 +21,14 @@ export async function generateStaticParams() {
   return [{ lang: 'th' }, { lang: 'en' }]
 }
 
-export async function generateMetadata({ params }: { params: { lang: string } }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const lang = params.lang === 'en' ? 'en' : 'th'
   return { alternates: alt(`https://www.haliviq.com/${lang}`) }
 }
 
-export default function HomePage({ params }: { params: { lang: string } }) {
+export default async function HomePage(props: { params: Promise<{ lang: string }> }) {
+  const params = await props.params;
   const lang = (params.lang === 'en' ? 'en' : 'th') as Lang
   const tr = t[lang] as any
 

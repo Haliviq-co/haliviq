@@ -7,7 +7,8 @@ export async function generateStaticParams() {
   return [{ lang: 'th' }, { lang: 'en' }]
 }
 
-export async function generateMetadata({ params }: { params: { lang: Lang } }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
+  const params = await props.params;
   const isEN = params.lang === 'en'
   const title = isEN ? 'Terms of Service | Haliviq' : 'ข้อกำหนดการให้บริการ | Haliviq'
   const description = isEN
@@ -71,7 +72,8 @@ const th: LegalSection[] = [
   { title: '24. ติดต่อเรา', body: 'หากมีคำถามเกี่ยวกับข้อกำหนดการให้บริการฉบับนี้ ติดต่อเราได้ที่ info@haliviq.com หรือส่งจดหมายมาที่ บริษัท ฮาลิวิค จำกัด อาคาร Spaces ถนนพญาไท ชั้น 4 ห้อง 402 เขตราชเทวี กรุงเทพฯ 10400' },
 ]
 
-export default function Page({ params }: { params: { lang: Lang } }) {
+export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
+  const params = await props.params;
   const lang = (params.lang === 'en' ? 'en' : 'th') as Lang
   const isEN = lang === 'en'
   const intro = isEN

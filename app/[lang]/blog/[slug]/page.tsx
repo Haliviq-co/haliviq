@@ -65,7 +65,8 @@ export function generateStaticParams() {
   return ['en', 'th'].flatMap((lang) => articles.map((a) => ({ lang, slug: a.slug })))
 }
 
-export function generateMetadata({ params }: { params: { lang: string; slug: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ lang: string; slug: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const a = getArticle(params.slug)
   if (!a) return {}
   const lang = params.lang === 'en' ? 'en' : 'th'
@@ -82,7 +83,8 @@ export function generateMetadata({ params }: { params: { lang: string; slug: str
   }
 }
 
-export default function Page({ params }: { params: { lang: Lang; slug: string } }) {
+export default async function Page(props: { params: Promise<{ lang: Lang; slug: string }> }) {
+  const params = await props.params;
   const a = getArticle(params.slug)
   if (!a) notFound()
   const lang = (params.lang === 'en' ? 'en' : 'th') as Lang

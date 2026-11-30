@@ -7,7 +7,8 @@ export async function generateStaticParams() {
   return [{ lang: 'th' }, { lang: 'en' }]
 }
 
-export async function generateMetadata({ params }: { params: { lang: Lang } }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
+  const params = await props.params;
   const isEN = params.lang === 'en'
   const title = isEN ? 'Anti-Bribery & Anti-Corruption (ABAC) Policy | Haliviq' : 'นโยบายต่อต้านการให้สินบนและการทุจริต (ABAC) | Haliviq'
   const description = isEN ? 'Haliviq has zero tolerance for bribery and corruption in any form.' : 'Haliviq ไม่ยอมรับการให้สินบนและการทุจริตในทุกรูปแบบ'
@@ -15,7 +16,8 @@ export async function generateMetadata({ params }: { params: { lang: Lang } }): 
   return { title, description, alternates: alt(url), openGraph: { title, description, url } }
 }
 
-export default function Page({ params }: { params: { lang: Lang } }) {
+export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
+  const params = await props.params;
   const lang = (params.lang === 'en' ? 'en' : 'th') as Lang
   const isEN = lang === 'en'
   const sections = isEN ? [

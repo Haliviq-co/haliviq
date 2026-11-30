@@ -1,5 +1,5 @@
 'use client'
-import { useMemo, useState } from 'react'
+import { useMemo, useState, use } from 'react';
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import { t, type Lang } from '@/lib/i18n'
@@ -20,7 +20,8 @@ const topicColors: Record<string, string> = {
   Security: 'var(--lime)',
 }
 
-export default function Page({ params }: { params: { lang: Lang } }) {
+export default function Page(props: { params: Promise<{ lang: Lang }> }) {
+  const params = use(props.params);
   const lang = (params.lang === 'en' ? 'en' : 'th') as Lang
   const isEN = lang === 'en'
   const tr = t[lang] as any
