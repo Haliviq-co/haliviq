@@ -6,7 +6,7 @@
 หาบริษัท (Apollo หรือวางรายชื่อเว็บเอง)
    → ตรวจเว็บไซต์อัตโนมัติ (ความเร็ว, HTTPS, มือถือ, SEO, ความสดใหม่, ช่องทางติดต่อ)
    → ให้คะแนน 0-100 และเกรด A-D (กฎตายตัว + Claude ปรับ ±15 พร้อมเขียนข้อความเปิดการขาย)
-   → เก็บใน Supabase
+   → เก็บใน Cloudflare D1 (ฐานข้อมูล haliviq-db)
    → ส่งรายชื่อที่มีอีเมลเข้า Brevo
    → แจ้ง n8n ทุกครั้งที่มีความเคลื่อนไหว (ถ้าตั้งไว้)
 ```
@@ -21,16 +21,15 @@
 | `lib/lead-hunter/audit.ts` | ตรวจเว็บไซต์ลูกค้า |
 | `lib/lead-hunter/score.ts` | ให้คะแนน + วิเคราะห์ด้วย Claude |
 | `lib/lead-hunter/outbound.ts` | ส่งเข้า Brevo และแจ้ง n8n |
-| `lib/lead-hunter/db.ts` | เชื่อม Supabase |
-| `supabase/lead-hunter.sql` | สร้างตารางในฐานข้อมูล (รันครั้งเดียว) |
+| `lib/lead-hunter/db.ts` | อ่าน/เขียน Cloudflare D1 (binding `DB`) |
+| `migrations/0001_init.sql` | สร้างตารางในฐานข้อมูล D1 |
+| `scripts/migrate_from_supabase.mjs` | ย้ายข้อมูลเก่าจาก Supabase (ใช้ครั้งเดียว) |
 
 ## ตั้งค่า (ใส่ใน Vercel → Settings → Environment Variables แล้วกด Redeploy)
 
 | ตัวแปร | จำเป็น | ได้มาจากไหน |
 |---|---|---|
 | `STAFF_PASSWORD` | ✅ | มีอยู่แล้ว (รหัสเดียวกับ /staff) |
-| `SUPABASE_URL` | ✅ | Supabase → Project Settings → API → Project URL |
-| `SUPABASE_SERVICE_ROLE_KEY` | ✅ | หน้าเดียวกัน → `service_role` key หรือ secret key (ห้ามใช้ anon key, ห้ามเปิดเผย) |
 | `ANTHROPIC_API_KEY` | แนะนำ | มีอยู่แล้วถ้าแชตบอทเว็บใช้งานได้ ไม่มีก็ยังให้คะแนนได้ แต่ไม่มีบทวิเคราะห์และข้อความขาย |
 | `APOLLO_API_KEY` | ไม่บังคับ | Apollo → Settings → Integrations → API (ต้องเป็นแพ็กเกจที่เปิด API) ไม่มีก็วางรายชื่อเว็บเองได้ |
 | `BREVO_API_KEY` | ไม่บังคับ | มีอยู่แล้วถ้าฟอร์มติดต่อส่งเข้า Brevo |
@@ -40,10 +39,11 @@
 | `N8N_WEBHOOK_SECRET` | ไม่บังคับ | ตั้งเองได้ จะถูกส่งเป็น header `x-haliviq-secret` ให้ n8n ตรวจ |
 | `LEAD_MODEL` | ไม่บังคับ | เปลี่ยนรุ่น Claude ที่ใช้วิเคราะห์ (ค่าเริ่มต้นเหมือน `STAFF_MODEL`) |
 
-### ตั้ง Supabase (ครั้งเดียว)
-1. สมัครและสร้างโปรเจกต์ที่ supabase.com (แพ็กเกจฟรีพอสำหรับเริ่มต้น)
-2. เปิด **SQL Editor** วางเนื้อหาไฟล์ `supabase/lead-hunter.sql` แล้วกด Run
-3. คัดลอก URL และ key ไปใส่ Vercel ตามตารางด้านบน
+### ตั้งฐานข้อมูล D1 (ครั้งเดียว)
+ฐานข้อมูลคือ Cloudflare D1 ชื่อ `haliviq-db` ผูกกับ Worker เป็น binding `DB` ใน `wrangler.jsonc` ไม่ต้องใช้ key หรือ secret
+1. สร้างตาราง: `npx wrangler d1 migrations apply haliviq-db --remote`
+2. Deploy: `npm run deploy`
+3. (ทดสอบในเครื่อง) `npx wrangler d1 migrations apply haliviq-db --local` แล้ว `npm run preview`
 
 ## วิธีใช้
 1. เข้า `/staff/leads` ใส่รหัสพนักงาน แถบด้านบนบอกว่าบริการไหนเชื่อมแล้ว (● เขียว) หรือยัง (○)

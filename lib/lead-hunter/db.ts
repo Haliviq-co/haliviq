@@ -1,55 +1,93 @@
+import { getCloudflareContext } from '@opennextjs/cloudflare'
 import type { Lead, NewLead } from './types'
 
 /**
- * Supabase through its REST API (no extra package).
- *   SUPABASE_URL                - https://xxxx.supabase.co
- *   SUPABASE_SERVICE_ROLE_KEY   - service_role key (eyJ...) or the newer secret key (sb_secret_...)
- * Server only. Never expose these to the browser.
+ * Cloudflare D1 (binding DB -> database haliviq-db, schema in migrations/).
+ * Server only. JSON columns (audit, ai) are stored as TEXT and parsed here,
+ * so callers get the same Lead shape the Supabase version returned.
  */
-const base = () => (process.env.SUPABASE_URL || '').replace(/\/+$/, '')
-const key = () => process.env.SUPABASE_SERVICE_ROLE_KEY || ''
-export const dbReady = () => Boolean(base() && key())
+function db(): D1Database | null {
+  try {
+    return getCloudflareContext().env.DB || null
+  } catch {
+    return null
+  }
+}
+
+function must(): D1Database {
+  const d = db()
+  if (!d) throw new Error('db: D1 binding DB is missing')
+  return d
+}
+
+export const dbReady = () => Boolean(db())
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 export const isId = (v: unknown): v is string => typeof v === 'string' && UUID.test(v)
 
-async function req(path: string, init: { method?: string; body?: unknown; prefer?: string } = {}) {
-  const k = key()
-  const headers: Record<string, string> = { apikey: k, 'Content-Type': 'application/json' }
-  // Legacy keys are JWTs and also go in Authorization; the newer sb_secret_ keys must not.
-  if (k.startsWith('eyJ')) headers.Authorization = `Bearer ${k}`
-  if (init.prefer) headers.Prefer = init.prefer
-  const r = await fetch(`${base()}/rest/v1/${path}`, {
-    method: init.method || 'GET',
-    headers,
-    body: init.body === undefined ? undefined : JSON.stringify(init.body),
-    cache: 'no-store',
-  })
-  const text = await r.text()
-  if (!r.ok) throw new Error(`db ${r.status}: ${text.slice(0, 200)}`)
-  return text ? JSON.parse(text) : null
+const JSON_COLS = ['audit', 'ai'] as const
+/** Columns staff code may write; anything else in a patch is ignored. */
+const WRITABLE = new Set([
+  'company', 'website', 'industry', 'country', 'city', 'employees', 'linkedin', 'phone', 'source', 'apollo_id',
+  'contact_name', 'contact_title', 'email', 'status', 'score', 'grade', 'audit', 'ai', 'notes', 'audited_at', 'brevo_synced_at',
+])
+
+function parseJson(v: unknown) {
+  if (typeof v !== 'string') return v ?? null
+  try { return JSON.parse(v) } catch { return null }
+}
+
+function toLead(row: Record<string, unknown> | null | undefined): Lead | null {
+  if (!row) return null
+  const out: Record<string, unknown> = { ...row }
+  for (const k of JSON_COLS) out[k] = parseJson(row[k])
+  return out as unknown as Lead
+}
+
+function toDb(k: string, v: unknown) {
+  if (v === undefined) return null
+  if ((JSON_COLS as readonly string[]).includes(k)) return v === null ? null : JSON.stringify(v)
+  return v
 }
 
 export async function listLeads(): Promise<Lead[]> {
-  return (await req('leads?select=*&order=score.desc.nullslast,created_at.desc&limit=1000')) || []
+  const { results } = await must()
+    .prepare('SELECT * FROM leads ORDER BY score DESC NULLS LAST, created_at DESC LIMIT 1000')
+    .all<Record<string, unknown>>()
+  return (results || []).map((r) => toLead(r)!)
 }
 
 export async function getLead(id: string): Promise<Lead | null> {
-  const rows = await req(`leads?id=eq.${id}&select=*`)
-  return rows?.[0] || null
+  return toLead(await must().prepare('SELECT * FROM leads WHERE id = ?').bind(id).first<Record<string, unknown>>())
 }
+
+const INSERT_COLS = ['id', 'created_at', 'updated_at', 'domain', 'company', 'website', 'industry', 'country', 'city', 'employees', 'linkedin', 'phone', 'source', 'apollo_id'] as const
+const INSERT_SQL = `INSERT INTO leads (${INSERT_COLS.join(', ')}) VALUES (${INSERT_COLS.map(() => '?').join(', ')}) ON CONFLICT(domain) DO NOTHING RETURNING *`
 
 /** Inserts new domains; domains already in the table are skipped (their status and notes stay). */
 export async function insertLeads(rows: NewLead[]): Promise<Lead[]> {
   if (!rows.length) return []
-  return (await req('leads?on_conflict=domain', { method: 'POST', body: rows, prefer: 'resolution=ignore-duplicates,return=representation' })) || []
+  const d = must()
+  const now = new Date().toISOString()
+  const stmts = rows.map((r) => {
+    const v: Record<string, unknown> = { ...r, id: crypto.randomUUID(), created_at: now, updated_at: now, source: r.source || 'manual' }
+    return d.prepare(INSERT_SQL).bind(...INSERT_COLS.map((k) => (v[k] === undefined ? null : v[k])))
+  })
+  const res = await d.batch<Record<string, unknown>>(stmts)
+  return res.flatMap((r) => (r.results || []).map((x) => toLead(x)!))
 }
 
 export async function updateLead(id: string, patch: Partial<Lead>): Promise<Lead | null> {
-  const rows = await req(`leads?id=eq.${id}`, { method: 'PATCH', body: { ...patch, updated_at: new Date().toISOString() }, prefer: 'return=representation' })
-  return rows?.[0] || null
+  const keys = Object.keys(patch).filter((k) => WRITABLE.has(k) && (patch as Record<string, unknown>)[k] !== undefined)
+  const sets = [...keys.map((k) => `${k} = ?`), 'updated_at = ?']
+  const vals = [...keys.map((k) => toDb(k, (patch as Record<string, unknown>)[k])), new Date().toISOString()]
+  const row = await must()
+    .prepare(`UPDATE leads SET ${sets.join(', ')} WHERE id = ? RETURNING *`)
+    .bind(...vals, id)
+    .first<Record<string, unknown>>()
+  return toLead(row)
 }
 
 export async function deleteLead(id: string) {
-  await req(`leads?id=eq.${id}`, { method: 'DELETE' })
+  await must().prepare('DELETE FROM leads WHERE id = ?').bind(id).run()
 }

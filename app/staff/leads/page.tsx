@@ -15,7 +15,7 @@ const ERR_TH: Record<string, string> = {
   unauthorized: 'รหัสผ่านไม่ถูกต้อง',
   rate_limited: 'ใส่รหัสผิดหลายครั้ง รอ 10 นาทีแล้วลองใหม่',
   not_configured: 'ยังไม่ได้ตั้ง STAFF_PASSWORD บน Vercel',
-  no_db: 'ยังไม่ได้เชื่อม Supabase (SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY)',
+  no_db: 'ยังไม่ได้เชื่อมฐานข้อมูล Cloudflare D1 (binding DB)',
   no_apollo_key: 'ยังไม่ได้ใส่ APOLLO_API_KEY',
   no_brevo_key: 'ยังไม่ได้ใส่ BREVO_API_KEY',
   no_email: 'lead นี้ยังไม่มีอีเมล ใส่อีเมลก่อนส่งเข้า Brevo',
@@ -311,7 +311,7 @@ function Stat({ n, t, hint }: { n: number; t: string; hint?: string }) {
 
 function ConfigBar({ c }: { c: Config }) {
   const items: [string, boolean, string?][] = [
-    ['Supabase', c.db], ['Apollo', c.apollo], ['Claude AI', c.ai], ['Brevo', c.brevo, c.brevo && !c.brevoList ? 'ยังไม่ตั้ง list' : undefined], ['n8n', c.n8n],
+    ['D1', c.db], ['Apollo', c.apollo], ['Claude AI', c.ai], ['Brevo', c.brevo, c.brevo && !c.brevoList ? 'ยังไม่ตั้ง list' : undefined], ['n8n', c.n8n],
   ]
   return (
     <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -329,10 +329,9 @@ function SetupDb() {
     <section style={{ ...box, marginTop: 14, lineHeight: 1.7 }}>
       <h2 style={{ fontSize: 18, fontWeight: 600, margin: '0 0 8px' }}>ต้องเชื่อมฐานข้อมูลก่อนเริ่มใช้</h2>
       <ol style={{ margin: 0, paddingLeft: 20 }}>
-        <li>สร้างโปรเจกต์ที่ supabase.com (แพ็กเกจฟรีใช้ได้)</li>
-        <li>เปิด SQL Editor แล้วรันไฟล์ <code>supabase/lead-hunter.sql</code> ในโปรเจกต์เว็บ</li>
-        <li>ไปที่ Project Settings → API คัดลอก Project URL และ service_role key (หรือ secret key)</li>
-        <li>ใส่ใน Vercel → Settings → Environment Variables เป็น <code>SUPABASE_URL</code> และ <code>SUPABASE_SERVICE_ROLE_KEY</code> แล้ว Redeploy</li>
+        <li>ตรวจว่า <code>wrangler.jsonc</code> มี <code>d1_databases</code> binding ชื่อ <code>DB</code> (ฐานข้อมูล <code>haliviq-db</code>)</li>
+        <li>สร้างตาราง: <code>npx wrangler d1 migrations apply haliviq-db --remote</code></li>
+        <li>Deploy ใหม่ด้วย <code>npm run deploy</code></li>
       </ol>
     </section>
   )

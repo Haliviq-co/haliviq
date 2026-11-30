@@ -31,3 +31,6 @@ next-env.d.ts
 .open-next
 .wrangler
 .dev.vars*
+
+# Supabase export (scripts/migrate_from_supabase.mjs)
+supabase-export*.sql
