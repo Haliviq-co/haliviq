@@ -7,7 +7,11 @@ const nextConfig = {
   // (A redirect() inside app/page.tsx was prerendered as Next's error shell:
   // a 307 with no Location header and <html id="__next_error__">.)
   async redirects() {
-    return [{ source: '/', destination: '/en', permanent: true }]
+    return [
+      // haliviq.com -> www.haliviq.com (as on Vercel)
+      { source: '/:path*', has: [{ type: 'host', value: 'haliviq.com' }], destination: 'https://www.haliviq.com/:path*', permanent: true },
+      { source: '/', destination: '/en', permanent: true },
+    ]
   },
 }
 

@@ -9,6 +9,10 @@
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "haliviq" }],
   
   "observability": { "enabled": true },
+  "routes": [
+    { "pattern": "www.haliviq.com/*", "zone_name": "haliviq.com" },
+    { "pattern": "haliviq.com/*", "zone_name": "haliviq.com" }
+  ],
   "workers_dev": true,
   "preview_urls": false
 }
