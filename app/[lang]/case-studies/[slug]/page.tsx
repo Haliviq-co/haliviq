@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import SiteGallery from '@/components/SiteGallery'
 import type React from 'react'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
@@ -199,7 +200,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
               {c.badge}
             </span>
 
-            <h1 className="t-display leading-relaxed text-[clamp(2.25rem,5vw,4rem)] mb-6" style={{ color: 'var(--ink)' }}>
+            <h1 className="t-display text-[clamp(1.5rem,3.4vw,2.6rem)] mb-6" style={{ color: 'var(--ink)', lineHeight: 1.4 }}>
               {c.title}
             </h1>
 
@@ -254,6 +255,8 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
             </div>
           </div>
         </section>
+
+        <SiteGallery slug={study.slug} lang={lang} client={c.client} />
 
         {/* The Challenge + Our Solution */}
         <section className="pb-16 lg:pb-24">
