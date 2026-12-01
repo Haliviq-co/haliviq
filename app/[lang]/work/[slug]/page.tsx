@@ -121,7 +121,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
               {c.badge}
             </span>
 
-            <h1 className="t-display leading-relaxed text-[clamp(2.1rem,4.6vw,3.6rem)] mb-6" style={{ color: 'var(--ink)' }}>
+            <h1 className="t-display text-[clamp(1.65rem,4.2vw,3.2rem)] mb-6" style={{ color: 'var(--ink)', lineHeight: 1.4 }}>
               {c.h1}
             </h1>
 
