@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import SiteGallery from '@/components/SiteGallery'
 import FAQ from '@/components/FAQ'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
@@ -162,6 +163,8 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
             </div>
           </div>
         </section>
+
+        <SiteGallery slug={project.slug} lang={lang} client={c.client} />
 
         {/* Objectives */}
         <section className="pb-16 lg:pb-24">
