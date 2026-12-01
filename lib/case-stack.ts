@@ -472,6 +472,18 @@ export const caseStacks: Record<string, CaseStack> = {
     ],
     "infra": []
   },
+  "folium": {
+    "languages": ["Liquid", "HTML", "CSS", "JavaScript"],
+    "frameworks": ["Shopify"],
+    "infra": ["Shopify hosting", "CDN"],
+    "solutions": [
+      {
+        "problem": { "th": "แบรนด์จิวเวลรี่ชั้นสูงต้องการร้านค้าออนไลน์ที่ไม่ดูเป็นแคตตาล็อกสินค้า", "en": "A fine jewelry house needed an online store that does not feel like a catalogue" },
+        "solution": { "th": "หน้าแรกเล่าเรื่องทีละคอลเลกชันด้วยภาพใหญ่และตัวอักษรเซอริฟ แล้วพาไปหน้าสินค้าในคลิกเดียว ทั้งบนมือถือและเดสก์ท็อป", "en": "The home page tells one collection at a time with large imagery and serif type, then leads to the products in one click, on phone and desktop alike." },
+        "images": ["/images/case-studies/folium/m-1.jpg", "/images/case-studies/folium/m-2.jpg", "/images/case-studies/folium/m-3.jpg"]
+      }
+    ]
+  },
   "suda": {
     "languages": [
       "HTML",

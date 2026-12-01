@@ -7386,7 +7386,208 @@ export const workProjects: WorkProject[] = [
       "servicesLabel": "Services Provided",
       "ogImage": "/images/case-studies/suda/cover.jpg"
     }
-  }
+  },
+  {
+    "slug": "folium",
+    "industryTag": "E-Commerce",
+    "year": "2026",
+    "th": {
+      "metaTitle": "ทำเว็บไซต์ร้านจิวเวลรี่บน Shopify | Folium Fine Jewelry",
+      "metaDescription": "ดูงานเว็บไซต์และร้านค้าออนไลน์บน Shopify ที่ Haliviq ทำให้ Folium แบรนด์เครื่องประดับแกะสลักมือจากแคลิฟอร์เนีย มีหน้าคอลเลกชัน หน้าสั่งทำพิเศษ และรองรับมือถือ",
+      "h1": "Folium: เว็บไซต์และร้านค้าออนไลน์ของแบรนด์จิวเวลรี่แฮนด์เมดจากแคลิฟอร์เนีย",
+      "client": "Folium Fine Jewelry",
+      "badge": "E-Commerce",
+      "servicesProvided": [
+        "ออกแบบเว็บไซต์ (UX/UI)",
+        "พัฒนาร้านค้าออนไลน์บน Shopify",
+        "วางโครงสร้างคอลเลกชันและสินค้า",
+        "หน้าสั่งทำพิเศษ (Bespoke)",
+        "รองรับทุกหน้าจอ"
+      ],
+      "intro": "เว็บไซต์ร้านค้าออนไลน์บน Shopify ของ Folium แบรนด์เครื่องประดับชั้นสูงที่ Myles Ryan ช่างทองและนักออกแบบรางวัลชนะเลิศ แกะสลักด้วยมือทุกชิ้นในแคลิฟอร์เนียตอนเหนือ เล่าเรื่องแต่ละคอลเลกชันผ่านภาพและธรรมชาติ เราออกแบบและพัฒนาเว็บไซต์ให้เป็นทั้งร้านค้าออนไลน์และพื้นที่เล่าเรื่องงานฝีมือ",
+      "snapshot": [
+        {
+          "label": "อุตสาหกรรม",
+          "value": "E-Commerce / เครื่องประดับชั้นสูง"
+        },
+        {
+          "label": "สถานที่",
+          "value": "แคลิฟอร์เนีย สหรัฐอเมริกา"
+        },
+        {
+          "label": "แพลตฟอร์ม",
+          "value": "Shopify"
+        },
+        {
+          "label": "ปี",
+          "value": "2026"
+        }
+      ],
+      "objectivesHeading": "เป้าหมายของโปรเจกต์",
+      "objectives": [
+        "ขายเครื่องประดับออนไลน์ได้ครบวงจร โดยไม่ดูเป็นแคตตาล็อก",
+        "เล่าเรื่องและสัญลักษณ์ของแต่ละคอลเลกชัน",
+        "ให้ลูกค้ารู้จักช่างและงานฝีมือก่อนตัดสินใจซื้อ",
+        "รองรับงานสั่งทำพิเศษ กิจกรรม และร้านตัวแทนจำหน่าย"
+      ],
+      "deliverablesHeading": "สิ่งที่เราส่งมอบ",
+      "deliverables": [
+        "ออกแบบเว็บไซต์ทั้งเดสก์ท็อปและมือถือ",
+        "ร้านค้า Shopify พร้อมตะกร้าและการชำระเงิน",
+        "หน้าคอลเลกชัน Quadrafolium, Serpentis, Florilegia และ Nectere",
+        "หน้าสั่งทำพิเศษ หน้าแนะนำช่าง หน้ากิจกรรม และหน้าร้านตัวแทน",
+        "ระบบสมัครรับข่าวสาร"
+      ],
+      "approachHeading": "ขั้นตอนการทำงาน",
+      "approach": [
+        {
+          "title": "ทำความเข้าใจแบรนด์และงานฝีมือ",
+          "desc": "เราศึกษาที่มาของแต่ละคอลเลกชันและสัญลักษณ์ที่ซ่อนอยู่ แล้วแปลงเป็นโทนภาพ น้ำเสียงข้อความ และลำดับการเล่าเรื่องบนหน้าแรก"
+        },
+        {
+          "title": "ออกแบบ UX/UI แบบนิตยสาร",
+          "desc": "เราจัดหน้าด้วยภาพใหญ่ ตัวอักษรเซอริฟ และพื้นที่ว่าง ให้เครื่องประดับเป็นพระเอกของทุกหน้า และออกแบบหน้ามือถือให้เลื่อนดูภาพได้ลื่นไม่แพ้เดสก์ท็อป"
+        },
+        {
+          "title": "พัฒนาร้านค้าบน Shopify",
+          "desc": "เราตั้งค่าคอลเลกชัน หมวดสินค้า (แหวน ต่างหู สร้อยคอ กำไล ชิ้นเดียวในโลก) ตะกร้า และการชำระเงิน ให้ทีม Folium เพิ่มและแก้สินค้าเองได้จากหลังบ้าน"
+        },
+        {
+          "title": "เพิ่มหน้าที่ช่วยขาย",
+          "desc": "เราทำหน้าสั่งทำพิเศษ หน้าแนะนำช่าง หน้ากิจกรรม และหน้าร้านตัวแทนจำหน่าย เพื่อพาลูกค้าที่ยังไม่พร้อมซื้อทันทีไปสู่การนัดคุยหรือไปดูของจริงที่หน้าร้าน"
+        }
+      ],
+      "techHeading": "เทคโนโลยีและเครื่องมือ",
+      "tech": [
+        "Shopify",
+        "Liquid",
+        "HTML / CSS / JavaScript",
+        "ออกแบบรองรับทุกหน้าจอ"
+      ],
+      "resultsHeading": "ผลลัพธ์",
+      "results": [
+        "ร้านค้าออนไลน์ที่ให้ความรู้สึกเหมือนแบรนด์จิวเวลรี่ชั้นสูง",
+        "ทุกคอลเลกชันมีเรื่องเล่าและหน้าสินค้าของตัวเอง",
+        "ทีม Folium จัดการสินค้าและเนื้อหาเองได้"
+      ],
+      "faqHeading": "คำถามที่พบบ่อย",
+      "faq": [
+        {
+          "question": "Folium คือแบรนด์อะไร",
+          "answer": "แบรนด์เครื่องประดับชั้นสูงของ Myles Ryan ช่างทองและนักออกแบบรางวัลชนะเลิศ ผลิตด้วยมือในแคลิฟอร์เนียตอนเหนือ"
+        },
+        {
+          "question": "Haliviq ทำอะไรให้ Folium",
+          "answer": "ออกแบบ UX/UI และพัฒนาเว็บไซต์ร้านค้าออนไลน์บน Shopify รวมถึงหน้าคอลเลกชัน หน้าสั่งทำพิเศษ และหน้ากิจกรรม"
+        },
+        {
+          "question": "ทำไมเลือก Shopify",
+          "answer": "Shopify มีตะกร้า การชำระเงิน และหลังบ้านที่ทีมใช้เองได้ง่าย ทำให้เราโฟกัสกับงานออกแบบและการเล่าเรื่องของแบรนด์ได้เต็มที่"
+        }
+      ],
+      "backLabel": "กลับไปหน้า Work",
+      "servicesLabel": "บริการที่ให้",
+      "ogImage": "/images/case-studies/folium/cover.jpg"
+    },
+    "en": {
+      "metaTitle": "Shopify Website for a Fine Jewelry Brand | Folium",
+      "metaDescription": "See the Shopify website and online store Haliviq built for Folium, a hand-engraved fine jewelry house from California, with collection stories, a bespoke page and a mobile-first layout.",
+      "h1": "Folium: Website and Online Store for a Handcrafted Fine Jewelry House in California",
+      "client": "Folium Fine Jewelry",
+      "badge": "E-Commerce",
+      "servicesProvided": [
+        "Website design (UX/UI)",
+        "Shopify store development",
+        "Collection and product structure",
+        "Bespoke commission page",
+        "Responsive on every screen"
+      ],
+      "intro": "A Shopify website and online store for Folium, the fine jewelry house of award-winning designer and master goldsmith Myles Ryan, whose hand-engraved jewels are made in Northern California and told through nature. We designed and built a site that works as an online store and as a place to tell the story of the craft.",
+      "snapshot": [
+        {
+          "label": "Industry",
+          "value": "E-Commerce / Fine jewelry"
+        },
+        {
+          "label": "Location",
+          "value": "California, USA"
+        },
+        {
+          "label": "Platform",
+          "value": "Shopify"
+        },
+        {
+          "label": "Year",
+          "value": "2026"
+        }
+      ],
+      "objectivesHeading": "Project Objectives",
+      "objectives": [
+        "Sell jewelry online end to end without looking like a catalogue",
+        "Tell the story and symbolism of each collection",
+        "Introduce the artist and the craft before the purchase",
+        "Support bespoke commissions, events and retail partners"
+      ],
+      "deliverablesHeading": "What We Delivered",
+      "deliverables": [
+        "Desktop and mobile website design",
+        "Shopify store with cart and checkout",
+        "Quadrafolium, Serpentis, Florilegia and Nectere collection pages",
+        "Bespoke, artist, events and retail-partner pages",
+        "Newsletter sign-up"
+      ],
+      "approachHeading": "Our Approach",
+      "approach": [
+        {
+          "title": "Understand the brand and the craft",
+          "desc": "We studied where each collection comes from and the symbols behind it, then turned that into the imagery, the tone of the copy and the order of the story on the home page."
+        },
+        {
+          "title": "Editorial UX/UI",
+          "desc": "We laid the pages out with large images, serif type and white space so the jewelry leads every screen, and designed the mobile layout to scroll through imagery as smoothly as desktop."
+        },
+        {
+          "title": "Build the Shopify store",
+          "desc": "We set up the collections, product types (rings, earrings, necklaces, bracelets and one-of-a-kind pieces), cart and checkout so the Folium team can add and edit products themselves."
+        },
+        {
+          "title": "Add the pages that help sell",
+          "desc": "We built the bespoke, artist, events and retail-partner pages, so clients who are not ready to buy online can book a conversation or see the pieces in person."
+        }
+      ],
+      "techHeading": "Technology & Tools",
+      "tech": [
+        "Shopify",
+        "Liquid",
+        "HTML / CSS / JavaScript",
+        "Responsive design"
+      ],
+      "resultsHeading": "Results",
+      "results": [
+        "An online store that feels like a fine jewelry house",
+        "Every collection has its own story and product page",
+        "The Folium team manages products and content themselves"
+      ],
+      "faqHeading": "FAQ",
+      "faq": [
+        {
+          "question": "What is Folium?",
+          "answer": "The fine jewelry house of award-winning designer and master goldsmith Myles Ryan, handcrafted in Northern California."
+        },
+        {
+          "question": "What did Haliviq do for Folium?",
+          "answer": "UX/UI design and the Shopify website and store, including the collection, bespoke and events pages."
+        },
+        {
+          "question": "Why Shopify?",
+          "answer": "Shopify gives a proven cart, checkout and an admin the team can run themselves, so the work could focus on design and the brand's story."
+        }
+      ],
+      "backLabel": "Back to Work",
+      "servicesLabel": "Services Provided",
+      "ogImage": "/images/case-studies/folium/cover.jpg"
+    }
+  },
 ]
 
 export function getWorkProject(slug: string): WorkProject | undefined {

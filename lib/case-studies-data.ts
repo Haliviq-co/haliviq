@@ -1908,6 +1908,140 @@ export const caseStudies: CaseStudy[] = [
       ],
     },
   },
+  {
+    slug: 'folium',
+    industryTag: 'E-Commerce',
+    result: "เว็บไซต์ร้านค้าออนไลน์",
+    year: '2026',
+    th: {
+      ...hTH,
+      "badge": "E-Commerce",
+      "client": "Folium Fine Jewelry",
+      "title": "Folium: เว็บไซต์และร้านค้าออนไลน์ของแบรนด์จิวเวลรี่แฮนด์เมดจากแคลิฟอร์เนีย",
+      "desc": "เว็บไซต์ร้านค้าออนไลน์บน Shopify ของ Folium แบรนด์เครื่องประดับชั้นสูงที่ Myles Ryan ช่างทองและนักออกแบบรางวัลชนะเลิศ แกะสลักด้วยมือทุกชิ้นในแคลิฟอร์เนียตอนเหนือ เล่าเรื่องแต่ละคอลเลกชันผ่านภาพและธรรมชาติ",
+      "duration": "ออกแบบและพัฒนาครบทั้งเว็บไซต์",
+      "servicesProvided": [
+        "ออกแบบเว็บไซต์ (UX/UI)",
+        "พัฒนาร้านค้าออนไลน์บน Shopify",
+        "วางโครงสร้างคอลเลกชันและสินค้า",
+        "หน้าสั่งทำพิเศษ (Bespoke)",
+        "รองรับทุกหน้าจอ"
+      ],
+      "heroImage": "/images/case-studies/folium/cover.jpg",
+      "challenge": "Folium เป็นแบรนด์เครื่องประดับชั้นสูงที่ทุกชิ้นเริ่มจากการสังเกตธรรมชาติ ทั้งใบไม้สี่แฉก เถาวัลย์ และดอกไม้ในหนังสือพฤกษศาสตร์โบราณ แล้วแกะสลักด้วยมือ เว็บไซต์ต้องขายของได้จริงเหมือนร้านค้าออนไลน์ทั่วไป แต่ต้องไม่ดูเหมือนแคตตาล็อกสินค้า คนที่เข้ามาควรรู้สึกถึงงานฝีมือ ความหมายของแต่ละคอลเลกชัน และตัวตนของช่างก่อนตัดสินใจซื้อ ทั้งยังต้องรองรับลูกค้าที่อยากสั่งทำชิ้นพิเศษ และร้านค้าที่เป็นตัวแทนจำหน่าย",
+      "solution": "เราออกแบบเว็บไซต์ให้อ่านเหมือนนิตยสารแฟชั่น ภาพใหญ่ พื้นที่ว่างเยอะ และตัวอักษรเซอริฟเรียบหรู แต่ละคอลเลกชัน (Quadrafolium, Serpentis, Florilegia, Nectere) มีเรื่องเล่าของตัวเองบนหน้าแรก พาไปยังหน้าสินค้าได้ในคลิกเดียว เราพัฒนาร้านค้าบน Shopify ให้ตะกร้า การชำระเงิน และการจัดการสินค้าทำงานได้เต็มรูปแบบ เพิ่มหน้า Bespoke ที่อธิบายขั้นตอนสั่งทำ 5 ขั้น หน้าแนะนำช่าง หน้ากิจกรรมและงานแสดงสินค้า และหน้าสำหรับร้านตัวแทนจำหน่าย",
+      "overview": "Folium มาจากคำละตินที่แปลว่า \"ใบไม้\" เป็นแบรนด์ของ Myles Ryan นักออกแบบรางวัลชนะเลิศ ช่างทองระดับมาสเตอร์ และ CEO ที่ทำงานจากแคลิฟอร์เนียตอนเหนือ งานของเขาผสานเทคนิคโบราณอย่างการแกะสลักด้วยมือเข้ากับความงามแบบร่วมสมัย เว็บไซต์จึงต้องเป็นทั้งร้านค้าและพื้นที่เล่าเรื่องของงานฝีมือไปพร้อมกัน",
+      "approach": [
+        {
+          "title": "ทำความเข้าใจแบรนด์และงานฝีมือ",
+          "desc": "เราศึกษาที่มาของแต่ละคอลเลกชันและสัญลักษณ์ที่ซ่อนอยู่ แล้วแปลงเป็นโทนภาพ น้ำเสียงข้อความ และลำดับการเล่าเรื่องบนหน้าแรก"
+        },
+        {
+          "title": "ออกแบบ UX/UI แบบนิตยสาร",
+          "desc": "เราจัดหน้าด้วยภาพใหญ่ ตัวอักษรเซอริฟ และพื้นที่ว่าง ให้เครื่องประดับเป็นพระเอกของทุกหน้า และออกแบบหน้ามือถือให้เลื่อนดูภาพได้ลื่นไม่แพ้เดสก์ท็อป"
+        },
+        {
+          "title": "พัฒนาร้านค้าบน Shopify",
+          "desc": "เราตั้งค่าคอลเลกชัน หมวดสินค้า (แหวน ต่างหู สร้อยคอ กำไล ชิ้นเดียวในโลก) ตะกร้า และการชำระเงิน ให้ทีม Folium เพิ่มและแก้สินค้าเองได้จากหลังบ้าน"
+        },
+        {
+          "title": "เพิ่มหน้าที่ช่วยขาย",
+          "desc": "เราทำหน้าสั่งทำพิเศษ หน้าแนะนำช่าง หน้ากิจกรรม และหน้าร้านตัวแทนจำหน่าย เพื่อพาลูกค้าที่ยังไม่พร้อมซื้อทันทีไปสู่การนัดคุยหรือไปดูของจริงที่หน้าร้าน"
+        }
+      ],
+      "keyFeatures": [
+        {
+          "title": "เล่าเรื่องแต่ละคอลเลกชัน",
+          "bullets": [
+            "หน้าแรกพาชมทีละคอลเลกชันพร้อมเรื่องราวและที่มา",
+            "ภาพเต็มจอและตัวอักษรเซอริฟแบบแบรนด์หรู",
+            "คลิกจากเรื่องเล่าไปหน้าสินค้าได้ทันที"
+          ]
+        },
+        {
+          "title": "ร้านค้าออนไลน์ครบระบบ",
+          "bullets": [
+            "Shopify พร้อมตะกร้า การชำระเงิน และค้นหาสินค้า",
+            "แยกหมวดแหวน ต่างหู สร้อยคอ กำไล และชิ้นเดียวในโลก",
+            "ทีมแก้ไขสินค้าและคอลเลกชันเองได้"
+          ]
+        },
+        {
+          "title": "มากกว่าการขายหน้าเว็บ",
+          "bullets": [
+            "หน้า Bespoke อธิบายขั้นตอนสั่งทำ 5 ขั้น",
+            "หน้ากิจกรรมและงานแสดงสินค้า",
+            "หน้าร้านตัวแทนจำหน่ายและสมัครรับข่าวสาร"
+          ]
+        }
+      ]
+    
+    },
+    en: {
+      ...hEN,
+      "badge": "E-Commerce",
+      "client": "Folium Fine Jewelry",
+      "title": "Folium: Website and Online Store for a Handcrafted Fine Jewelry House in California",
+      "desc": "A Shopify website and online store for Folium, the fine jewelry house of award-winning designer and master goldsmith Myles Ryan, whose hand-engraved jewels are made in Northern California and told through nature.",
+      "duration": "Full website design and build",
+      "servicesProvided": [
+        "Website design (UX/UI)",
+        "Shopify store development",
+        "Collection and product structure",
+        "Bespoke commission page",
+        "Responsive on every screen"
+      ],
+      "heroImage": "/images/case-studies/folium/cover.jpg",
+      "challenge": "Every Folium piece starts as an observation of nature, from a four-leaf form to a twisting vine or a bloom from a historic flower book, and is then engraved by hand. The website had to work as a real online store, but it could not feel like a product catalogue. Visitors needed to sense the craftsmanship, the meaning behind each collection and the artist himself before they buy. It also had to serve clients who want a custom piece, and the retailers who carry the line.",
+      "solution": "We designed the site to read like a fashion editorial: large photography, generous white space and refined serif type. Each collection (Quadrafolium, Serpentis, Florilegia and Nectere) gets its own story on the home page and leads to its products in one click. We built the store on Shopify, with cart, checkout and product management fully working, and added a Bespoke page that explains the five-step commission process, an artist page, an events page for trunk shows and buying shows, and a page for retail partners.",
+      "overview": "Folium takes its name from the Latin word for \"leaf\". It is the house of Myles Ryan, an award-winning designer, master goldsmith and CEO working from Northern California, who unites ancient techniques like hand engraving with a refined contemporary look. The website had to be a store and a place to tell the story of the craft at the same time.",
+      "approach": [
+        {
+          "title": "Understand the brand and the craft",
+          "desc": "We studied where each collection comes from and the symbols behind it, then turned that into the imagery, the tone of the copy and the order of the story on the home page."
+        },
+        {
+          "title": "Editorial UX/UI",
+          "desc": "We laid the pages out with large images, serif type and white space so the jewelry leads every screen, and designed the mobile layout to scroll through imagery as smoothly as desktop."
+        },
+        {
+          "title": "Build the Shopify store",
+          "desc": "We set up the collections, product types (rings, earrings, necklaces, bracelets and one-of-a-kind pieces), cart and checkout so the Folium team can add and edit products themselves."
+        },
+        {
+          "title": "Add the pages that help sell",
+          "desc": "We built the bespoke, artist, events and retail-partner pages, so clients who are not ready to buy online can book a conversation or see the pieces in person."
+        }
+      ],
+      "keyFeatures": [
+        {
+          "title": "A story for every collection",
+          "bullets": [
+            "Home page walks through each collection and its origin",
+            "Full-bleed imagery and luxury serif typography",
+            "From story to product page in one click"
+          ]
+        },
+        {
+          "title": "A complete online store",
+          "bullets": [
+            "Shopify with cart, checkout and search",
+            "Rings, earrings, necklaces, bracelets and one-of-a-kind pieces",
+            "The team edits products and collections themselves"
+          ]
+        },
+        {
+          "title": "More than online sales",
+          "bullets": [
+            "Bespoke page explaining the five-step commission process",
+            "Events page for trunk shows and buying shows",
+            "Retail partners page and newsletter sign-up"
+          ]
+        }
+      ]
+    
+    },
+  },
 ]
 
 export function getCaseStudy(slug: string) {
