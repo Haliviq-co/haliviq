@@ -2042,6 +2042,272 @@ export const caseStudies: CaseStudy[] = [
     
     },
   },
+  {
+    slug: 'outsider-artist',
+    industryTag: 'E-Commerce',
+    result: "เว็บไซต์ร้านค้าออนไลน์",
+    year: '2026',
+    th: {
+      ...hTH,
+      "badge": "E-Commerce",
+      "client": "Outsider Artist",
+      "title": "Outsider Artist: ร้านค้าออนไลน์ของแบรนด์จิวเวลรี่เงินแท้ยูนิเซ็กซ์จากนิวยอร์ก",
+      "desc": "ร้านค้าออนไลน์บน Shopify ของ Outsider Artist แบรนด์เครื่องประดับยูนิเซ็กซ์จากนิวยอร์ก ที่ทำเครื่องประดับเงินแท้ทรงประติมากรรมเหมือนเป็นส่วนต่อของอารมณ์และตัวตน",
+      "duration": "ออกแบบและพัฒนาร้านค้าออนไลน์",
+      "servicesProvided": [
+        "ออกแบบเว็บไซต์ (UX/UI)",
+        "พัฒนาร้านค้าออนไลน์บน Shopify",
+        "ระบบโปรโมชันและป้ายส่วนลด",
+        "ออกแบบประสบการณ์ช้อปบนมือถือ"
+      ],
+      "heroImage": "/images/case-studies/outsider-artist/cover.jpg",
+      "challenge": "Outsider Artist ขายเครื่องประดับเงินแท้รีไซเคิลทรงเรขาคณิตที่ใส่ได้ทุกเพศ ภายใต้แนวคิด \"Jewelry as quiet armor\" ลูกค้าส่วนใหญ่ช้อปจากมือถือหลังเห็นแบรนด์บนโซเชียล ร้านจึงต้องดูเหมือนแบรนด์แฟชั่น ไม่ใช่ร้านค้าทั่วไป และในช่วงแคมเปญอย่าง Black Friday ต้องบอกส่วนลดหลายขั้นได้ชัด โดยไม่ทำให้หน้าเว็บรกจนเสียภาพลักษณ์",
+      "solution": "เราออกแบบหน้าแรกให้เปิดด้วยภาพแฟชั่นเต็มจอ ตามด้วยสินค้าขายดี ป้ายส่วนลดบนการ์ดสินค้า และเส้นทางเข้าแต่ละหมวด (แหวน ต่างหู สร้อยคอ กำไล) บนมือถือมีแถบช้อปติดล่างจอ ให้ไปหน้าแรก หมวดสินค้า ตะกร้า และค้นหาได้ด้วยนิ้วเดียว ส่วนโปรโมชันตามยอดซื้อ (15%, 20%, 25%) แสดงทั้งในแถบประกาศ แบนเนอร์ และราคาบนการ์ดสินค้า",
+      "overview": "Outsider Artist เป็นโปรเจกต์เครื่องประดับยูนิเซ็กซ์ในนิวยอร์ก ใช้เงินแท้ 925 รีไซเคิล มีประกันตลอดอายุการใช้งาน และออกแบบเองทุกชิ้นให้ใส่ได้หลายแบบ เว็บไซต์ต้องเล่าตัวตนของแบรนด์และขายของได้คล่องในเวลาเดียวกัน",
+      "approach": [
+        {
+          "title": "ทำความเข้าใจแบรนด์",
+          "desc": "เราเริ่มจากภาพลักษณ์แบบแฟชั่นและแนวคิด \"Life as art\" แล้วกำหนดโทนภาพ ตัวอักษร และสีขาวดำ ให้สินค้าเงินแท้ดูโดดเด่น"
+        },
+        {
+          "title": "ออกแบบสำหรับมือถือก่อน",
+          "desc": "เราออกแบบหน้ามือถือเป็นหลัก มีแถบช้อปติดล่างจอ การ์ดสินค้าที่เห็นราคาและส่วนลดชัด และปุ่มเลือกตัวเลือกสินค้าได้ทันที"
+        },
+        {
+          "title": "พัฒนาร้านค้าบน Shopify",
+          "desc": "เราตั้งค่าคอลเลกชัน ตัวเลือกวัสดุอย่างเงินและ Gold Vermeil ตะกร้า และการชำระเงิน ให้ทีมจัดการสินค้าเองได้"
+        },
+        {
+          "title": "รองรับแคมเปญ",
+          "desc": "เราทำแถบประกาศ แบนเนอร์ และป้ายส่วนลดที่ปรับตามแคมเปญได้ เช่น ส่วนลดตามยอดซื้อช่วง Black Friday"
+        }
+      ],
+      "keyFeatures": [
+        {
+          "title": "ภาพลักษณ์แบบแบรนด์แฟชั่น",
+          "bullets": [
+            "ภาพแฟชั่นเต็มจอบนหน้าแรก",
+            "โทนขาวดำที่ทำให้เครื่องประดับเงินเด่น",
+            "ส่วน As Seen In และเรื่องราวของแบรนด์"
+          ]
+        },
+        {
+          "title": "ช้อปง่ายบนมือถือ",
+          "bullets": [
+            "แถบช้อปติดล่างจอ: หน้าแรก หมวด ตะกร้า ค้นหา",
+            "การ์ดสินค้าแสดงราคาเดิม ราคาลด และตัวเลือกวัสดุ",
+            "เลือกตัวเลือกและเพิ่มลงตะกร้าได้เร็ว"
+          ]
+        },
+        {
+          "title": "พร้อมสำหรับแคมเปญ",
+          "bullets": [
+            "ส่วนลดตามยอดซื้อหลายขั้น",
+            "แถบประกาศจัดส่งฟรีและโปรโมชัน",
+            "ฟอร์มสมัครรับข่าวสารและสิทธิพิเศษ"
+          ]
+        }
+      ]
+    
+    },
+    en: {
+      ...hEN,
+      "badge": "E-Commerce",
+      "client": "Outsider Artist",
+      "title": "Outsider Artist: Online Store for a Unisex Sterling Silver Jewelry Brand in New York",
+      "desc": "A Shopify store for Outsider Artist, a unisex jewelry brand from New York that makes sculptural sterling silver pieces as extensions of emotion and identity.",
+      "duration": "Online store design and build",
+      "servicesProvided": [
+        "Website design (UX/UI)",
+        "Shopify store development",
+        "Promotions and sale badges",
+        "Mobile shopping experience"
+      ],
+      "heroImage": "/images/case-studies/outsider-artist/cover.jpg",
+      "challenge": "Outsider Artist sells geometric, unisex jewelry in recycled sterling silver under the idea of \"jewelry as quiet armor\". Most customers shop on their phones after finding the brand on social media, so the store had to feel like a fashion label, not a generic shop. During campaigns like Black Friday it also had to show tiered discounts clearly without cluttering the brand.",
+      "solution": "We designed a home page that opens on full-screen fashion imagery, followed by best sellers, sale badges on the product cards and clear paths into rings, earrings, necklaces and bracelets. On mobile a bar fixed to the bottom of the screen reaches home, categories, cart and search with one thumb. Tiered promotions (15%, 20%, 25%) show in the announcement bar, the banner and the prices on each card.",
+      "overview": "Outsider Artist is a unisex jewelry project based in New York, working in recycled 925 sterling silver with a lifetime warranty and multi-wear designs made in-house. The website had to express the brand and sell smoothly at the same time.",
+      "approach": [
+        {
+          "title": "Understand the brand",
+          "desc": "We started from the fashion imagery and the idea of \"life as art\", then set the photography, type and black-and-white palette so the silver pieces stand out."
+        },
+        {
+          "title": "Design mobile first",
+          "desc": "We designed the phone layout first: a bottom shopping bar, product cards that show price and discount clearly, and option buttons right on the card."
+        },
+        {
+          "title": "Build the Shopify store",
+          "desc": "We set up collections, material options such as silver and gold vermeil, cart and checkout so the team can manage products themselves."
+        },
+        {
+          "title": "Ready for campaigns",
+          "desc": "We built the announcement bar, banners and sale badges so they can change with each campaign, such as spend-based discounts for Black Friday."
+        }
+      ],
+      "keyFeatures": [
+        {
+          "title": "A fashion-label look",
+          "bullets": [
+            "Full-screen fashion imagery on the home page",
+            "Black-and-white palette that lets the silver stand out",
+            "As Seen In section and the brand story"
+          ]
+        },
+        {
+          "title": "Easy shopping on mobile",
+          "bullets": [
+            "Bottom bar: home, categories, cart, search",
+            "Product cards with original price, sale price and material options",
+            "Quick option selection and add to cart"
+          ]
+        },
+        {
+          "title": "Ready for campaigns",
+          "bullets": [
+            "Tiered, spend-based discounts",
+            "Free-shipping and promotion announcement bar",
+            "Newsletter sign-up for drops and offers"
+          ]
+        }
+      ]
+    
+    },
+  },
+  {
+    slug: 'tacori',
+    industryTag: 'E-Commerce',
+    result: "เว็บไซต์แบรนด์ + ร้านค้า",
+    year: '2026',
+    th: {
+      ...hTH,
+      "badge": "E-Commerce",
+      "client": "Tacori",
+      "title": "Tacori: เว็บไซต์แบรนด์แหวนหมั้นและจิวเวลรี่ระดับหรูจากลอสแอนเจลิส",
+      "desc": "เว็บไซต์ของ Tacori แบรนด์แหวนหมั้น แหวนแต่งงาน และเครื่องประดับชั้นสูงที่ทำด้วยมือในลอสแอนเจลิสตั้งแต่ปี 1979 ออกแบบแบบนิตยสาร โหลดเร็ว และพาลูกค้าไปถึงร้านตัวแทนจำหน่าย",
+      "duration": "ออกแบบและพัฒนาเว็บไซต์",
+      "servicesProvided": [
+        "ออกแบบเว็บไซต์ (UX/UI)",
+        "พัฒนาเว็บไซต์ด้วย Next.js",
+        "หน้าสินค้าและคู่มือของขวัญ",
+        "ระบบนัดหมายและค้นหาบูทีค",
+        "ปรับความเร็วและ SEO"
+      ],
+      "heroImage": "/images/case-studies/tacori/cover.jpg",
+      "challenge": "Tacori เป็นแบรนด์แหวนหมั้นที่มีชื่อเสียงมายาวนาน สินค้าราคาสูงและลูกค้ามักใช้เวลาตัดสินใจนาน หลายคนดูออนไลน์แล้วไปลองของจริงที่ร้านตัวแทน เว็บไซต์จึงต้องทั้งสร้างแรงบันดาลใจด้วยภาพระดับแคมเปญ ให้ดูรายละเอียดสินค้าและราคาได้ครบ และพาลูกค้าไปนัดลองที่บูทีคได้ง่าย ทั้งหมดต้องโหลดเร็วแม้ภาพจะใหญ่และละเอียด",
+      "solution": "เราออกแบบเว็บไซต์ให้เล่าเรื่องแบบนิตยสาร เปิดด้วยแคมเปญตามฤดูกาลอย่างคู่มือของขวัญช่วงเทศกาล แล้วพาไปสามหมวดหลัก: แหวนหมั้น แหวนแต่งงาน และเครื่องประดับ มีส่วนงานแกะสลักมือ แถบสินค้าแนะนำพร้อมราคาและตัวเลือกโลหะ และเรื่องราวงานฝีมือในลอสแอนเจลิส เราพัฒนาด้วย Next.js บน Vercel ให้ภาพใหญ่โหลดเร็ว และเพิ่มทางลัดไปบริการ Concierge ค้นหาบูทีค และนัดหมายจากแถบเมนูด้านบน",
+      "overview": "Tacori ก่อตั้งในปี 1979 ทุกชิ้นทำด้วยมือโดยช่างฝีมือในลอสแอนเจลิส มีจุดเด่นที่รายละเอียดอย่างลายแกะมือและงานตกแต่งเฉพาะของแบรนด์ เว็บไซต์ต้องถ่ายทอดความประณีตนี้ และช่วยร้านตัวแทนจำหน่ายทั่วประเทศขายได้มากขึ้น",
+      "approach": [
+        {
+          "title": "วางโครงเนื้อหา",
+          "desc": "เราจัดเส้นทางหลักของลูกค้าเป็นสามหมวด คือแหวนหมั้น แหวนแต่งงาน และเครื่องประดับ แล้ววางแคมเปญตามฤดูกาลไว้ด้านบนให้เปลี่ยนได้ง่าย"
+        },
+        {
+          "title": "ออกแบบแบบนิตยสาร",
+          "desc": "เราใช้ภาพใหญ่ ตัวอักษรเซอริฟ และพื้นที่ว่าง ให้ความรู้สึกเหมือนเปิดนิตยสารแฟชั่น และออกแบบหน้ามือถือให้ภาพเต็มจอไม่แพ้เดสก์ท็อป"
+        },
+        {
+          "title": "พัฒนาด้วย Next.js",
+          "desc": "เราพัฒนาเว็บไซต์ด้วย Next.js บน Vercel ปรับภาพให้โหลดตามขนาดจอ และทำหน้าให้เร็วพอสำหรับลูกค้าที่เข้าจากโฆษณาและมือถือ"
+        },
+        {
+          "title": "เชื่อมกับร้านค้าจริง",
+          "desc": "เราเพิ่มบริการ Concierge ค้นหาบูทีค และนัดหมายลองสินค้า และเชื่อมการสมัครรับข่าวสารเข้ากับ Klaviyo"
+        }
+      ],
+      "keyFeatures": [
+        {
+          "title": "เล่าเรื่องระดับแบรนด์หรู",
+          "bullets": [
+            "แคมเปญตามฤดูกาลเต็มจอบนหน้าแรก",
+            "ส่วนงานแกะสลักมือและงานฝีมือในลอสแอนเจลิส",
+            "ตัวอักษรเซอริฟและภาพระดับแคมเปญ"
+          ]
+        },
+        {
+          "title": "ดูสินค้าได้ครบ",
+          "bullets": [
+            "แหวนหมั้น แหวนแต่งงาน และเครื่องประดับ",
+            "สินค้าแนะนำพร้อมราคาและตัวเลือกโลหะ",
+            "คู่มือของขวัญสำหรับเธอ สำหรับเขา และวันครบรอบ"
+          ]
+        },
+        {
+          "title": "พาลูกค้าไปที่ร้าน",
+          "bullets": [
+            "บริการ Concierge",
+            "ค้นหาบูทีคและร้านตัวแทน",
+            "นัดหมายลองสินค้าและปรับแต่งแหวน"
+          ]
+        }
+      ]
+    
+    },
+    en: {
+      ...hEN,
+      "badge": "E-Commerce",
+      "client": "Tacori",
+      "title": "Tacori: Website for a Luxury Engagement Ring and Fine Jewelry House in Los Angeles",
+      "desc": "The website for Tacori, a house of engagement rings, wedding bands and fine jewelry handcrafted in Los Angeles since 1979. Editorial, fast and built to bring clients to the boutiques.",
+      "duration": "Website design and build",
+      "servicesProvided": [
+        "Website design (UX/UI)",
+        "Next.js development",
+        "Product pages and gift guide",
+        "Appointments and boutique finder",
+        "Performance and SEO"
+      ],
+      "heroImage": "/images/case-studies/tacori/cover.jpg",
+      "challenge": "Tacori is a long-established engagement ring brand. Its pieces are high-value and clients take time to decide; many browse online and then try pieces on at a retailer. The website had to inspire with campaign-level imagery, show full product detail and pricing, and make it easy to book a boutique appointment, all while loading fast despite large, detailed images.",
+      "solution": "We designed the site to tell its story like a magazine. It opens on a seasonal campaign such as the holiday gift guide, then leads into the three core categories: engagement rings, wedding bands and fine jewelry. It has a hand-engraving feature, a product rail with prices and metal options, and the story of the craftsmanship in Los Angeles. We built it with Next.js on Vercel so the large imagery loads quickly, and added shortcuts to Concierge, the boutique finder and appointments in the top bar.",
+      "overview": "Tacori was founded in 1979, and every piece is handcrafted by artisans in Los Angeles, known for details like hand engraving and signature finishing. The website had to carry that craftsmanship and help retail partners across the country sell more.",
+      "approach": [
+        {
+          "title": "Structure the content",
+          "desc": "We organised the main journeys into three categories, engagement rings, wedding bands and fine jewelry, with a seasonal campaign at the top that is easy to swap."
+        },
+        {
+          "title": "Editorial design",
+          "desc": "We used large imagery, serif type and white space so the site feels like a fashion magazine, and made the mobile layout as image-led as desktop."
+        },
+        {
+          "title": "Build with Next.js",
+          "desc": "We built the site with Next.js on Vercel, served images sized to each screen, and kept pages fast for visitors arriving from ads and on phones."
+        },
+        {
+          "title": "Connect to the real store",
+          "desc": "We added Concierge, the boutique finder and try-on appointments, and connected the newsletter sign-up to Klaviyo."
+        }
+      ],
+      "keyFeatures": [
+        {
+          "title": "Luxury-level storytelling",
+          "bullets": [
+            "Full-screen seasonal campaign on the home page",
+            "Hand-engraving and Los Angeles craftsmanship stories",
+            "Serif typography and campaign imagery"
+          ]
+        },
+        {
+          "title": "Complete product browsing",
+          "bullets": [
+            "Engagement rings, wedding bands and fine jewelry",
+            "Featured products with prices and metal options",
+            "Gift guide for her, for him and anniversaries"
+          ]
+        },
+        {
+          "title": "From website to boutique",
+          "bullets": [
+            "Concierge service",
+            "Boutique and retailer finder",
+            "Appointments to try on and customise a ring"
+          ]
+        }
+      ]
+    
+    },
+  },
 ]
 
 export function getCaseStudy(slug: string) {

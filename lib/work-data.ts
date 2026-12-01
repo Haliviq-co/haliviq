@@ -7588,6 +7588,392 @@ export const workProjects: WorkProject[] = [
       "ogImage": "/images/case-studies/folium/cover.jpg"
     }
   },
+  {
+    "slug": "outsider-artist",
+    "industryTag": "E-Commerce",
+    "year": "2026",
+    "th": {
+      "metaTitle": "ทำเว็บไซต์ร้านจิวเวลรี่บน Shopify | Outsider Artist",
+      "metaDescription": "ดูงานร้านค้าออนไลน์บน Shopify ที่ Haliviq ทำให้ Outsider Artist แบรนด์เครื่องประดับเงินแท้ยูนิเซ็กซ์จากนิวยอร์ก มีโปรโมชันตามยอดซื้อ หน้าคอลเลกชัน และแถบช้อปบนมือถือ",
+      "h1": "Outsider Artist: ร้านค้าออนไลน์ของแบรนด์จิวเวลรี่เงินแท้ยูนิเซ็กซ์จากนิวยอร์ก",
+      "client": "Outsider Artist",
+      "badge": "E-Commerce",
+      "servicesProvided": [
+        "ออกแบบเว็บไซต์ (UX/UI)",
+        "พัฒนาร้านค้าออนไลน์บน Shopify",
+        "ระบบโปรโมชันและป้ายส่วนลด",
+        "ออกแบบประสบการณ์ช้อปบนมือถือ"
+      ],
+      "intro": "ร้านค้าออนไลน์บน Shopify ของ Outsider Artist แบรนด์เครื่องประดับยูนิเซ็กซ์จากนิวยอร์ก ที่ทำเครื่องประดับเงินแท้ทรงประติมากรรมเหมือนเป็นส่วนต่อของอารมณ์และตัวตน Outsider Artist เป็นโปรเจกต์เครื่องประดับยูนิเซ็กซ์ในนิวยอร์ก ใช้เงินแท้ 925 รีไซเคิล มีประกันตลอดอายุการใช้งาน และออกแบบเองทุกชิ้นให้ใส่ได้หลายแบบ เว็บไซต์ต้องเล่าตัวตนของแบรนด์และขายของได้คล่องในเวลาเดียวกัน",
+      "snapshot": [
+        {
+          "label": "อุตสาหกรรม",
+          "value": "E-Commerce / เครื่องประดับ"
+        },
+        {
+          "label": "สถานที่",
+          "value": "นิวยอร์ก สหรัฐอเมริกา"
+        },
+        {
+          "label": "แพลตฟอร์ม",
+          "value": "Shopify"
+        },
+        {
+          "label": "ปี",
+          "value": "2026"
+        }
+      ],
+      "objectivesHeading": "เป้าหมายของโปรเจกต์",
+      "objectives": [
+        "ให้ร้านออนไลน์ดูเป็นแบรนด์แฟชั่น ไม่ใช่ร้านค้าทั่วไป",
+        "ให้ลูกค้าบนมือถือหาและซื้อสินค้าได้เร็ว",
+        "สื่อสารโปรโมชันหลายขั้นได้ชัดเจน",
+        "เก็บรายชื่อลูกค้าเพื่อแจ้งสินค้าใหม่และกิจกรรม"
+      ],
+      "deliverablesHeading": "สิ่งที่เราส่งมอบ",
+      "deliverables": [
+        "ออกแบบเว็บไซต์ทั้งเดสก์ท็อปและมือถือ",
+        "ร้านค้า Shopify พร้อมตะกร้าและการชำระเงิน",
+        "หน้าหมวดแหวน ต่างหู สร้อยคอ กำไล และสินค้าใหม่",
+        "ระบบป้ายส่วนลดและแถบประกาศโปรโมชัน",
+        "แถบช้อปติดล่างจอบนมือถือ"
+      ],
+      "approachHeading": "ขั้นตอนการทำงาน",
+      "approach": [
+        {
+          "title": "ทำความเข้าใจแบรนด์",
+          "desc": "เราเริ่มจากภาพลักษณ์แบบแฟชั่นและแนวคิด \"Life as art\" แล้วกำหนดโทนภาพ ตัวอักษร และสีขาวดำ ให้สินค้าเงินแท้ดูโดดเด่น"
+        },
+        {
+          "title": "ออกแบบสำหรับมือถือก่อน",
+          "desc": "เราออกแบบหน้ามือถือเป็นหลัก มีแถบช้อปติดล่างจอ การ์ดสินค้าที่เห็นราคาและส่วนลดชัด และปุ่มเลือกตัวเลือกสินค้าได้ทันที"
+        },
+        {
+          "title": "พัฒนาร้านค้าบน Shopify",
+          "desc": "เราตั้งค่าคอลเลกชัน ตัวเลือกวัสดุอย่างเงินและ Gold Vermeil ตะกร้า และการชำระเงิน ให้ทีมจัดการสินค้าเองได้"
+        },
+        {
+          "title": "รองรับแคมเปญ",
+          "desc": "เราทำแถบประกาศ แบนเนอร์ และป้ายส่วนลดที่ปรับตามแคมเปญได้ เช่น ส่วนลดตามยอดซื้อช่วง Black Friday"
+        }
+      ],
+      "techHeading": "เทคโนโลยีและเครื่องมือ",
+      "tech": [
+        "Shopify",
+        "Shopify hosting",
+        "CDN"
+      ],
+      "resultsHeading": "ผลลัพธ์",
+      "results": [
+        "ร้านออนไลน์ที่ภาพลักษณ์ตรงกับแบรนด์แฟชั่น",
+        "ประสบการณ์ช้อปบนมือถือที่ใช้นิ้วเดียวได้",
+        "ทีมปรับแคมเปญและส่วนลดเองได้"
+      ],
+      "faqHeading": "คำถามที่พบบ่อย",
+      "faq": [
+        {
+          "question": "Outsider Artist คือแบรนด์อะไร",
+          "answer": "แบรนด์เครื่องประดับยูนิเซ็กซ์จากนิวยอร์ก ทำจากเงินแท้ 925 รีไซเคิล ออกแบบทรงประติมากรรมและใส่ได้หลายแบบ"
+        },
+        {
+          "question": "Haliviq ทำอะไรให้ Outsider Artist",
+          "answer": "ออกแบบ UX/UI และพัฒนาร้านค้าออนไลน์บน Shopify รวมถึงระบบโปรโมชันและประสบการณ์ช้อปบนมือถือ"
+        }
+      ],
+      "backLabel": "กลับไปหน้า Work",
+      "servicesLabel": "บริการที่ให้",
+      "ogImage": "/images/case-studies/outsider-artist/cover.jpg"
+    },
+    "en": {
+      "metaTitle": "Shopify Jewelry Store Website | Outsider Artist",
+      "metaDescription": "See the Shopify store Haliviq built for Outsider Artist, a unisex sterling silver jewelry brand from New York, with tiered promotions, collection pages and a mobile shopping bar.",
+      "h1": "Outsider Artist: Online Store for a Unisex Sterling Silver Jewelry Brand in New York",
+      "client": "Outsider Artist",
+      "badge": "E-Commerce",
+      "servicesProvided": [
+        "Website design (UX/UI)",
+        "Shopify store development",
+        "Promotions and sale badges",
+        "Mobile shopping experience"
+      ],
+      "intro": "A Shopify store for Outsider Artist, a unisex jewelry brand from New York that makes sculptural sterling silver pieces as extensions of emotion and identity. Outsider Artist is a unisex jewelry project based in New York, working in recycled 925 sterling silver with a lifetime warranty and multi-wear designs made in-house. The website had to express the brand and sell smoothly at the same time.",
+      "snapshot": [
+        {
+          "label": "Industry",
+          "value": "E-Commerce / Jewelry"
+        },
+        {
+          "label": "Location",
+          "value": "New York, USA"
+        },
+        {
+          "label": "Platform",
+          "value": "Shopify"
+        },
+        {
+          "label": "Year",
+          "value": "2026"
+        }
+      ],
+      "objectivesHeading": "Project Objectives",
+      "objectives": [
+        "Make the store feel like a fashion label, not a generic shop",
+        "Let mobile shoppers find and buy quickly",
+        "Communicate tiered promotions clearly",
+        "Build a list for new drops and events"
+      ],
+      "deliverablesHeading": "What We Delivered",
+      "deliverables": [
+        "Desktop and mobile website design",
+        "Shopify store with cart and checkout",
+        "Rings, earrings, necklaces, bracelets and new-arrival collections",
+        "Sale badges and promotion announcement bar",
+        "Fixed bottom shopping bar on mobile"
+      ],
+      "approachHeading": "Our Approach",
+      "approach": [
+        {
+          "title": "Understand the brand",
+          "desc": "We started from the fashion imagery and the idea of \"life as art\", then set the photography, type and black-and-white palette so the silver pieces stand out."
+        },
+        {
+          "title": "Design mobile first",
+          "desc": "We designed the phone layout first: a bottom shopping bar, product cards that show price and discount clearly, and option buttons right on the card."
+        },
+        {
+          "title": "Build the Shopify store",
+          "desc": "We set up collections, material options such as silver and gold vermeil, cart and checkout so the team can manage products themselves."
+        },
+        {
+          "title": "Ready for campaigns",
+          "desc": "We built the announcement bar, banners and sale badges so they can change with each campaign, such as spend-based discounts for Black Friday."
+        }
+      ],
+      "techHeading": "Technology & Tools",
+      "tech": [
+        "Shopify",
+        "Shopify hosting",
+        "CDN"
+      ],
+      "resultsHeading": "Results",
+      "results": [
+        "An online store that looks like the fashion brand it is",
+        "A one-thumb shopping experience on mobile",
+        "Campaigns and discounts the team can change themselves"
+      ],
+      "faqHeading": "FAQ",
+      "faq": [
+        {
+          "question": "What is Outsider Artist?",
+          "answer": "A unisex jewelry brand from New York, made in recycled 925 sterling silver, with sculptural, multi-wear designs."
+        },
+        {
+          "question": "What did Haliviq do for Outsider Artist?",
+          "answer": "UX/UI design and the Shopify store, including the promotions and the mobile shopping experience."
+        }
+      ],
+      "backLabel": "Back to Work",
+      "servicesLabel": "Services Provided",
+      "ogImage": "/images/case-studies/outsider-artist/cover.jpg"
+    }
+  },
+  {
+    "slug": "tacori",
+    "industryTag": "E-Commerce",
+    "year": "2026",
+    "th": {
+      "metaTitle": "ทำเว็บไซต์แบรนด์จิวเวลรี่ระดับหรูด้วย Next.js | Tacori",
+      "metaDescription": "ดูงานเว็บไซต์ของ Tacori แบรนด์แหวนหมั้นและเครื่องประดับจากลอสแอนเจลิส สร้างด้วย Next.js มีคู่มือของขวัญ หน้าสินค้า และระบบนัดหมายที่บูทีค",
+      "h1": "Tacori: เว็บไซต์แบรนด์แหวนหมั้นและจิวเวลรี่ระดับหรูจากลอสแอนเจลิส",
+      "client": "Tacori",
+      "badge": "E-Commerce",
+      "servicesProvided": [
+        "ออกแบบเว็บไซต์ (UX/UI)",
+        "พัฒนาเว็บไซต์ด้วย Next.js",
+        "หน้าสินค้าและคู่มือของขวัญ",
+        "ระบบนัดหมายและค้นหาบูทีค",
+        "ปรับความเร็วและ SEO"
+      ],
+      "intro": "เว็บไซต์ของ Tacori แบรนด์แหวนหมั้น แหวนแต่งงาน และเครื่องประดับชั้นสูงที่ทำด้วยมือในลอสแอนเจลิสตั้งแต่ปี 1979 ออกแบบแบบนิตยสาร โหลดเร็ว และพาลูกค้าไปถึงร้านตัวแทนจำหน่าย Tacori ก่อตั้งในปี 1979 ทุกชิ้นทำด้วยมือโดยช่างฝีมือในลอสแอนเจลิส มีจุดเด่นที่รายละเอียดอย่างลายแกะมือและงานตกแต่งเฉพาะของแบรนด์ เว็บไซต์ต้องถ่ายทอดความประณีตนี้ และช่วยร้านตัวแทนจำหน่ายทั่วประเทศขายได้มากขึ้น",
+      "snapshot": [
+        {
+          "label": "อุตสาหกรรม",
+          "value": "E-Commerce / เครื่องประดับ"
+        },
+        {
+          "label": "สถานที่",
+          "value": "ลอสแอนเจลิส สหรัฐอเมริกา"
+        },
+        {
+          "label": "แพลตฟอร์ม",
+          "value": "Next.js"
+        },
+        {
+          "label": "ปี",
+          "value": "2026"
+        }
+      ],
+      "objectivesHeading": "เป้าหมายของโปรเจกต์",
+      "objectives": [
+        "สร้างแรงบันดาลใจด้วยภาพระดับแคมเปญ",
+        "ให้ดูสินค้า ราคา และตัวเลือกได้ครบ",
+        "พาลูกค้าไปนัดลองสินค้าที่บูทีค",
+        "โหลดเร็วแม้ใช้ภาพขนาดใหญ่"
+      ],
+      "deliverablesHeading": "สิ่งที่เราส่งมอบ",
+      "deliverables": [
+        "ออกแบบเว็บไซต์ทั้งเดสก์ท็อปและมือถือ",
+        "เว็บไซต์ Next.js บน Vercel",
+        "หน้าหมวดแหวนหมั้น แหวนแต่งงาน และเครื่องประดับ",
+        "คู่มือของขวัญและแคมเปญตามฤดูกาล",
+        "Concierge ค้นหาบูทีค และนัดหมาย"
+      ],
+      "approachHeading": "ขั้นตอนการทำงาน",
+      "approach": [
+        {
+          "title": "วางโครงเนื้อหา",
+          "desc": "เราจัดเส้นทางหลักของลูกค้าเป็นสามหมวด คือแหวนหมั้น แหวนแต่งงาน และเครื่องประดับ แล้ววางแคมเปญตามฤดูกาลไว้ด้านบนให้เปลี่ยนได้ง่าย"
+        },
+        {
+          "title": "ออกแบบแบบนิตยสาร",
+          "desc": "เราใช้ภาพใหญ่ ตัวอักษรเซอริฟ และพื้นที่ว่าง ให้ความรู้สึกเหมือนเปิดนิตยสารแฟชั่น และออกแบบหน้ามือถือให้ภาพเต็มจอไม่แพ้เดสก์ท็อป"
+        },
+        {
+          "title": "พัฒนาด้วย Next.js",
+          "desc": "เราพัฒนาเว็บไซต์ด้วย Next.js บน Vercel ปรับภาพให้โหลดตามขนาดจอ และทำหน้าให้เร็วพอสำหรับลูกค้าที่เข้าจากโฆษณาและมือถือ"
+        },
+        {
+          "title": "เชื่อมกับร้านค้าจริง",
+          "desc": "เราเพิ่มบริการ Concierge ค้นหาบูทีค และนัดหมายลองสินค้า และเชื่อมการสมัครรับข่าวสารเข้ากับ Klaviyo"
+        }
+      ],
+      "techHeading": "เทคโนโลยีและเครื่องมือ",
+      "tech": [
+        "React",
+        "Next.js",
+        "Headless commerce",
+        "Vercel",
+        "CDN",
+        "Klaviyo"
+      ],
+      "resultsHeading": "ผลลัพธ์",
+      "results": [
+        "เว็บไซต์ที่ภาพลักษณ์สมกับแบรนด์จิวเวลรี่ระดับหรู",
+        "เส้นทางจากหน้าเว็บไปสู่การนัดหมายที่บูทีคที่ชัดเจน",
+        "เว็บไซต์ที่โหลดเร็วบนมือถือ"
+      ],
+      "faqHeading": "คำถามที่พบบ่อย",
+      "faq": [
+        {
+          "question": "Tacori คือแบรนด์อะไร",
+          "answer": "แบรนด์แหวนหมั้น แหวนแต่งงาน และเครื่องประดับชั้นสูงจากลอสแอนเจลิส ก่อตั้งปี 1979 ทุกชิ้นทำด้วยมือ"
+        },
+        {
+          "question": "Haliviq ทำอะไรให้ Tacori",
+          "answer": "ออกแบบ UX/UI และพัฒนาเว็บไซต์ด้วย Next.js รวมถึงหน้าสินค้า คู่มือของขวัญ และระบบนัดหมายที่บูทีค"
+        }
+      ],
+      "backLabel": "กลับไปหน้า Work",
+      "servicesLabel": "บริการที่ให้",
+      "ogImage": "/images/case-studies/tacori/cover.jpg"
+    },
+    "en": {
+      "metaTitle": "Luxury Jewelry Website Built with Next.js | Tacori",
+      "metaDescription": "See the Tacori website: a Los Angeles engagement ring and fine jewelry house, built with Next.js, with a gift guide, product pages and boutique appointments.",
+      "h1": "Tacori: Website for a Luxury Engagement Ring and Fine Jewelry House in Los Angeles",
+      "client": "Tacori",
+      "badge": "E-Commerce",
+      "servicesProvided": [
+        "Website design (UX/UI)",
+        "Next.js development",
+        "Product pages and gift guide",
+        "Appointments and boutique finder",
+        "Performance and SEO"
+      ],
+      "intro": "The website for Tacori, a house of engagement rings, wedding bands and fine jewelry handcrafted in Los Angeles since 1979. Editorial, fast and built to bring clients to the boutiques. Tacori was founded in 1979, and every piece is handcrafted by artisans in Los Angeles, known for details like hand engraving and signature finishing. The website had to carry that craftsmanship and help retail partners across the country sell more.",
+      "snapshot": [
+        {
+          "label": "Industry",
+          "value": "E-Commerce / Jewelry"
+        },
+        {
+          "label": "Location",
+          "value": "Los Angeles, USA"
+        },
+        {
+          "label": "Platform",
+          "value": "Next.js"
+        },
+        {
+          "label": "Year",
+          "value": "2026"
+        }
+      ],
+      "objectivesHeading": "Project Objectives",
+      "objectives": [
+        "Inspire with campaign-level imagery",
+        "Show products, prices and options in full",
+        "Bring clients to boutique appointments",
+        "Load fast despite large images"
+      ],
+      "deliverablesHeading": "What We Delivered",
+      "deliverables": [
+        "Desktop and mobile website design",
+        "Next.js website on Vercel",
+        "Engagement ring, wedding band and fine jewelry sections",
+        "Gift guide and seasonal campaigns",
+        "Concierge, boutique finder and appointments"
+      ],
+      "approachHeading": "Our Approach",
+      "approach": [
+        {
+          "title": "Structure the content",
+          "desc": "We organised the main journeys into three categories, engagement rings, wedding bands and fine jewelry, with a seasonal campaign at the top that is easy to swap."
+        },
+        {
+          "title": "Editorial design",
+          "desc": "We used large imagery, serif type and white space so the site feels like a fashion magazine, and made the mobile layout as image-led as desktop."
+        },
+        {
+          "title": "Build with Next.js",
+          "desc": "We built the site with Next.js on Vercel, served images sized to each screen, and kept pages fast for visitors arriving from ads and on phones."
+        },
+        {
+          "title": "Connect to the real store",
+          "desc": "We added Concierge, the boutique finder and try-on appointments, and connected the newsletter sign-up to Klaviyo."
+        }
+      ],
+      "techHeading": "Technology & Tools",
+      "tech": [
+        "React",
+        "Next.js",
+        "Headless commerce",
+        "Vercel",
+        "CDN",
+        "Klaviyo"
+      ],
+      "resultsHeading": "Results",
+      "results": [
+        "A website that looks the part of a luxury jewelry house",
+        "A clear path from the website to a boutique appointment",
+        "Fast pages on mobile"
+      ],
+      "faqHeading": "FAQ",
+      "faq": [
+        {
+          "question": "What is Tacori?",
+          "answer": "A Los Angeles house of engagement rings, wedding bands and fine jewelry, founded in 1979, with every piece handcrafted."
+        },
+        {
+          "question": "What did Haliviq do for Tacori?",
+          "answer": "UX/UI design and the Next.js website, including the product pages, gift guide and boutique appointments."
+        }
+      ],
+      "backLabel": "Back to Work",
+      "servicesLabel": "Services Provided",
+      "ogImage": "/images/case-studies/tacori/cover.jpg"
+    }
+  },
 ]
 
 export function getWorkProject(slug: string): WorkProject | undefined {

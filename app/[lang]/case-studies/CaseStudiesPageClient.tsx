@@ -37,7 +37,7 @@ const featuredTH = {
 
 const groupsEN = [
   { label: 'FinTech', ids: [1, 5, 11] },
-  { label: 'E-Commerce', ids: [2, 6, 12, 18, 34, 45] },
+  { label: 'E-Commerce', ids: [2, 6, 12, 18, 34, 45, 46, 47] },
   { label: 'Healthcare', ids: [3, 10] },
   { label: 'AI', ids: [4, 8] },
   { label: 'Enterprise', ids: [7, 9] },
@@ -101,6 +101,8 @@ const casesEN = [
   { id:43, tags:['Government & Public Sector'], client:"DEDE", title:"DEDE Inspection Check-in App and Website", desc:"A mobile app that lets energy management auditors and certifiers photograph and check in with a time stamp during on-site inspections, plus a website for the program.", result:"Mobile App + Website", slug:"dede" },
   { id:44, tags:['F&B'], client:"SUDA", title:"Brand and Website for a Thai Restaurant in the US", desc:"Brand identity and a launch website for SUDA, a contemporary Thai restaurant and cocktail bar in Bellevue, Washington, built around the idea of Thai food, reimagined.", result:"Brand + Website", slug:"suda" },
   { id:45, tags:['E-Commerce'], client:"Folium Fine Jewelry", title:"Shopify Store for a Fine Jewelry House", desc:"A Shopify website and online store for a hand-engraved fine jewelry house in California, telling the story of every collection, with a bespoke commission page.", result:"Website + Online Store", slug:"folium" },
+  { id:46, tags:['E-Commerce'], client:"Outsider Artist", title:"Shopify Store for a Unisex Jewelry Brand in New York", desc:"Fashion-led Shopify store for a sculptural sterling silver jewelry brand, with best sellers, sale badges and a mobile shopping bar built for quick checkout.", result:"Website + Online Store", slug:"outsider-artist" },
+  { id:47, tags:['E-Commerce'], client:"Tacori", title:"Website for a Luxury Engagement Ring House", desc:"Fast, editorial website for a Los Angeles jewelry house founded in 1979, with engagement rings, wedding bands, fine jewelry, a gift guide and boutique appointments.", result:"Brand Website + Store", slug:"tacori" },
 ]
 
 const groupsTH = groupsEN
@@ -149,6 +151,8 @@ const casesTH = [
   { id:43, tags:['Government & Public Sector'], client:"DEDE", title:"แอป DEDE สำหรับเช็กอินตรวจสอบ และเว็บไซต์", desc:"แอปพลิเคชันที่ให้ผู้ตรวจสอบและรับรองการจัดการพลังงานถ่ายภาพและเช็กอินระบุเวลาขณะเข้าตรวจ พร้อมเว็บไซต์ของโครงการ", result:"แอปมือถือและเว็บไซต์", slug:"dede" },
   { id:44, tags:['F&B'], client:"SUDA", title:"แบรนด์และเว็บไซต์ร้านอาหารไทยในอเมริกา", desc:"อัตลักษณ์แบรนด์และเว็บไซต์เปิดตัวของ SUDA ร้านอาหารไทยร่วมสมัยและค็อกเทลบาร์ที่ Bellevue รัฐวอชิงตัน ที่ตีความอาหารไทยใหม่บนรากเดิม", result:"แบรนด์ + เว็บไซต์", slug:"suda" },
   { id:45, tags:['E-Commerce'], client:"Folium Fine Jewelry", title:"ร้านค้าออนไลน์ Shopify แบรนด์จิวเวลรี่ชั้นสูง", desc:"เว็บไซต์และร้านค้าออนไลน์บน Shopify ของแบรนด์เครื่องประดับแกะสลักมือจากแคลิฟอร์เนีย เล่าเรื่องทุกคอลเลกชัน พร้อมหน้าสั่งทำพิเศษ", result:"เว็บไซต์ + ร้านค้าออนไลน์", slug:"folium" },
+  { id:46, tags:['E-Commerce'], client:"Outsider Artist", title:"ร้านค้าออนไลน์ Shopify แบรนด์จิวเวลรี่ยูนิเซ็กซ์จากนิวยอร์ก", desc:"ร้านค้า Shopify สไตล์แฟชั่นของแบรนด์เครื่องประดับเงินแท้ทรงประติมากรรม มีสินค้าขายดี ป้ายส่วนลด และแถบช้อปบนมือถือที่ช่วยให้ซื้อได้เร็ว", result:"เว็บไซต์ร้านค้าออนไลน์", slug:"outsider-artist" },
+  { id:47, tags:['E-Commerce'], client:"Tacori", title:"เว็บไซต์แบรนด์แหวนหมั้นและจิวเวลรี่ระดับหรู", desc:"เว็บไซต์แบบนิตยสารที่โหลดเร็ว ของแบรนด์จิวเวลรี่จากลอสแอนเจลิสที่ก่อตั้งปี 1979 มีแหวนหมั้น แหวนแต่งงาน เครื่องประดับ คู่มือของขวัญ และการนัดหมายที่บูทีค", result:"เว็บไซต์แบรนด์ + ร้านค้า", slug:"tacori" },
 ]
 
 const gradients = [
