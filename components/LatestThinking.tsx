@@ -17,7 +17,7 @@ const gradients = [
 function ArticleImage({ src, i, top, alt }: { src: string; i: number; top?: boolean; alt?: string }) {
   const [broken, setBroken] = useState(false)
   return (
-    <div className="relative w-full rounded-2xl overflow-hidden" style={{ aspectRatio: '16/10' }}>
+    <div className="relative w-full rounded-xl lg:rounded-2xl overflow-hidden" style={{ aspectRatio: '16/10' }}>
       {!broken ? (
         <img
           src={src}
@@ -130,11 +130,12 @@ export default function LatestThinking({ lang, tr }: Props) {
               key={post.slug}
               data-card
               href={`${prefix}/blog/${post.slug}`}
-              className="group flex-none snap-start flex flex-col gap-5 p-5 rounded-3xl border border-[color:rgb(var(--fg)/0.1)] hover:border-[var(--purple)]/50 transition-colors duration-300"
-              style={{ width: 'clamp(210px, calc((100% - 4*1.25rem)/5), 280px)' }}
+              // Phones and tablets: 2.5 cards in view, so the half card shows there is more to swipe.
+              // Desktop: up to 5 cards, 210-280px each.
+              className="group flex-none snap-start flex flex-col gap-3 p-2.5 lg:gap-5 lg:p-5 rounded-2xl lg:rounded-3xl border border-[color:rgb(var(--fg)/0.1)] hover:border-[var(--purple)]/50 transition-colors duration-300 w-[calc((100%-2.5rem)/2.5)] lg:w-[clamp(210px,calc((100%-5rem)/5),280px)]"
             >
               <ArticleImage src={post.img} i={i} top={post.top} alt={post.title} />
-              <div className="flex flex-col gap-3 px-1 pb-1">
+              <div className="flex flex-col gap-3 px-1.5 pb-2 lg:px-1 lg:pb-1">
                 <h3
                   className="t-display transition-colors duration-300"
                   style={{ color: 'var(--ink)', fontSize: '1rem', lineHeight: 1.5, fontWeight: 600 }}
