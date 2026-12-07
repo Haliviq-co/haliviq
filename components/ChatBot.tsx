@@ -165,6 +165,7 @@ const ROUTES: Route[] = [
   { p: 'services', th: 'บริการทั้งหมด', en: 'All services', k: 'บริการ services' },
   { p: 'services/web-mobile', th: 'เว็บและแอปมือถือ', en: 'Web & mobile apps', k: 'ทำเว็บ เว็บไซต์ แอปมือถือ แอปพลิเคชัน website mobile app ios android' },
   { p: 'services/web-development', th: 'พัฒนาเว็บ', en: 'Web development', k: 'พัฒนาเว็บ เว็บแอป web development web app' },
+  { p: 'services/hospital-website', th: 'เว็บไซต์โรงพยาบาล', en: 'Hospital websites', k: 'เว็บโรงพยาบาล คลินิก นัดหมายแพทย์ ระบบนัดหมาย hospital clinic website booking telemedicine his' },
   { p: 'services/ecommerce', th: 'อีคอมเมิร์ซ', en: 'E-commerce', k: 'อีคอมเมิร์ซ ร้านออนไลน์ ขายของออนไลน์ ecommerce e-commerce online store' },
   { p: 'services/ux-ui-design', th: 'ออกแบบ UX/UI', en: 'UX/UI design', k: 'ออกแบบ ux ui ดีไซน์ design' },
   { p: 'services/user-research', th: 'วิจัยผู้ใช้', en: 'User research', k: 'วิจัยผู้ใช้ user research สัมภาษณ์ผู้ใช้' },
