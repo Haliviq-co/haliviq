@@ -46,6 +46,7 @@ const staticRoutes = [
   'services/design-systems',
   'services/digital-transformation',
   'services/ecommerce',
+  'services/hospital-website',
   'services/enterprise-solutions',
   'services/erp-crm',
   'services/ai-erp',

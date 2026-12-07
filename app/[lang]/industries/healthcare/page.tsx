@@ -122,6 +122,9 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
                   <Link href={`${prefix}/contact`} className="inline-flex items-center gap-2 rounded-full border transition-colors" style={{ fontSize: '1rem', padding: '14px 32px', borderColor: 'rgb(var(--fg) / 0.2)', color: 'var(--ink)', fontWeight: 400 }}>
                     {isEN ? 'Free Consultation' : 'ปรึกษาฟรี'}
                   </Link>
+                  <Link href={`${prefix}/services/hospital-website`} className="inline-flex items-center gap-2 rounded-full border transition-colors" style={{ fontSize: '1rem', padding: '14px 32px', borderColor: 'rgb(var(--fg) / 0.2)', color: 'var(--ink)', fontWeight: 500 }}>
+                    {isEN ? 'Hospital Websites' : 'เว็บไซต์โรงพยาบาล'}
+                  </Link>
                 </div>
               </div>
               <div className="relative">

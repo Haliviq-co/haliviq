@@ -83,6 +83,13 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       ],
     },
     {
+      key: 'industry',
+      label: isEN ? 'Industry Solutions' : 'โซลูชันเฉพาะธุรกิจ',
+      items: [
+        { icon: 'ti-building-hospital', title: isEN ? 'Hospital & Clinic Websites' : 'เว็บไซต์โรงพยาบาลและคลินิก', href: '/services/hospital-website', desc: isEN ? 'Booking, doctor finder, health packages, telemedicine and LINE OA, connected to your HIS and built for PDPA health data.' : 'นัดหมาย ค้นหาแพทย์ แพ็กเกจตรวจสุขภาพ Telemedicine และ LINE OA เชื่อมกับ HIS และดูแลข้อมูลสุขภาพตาม PDPA' },
+      ],
+    },
+    {
       key: 'enterprise-security',
       label: isEN ? 'Enterprise & Security' : 'องค์กรและความปลอดภัย',
       items: [
