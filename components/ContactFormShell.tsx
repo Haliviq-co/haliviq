@@ -1,17 +1,6 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
-
-// Fires a lead conversion. Consent Mode (set in components/SiteDocument.tsx) keeps this cookieless until the visitor accepts.
-// Optional: set NEXT_PUBLIC_ADS_CONVERSION_LABEL (the part after "AW-18293218603/" in Google Ads) to report it as an Ads conversion.
-function trackLead() {
-  try {
-    const g = (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag
-    if (!g) return
-    g('event', 'generate_lead', { form: 'contact' })
-    const label = process.env.NEXT_PUBLIC_ADS_CONVERSION_LABEL
-    if (label) g('event', 'conversion', { send_to: `AW-18293218603/${label}` })
-  } catch {}
-}
+import { trackConversion } from '@/lib/ads'
 
 export default function ContactFormShell({ lang, children }: { lang: 'en' | 'th'; children: React.ReactNode }) {
   const isEN = lang === 'en'
@@ -40,7 +29,7 @@ export default function ContactFormShell({ lang, children }: { lang: 'en' | 'th'
       let r = await send().catch(() => null)
       if (!r || !r.ok) { await new Promise((res) => setTimeout(res, 800)); r = await send() }
       if (!r.ok) throw new Error(String(r.status))
-      trackLead()
+      trackConversion('lead_form')
       saved.current = null
     } catch {
       setState('error')

@@ -459,10 +459,20 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
           {isEN ? 'Ongoing maintenance and monitoring is available from $500/month.' : 'บริการดูแลและเฝ้าระวังต่อเนื่องเริ่มที่ ฿5,900/เดือน'}
         </p>
         <div className="mt-10 flex flex-wrap items-center gap-4">
+          <a
+            href={`https://wa.me/66909149236?text=${encodeURIComponent(isEN ? 'Hi Haliviq, I need help fixing an app I built with AI.' : 'สวัสดีครับ อยากให้ช่วยแก้แอปที่สร้างด้วย AI ครับ')}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl text-base font-medium transition-opacity hover:opacity-90"
+            style={{ background: '#25D366', color: '#fff', fontWeight: 600 }}
+          >
+            <i className="ti ti-brand-whatsapp" style={{ fontSize: 19 }} aria-hidden="true" />
+            {isEN ? 'Message us on WhatsApp' : 'ทักทาง WhatsApp'}
+          </a>
           <Link
             href={`${prefix}/contact`}
             className="inline-flex items-center gap-2 px-8 py-4 rounded-xl text-base font-medium transition-opacity hover:opacity-90"
-            style={{ background: 'linear-gradient(135deg, var(--purple) 0%, var(--purple-dark) 100%)', color: '#fff', fontWeight: 500 }}
+            style={{ border: '1px solid rgb(var(--fg) / 0.3)', color: 'var(--ink)', fontWeight: 500 }}
           >
             {isEN ? 'Book an audit' : 'จองการตรวจ'}
             <i className="ti ti-arrow-right" style={{ fontSize: 17 }} aria-hidden="true" />
@@ -498,6 +508,16 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
           {isEN ? "We'd love to hear what you're building." : 'เรายินดีฟังว่าคุณกำลังสร้างอะไรอยู่'}
         </p>
         <div className="flex flex-wrap items-center gap-6">
+          <a
+            href={`https://wa.me/66909149236?text=${encodeURIComponent(isEN ? 'Hi Haliviq, I need help fixing an app I built with AI.' : 'สวัสดีครับ อยากให้ช่วยแก้แอปที่สร้างด้วย AI ครับ')}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl text-base font-medium transition-opacity hover:opacity-90"
+            style={{ background: '#25D366', color: '#fff', fontWeight: 600 }}
+          >
+            <i className="ti ti-brand-whatsapp" style={{ fontSize: 19 }} aria-hidden="true" />
+            {isEN ? 'Message us on WhatsApp' : 'ทักทาง WhatsApp'}
+          </a>
           <Link
             href={`${prefix}/contact`}
             className="inline-flex items-center gap-2 px-8 py-4 rounded-xl text-base font-medium transition-opacity hover:opacity-90"
