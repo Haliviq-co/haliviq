@@ -102,7 +102,8 @@ function Card({ tier, m, lang, i, count }: { tier: Tier; m: Market; lang: Lang; 
 
 export default function PricingPlans({ lang, keys }: { lang: Lang; keys?: string[] }) {
   const c = COPY[lang]
-  const [m, setM] = useState<Market>(lang === 'en' ? 'us' : 'th')
+  // Thai pages show Thailand prices (THB); English pages show US prices (USD). No market switch.
+  const m: Market = lang === 'en' ? 'us' : 'th'
   const pool = keys ? keys.map((k) => PRICING.find((s) => s.key === k)!).filter(Boolean) : PRICING
   const services = pool.filter((s) => s.tiers.some((t) => (m === 'th' ? t.th : t.us) != null))
   const [key, setKey] = useState(pool[0].key)
@@ -111,18 +112,8 @@ export default function PricingPlans({ lang, keys }: { lang: Lang; keys?: string
 
   return (
     <div>
-      <div className="flex flex-wrap items-center justify-end gap-2 text-sm">
-        <span style={{ color: 'rgb(var(--fg) / 0.7)' }}>{c.market}</span>
-        {(['th', 'us'] as Market[]).map((x) => (
-          <button key={x} type="button" onClick={() => setM(x)} className="rounded-full px-4 py-1.5 font-medium"
-            style={{ border: '1px solid rgb(var(--fg) / 0.2)', background: m === x ? 'var(--ink)' : 'transparent', color: m === x ? 'var(--bg)' : 'var(--ink)' }}>
-            {x === 'th' ? '🇹🇭 ' + c.th : '🇺🇸 ' + c.us}
-          </button>
-        ))}
-      </div>
-
       {!svc && <p className="mt-10 text-center" style={{ color: 'rgb(var(--fg) / 0.7)' }}>{c.noMarket}</p>}
-      {services.length > 1 && <div className="mt-6 flex gap-2 overflow-x-auto pb-2" style={{ scrollbarWidth: 'thin' }}>
+      {services.length > 1 && <div className="flex gap-2 overflow-x-auto pb-2" style={{ scrollbarWidth: 'thin' }}>
         {services.map((s) => (
           <button key={s.key} type="button" onClick={() => setKey(s.key)} className="shrink-0 rounded-full px-4 py-2 text-sm font-medium"
             style={{ border: '1px solid rgb(var(--fg) / 0.15)', background: s.key === svc.key ? 'var(--accent)' : 'transparent', color: s.key === svc.key ? 'var(--on-accent)' : 'var(--ink)' }}>
