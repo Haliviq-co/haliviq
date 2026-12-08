@@ -5,7 +5,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { t, type Lang } from '@/lib/i18n'
 import type { Metadata } from 'next'
-import { alt } from '@/lib/seo'
+import { alt, OG_IMAGES } from '@/lib/seo'
 
 export async function generateStaticParams() {
   return [{ lang: 'th' }, { lang: 'en' }]
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: { lang: Lang } }): 
     ? "Engineering help for startups and tech companies: MVPs, SaaS platforms, APIs, cloud setup, and code reviews that get you ready for investors."
     : "งานวิศวกรรมสำหรับสตาร์ทอัพและบริษัทเทคโนโลยี ตั้งแต่ MVP แพลตฟอร์ม SaaS API การตั้งค่า Cloud ไปจนถึงตรวจโค้ดให้พร้อมรับนักลงทุน"
   const url = `https://www.haliviq.com/${params.lang}/industries/technology`
-  return { title, description, alternates: alt(url), openGraph: { title, description, url }, twitter: { card: 'summary_large_image', title, description } }
+  return { title, description, alternates: alt(url), openGraph: { title, description, url, images: OG_IMAGES }, twitter: { card: 'summary_large_image', title, description, images: OG_IMAGES } }
 }
 
 export default function Page({ params }: { params: { lang: Lang } }) {

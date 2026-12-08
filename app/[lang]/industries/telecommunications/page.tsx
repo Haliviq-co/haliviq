@@ -5,7 +5,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { t, type Lang } from '@/lib/i18n'
 import type { Metadata } from 'next'
-import { alt } from '@/lib/seo'
+import { alt, OG_IMAGES } from '@/lib/seo'
 
 export async function generateStaticParams() {
   return [{ lang: 'th' }, { lang: 'en' }]
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: { lang: Lang } }): 
     ? "Self-service apps, network dashboards, billing integration, and support automation for mobile, broadband, and IoT connectivity providers."
     : "แอปให้ลูกค้าดูแลบริการเอง แดชบอร์ดเครือข่าย การเชื่อมระบบบิล และระบบซัพพอร์ตอัตโนมัติ สำหรับผู้ให้บริการมือถือ บรอดแบนด์ และการเชื่อมต่อ IoT"
   const url = `https://www.haliviq.com/${params.lang}/industries/telecommunications`
-  return { title, description, alternates: alt(url), openGraph: { title, description, url }, twitter: { card: 'summary_large_image', title, description } }
+  return { title, description, alternates: alt(url), openGraph: { title, description, url, images: OG_IMAGES }, twitter: { card: 'summary_large_image', title, description, images: OG_IMAGES } }
 }
 
 export default function Page({ params }: { params: { lang: Lang } }) {

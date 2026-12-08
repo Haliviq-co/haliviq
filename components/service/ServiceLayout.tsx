@@ -1,4 +1,5 @@
 import ServicePricing from '@/components/pricing/ServicePricing'
+import { PRICING, DISCOUNT_PCT } from '@/lib/pricing-data'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
@@ -43,6 +44,39 @@ const IP = ({ label, height=400, color='var(--purple)', bg='var(--purple-bg)' }:
     <p className="text-xs" style={{color, opacity:0.3, fontWeight:400}}>ขนาดที่แนะนำ 1440 × 640px</p>
   </div>
 )
+
+
+// Service + BreadcrumbList structured data for every service page.
+function serviceLd(lang: Lang, title: string, desc: string, pricing?: string[]) {
+  const isEN = lang === 'en'
+  const base = 'https://www.haliviq.com'
+  const prices = (pricing || []).flatMap((k) => PRICING.find((s) => s.key === k)?.tiers || []).map((t) => (isEN ? t.us : t.th)).filter((v): v is number => v != null)
+  const low = prices.length ? Math.round(Math.min(...prices) * (1 - DISCOUNT_PCT / 100)) : null
+  const service: Record<string, unknown> = {
+    '@type': 'Service',
+    name: title,
+    description: desc,
+    serviceType: title,
+    inLanguage: lang,
+    provider: { '@type': 'Organization', name: 'Haliviq', url: base },
+    areaServed: isEN ? ['United States', 'Thailand'] : ['Thailand'],
+  }
+  if (low) service.offers = { '@type': 'Offer', priceCurrency: isEN ? 'USD' : 'THB', price: low, url: `${base}/${lang}/pricing` }
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      service,
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: isEN ? 'Home' : 'หน้าแรก', item: `${base}/${lang}` },
+          { '@type': 'ListItem', position: 2, name: isEN ? 'Services' : 'บริการ', item: `${base}/${lang}/services` },
+          { '@type': 'ListItem', position: 3, name: title },
+        ],
+      },
+    ],
+  })
+}
 
 export default function ServiceLayout({
   lang: langProp,
@@ -173,6 +207,7 @@ export default function ServiceLayout({
           </section>
         )}
 
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serviceLd(lang as Lang, title, heroDesc || subtitle, pricing).replace(/</g, '\\u003c') }} />
         {pricing && pricing.length > 0 && <ServicePricing lang={lang as Lang} keys={pricing} />}
         {postHeroSlot}
 

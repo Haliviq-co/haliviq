@@ -5,7 +5,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { t, type Lang } from '@/lib/i18n'
 import type { Metadata } from 'next'
-import { alt } from '@/lib/seo'
+import { alt, OG_IMAGES } from '@/lib/seo'
 
 export async function generateStaticParams() {
   return [{ lang: 'th' }, { lang: 'en' }]
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: { lang: Lang } }): 
     ? "Connected-vehicle and mobility software for car makers, dealers and fleet operators: EV charging apps, telematics dashboards, service booking and predictive…"
     : "ซอฟต์แวร์รถยนต์เชื่อมต่ออินเทอร์เน็ตและบริการ Mobility สำหรับผู้ผลิตรถ ดีลเลอร์ และผู้ดูแลกองยานพาหนะ ตั้งแต่แอปชาร์จ EV แดชบอร์ด Telematics…"
   const url = `https://www.haliviq.com/${params.lang}/industries/automotive`
-  return { title, description, alternates: alt(url), openGraph: { title, description, url }, twitter: { card: 'summary_large_image', title, description } }
+  return { title, description, alternates: alt(url), openGraph: { title, description, url, images: OG_IMAGES }, twitter: { card: 'summary_large_image', title, description, images: OG_IMAGES } }
 }
 
 export default function Page({ params }: { params: { lang: Lang } }) {

@@ -5,7 +5,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { t, type Lang } from '@/lib/i18n'
 import type { Metadata } from 'next'
-import { alt } from '@/lib/seo'
+import { alt, OG_IMAGES } from '@/lib/seo'
 
 export async function generateStaticParams() {
   return [{ lang: 'th' }, { lang: 'en' }]
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: { lang: Lang } }): 
     ? "Telemedicine, patient apps, hospital and clinic back-office systems and clinical data tools for Thai healthcare providers, built to handle health records…"
     : "Telemedicine แอปสำหรับผู้ป่วย ระบบหลังบ้านของโรงพยาบาลและคลินิก และเครื่องมือจัดการข้อมูลทางคลินิก สำหรับผู้ให้บริการสุขภาพในไทย…"
   const url = `https://www.haliviq.com/${params.lang}/industries/healthcare`
-  return { title, description, alternates: alt(url), openGraph: { title, description, url }, twitter: { card: 'summary_large_image', title, description } }
+  return { title, description, alternates: alt(url), openGraph: { title, description, url, images: OG_IMAGES }, twitter: { card: 'summary_large_image', title, description, images: OG_IMAGES } }
 }
 
 export default function Page({ params }: { params: { lang: Lang } }) {
