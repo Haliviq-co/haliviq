@@ -157,7 +157,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
                 ? 'Where logistics operations lose money and time, and the gaps that keep customers calling to ask where their goods are.'
                 : 'จุดที่งานโลจิสติกส์เสียเงินและเสียเวลา และช่องว่างที่ทำให้ลูกค้าต้องโทรมาถามว่าของอยู่ไหน'}
             </p>
-            <div className="grid sm:grid-cols-2 gap-5">
+            <div className="card-slider">
               {challenges.map((c) => (
                 <div key={c.title} className="p-8 rounded-2xl" style={{ background: 'rgb(var(--fg) / 0.03)', border: '1px solid rgb(var(--fg) / 0.07)' }}>
                   <div className="flex items-start gap-5">

@@ -273,7 +273,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
                 ? 'Four problems we see again and again with developers, brokers, and landlords in Thailand, and why they are harder than they look.'
                 : 'สี่ปัญหาที่พบบ่อยกับผู้พัฒนาโครงการ นายหน้า และเจ้าของห้องเช่าในไทย และเหตุผลที่มันแก้ยากกว่าที่คิด'}
             </p>
-            <div className="grid sm:grid-cols-2 gap-5">
+            <div className="card-slider">
               {challenges.map((c) => (
                 <div key={c.title} className="p-8 rounded-2xl" style={{ background: 'rgb(var(--fg) / 0.03)', border: '1px solid rgb(var(--fg) / 0.07)' }}>
                   <div className="flex items-start gap-5">

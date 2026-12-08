@@ -140,7 +140,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
       {label: 'Product Discovery', href: '/services/product-discovery'}
     ]
   return (
-    <ServiceLayout
+    <ServiceLayout pricing={["strategy"]}
       lang={params.lang as Lang}
       badge={badge} title={title} subtitle={subtitle}
       heroDesc={heroDesc} heroBullets={heroBullets}

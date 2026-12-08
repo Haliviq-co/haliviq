@@ -470,7 +470,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
   )
 
   return (
-    <ServiceLayout
+    <ServiceLayout pricing={["webai", "web"]}
       lang={params.lang as Lang}
       badge={L('Healthcare / เว็บไซต์โรงพยาบาล', 'Healthcare / Hospital Websites')}
       title={L('เว็บไซต์โรงพยาบาล', 'Hospital Websites')}

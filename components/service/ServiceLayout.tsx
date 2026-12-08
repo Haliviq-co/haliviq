@@ -1,3 +1,4 @@
+import ServicePricing from '@/components/pricing/ServicePricing'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
@@ -24,6 +25,8 @@ type Props = {
   heroCtaLabel?: string
   heroShowSecondaryCta?: boolean
   postHeroSlot?: React.ReactNode
+  /** Service keys from lib/pricing-data.ts; shows a package pricing section after the hero. */
+  pricing?: string[]
   whyTitle?: string; whyDesc?: string; whyPoints?: string[]
   features?: Feature[]; steps?: Step[]; outcomes?: Outcome[]
   caseStudies?: CaseStudy[]; faqs?: FAQ[]; related?: Related[]
@@ -46,7 +49,7 @@ export default function ServiceLayout({
   badge, title, subtitle, heroDesc, heroBullets,
   color='var(--purple)', bg='var(--purple-bg)',
   heroImg, whyImg, whyImg2, featureImg, processImg,
-  heroSlot, heroDark=false, heroMotion=false, heroVisual, heroShowBullets=false, heroCtaLabel, heroShowSecondaryCta=true, postHeroSlot,
+  heroSlot, heroDark=false, heroMotion=false, heroVisual, heroShowBullets=false, heroCtaLabel, heroShowSecondaryCta=true, postHeroSlot, pricing,
   whyTitle, whyDesc, whyPoints,
   features, steps, outcomes, caseStudies, faqs, related,
   ctaTitle='อยากเริ่มโปรเจกต์กับเราไหม?',
@@ -170,6 +173,7 @@ export default function ServiceLayout({
           </section>
         )}
 
+        {pricing && pricing.length > 0 && <ServicePricing lang={lang as Lang} keys={pricing} />}
         {postHeroSlot}
 
       </main>

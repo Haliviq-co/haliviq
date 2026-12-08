@@ -312,7 +312,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
             <h2 className="t-display leading-relaxed text-[clamp(1.6rem,3vw,2.3rem)] mb-10" style={{ color: 'var(--ink)' }}>
               <span aria-hidden="true" className="inline-block w-4 h-4 rounded-full mr-4 align-middle" style={{ background: 'var(--accent)', boxShadow: '0 0 22px 4px rgb(123 110 246 / 0.55)' }} />{c.approachHeading}
             </h2>
-            <div className="grid sm:grid-cols-2 gap-5">
+            <div className="card-slider">
               {c.approach.map((step, i) => (
                 <div key={step.title} className="group relative overflow-hidden rounded-[28px] p-8 flex items-start gap-6 transition-all duration-300 hover:-translate-y-1" style={{ background: 'linear-gradient(150deg, rgb(var(--fg) / 0.07), rgb(var(--fg) / 0.02))', border: '1px solid rgb(var(--fg) / 0.1)', boxShadow: 'inset 0 1px 0 rgb(var(--fg) / 0.06)' }}>
                   <span aria-hidden="true" className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{ background: 'linear-gradient(135deg, rgb(123 110 246 / 0.38), transparent 75%)' }} />

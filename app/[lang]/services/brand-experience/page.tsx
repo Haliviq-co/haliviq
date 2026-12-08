@@ -118,7 +118,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
       {label: 'Web Development', href: '/services/web-development'}
     ]
   return (
-    <ServiceLayout
+    <ServiceLayout pricing={["brand"]}
       lang={params.lang as Lang}
       badge={badge} title={title} subtitle={subtitle}
       heroDesc={heroDesc} heroBullets={heroBullets}
