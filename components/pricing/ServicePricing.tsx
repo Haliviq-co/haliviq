@@ -1,10 +1,14 @@
 import Link from 'next/link'
 import { type Lang } from '@/lib/i18n'
 import PricingPlans from './PricingPlans'
+import { PRICING } from '@/lib/pricing-data'
 
 /** Package pricing section for a service page. keys are service keys from lib/pricing-data.ts. */
 export default function ServicePricing({ lang, keys }: { lang: Lang; keys: string[] }) {
   const isEN = lang === 'en'
+  // Hide the section when none of these services is sold in this page's market (THB on Thai pages, USD on English pages).
+  const sold = keys.some((k) => PRICING.find((s) => s.key === k)?.tiers.some((t) => (isEN ? t.us : t.th) != null))
+  if (!sold) return null
   return (
     <section id="pricing" className="relative py-20 lg:py-28" style={{ background: 'var(--bg)' }}>
       <div className="mx-auto max-w-7xl px-6">
