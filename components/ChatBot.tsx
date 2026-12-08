@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { t, type Lang } from '@/lib/i18n'
 import { PRICING, DISCOUNT_PCT } from '@/lib/pricing-data'
+import { trackConversion } from '@/lib/ads'
 
 // A free, rule-based assistant. It answers from the FAQ already on the site, so it has no API cost.
 // Optional dashboard: set NEXT_PUBLIC_CHAT_LOG_URL to a Google Apps Script web-app URL and each question is
@@ -482,6 +483,7 @@ export default function ChatBot({ lang }: { lang: Lang }) {
       const d = await r.json().catch(() => ({}))
       if (r.ok && d.ok) {
         setLeadDone(true)
+        trackConversion('chat_lead')
         setMsgs((m) => [...m, { from: 'bot', fresh: true, noChips: true, text: isEN ? 'Thank you. I have passed your details and what we talked about to the team, so you will not need to repeat yourself. They will contact you soon. You can keep asking me anything in the meantime.' : 'ขอบคุณครับ ผมส่งข้อมูลและเรื่องที่คุยกันให้ทีมงานแล้ว คุณไม่ต้องเล่าซ้ำ ทีมจะติดต่อกลับเร็ว ๆ นี้ครับ ระหว่างนี้ถามผมต่อได้เลย' }])
       } else {
         setLeadErr(isEN ? 'Sorry, I could not send it just now. Please use one of the channels above.' : 'ขออภัยครับ ส่งไม่สำเร็จในตอนนี้ ลองใช้ช่องทางด้านบนได้เลยครับ')

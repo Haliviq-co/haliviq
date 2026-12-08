@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Script from 'next/script'
+import AdsClickTracker from '@/components/AdsClickTracker'
 import '@/app/globals.css'
 
 // Shared <html> document for the site's root layouts (app/[lang]/layout.tsx and
@@ -45,6 +46,7 @@ export default function SiteDocument({ lang, children }: { lang: 'th' | 'en'; ch
       </head>
       <body>
         {children}
+        <AdsClickTracker />
         <Script async src="https://www.googletagmanager.com/gtag/js?id=AW-18293218603" strategy="afterInteractive"/>
         <Script id="gtag-init" strategy="afterInteractive">{`
           window.dataLayer = window.dataLayer || [];
