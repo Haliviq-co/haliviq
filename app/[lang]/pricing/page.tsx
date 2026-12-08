@@ -3,7 +3,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import PricingPlans from '@/components/pricing/PricingPlans'
 import { t, type Lang } from '@/lib/i18n'
-import { alt } from '@/lib/seo'
+import { alt, OG_IMAGES } from '@/lib/seo'
 
 export async function generateStaticParams() {
   return [{ lang: 'th' }, { lang: 'en' }]
@@ -13,15 +13,15 @@ export async function generateMetadata({ params }: { params: { lang: Lang } }): 
   const isEN = params.lang === 'en'
   const title = isEN ? 'Pricing and Packages | Haliviq' : 'ราคาและแพ็กเกจ | Haliviq'
   const description = isEN
-    ? 'Starting prices for websites, e-commerce, branding, apps, AI assistants, CRM, ERP and more, for Thailand and the United States.'
-    : 'ราคาเริ่มต้นของเว็บไซต์ อีคอมเมิร์ซ แบรนดิ้ง แอป AI Assistant CRM ERP และบริการอื่น ๆ แยกราคาไทยและสหรัฐอเมริกา'
+    ? 'Starting prices in USD for websites, e-commerce, branding, mobile apps, AI assistants, CRM, ERP, SEO and support. Fixed quote after a free 30-minute call.'
+    : 'ราคาเริ่มต้นรับทำเว็บไซต์ อีคอมเมิร์ซ แบรนดิ้ง แอปมือถือ AI Assistant CRM ERP SEO และดูแลระบบ เป็นเงินบาท สรุปราคาจริงหลังคุยฟรี 30 นาที'
   const url = `https://www.haliviq.com/${params.lang}/pricing`
   return {
     title,
     description,
     alternates: alt(url),
-    openGraph: { title, description, url },
-    twitter: { card: 'summary_large_image', title, description },
+    openGraph: { title, description, url, images: OG_IMAGES },
+    twitter: { card: 'summary_large_image', title, description, images: OG_IMAGES },
   }
 }
 

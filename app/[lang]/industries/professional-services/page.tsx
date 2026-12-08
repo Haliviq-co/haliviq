@@ -5,7 +5,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { t, type Lang } from '@/lib/i18n'
 import type { Metadata } from 'next'
-import { alt } from '@/lib/seo'
+import { alt, OG_IMAGES } from '@/lib/seo'
 
 export async function generateStaticParams() {
   return [{ lang: 'th' }, { lang: 'en' }]
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: { lang: Lang } }): 
     ? "Client, document, and time-billing software for consultancies, law firms, accountants, and other firms that sell expertise by the hour or by the project."
     : "ซอฟต์แวร์ดูแลลูกค้า จัดการเอกสาร และบันทึกเวลาออกบิล สำหรับบริษัทที่ปรึกษา สำนักงานกฎหมาย สำนักงานบัญชี…"
   const url = `https://www.haliviq.com/${params.lang}/industries/professional-services`
-  return { title, description, alternates: alt(url), openGraph: { title, description, url }, twitter: { card: 'summary_large_image', title, description } }
+  return { title, description, alternates: alt(url), openGraph: { title, description, url, images: OG_IMAGES }, twitter: { card: 'summary_large_image', title, description, images: OG_IMAGES } }
 }
 
 export default function Page({ params }: { params: { lang: Lang } }) {

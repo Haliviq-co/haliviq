@@ -2,9 +2,9 @@
 import { useState } from 'react'
 import { type Lang, type T } from '@/lib/i18n'
 
-type Props = { lang: Lang; tr?: T; items?: { q: string; a: string }[]; h2?: string; subtitle?: string; gradientHeading?: boolean; embedded?: boolean }
+type Props = { lang: Lang; tr?: T; items?: { q: string; a: string }[]; h2?: string; subtitle?: string; gradientHeading?: boolean; embedded?: boolean; schema?: boolean }
 
-export default function FAQ({ lang, tr, items: itemsProp, h2, subtitle, gradientHeading, embedded }: Props) {
+export default function FAQ({ lang, tr, items: itemsProp, h2, subtitle, gradientHeading, embedded, schema = true }: Props) {
   const f = ((tr as any)?.faq || {}) as { h2?: string; subtitle?: string; items?: { q: string; a: string }[] }
   const items = (itemsProp || f.items || []) as { q: string; a: string }[]
   const [open, setOpen] = useState<number | null>(null)
@@ -13,8 +13,12 @@ export default function FAQ({ lang, tr, items: itemsProp, h2, subtitle, gradient
   const openItem = (i: number) => setOpen(i)
   const toggleItem = (i: number) => setOpen((p) => (p === i ? null : i))
 
+  const ld = schema && items.length
+    ? JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: items.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) })
+    : ''
   return (
     <section className={embedded ? 'relative' : 'relative overflow-hidden py-24 lg:py-32'} style={embedded ? undefined : { background: 'var(--bg-1)' }}>
+      {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld.replace(/</g, '\\u003c') }} />}
       {!embedded && (<>
       <div
         className="absolute inset-0 pointer-events-none opacity-[0.05]"
