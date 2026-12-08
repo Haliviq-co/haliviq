@@ -5,7 +5,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { t, type Lang } from '@/lib/i18n'
 import type { Metadata } from 'next'
-import { alt } from '@/lib/seo'
+import { alt, OG_IMAGES } from '@/lib/seo'
 
 export async function generateStaticParams() {
   return [{ lang: 'th' }, { lang: 'en' }]
@@ -19,7 +19,7 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
     ? "Online stores, stock systems, loyalty programmes, and marketplaces for retailers and brands that sell across web, app, LINE, and physical shops."
     : "หน้าร้านออนไลน์ ระบบสต็อก โปรแกรมสะสมแต้ม และ Marketplace สำหรับผู้ค้าปลีกและแบรนด์ที่ขายทั้งบนเว็บ แอป LINE และหน้าร้านจริง"
   const url = `https://www.haliviq.com/${params.lang}/industries/retail`
-  return { title, description, alternates: alt(url), openGraph: { title, description, url }, twitter: { card: 'summary_large_image', title, description } }
+  return { title, description, alternates: alt(url), openGraph: { title, description, url, images: OG_IMAGES }, twitter: { card: 'summary_large_image', title, description, images: OG_IMAGES } }
 }
 
 export default async function Page(props: { params: Promise<{ lang: Lang }> }) {

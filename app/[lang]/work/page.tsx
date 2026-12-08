@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { type Lang } from '@/lib/i18n'
 import WorkPageClient from './WorkPageClient'
-import { alt } from '@/lib/seo'
+import { alt, OG_IMAGES } from '@/lib/seo'
 
 export async function generateMetadata(props: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
   const params = await props.params;
@@ -17,8 +17,8 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
     title,
     description,
     alternates: alt(siteUrl),
-    openGraph: { title, description, url: siteUrl },
-    twitter: { card: 'summary_large_image', title, description },
+    openGraph: { title, description, url: siteUrl, images: OG_IMAGES },
+    twitter: { card: 'summary_large_image', title, description, images: OG_IMAGES },
   }
 }
 

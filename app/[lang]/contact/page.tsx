@@ -7,7 +7,7 @@ import SocialIcons from '@/components/SocialIcons'
 import ContactFields from '@/components/ContactFields'
 import ContactFormShell from '@/components/ContactFormShell'
 import ChatPrefill from '@/components/ChatPrefill'
-import { alt } from '@/lib/seo'
+import { alt, OG_IMAGES } from '@/lib/seo'
 
 export async function generateStaticParams() {
   return [{ lang: 'th' }, { lang: 'en' }]
@@ -25,8 +25,8 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
     title,
     description,
     alternates: alt(url),
-    openGraph: { title, description, url },
-    twitter: { card: 'summary_large_image', title, description },
+    openGraph: { title, description, url, images: OG_IMAGES },
+    twitter: { card: 'summary_large_image', title, description, images: OG_IMAGES },
   }
 }
 

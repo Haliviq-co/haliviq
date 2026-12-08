@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import LegalPage, { type LegalSection } from '@/components/LegalPage'
 import { type Lang } from '@/lib/i18n'
-import { alt } from '@/lib/seo'
+import { alt, OG_IMAGES } from '@/lib/seo'
 
 export async function generateStaticParams() {
   return [{ lang: 'th' }, { lang: 'en' }]
@@ -15,7 +15,7 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
     ? "The terms and conditions that govern your use of Haliviq's website and services."
     : 'ข้อกำหนดและเงื่อนไขการใช้งานเว็บไซต์และบริการของ Haliviq'
   const siteUrl = `https://www.haliviq.com/${params.lang}/terms`
-  return { title, description, alternates: alt(siteUrl), openGraph: { title, description, url: siteUrl } }
+  return { title, description, alternates: alt(siteUrl), openGraph: { title, description, url: siteUrl, images: OG_IMAGES } }
 }
 
 const en: LegalSection[] = [

@@ -5,7 +5,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { t, type Lang } from '@/lib/i18n'
 import type { Metadata } from 'next'
-import { alt } from '@/lib/seo'
+import { alt, OG_IMAGES } from '@/lib/seo'
 
 export async function generateStaticParams() {
   return [{ lang: 'th' }, { lang: 'en' }]
@@ -19,7 +19,7 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
     ? "Learning technology for schools, universities, training providers and EdTech startups: LMS, virtual classrooms, adaptive learning, assessment and analytics…"
     : "เทคโนโลยีการเรียนรู้สำหรับโรงเรียน มหาวิทยาลัย ศูนย์ฝึกอบรม และสตาร์ทอัพ EdTech ตั้งแต่ LMS ห้องเรียนออนไลน์ ระบบเรียนรู้ที่ปรับตามผู้เรียน…"
   const url = `https://www.haliviq.com/${params.lang}/industries/education`
-  return { title, description, alternates: alt(url), openGraph: { title, description, url }, twitter: { card: 'summary_large_image', title, description } }
+  return { title, description, alternates: alt(url), openGraph: { title, description, url, images: OG_IMAGES }, twitter: { card: 'summary_large_image', title, description, images: OG_IMAGES } }
 }
 
 export default async function Page(props: { params: Promise<{ lang: Lang }> }) {

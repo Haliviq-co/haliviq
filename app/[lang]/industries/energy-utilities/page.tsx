@@ -5,7 +5,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { t, type Lang } from '@/lib/i18n'
 import type { Metadata } from 'next'
-import { alt } from '@/lib/seo'
+import { alt, OG_IMAGES } from '@/lib/seo'
 
 export async function generateStaticParams() {
   return [{ lang: 'th' }, { lang: 'en' }]
@@ -19,7 +19,7 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
     ? "Smart-meter dashboards, grid and solar monitoring, outage response and billing systems for power, water and renewable-energy operators, built for…"
     : "แดชบอร์ด Smart Meter ระบบติดตามโครงข่ายและโซลาร์ ระบบรับมือไฟดับและคิดบิล สำหรับผู้ให้บริการไฟฟ้า น้ำประปา และพลังงานหมุนเวียน…"
   const url = `https://www.haliviq.com/${params.lang}/industries/energy-utilities`
-  return { title, description, alternates: alt(url), openGraph: { title, description, url }, twitter: { card: 'summary_large_image', title, description } }
+  return { title, description, alternates: alt(url), openGraph: { title, description, url, images: OG_IMAGES }, twitter: { card: 'summary_large_image', title, description, images: OG_IMAGES } }
 }
 
 export default async function Page(props: { params: Promise<{ lang: Lang }> }) {

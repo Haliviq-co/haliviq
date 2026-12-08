@@ -5,7 +5,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { t, type Lang } from '@/lib/i18n'
 import type { Metadata } from 'next'
-import { alt } from '@/lib/seo'
+import { alt, OG_IMAGES } from '@/lib/seo'
 
 export async function generateStaticParams() {
   return [{ lang: 'th' }, { lang: 'en' }]
@@ -19,7 +19,7 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
     ? "Tracking, routing, and warehouse software for carriers, 3PLs, and shippers who are tired of chasing shipment status by phone and spreadsheet."
     : "ซอฟต์แวร์ติดตามพัสดุ วางเส้นทาง และจัดการคลังสินค้า สำหรับบริษัทขนส่ง 3PL และผู้ส่งสินค้าที่เบื่อการนั่งตามสถานะของด้วยโทรศัพท์และสเปรดชีต"
   const url = `https://www.haliviq.com/${params.lang}/industries/logistics`
-  return { title, description, alternates: alt(url), openGraph: { title, description, url }, twitter: { card: 'summary_large_image', title, description } }
+  return { title, description, alternates: alt(url), openGraph: { title, description, url, images: OG_IMAGES }, twitter: { card: 'summary_large_image', title, description, images: OG_IMAGES } }
 }
 
 export default async function Page(props: { params: Promise<{ lang: Lang }> }) {

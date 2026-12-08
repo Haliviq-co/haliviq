@@ -5,7 +5,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { t, type Lang } from '@/lib/i18n'
 import type { Metadata } from 'next'
-import { alt } from '@/lib/seo'
+import { alt, OG_IMAGES } from '@/lib/seo'
 
 export async function generateStaticParams() {
   return [{ lang: 'th' }, { lang: 'en' }]
@@ -19,7 +19,7 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
     ? "Software that connects machines, quality checks, and supply data so plant managers see problems while there is still time to fix them."
     : "ซอฟต์แวร์ที่เชื่อมเครื่องจักร การตรวจคุณภาพ และข้อมูลซัพพลายเข้าด้วยกัน ให้ผู้จัดการโรงงานเห็นปัญหาตั้งแต่ยังแก้ทัน"
   const url = `https://www.haliviq.com/${params.lang}/industries/manufacturing`
-  return { title, description, alternates: alt(url), openGraph: { title, description, url }, twitter: { card: 'summary_large_image', title, description } }
+  return { title, description, alternates: alt(url), openGraph: { title, description, url, images: OG_IMAGES }, twitter: { card: 'summary_large_image', title, description, images: OG_IMAGES } }
 }
 
 export default async function Page(props: { params: Promise<{ lang: Lang }> }) {

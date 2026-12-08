@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import ServiceLayout from '@/components/service/ServiceLayout'
 import { type Lang } from '@/lib/i18n'
-import { alt } from '@/lib/seo'
+import { alt, OG_IMAGES } from '@/lib/seo'
 import Link from 'next/link'
 
 export async function generateStaticParams() {
@@ -22,8 +22,8 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
     title,
     description,
     alternates: alt(url),
-    openGraph: { title, description, url },
-    twitter: { card: 'summary_large_image', title, description },
+    openGraph: { title, description, url, images: OG_IMAGES },
+    twitter: { card: 'summary_large_image', title, description, images: OG_IMAGES },
   }
 }
 

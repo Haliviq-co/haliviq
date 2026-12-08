@@ -201,7 +201,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang; slug: 
 
           {l.faq && l.faq.length > 0 && (
             <div className="mt-14">
-              <FAQ embedded lang={lang} h2={isEN ? 'FAQ' : 'คำถามที่พบบ่อย'} items={l.faq.map((f) => ({ q: f.q, a: f.a }))} />
+              <FAQ schema={false} embedded lang={lang} h2={isEN ? 'FAQ' : 'คำถามที่พบบ่อย'} items={l.faq.map((f) => ({ q: f.q, a: f.a }))} />
             </div>
           )}
 

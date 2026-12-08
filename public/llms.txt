@@ -1,0 +1,43 @@
+# Haliviq
+
+> Haliviq is a software, design and AI studio with offices in Bangkok, Thailand and Shelton, Washington, USA. We design and build websites, web apps, mobile apps, AI assistants and voice agents, ERP/CRM systems, e-commerce, LINE Mini Apps and brands. Strategy, design and engineering sit in one team, and clients own all code and accounts.
+
+Key facts:
+- First consultation is free (30-minute video call). The team replies within 24 hours. NDA available on request.
+- Every service has published starting prices: Thai pages in THB, English pages in USD. The final price is confirmed after the free call.
+- Contact: info@haliviq.com, +66 90 918 9009 (Thailand), +1 (206) 379-3643 (US), LINE @haliviq.
+
+## Pricing
+- [Pricing (USD)](https://www.haliviq.com/en/pricing): starting prices for every package
+- [ราคา (THB)](https://www.haliviq.com/th/pricing): ราคาเริ่มต้นทุกแพ็กเกจ เป็นเงินบาท
+
+## Services
+- [Web development](https://www.haliviq.com/en/services/web-development)
+- [Hospital and clinic websites](https://www.haliviq.com/en/services/hospital-website)
+- [E-commerce](https://www.haliviq.com/en/services/ecommerce)
+- [Mobile apps](https://www.haliviq.com/en/services/mobile-apps)
+- [Web and mobile](https://www.haliviq.com/en/services/web-mobile)
+- [AI assistants and AI systems](https://www.haliviq.com/en/services/ai)
+- [AI voice agents](https://www.haliviq.com/en/services/ai-voice-agents)
+- [ERP and CRM](https://www.haliviq.com/en/services/erp-crm)
+- [AI for ERP](https://www.haliviq.com/en/services/ai-erp)
+- [Enterprise solutions](https://www.haliviq.com/en/services/enterprise-solutions)
+- [LINE Mini Apps](https://www.haliviq.com/en/services/line-mini-apps)
+- [Branding](https://www.haliviq.com/en/services/branding)
+- [UX/UI design](https://www.haliviq.com/en/services/ux-ui-design)
+- [Design systems](https://www.haliviq.com/en/services/design-systems)
+- [SEO, AEO and GEO](https://www.haliviq.com/en/services/seo-aeo-geo)
+- [Cybersecurity](https://www.haliviq.com/en/services/cybersecurity)
+- [PDPA compliance](https://www.haliviq.com/en/services/pdpa-compliance)
+- [Cloud and DevOps](https://www.haliviq.com/en/services/cloud-devops)
+- [Data and analytics](https://www.haliviq.com/en/services/data-analytics)
+- [Support and maintenance](https://www.haliviq.com/en/services/support-maintenance)
+- [Digital transformation](https://www.haliviq.com/en/services/digital-transformation)
+- [Fix apps built with AI tools (Lovable, Bolt, Cursor, v0)](https://www.haliviq.com/en/services/finish-your-vibe-coded-app)
+- [All services](https://www.haliviq.com/en/services)
+
+## Company
+- [About](https://www.haliviq.com/en/about)
+- [Work and case studies](https://www.haliviq.com/en/work)
+- [Blog](https://www.haliviq.com/en/blog)
+- [Contact](https://www.haliviq.com/en/contact)

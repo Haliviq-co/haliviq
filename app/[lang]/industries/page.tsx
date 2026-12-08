@@ -4,7 +4,7 @@ import FloatingCta from '@/components/FloatingCta'
 import Link from 'next/link'
 import { t, type Lang } from '@/lib/i18n'
 import type { Metadata } from 'next'
-import { alt } from '@/lib/seo'
+import { alt, OG_IMAGES } from '@/lib/seo'
 import IndustryHero from '@/components/industry/IndustryHero'
 
 const HERO_KINDS = new Set(['aerospace-defense','agriculture','automotive','consumer-goods','education','energy-utilities','fintech','government','healthcare','hospitality-travel','logistics','manufacturing','media-entertainment','professional-services','retail','technology','telecommunications'])
@@ -21,7 +21,7 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
     ? 'From healthcare and fintech to logistics, retail and government, see how Haliviq designs and builds websites, apps and AI tools for each industry in Thailand.'
     : 'ตั้งแต่สุขภาพ ฟินเทค โลจิสติกส์ ค้าปลีก ไปจนถึงภาครัฐ ดูว่า Haliviq ออกแบบและพัฒนา website แอป และระบบ AI ให้แต่ละอุตสาหกรรมในไทยอย่างไร'
   const url = `https://www.haliviq.com/${params.lang}/industries`
-  return { title, description, alternates: alt(url), openGraph: { title, description, url }, twitter: { card: 'summary_large_image', title, description } }
+  return { title, description, alternates: alt(url), openGraph: { title, description, url, images: OG_IMAGES }, twitter: { card: 'summary_large_image', title, description, images: OG_IMAGES } }
 }
 
 const glass = 'rgb(var(--fg) / 0.05)'

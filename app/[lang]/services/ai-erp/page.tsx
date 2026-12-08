@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import ServiceLayout from '@/components/service/ServiceLayout'
 import { type Lang } from '@/lib/i18n'
-import { alt } from '@/lib/seo'
+import { alt, OG_IMAGES } from '@/lib/seo'
 
 export async function generateStaticParams() {
   return [{ lang: 'th' }, { lang: 'en' }]
@@ -16,7 +16,7 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
     ? 'Add AI on top of the ERP you already use: read documents into the system, take orders from chat, ask business data in plain language and more. Start with one job, measure it, then expand.'
     : 'ต่อยอด ERP ที่ใช้อยู่ด้วย AI อ่านเอกสารเข้าระบบ รับออเดอร์จากแชต ถามข้อมูลธุรกิจด้วยภาษาคน และอื่นๆ เริ่มจากหนึ่งงาน วัดผล แล้วค่อยขยาย'
   const url = `https://www.haliviq.com/${params.lang}/services/ai-erp`
-  return { title, description, alternates: alt(url), openGraph: { title, description, url }, twitter: { card: 'summary_large_image', title, description } }
+  return { title, description, alternates: alt(url), openGraph: { title, description, url, images: OG_IMAGES }, twitter: { card: 'summary_large_image', title, description, images: OG_IMAGES } }
 }
 
 export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
