@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { t, type Lang } from '@/lib/i18n'
+import { PRICING, DISCOUNT_PCT } from '@/lib/pricing-data'
 
 // A free, rule-based assistant. It answers from the FAQ already on the site, so it has no API cost.
 // Optional dashboard: set NEXT_PUBLIC_CHAT_LOG_URL to a Google Apps Script web-app URL and each question is
@@ -25,6 +26,22 @@ const START_Q = /(อยากมี|ต้องการมี|อยากท
 
 // What the visitor is asking about, so price / time / "can you do X" questions get an answer about THAT service,
 // instead of being matched to the website FAQ just because they share words like "ราคา" or "ทำ".
+
+// Starting prices for Havy, from the same data as the pricing pages. Thai visitors get THB, English visitors USD.
+const PRICE_KEY: Record<string, string> = { chatbot: 'ai', line: 'line', app: 'app', erp: 'crm', ai: 'ai', seo: 'seo', brand: 'brand', design: 'ux', web: 'web' }
+const PRICE_PAGE: Record<string, string> = { chatbot: 'ai', line: 'line-mini-apps', app: 'mobile-apps', erp: 'erp-crm', ai: 'ai', seo: 'seo-aeo-geo', brand: 'branding', design: 'ux-ui-design', web: 'web-development' }
+function startPrice(prodKey: string, en: boolean): string | null {
+  const svc = PRICING.find((s) => s.key === PRICE_KEY[prodKey])
+  if (!svc) return null
+  const vals = svc.tiers.map((x) => (en ? x.us : x.th)).filter((v): v is number => v != null)
+  if (!vals.length) return null
+  const base = Math.min(...vals)
+  const step = en ? (base >= 10000 ? 100 : base >= 1000 ? 50 : 10) : base >= 100000 ? 1000 : 500
+  const sale = DISCOUNT_PCT > 0 ? Math.round((base * (1 - DISCOUNT_PCT / 100)) / step) * step : base
+  const monthly = svc.tiers.some((x) => x.monthly)
+  const n = sale.toLocaleString('en-US')
+  return en ? `$${n}${monthly ? ' per month' : ''}` : `${n} บาท${monthly ? 'ต่อเดือน' : ''}`
+}
 type Prod = { k: string; re: RegExp; chip: string; chipEn: string; th: string; en: string; fTh: string; fEn: string; qTh: string; qEn: string; capTh: string; capEn: string }
 const PRODUCTS: Prod[] = [
   { k: 'chatbot', re: /แชท\s?บอท|แชตบอท|chat\s?bot|บอทตอบ/i, chip: 'แชทบอท', chipEn: 'Chatbot', th: 'แชทบอท', en: 'a chatbot',
@@ -593,19 +610,30 @@ export default function ChatBot({ lang }: { lang: Lang }) {
     if (q.length < 120 && PRICE_W.test(q) && !PRICE_SKIP.test(q) && !(TIME_W.test(q) && !PRICE_EXPLICIT.test(q))) {
       const pr = prodOf(q)
       if (pr) {
+        const sp = startPrice(pr.k, isEN)
+        const disc = DISCOUNT_PCT > 0 ? (isEN ? ` after our ${DISCOUNT_PCT}% launch discount` : ` (ลด ${DISCOUNT_PCT}% แล้ว)`) : ''
         return {
           idx: -1,
-          text: isEN
-            ? `The price of ${pr.en} depends on ${pr.fEn}. I would rather not guess a number and get it wrong. ${pr.qEn} Tell the team roughly what you need and they will give you a clear estimate for free, with no cost for the first chat.`
-            : `ราคา${pr.th}ขึ้นอยู่กับ${pr.fTh}ครับ ผมไม่อยากเดาตัวเลขให้คลาดเคลื่อน ${pr.qTh} เล่าให้ทีมฟังคร่าว ๆ แล้วเราจะประเมินราคาที่ชัดเจนให้ฟรี ไม่มีค่าใช้จ่ายในการคุยครั้งแรกครับ`,
+          text: sp
+            ? isEN
+              ? `${pr.en.charAt(0).toUpperCase() + pr.en.slice(1)} starts at ${sp}${disc}. The final price depends on ${pr.fEn}, and the team confirms it after a free 30-minute call. ${pr.qEn}`
+              : `${pr.th}เริ่มต้นที่ ${sp}${disc}ครับ ราคาจริงขึ้นอยู่กับ${pr.fTh} ทีมจะสรุปให้หลังคุยฟรี 30 นาทีครับ ${pr.qTh}`
+            : isEN
+              ? `The price of ${pr.en} depends on ${pr.fEn}. ${pr.qEn} Tell the team roughly what you need and they will give you a clear estimate for free.`
+              : `ราคา${pr.th}ขึ้นอยู่กับ${pr.fTh}ครับ ${pr.qTh} เล่าให้ทีมฟังคร่าว ๆ แล้วเราจะประเมินราคาให้ฟรีครับ`,
+          links: [
+            { label: isEN ? 'See packages and prices' : 'ดูแพ็กเกจและราคา', href: `/${lang}/services/${PRICE_PAGE[pr.k] || ''}#pricing` },
+            { label: isEN ? 'All prices' : 'ราคาทุกบริการ', href: `/${lang}/pricing` },
+          ],
           agent: true,
         }
       }
       return {
         idx: -1,
         text: isEN
-          ? 'Pricing depends on what you need, and I would rather not guess. What are you interested in? Tap one below, or ask the team.'
-          : 'ราคาขึ้นอยู่กับงานที่ต้องการครับ ผมไม่อยากเดาให้ผิด สนใจทำอะไรอยู่ครับ กดเลือกได้เลย หรือสอบถามแอดมินได้ครับ',
+          ? 'Every service has starting prices on our pricing page. Which one are you interested in? Tap one below and I will tell you where it starts.'
+          : 'ทุกบริการมีราคาเริ่มต้นอยู่ในหน้าราคาครับ สนใจบริการไหนครับ กดเลือกด้านล่าง แล้วผมจะบอกราคาเริ่มต้นให้ครับ',
+        links: [{ label: isEN ? 'All prices' : 'ดูราคาทุกบริการ', href: `/${lang}/pricing` }],
         choices: [
           ...PRODUCTS.map((x) => ({ key: 'svc:' + x.k, label: isEN ? x.chipEn : x.chip })),
           { key: 'agent', label: isEN ? '💬 Talk to the team' : '💬 คุยกับแอดมิน' },
