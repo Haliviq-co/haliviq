@@ -626,3 +626,19 @@ html[data-theme="light"] .svc-orb{opacity:.22}
 html[data-theme="light"] .svc-orb-b{opacity:.16}
 html[data-theme="light"] .svc-orb-c{display:none}
 html[data-theme="light"] .svc-sweep{display:none}
+
+/* Card slider: below desktop, cards scroll sideways with 1.5 cards in view; desktop keeps a 2-column grid. */
+.card-slider { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding: 2px 24px 14px 0; margin-right: -24px; scrollbar-width: thin; scrollbar-color: rgba(123,110,246,.6) transparent; }
+.card-slider > * { flex: 0 0 calc((100% - 16px) / 1.5); scroll-snap-align: start; }
+.card-slider > * > .flex.items-start { flex-direction: column; gap: 1rem; }
+.card-slider::-webkit-scrollbar { height: 3px; }
+.card-slider::-webkit-scrollbar-thumb { background: rgba(123,110,246,.6); border-radius: 3px; }
+@media (max-width: 639px) { .card-slider > * { padding: 1.5rem !important; } }
+@media (min-width: 1024px) {
+  .card-slider { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; overflow: visible; padding: 0; margin-right: 0; }
+  .card-slider > * > .flex.items-start { flex-direction: row; gap: 1.25rem; }
+}
+@media (max-width: 767px) {
+  .price-slider { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 24px 14px 0; margin-right: -24px; scrollbar-width: thin; scrollbar-color: rgba(123,110,246,.6) transparent; }
+  .price-slider > * { flex: 0 0 calc((100% - 16px) / 1.5); min-width: 260px; scroll-snap-align: start; }
+}

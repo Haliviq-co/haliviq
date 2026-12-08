@@ -193,7 +193,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
   )
 
   return (
-    <ServiceLayout
+    <ServiceLayout pricing={["crm", "erp"]}
       lang={params.lang as Lang}
       badge={badge} title={title} subtitle={subtitle}
       heroDesc={heroDesc} heroBullets={heroBullets}

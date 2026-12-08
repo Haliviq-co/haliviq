@@ -30,7 +30,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
   const params = await props.params;
   const isEN = params.lang === 'en'
   return (
-    <ServiceLayout
+    <ServiceLayout pricing={["app", "web"]}
       lang={params.lang as Lang}
       badge={isEN ? 'Engineering / Web & Mobile' : 'Engineering / Web & Mobile'}
       title={isEN ? 'Reliable Code' : 'โค้ดที่เชื่อถือได้'}

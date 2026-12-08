@@ -159,7 +159,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
                 ? 'The problems teams in this industry bring to us most often, and the ones we plan each project around.'
                 : 'นี่คือปัญหาที่ทีมในอุตสาหกรรมนี้เล่าให้เราฟังบ่อยที่สุด และเป็นสิ่งที่เราใช้วางแผนแต่ละโปรเจกต์'}
             </p>
-            <div className="grid sm:grid-cols-2 gap-5">
+            <div className="card-slider">
               {challenges.map((c) => (
                 <div key={c.title} className="p-8 rounded-2xl" style={{ background: 'rgb(var(--fg) / 0.03)', border: '1px solid rgb(var(--fg) / 0.07)' }}>
                   <div className="flex items-start gap-5">

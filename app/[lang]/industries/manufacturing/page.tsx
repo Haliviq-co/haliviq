@@ -159,7 +159,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
                 ? 'The pressures plant managers describe most often: unstable supply, a mix of people and automation, quality at volume, and sustainability asks from buyers.'
                 : 'แรงกดดันที่ผู้จัดการโรงงานเล่าให้ฟังบ่อยที่สุด คือซัพพลายที่ไม่นิ่ง การผสมคนกับระบบอัตโนมัติ คุณภาพเมื่อผลิตมาก และข้อเรียกร้องด้านความยั่งยืนจากผู้ซื้อ'}
             </p>
-            <div className="grid sm:grid-cols-2 gap-5">
+            <div className="card-slider">
               {challenges.map((c) => (
                 <div key={c.title} className="p-8 rounded-2xl" style={{ background: 'rgb(var(--fg) / 0.03)', border: '1px solid rgb(var(--fg) / 0.07)' }}>
                   <div className="flex items-start gap-5">

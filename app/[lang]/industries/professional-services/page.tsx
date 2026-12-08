@@ -159,7 +159,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
                 ? 'The everyday friction we find in consulting, legal, and advisory firms: paperwork, scattered client information, lost billable time, and knowledge locked in individuals.'
                 : 'ปัญหากวนใจประจำวันที่เราพบในบริษัทที่ปรึกษา สำนักงานกฎหมาย และสำนักงานบัญชี คืองานเอกสาร ข้อมูลลูกค้าที่กระจาย ชั่วโมงเรียกเก็บที่หลุดหาย และความรู้ที่อยู่แต่ในหัวคนบางคน'}
             </p>
-            <div className="grid sm:grid-cols-2 gap-5">
+            <div className="card-slider">
               {challenges.map((c) => (
                 <div key={c.title} className="p-8 rounded-2xl" style={{ background: 'rgb(var(--fg) / 0.03)', border: '1px solid rgb(var(--fg) / 0.07)' }}>
                   <div className="flex items-start gap-5">

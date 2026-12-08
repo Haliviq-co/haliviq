@@ -142,7 +142,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       {label: 'Product Discovery', href: '/services/product-discovery'}
     ]
   return (
-    <ServiceLayout
+    <ServiceLayout pricing={["strategy"]}
       lang={params.lang as Lang}
       badge={badge} title={title} subtitle={subtitle}
       heroDesc={heroDesc} heroBullets={heroBullets}
