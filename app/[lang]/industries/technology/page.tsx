@@ -157,7 +157,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
                 ? 'Four pressures founders and engineering leads describe to us most often, and what usually sits behind them.'
                 : 'สี่แรงกดดันที่ผู้ก่อตั้งและหัวหน้าทีมวิศวกรรมเล่าให้เราฟังบ่อยที่สุด และสิ่งที่มักอยู่เบื้องหลัง'}
             </p>
-            <div className="grid sm:grid-cols-2 gap-5">
+            <div className="card-slider">
               {challenges.map((c) => (
                 <div key={c.title} className="p-8 rounded-2xl" style={{ background: 'rgb(var(--fg) / 0.03)', border: '1px solid rgb(var(--fg) / 0.07)' }}>
                   <div className="flex items-start gap-5">

@@ -210,7 +210,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
             <h2 className="t-display leading-relaxed text-[clamp(1.5rem,2.8vw,2.1rem)] mb-10" style={{ color: 'var(--ink)' }}>
               {c.approachHeading}
             </h2>
-            <div className="grid sm:grid-cols-2 gap-5">
+            <div className="card-slider">
               {c.approach.map((step, i) => (
                 <div key={step.title} className="rounded-2xl p-7" style={{ background: 'rgb(var(--fg) / 0.03)', border: '1px solid rgb(var(--fg) / 0.08)' }}>
                   <span
