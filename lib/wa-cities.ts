@@ -146,10 +146,10 @@ export const WA_CITIES: City[] = [
     faqs: [],
   },
   {
-    slug: 'portland-or', name: 'Portland', state: 'Oregon', stateCode: 'OR', local: false, county: 'Multnomah County',
-    near: ['Beaverton', 'Hillsboro', 'Gresham', 'Lake Oswego', 'Vancouver, WA'],
-    intro: 'Portland is a short drive from our Washington base. We build websites for Portland restaurants, makers, independent shops and service businesses that want a site with personality that is still fast and easy to run.',
-    angle: { title: 'Close enough to meet', body: 'Most work happens over WhatsApp and video, but Portland is within reach of our Shelton, Washington base when an in-person meeting helps.' },
+    slug: 'atlanta-ga', name: 'Atlanta', state: 'Georgia', stateCode: 'GA', local: false, county: 'Fulton County',
+    near: ['Marietta', 'Decatur', 'Sandy Springs', 'Alpharetta', 'Roswell'],
+    intro: 'Atlanta is one of the fastest places in the US to start a business. We build websites for new Atlanta restaurants, salons, contractors and service companies that need to look established from day one and turn visitors into messages.',
+    angle: { title: 'Launch-ready for new businesses', body: 'A fixed-price site with booking or a lead form, Google Business Profile basics and analytics set up, so a new business can start taking enquiries in weeks, not months.' },
     faqs: [],
   },
 ]

@@ -57,7 +57,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
             {isEN && (
               <p className="mx-auto mt-3 max-w-3xl text-center text-sm" style={{ color: 'rgb(var(--fg) / 0.55)' }}>
                 Website design in your city:{' '}
-                <a href="/en/web-design" className="underline" style={{ color: 'var(--accent)' }}>Washington, Oregon, California, Texas, New York and Florida</a>
+                <a href="/en/web-design" className="underline" style={{ color: 'var(--accent)' }}>Washington, California, Texas, Florida, New York and Georgia</a>
               </p>
             )}
           </div>

@@ -18,7 +18,7 @@ const URL = 'https://www.haliviq.com/en/web-design'
 
 export async function generateMetadata(): Promise<Metadata> {
   const title = 'Website Design for US Small Businesses and Restaurants | Haliviq'
-  const description = 'Custom, fast websites for small businesses and restaurants in Washington, Oregon, California, Texas, New York and Florida. Fixed price, US-based team, message us on WhatsApp.'
+  const description = 'Custom, fast websites for small businesses and restaurants in Washington, California, Texas, Florida, New York and Georgia. Fixed price, US-based team, message us on WhatsApp.'
   return {
     title,
     description,
