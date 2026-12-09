@@ -47,7 +47,7 @@ export default function SiteDocument({ lang, children }: { lang: 'th' | 'en'; ch
       <body>
         {children}
         <AdsClickTracker />
-        <Script async src="https://www.googletagmanager.com/gtag/js?id=AW-18293218603" strategy="afterInteractive"/>
+        <Script async src="https://www.googletagmanager.com/gtag/js?id=AW-18501969992" strategy="afterInteractive"/>
         <Script id="gtag-init" strategy="afterInteractive">{`
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
@@ -58,7 +58,7 @@ export default function SiteDocument({ lang, children }: { lang: 'th' | 'en'; ch
             ad_personalization: 'denied'
           });
           gtag('js', new Date());
-          gtag('config', 'AW-18293218603');
+          gtag('config', 'AW-18501969992');
         `}</Script>
       </body>
     </html>
