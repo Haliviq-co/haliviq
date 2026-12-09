@@ -114,7 +114,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
-  // English-only local pages for Washington State
+  // English-only US local pages
+  entries.push({ url: `${BASE_URL}/en/web-design`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 })
   for (const c of WA_CITIES) {
     entries.push({ url: `${BASE_URL}/en/web-design/${c.slug}`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 })
   }
