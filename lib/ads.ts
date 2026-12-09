@@ -9,8 +9,8 @@ export type ConversionKind = 'whatsapp_click' | 'lead_form' | 'chat_lead'
 
 const LABELS: Record<ConversionKind, string> = {
   lead_form: process.env.NEXT_PUBLIC_ADS_LABEL_LEAD_FORM || process.env.NEXT_PUBLIC_ADS_CONVERSION_LABEL || 'gVzECNbJoZ0dEMjQtvZE',
-  whatsapp_click: process.env.NEXT_PUBLIC_ADS_LABEL_WHATSAPP || '',
-  chat_lead: process.env.NEXT_PUBLIC_ADS_LABEL_CHAT_LEAD || '',
+  whatsapp_click: process.env.NEXT_PUBLIC_ADS_LABEL_WHATSAPP || '-1SxCIywocgdEMjQtvZE',
+  chat_lead: process.env.NEXT_PUBLIC_ADS_LABEL_CHAT_LEAD || 'vSSBCI-wocgdEMjQtvZE',
 }
 
 /** Fires a named event, plus a Google Ads conversion when that kind has a label. */
