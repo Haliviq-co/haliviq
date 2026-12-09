@@ -56,10 +56,8 @@ export default function Page({ params }: { params: { lang: Lang } }) {
             </p>
             {isEN && (
               <p className="mx-auto mt-3 max-w-3xl text-center text-sm" style={{ color: 'rgb(var(--fg) / 0.55)' }}>
-                Website design in Washington:{' '}
-                {[['shelton-wa', 'Shelton'], ['olympia-wa', 'Olympia'], ['tacoma-wa', 'Tacoma'], ['seattle-wa', 'Seattle']].map(([s, n], i) => (
-                  <span key={s}><a href={`/en/web-design/${s}`} className="underline" style={{ color: 'var(--accent)' }}>{n}</a>{i < 3 ? ' · ' : ''}</span>
-                ))}
+                Website design in your city:{' '}
+                <a href="/en/web-design" className="underline" style={{ color: 'var(--accent)' }}>Washington, Oregon, California, Texas, New York and Florida</a>
               </p>
             )}
           </div>
