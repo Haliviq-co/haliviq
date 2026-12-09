@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { caseStudies } from '@/lib/case-studies-data'
 import { articles } from '@/lib/blog-data'
 import { tilNotes } from '@/lib/til-data'
+import { WA_CITIES } from '@/lib/wa-cities'
 
 const BASE_URL = 'https://www.haliviq.com'
 
@@ -111,6 +112,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.6,
       })
     }
+  }
+
+  // English-only local pages for Washington State
+  for (const c of WA_CITIES) {
+    entries.push({ url: `${BASE_URL}/en/web-design/${c.slug}`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 })
   }
 
   return entries
