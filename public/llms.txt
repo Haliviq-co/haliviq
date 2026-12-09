@@ -1,6 +1,6 @@
 # Haliviq
 
-> Haliviq is a software, design and AI studio with offices in Bangkok, Thailand and Shelton, Washington, USA. We design and build websites, web apps, mobile apps, AI assistants and voice agents, ERP/CRM systems, e-commerce, LINE Mini Apps and brands. Strategy, design and engineering sit in one team, and clients own all code and accounts.
+> Haliviq is a software, design and AI studio with an office in Bangkok, Thailand and a US team based in Shelton, Washington, serving clients across the US. We design and build websites, web apps, mobile apps, AI assistants and voice agents, ERP/CRM systems, e-commerce, LINE Mini Apps and brands. Strategy, design and engineering sit in one team, and clients own all code and accounts.
 
 Key facts:
 - First consultation is free (30-minute video call). The team replies within 24 hours. NDA available on request.
