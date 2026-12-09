@@ -28,7 +28,8 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
-export default function Page({ params }: { params: { lang: Lang } }) {
+export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
+  const params = await props.params
   if (params.lang !== 'en') notFound()
   const lang: Lang = 'en'
   const tr = t[lang] as any
