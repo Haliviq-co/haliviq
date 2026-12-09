@@ -18,7 +18,8 @@ export async function generateStaticParams() {
 
 const BASE = 'https://www.haliviq.com'
 
-export async function generateMetadata({ params }: { params: { lang: Lang; city: string } }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ lang: Lang; city: string }> }): Promise<Metadata> {
+  const params = await props.params
   const c = WA_CITIES.find((x) => x.slug === params.city)
   if (!c) return {}
   const title = `Website Design in ${c.name}, WA | Small Business & Restaurant Websites | Haliviq`
@@ -36,7 +37,8 @@ export async function generateMetadata({ params }: { params: { lang: Lang; city:
 const WA_LINK = (city: string) =>
   `https://wa.me/66909149236?text=${encodeURIComponent(`Hi Haliviq, I have a business in ${city}, WA and I'm interested in a website.`)}`
 
-export default function Page({ params }: { params: { lang: Lang; city: string } }) {
+export default async function Page(props: { params: Promise<{ lang: Lang; city: string }> }) {
+  const params = await props.params
   const c = WA_CITIES.find((x) => x.slug === params.city)
   if (!c || params.lang !== 'en') notFound()
   const lang: Lang = 'en'
