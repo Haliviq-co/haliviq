@@ -1,3 +1,5 @@
+import type { Metadata } from 'next'
+import { alt, OG_IMAGES } from '@/lib/seo'
 import Link from 'next/link'
 import FAQ from '@/components/FAQ'
 import ServiceLayout from '@/components/service/ServiceLayout'
@@ -27,6 +29,22 @@ function BrandLogo({ name, size = 15 }: { name: string; size?: number }) {
 
 export async function generateStaticParams() {
   return [{ lang: 'th' }, { lang: 'en' }]
+}
+
+export async function generateMetadata({ params }: { params: { lang: Lang } }): Promise<Metadata> {
+  const isEN = params.lang === 'en'
+  const title = isEN ? 'AI Development Company in Bangkok | AI Agents & RAG | Haliviq' : 'บริษัทพัฒนา AI รับทำ AI Agent และ Chatbot องค์กร | Haliviq'
+  const description = isEN
+    ? 'Haliviq is an AI development company in Bangkok. We build AI agents, RAG assistants that answer from your own documents, and LLM features inside your products.'
+    : 'รับพัฒนาระบบ AI สำหรับธุรกิจ: AI Agent, Chatbot ที่ตอบจากเอกสารของบริษัท (RAG) และฟีเจอร์ LLM ในผลิตภัณฑ์ เริ่มจากงานที่ทีมทำด้วยมือ และวัดผลได้จริง'
+  const url = `https://www.haliviq.com/${params.lang}/services/ai`
+  return {
+    title,
+    description,
+    alternates: alt(url),
+    openGraph: { title, description, url, images: OG_IMAGES },
+    twitter: { card: 'summary_large_image', title, description, images: OG_IMAGES },
+  }
 }
 
 export default function Page({ params }: { params: { lang: Lang } }) {
