@@ -12,10 +12,10 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
   const isEN = params.lang === 'en'
   const title = isEN
     ? "Software Testing Services in Bangkok | Haliviq"
-    : "รับทดสอบซอฟต์แวร์ กรุงเทพฯ | Haliviq"
+    : "รับทดสอบระบบ รับเขียน Test Case | บริการ QA | Haliviq"
   const description = isEN
     ? "Haliviq tests websites and apps in Bangkok: manual and automated testing, load and security checks on real devices, with clear bug reports before you launch."
-    : "Haliviq รับทดสอบเว็บและแอปที่กรุงเทพฯ ทั้งทดสอบด้วยมือและอัตโนมัติ ทดสอบโหลดและความปลอดภัยบนอุปกรณ์จริง พร้อมรายงานบั๊กที่อ่านง่ายก่อนเปิดตัว"
+    : "บริการทดสอบ QA ครบวงจร: รับทดสอบระบบ ทดสอบโปรแกรม เว็บและแอป รับเขียน Test Case และ Test Script ทั้งทดสอบด้วยมือและอัตโนมัติ บนอุปกรณ์จริง พร้อมรายงานบั๊กก่อนเปิดตัว"
   const url = `https://www.haliviq.com/${params.lang}/services/qa-testing`
   return {
     title,
@@ -30,8 +30,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
   const params = await props.params;
   const isEN = params.lang === 'en'
   const badge    = isEN ? 'Engineering / QA & Testing'  : 'Engineering / QA & Testing'
-  const title    = isEN ? 'Software You Can'  : 'ซอฟต์แวร์ที่คุณ'
-  const subtitle = isEN ? 'Trust Every Time'    : 'เชื่อใจได้ทุกครั้ง'
+  const title    = isEN ? 'Software You Can'  : 'รับทดสอบระบบ'
+  const subtitle = isEN ? 'Trust Every Time'    : 'ให้ซอฟต์แวร์เชื่อใจได้ทุกครั้ง'
   const heroDesc = isEN ? 'Bugs in production cost 100x more to fix than bugs caught in testing. Haliviq runs QA programmes for Thai businesses that are about to launch or have just been burned by a bad release: we check the product the way your customers will use it, on real phones and browsers, and give you a prioritised list of what to fix before go-live. Hire us for a single project, such as a pre-launch audit, or keep us on a monthly retainer as your outsourced QA team.'  : 'บั๊กที่หลุดไปถึงระบบจริงมีต้นทุนแก้สูงกว่าบั๊กที่พบตอนทดสอบถึง 100 เท่า Haliviq วางโปรแกรม QA ให้ธุรกิจในไทยที่กำลังจะเปิดตัว หรือเพิ่งพบปัญหาจากการปล่อยเวอร์ชันที่พลาดมา เราจะลองใช้ผลิตภัณฑ์แบบที่ลูกค้าของคุณใช้จริง บนมือถือและเบราว์เซอร์จริง แล้วส่งรายการสิ่งที่ต้องแก้ก่อนเปิดตัวเรียงตามความสำคัญให้ จะจ้างเป็นโปรเจกต์เดียว เช่น ตรวจก่อนเปิดตัว หรือให้เราเป็นทีม QA ของคุณแบบรายเดือนก็ได้'
   const whyTitle = isEN ? 'Why QA is not optional'    : 'ทำไมต้องมี QA'
   const whyDesc  = isEN ? 'A single critical bug in production can cost more than an entire QA programme. A checkout that fails on one popular Android phone, a form that loses data, or a page that falls over during a campaign all cost sales on the day, and they cost trust for much longer. Beyond the direct cost, the reputational damage from public failures is nearly impossible to quantify, which is why we treat testing as part of the budget and not as an extra.'  : 'บั๊กร้ายแรงตัวเดียวบนระบบจริงอาจเสียหายมากกว่าค่า QA ทั้งโปรแกรม ลองนึกถึงหน้าชำระเงินที่ใช้ไม่ได้บนมือถือ Android รุ่นยอดนิยมรุ่นเดียว ฟอร์มที่ข้อมูลหาย หรือหน้าเว็บที่ล่มตอนมีแคมเปญ ทุกอย่างนี้เสียยอดขายในวันนั้น และเสียความไว้ใจไปอีกนาน ยังไม่นับชื่อเสียงที่เสียไปเมื่อปัญหาเกิดต่อหน้าสาธารณะ ซึ่งแทบวัดเป็นตัวเลขไม่ได้ เราจึงมองว่าการทดสอบเป็นส่วนหนึ่งของงบ ไม่ใช่ของแถม'
@@ -124,6 +124,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       {q: 'Which devices and browsers do you test on?', a: 'We agree the list with you at the planning stage, based on who your customers are. It normally includes current Chrome, Safari, Edge and Firefox, iOS and Android devices in common screen sizes, and a mid-range Android phone, because problems tend to show up on that kind of device first.'},
       {q: 'Can you test a product that is already live?', a: 'Yes. We can run exploratory and regression testing against production-like data in a staging copy, or carefully on the live product for read-only flows. Many clients ask us to look at a live product after a customer complaint or a failed release.'}
     ] : [
+      {q: 'รับเขียน Test Case และ Test Script ให้ด้วยไหม?', a: 'รับ เราเขียน Test Case จากความต้องการของระบบและเส้นทางที่ผู้ใช้ใช้จริง เป็นภาษาไทยหรืออังกฤษ ใน Google Sheets, Excel หรือเครื่องมือที่ทีมคุณใช้อยู่ และเขียน Test Script อัตโนมัติ (เช่น Playwright หรือ Cypress) สำหรับ flow ที่ต้องเทสต์ซ้ำทุกครั้งที่ปล่อยเวอร์ชัน จ้างเฉพาะงานเขียน Test Case อย่างเดียวก็ได้'},
+      {q: 'รับทดสอบโปรแกรมที่ทีมอื่นพัฒนาไหม?', a: 'รับ เราทดสอบระบบที่บริษัทอื่นหรือทีมภายในของคุณพัฒนาได้ ทั้งเว็บ แอปมือถือ และระบบหลังบ้าน เหมาะกับการตรวจรับงานก่อนจ่ายงวดสุดท้าย หรือก่อนเปิดให้ลูกค้าใช้จริง'},
       {q: 'ทดสอบด้วยมือกับทดสอบอัตโนมัติต่างกันอย่างไร?', a: 'ทดสอบด้วยมือเหมาะกับงานสำรวจ งานตรวจ UX และเคสที่ทำครั้งเดียว ซึ่งต้องใช้สายตาและวิจารณญาณของคน ส่วนทดสอบอัตโนมัติเหมาะกับ Regression และเช็กลิสต์ที่ต้องทำซ้ำทุกครั้งที่ปล่อยเวอร์ชัน โปรเจกต์ส่วนใหญ่ต้องใช้ทั้งสองแบบ และเราจะบอกว่าส่วนไหนของผลิตภัณฑ์ควรใช้แบบไหน'},
       {q: 'สร้างชุดทดสอบอัตโนมัติใช้เวลานานแค่ไหน?', a: 'ขึ้นกับว่าต้องการให้ครอบคลุมแค่ไหน Unit Test พื้นฐานใช้ 1-2 สัปดาห์ ชุด E2E เต็มรูปแบบสำหรับแอปขนาดกลางอาจใช้ 4-8 สัปดาห์ เรามักเริ่มจากเส้นทางผู้ใช้สำคัญ 5-6 เส้นทางก่อน คุณจะได้ความคุ้มครองตั้งแต่ช่วงแรก ไม่ต้องรอให้ถึงตอนท้าย'},
       {q: 'ควรเริ่ม QA เมื่อไหร่?', a: 'ยิ่งเร็วยิ่งดี การทดสอบตั้งแต่ต้นทางคือเริ่มตั้งแต่ตอนออกแบบและพัฒนา เช่น ช่วยอ่านความต้องการและแบบหน้าจอเพื่อหาช่องโหว่ ไม่ต้องรอช่วง QA ตอนท้าย แต่ถ้าผลิตภัณฑ์สร้างเสร็จแล้ว เรายังเข้าไปตรวจก่อนเปิดตัวได้'},

@@ -4,6 +4,7 @@ import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import HeroScene from '@/components/service/HeroScene'
+import ServiceDetails from '@/components/service/ServiceDetails'
 import { t, type Lang } from '@/lib/i18n'
 
 type Feature  = { icon: string; title: string; desc: string; detail?: string }
@@ -210,6 +211,9 @@ export default function ServiceLayout({
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serviceLd(lang as Lang, title, heroDesc || subtitle, pricing).replace(/</g, '\\u003c') }} />
         {pricing && pricing.length > 0 && <ServicePricing lang={lang as Lang} keys={pricing} />}
         {postHeroSlot}
+        {!postHeroSlot && (
+          <ServiceDetails lang={lang as Lang} color={color ?? 'var(--accent)'} whyTitle={whyTitle} whyDesc={whyDesc} whyPoints={whyPoints} features={features} steps={steps} faqs={faqs} related={related} />
+        )}
 
       </main>
       <Footer lang={lang} tr={tr}/>

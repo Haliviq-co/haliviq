@@ -13,7 +13,7 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
   const isEN = params.lang === 'en'
   const title = isEN
     ? 'ERP & CRM Implementation Company in Bangkok | Haliviq'
-    : 'รับติดตั้ง ERP และ CRM กรุงเทพฯ | Haliviq'
+    : 'บริษัทรับติดตั้ง ERP และ CRM ที่ปรึกษาระบบ ERP | Haliviq'
   const description = isEN
     ? 'ERP and CRM implementation in Thailand: platform selection, Odoo, SAP, Salesforce or HubSpot setup, data migration, workflow automation, and staff training.'
     : 'Haliviq รับติดตั้งและปรับแต่ง ERP กับ CRM ในไทย ช่วยเลือกแพลตฟอร์ม ตั้งค่า Odoo SAP Salesforce HubSpot ย้ายข้อมูลเก่า ทำ Workflow อนุมัติ และอบรมทีม'
@@ -32,8 +32,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
   const isEN = params.lang === 'en'
 
   const badge    = isEN ? 'Enterprise Systems / ERP & CRM'  : 'Enterprise Systems / ERP & CRM'
-  const title    = isEN ? 'Manage Your Business'  : 'บริหารธุรกิจด้วย'
-  const subtitle = isEN ? 'With Intelligent Systems'    : 'ระบบอัจฉริยะ'
+  const title    = isEN ? 'Manage Your Business'  : 'รับติดตั้ง ERP และ CRM'
+  const subtitle = isEN ? 'With Intelligent Systems'    : 'บริหารธุรกิจด้วยระบบอัจฉริยะ'
   const heroDesc = isEN ? 'When finance keeps one spreadsheet, sales keeps another, and the warehouse relies on a third, nobody is looking at the same numbers. Haliviq sets up and tailors ERP and CRM systems so orders, stock, invoices, customers, and approvals all live in one place. We help you choose between platforms such as Odoo, SAP, Microsoft Dynamics, Salesforce, HubSpot, or Zoho, configure the one that fits, move your old data across, and train your people until they are comfortable using it.'  : 'ถ้าฝ่ายการเงินมี Spreadsheet ชุดหนึ่ง ฝ่ายขายมีอีกชุด และคลังสินค้าก็ใช้อีกไฟล์ ก็ไม่มีใครได้ดูตัวเลขชุดเดียวกันจริงๆ Haliviq ช่วยติดตั้งและปรับแต่ง ERP กับ CRM ให้ออเดอร์ สต็อก ใบแจ้งหนี้ ข้อมูลลูกค้า และการอนุมัติ อยู่ที่เดียวกันทั้งหมด เราช่วยเทียบแพลตฟอร์มอย่าง Odoo, SAP, Microsoft Dynamics, Salesforce, HubSpot หรือ Zoho ว่าตัวไหนเหมาะกับคุณ ตั้งค่าตัวที่เลือก ย้ายข้อมูลเก่าเข้ามา แล้วอยู่ช่วยสอนจนทีมใช้งานได้คล่อง'
   const whyTitle = isEN ? 'Why disconnected systems limit your potential'    : 'ทำไมระบบที่ไม่เชื่อมกันถึงดึงธุรกิจให้ช้าลง'
   const whyDesc  = isEN ? 'Finance, sales, operations, and HR each tend to grow their own tools and spreadsheets. The result is the same customer typed in three places, month-end figures that take days to reconcile, and managers deciding on reports that were already out of date when they opened them. None of it looks urgent on any single day, but it adds up to hours of lost time per person every week.'  : 'ฝ่ายการเงิน ฝ่ายขาย ฝ่ายปฏิบัติการ และ HR มักค่อยๆ มีเครื่องมือกับ Spreadsheet ของตัวเองขึ้นมา ผลที่ตามมาคือลูกค้าคนเดียวถูกพิมพ์ลงสามที่ ตัวเลขปิดงวดต้องใช้หลายวันกว่าจะกระทบยอดตรงกัน และผู้บริหารต้องตัดสินใจจากรายงานที่ล้าหลังตั้งแต่ตอนเปิดดู ไม่มีวันไหนที่ดูเป็นเรื่องด่วน แต่รวมกันแล้วทำให้แต่ละคนเสียเวลาไปหลายชั่วโมงทุกสัปดาห์'

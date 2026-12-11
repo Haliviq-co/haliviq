@@ -14,7 +14,7 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
   const isEN = params.lang === 'en'
   const title = isEN
     ? 'Digital Transformation Consulting in Bangkok | Haliviq'
-    : 'ที่ปรึกษา Digital Transformation กรุงเทพฯ | Haliviq'
+    : 'ที่ปรึกษา Digital Transformation วางระบบดิจิทัลองค์กร | Haliviq'
   const description = isEN
     ? 'Digital transformation for Thai businesses: maturity assessment, 1-3 year roadmap, process redesign, and change management delivered by one team that also builds.'
     : 'Haliviq ช่วยองค์กรไทยทำ Digital Transformation ตั้งแต่ประเมินความพร้อม วางแผนระยะ 1-3 ปี ปรับขั้นตอนทำงาน ไปจนถึงลงมือสร้างระบบและบริหารการเปลี่ยนแปลงในทีมเดียว'
@@ -34,8 +34,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
   const prefix = `/${params.lang}`
 
   const badge    = isEN ? 'Strategy / Digital Transformation'  : 'กลยุทธ์ / Digital Transformation'
-  const title    = isEN ? 'Transform Your Business'  : 'ปรับธุรกิจสู่'
-  const subtitle = isEN ? 'Into the Digital Age'    : 'ยุคดิจิทัลอย่างมีกลยุทธ์'
+  const title    = isEN ? 'Transform Your Business'  : 'ที่ปรึกษา Digital Transformation'
+  const subtitle = isEN ? 'Into the Digital Age'    : 'พาธุรกิจสู่ยุคดิจิทัลอย่างมีกลยุทธ์'
   const heroDesc = isEN ? 'Digital transformation should leave you with working software and faster processes, not a thick report. We begin by finding out how work actually flows through your company today, choose the few changes that will matter most, and build the first one while the plan is still fresh. Strategy, design, and engineering sit in one team, so the roadmap we draw is the roadmap we can deliver. Whether you run an SME in Bangkok or an enterprise with branches across Thailand, we size the programme to what your people can absorb.'  : 'Digital Transformation ควรจบด้วยซอฟต์แวร์ที่ใช้ได้จริงและขั้นตอนที่เร็วขึ้น ไม่ใช่รายงานเล่มหนา เราเริ่มจากดูว่างานในบริษัทคุณไหลอย่างไรอยู่ตอนนี้ เลือกการเปลี่ยนแปลงไม่กี่เรื่องที่สำคัญที่สุด แล้วลงมือสร้างเรื่องแรกตอนที่แผนยังสดอยู่ ทีมกลยุทธ์ ดีไซน์ และวิศวกรรมอยู่ในทีมเดียวกัน แผนที่เราวาดจึงเป็นแผนที่เราทำส่งมอบได้จริง ไม่ว่าคุณจะเป็น SME ในกรุงเทพฯ หรือองค์กรที่มีสาขาทั่วประเทศ เราปรับขนาดโปรแกรมให้พอดีกับที่คนของคุณรับไหว'
   const whyTitle = isEN ? 'Why businesses that resist change fall behind'    : 'ทำไมธุรกิจที่ไม่ยอมเปลี่ยนถึงค่อยๆ ตามหลัง'
   const whyDesc  = isEN ? 'Companies that run on manual hand-offs and gut feeling lose ground a little every day: slower quotes, longer queues, and decisions made from last month’s numbers. Customers now expect fast, easy service that remembers who they are, while competitors use data and AI to decide in hours instead of weeks. The gap rarely shows up as one dramatic loss. It shows up as customers who quietly go elsewhere.'  : 'บริษัทที่ยังทำงานด้วยการส่งต่อด้วยมือและความรู้สึก จะเสียเปรียบไปทีละนิดทุกวัน ใบเสนอราคาช้ากว่า คิวยาวกว่า และต้องตัดสินใจจากตัวเลขของเดือนก่อน ลูกค้าตอนนี้คาดหวังบริการที่เร็ว ง่าย และจำได้ว่าเขาเป็นใคร ขณะที่คู่แข่งใช้ข้อมูลและ AI ตัดสินใจกันเป็นชั่วโมงแทนที่จะเป็นสัปดาห์ ช่องว่างนี้ไม่ค่อยโผล่มาเป็นความเสียหายก้อนใหญ่ แต่โผล่มาเป็นลูกค้าที่เงียบๆ ย้ายไปที่อื่น'
