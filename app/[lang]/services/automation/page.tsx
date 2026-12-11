@@ -1,8 +1,27 @@
+import type { Metadata } from 'next'
+import { alt, OG_IMAGES } from '@/lib/seo'
 import ServiceLayout from '@/components/service/ServiceLayout'
 import { type Lang } from '@/lib/i18n'
 
 export async function generateStaticParams() {
   return [{ lang: 'th' }, { lang: 'en' }]
+}
+
+export async function generateMetadata(props: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
+  const params = await props.params
+  const isEN = params.lang === 'en'
+  const title = isEN ? 'Business Process Automation & RPA Services | Haliviq' : 'รับทำระบบอัตโนมัติ RPA และ Workflow Automation | Haliviq'
+  const description = isEN
+    ? 'Haliviq maps repetitive work and automates it: RPA bots, API integrations, AI OCR for invoices, automated alerts and reports that build themselves.'
+    : 'ลดงานคีย์ซ้ำด้วยระบบอัตโนมัติ: RPA, เชื่อมระบบผ่าน API, AI OCR อ่านใบแจ้งหนี้ภาษาไทย, แจ้งเตือนอัตโนมัติ และรายงานที่สร้างเองทุกเช้า'
+  const url = `https://www.haliviq.com/${params.lang}/services/automation`
+  return {
+    title,
+    description,
+    alternates: alt(url),
+    openGraph: { title, description, url, images: OG_IMAGES },
+    twitter: { card: 'summary_large_image', title, description, images: OG_IMAGES },
+  }
 }
 
 export default async function Page(props: { params: Promise<{ lang: Lang }> }) {

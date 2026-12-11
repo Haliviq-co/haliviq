@@ -1,8 +1,27 @@
+import type { Metadata } from 'next'
+import { alt, OG_IMAGES } from '@/lib/seo'
 import ServiceLayout from '@/components/service/ServiceLayout'
 import { type Lang } from '@/lib/i18n'
 
 export async function generateStaticParams() {
   return [{ lang: 'th' }, { lang: 'en' }]
+}
+
+export async function generateMetadata(props: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
+  const params = await props.params
+  const isEN = params.lang === 'en'
+  const title = isEN ? 'Cloud & DevOps Services: CI/CD, Kubernetes | Haliviq' : 'บริการ Cloud และ DevOps วาง CI/CD และ Infrastructure | Haliviq'
+  const description = isEN
+    ? 'Haliviq builds secure cloud foundations and deployment pipelines on AWS, Google Cloud and Azure: CI/CD, infrastructure as code, monitoring and cost control.'
+    : 'วางระบบ Cloud และ DevOps บน AWS, Google Cloud, Azure: CI/CD ปล่อยเวอร์ชันได้ไม่สะดุด, Infrastructure as Code, Monitoring และคุมค่าใช้จ่าย Cloud'
+  const url = `https://www.haliviq.com/${params.lang}/services/cloud-devops`
+  return {
+    title,
+    description,
+    alternates: alt(url),
+    openGraph: { title, description, url, images: OG_IMAGES },
+    twitter: { card: 'summary_large_image', title, description, images: OG_IMAGES },
+  }
 }
 
 export default async function Page(props: { params: Promise<{ lang: Lang }> }) {

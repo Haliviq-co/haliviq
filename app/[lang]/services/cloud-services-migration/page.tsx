@@ -1,3 +1,5 @@
+import type { Metadata } from 'next'
+import { alt, OG_IMAGES } from '@/lib/seo'
 import Link from 'next/link'
 import FAQ from '@/components/FAQ'
 import ServiceLayout from '@/components/service/ServiceLayout'
@@ -24,6 +26,23 @@ function BrandLogo({ name, size = 15 }: { name: string; size?: number }) {
 
 export async function generateStaticParams() {
   return [{ lang: 'th' }, { lang: 'en' }]
+}
+
+export async function generateMetadata(props: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
+  const params = await props.params
+  const isEN = params.lang === 'en'
+  const title = isEN ? 'Cloud Migration Services: AWS, Google Cloud, Azure | Haliviq' : 'รับย้ายระบบขึ้น Cloud AWS, Google Cloud, Azure | Haliviq'
+  const description = isEN
+    ? 'Haliviq plans and runs your move to AWS, Google Cloud or Azure, cleans up the architecture and cuts wasted cloud spend, then keeps the platform running.'
+    : 'วางแผนและย้ายระบบขึ้น Cloud ทั้ง AWS, Google Cloud และ Azure จัดสถาปัตยกรรมใหม่ ลดค่า Cloud ที่สูญเปล่า และดูแลระบบต่อหลังย้าย'
+  const url = `https://www.haliviq.com/${params.lang}/services/cloud-services-migration`
+  return {
+    title,
+    description,
+    alternates: alt(url),
+    openGraph: { title, description, url, images: OG_IMAGES },
+    twitter: { card: 'summary_large_image', title, description, images: OG_IMAGES },
+  }
 }
 
 export default async function Page(props: { params: Promise<{ lang: Lang }> }) {

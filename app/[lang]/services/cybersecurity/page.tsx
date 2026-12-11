@@ -1,3 +1,5 @@
+import type { Metadata } from 'next'
+import { alt, OG_IMAGES } from '@/lib/seo'
 import Link from 'next/link'
 import FAQ from '@/components/FAQ'
 import ServiceLayout from '@/components/service/ServiceLayout'
@@ -20,6 +22,23 @@ function BrandLogo({ name, size = 15 }: { name: string; size?: number }) {
 
 export async function generateStaticParams() {
   return [{ lang: 'th' }, { lang: 'en' }]
+}
+
+export async function generateMetadata(props: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
+  const params = await props.params
+  const isEN = params.lang === 'en'
+  const title = isEN ? 'Cybersecurity & Penetration Testing Services | Haliviq' : 'บริการ Cybersecurity และ Penetration Test | Haliviq'
+  const description = isEN
+    ? 'Haliviq runs security assessments and penetration tests on your apps, APIs and infrastructure, then helps your team fix what we find and prevent repeats.'
+    : 'รับทำ Penetration Test และประเมินความปลอดภัยของแอป API และ Infrastructure ตามมาตรฐาน OWASP พร้อมช่วยทีมแก้ช่องโหว่และวางแนวปฏิบัติป้องกันซ้ำ'
+  const url = `https://www.haliviq.com/${params.lang}/services/cybersecurity`
+  return {
+    title,
+    description,
+    alternates: alt(url),
+    openGraph: { title, description, url, images: OG_IMAGES },
+    twitter: { card: 'summary_large_image', title, description, images: OG_IMAGES },
+  }
 }
 
 export default async function Page(props: { params: Promise<{ lang: Lang }> }) {

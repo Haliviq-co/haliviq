@@ -1,3 +1,5 @@
+import type { Metadata } from 'next'
+import { alt, OG_IMAGES } from '@/lib/seo'
 import Link from 'next/link'
 import FAQ from '@/components/FAQ'
 import ServiceLayout from '@/components/service/ServiceLayout'
@@ -19,6 +21,23 @@ function BrandLogo({ name, size = 15 }: { name: string; size?: number }) {
 
 export async function generateStaticParams() {
   return [{ lang: 'th' }, { lang: 'en' }]
+}
+
+export async function generateMetadata(props: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
+  const params = await props.params
+  const isEN = params.lang === 'en'
+  const title = isEN ? 'Legacy System Modernization Services | Haliviq' : 'ปรับปรุงระบบเก่า Legacy Modernization | Haliviq'
+  const description = isEN
+    ? 'Modernize legacy software without stopping the business. Haliviq refactors, re-platforms and adds APIs to old systems step by step, with no big-bang rewrite.'
+    : 'ปรับปรุงซอฟต์แวร์เก่าให้ทันสมัยโดยไม่ต้องหยุดธุรกิจ ย้ายระบบทีละส่วน เพิ่ม API ให้เชื่อมแอปและพาร์ตเนอร์ได้ ไม่ต้องรื้อเขียนใหม่ทั้งหมดในครั้งเดียว'
+  const url = `https://www.haliviq.com/${params.lang}/services/application-modernization`
+  return {
+    title,
+    description,
+    alternates: alt(url),
+    openGraph: { title, description, url, images: OG_IMAGES },
+    twitter: { card: 'summary_large_image', title, description, images: OG_IMAGES },
+  }
 }
 
 export default async function Page(props: { params: Promise<{ lang: Lang }> }) {

@@ -1,3 +1,5 @@
+import type { Metadata } from 'next'
+import { alt, OG_IMAGES } from '@/lib/seo'
 import Link from 'next/link'
 import FAQ from '@/components/FAQ'
 import ServiceLayout from '@/components/service/ServiceLayout'
@@ -24,6 +26,23 @@ function BrandLogo({ name, size = 15 }: { name: string; size?: number }) {
 
 export async function generateStaticParams() {
   return [{ lang: 'th' }, { lang: 'en' }]
+}
+
+export async function generateMetadata(props: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
+  const params = await props.params
+  const isEN = params.lang === 'en'
+  const title = isEN ? 'Data Analytics & BI Dashboard Services | Haliviq' : 'บริการ Data Analytics และ BI Dashboard | Haliviq'
+  const description = isEN
+    ? 'Haliviq connects your sales, stock, marketing and customer data into one trusted warehouse and builds dashboards your team actually uses to decide.'
+    : 'รวมข้อมูลยอดขาย สต็อก การตลาด และลูกค้าไว้ใน Data Warehouse เดียว ทำความสะอาดข้อมูล และสร้าง BI Dashboard ให้ทีมตัดสินใจด้วยข้อมูลจริง'
+  const url = `https://www.haliviq.com/${params.lang}/services/data-analytics`
+  return {
+    title,
+    description,
+    alternates: alt(url),
+    openGraph: { title, description, url, images: OG_IMAGES },
+    twitter: { card: 'summary_large_image', title, description, images: OG_IMAGES },
+  }
 }
 
 export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
