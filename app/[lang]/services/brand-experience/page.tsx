@@ -1,8 +1,26 @@
+import type { Metadata } from 'next'
+import { alt, OG_IMAGES } from '@/lib/seo'
 import ServiceLayout from '@/components/service/ServiceLayout'
 import { type Lang } from '@/lib/i18n'
 
 export async function generateStaticParams() {
   return [{ lang: 'th' }, { lang: 'en' }]
+}
+
+export async function generateMetadata({ params }: { params: { lang: Lang } }): Promise<Metadata> {
+  const isEN = params.lang === 'en'
+  const title = isEN ? 'Brand Experience & Brand Identity Design | Haliviq' : 'ออกแบบแบรนด์และ Brand Experience ครบทุกจุดสัมผัส | Haliviq'
+  const description = isEN
+    ? 'Haliviq defines what your brand stands for and carries it through the website, LINE, packaging and documents, so customers recognise you everywhere.'
+    : 'ออกแบบอัตลักษณ์แบรนด์และประสบการณ์แบรนด์ ตั้งแต่โลโก้ เว็บไซต์ LINE แพ็กเกจจิ้ง ไปจนถึงเอกสาร ให้ลูกค้าจดจำแบรนด์คุณได้ทุกที่'
+  const url = `https://www.haliviq.com/${params.lang}/services/brand-experience`
+  return {
+    title,
+    description,
+    alternates: alt(url),
+    openGraph: { title, description, url, images: OG_IMAGES },
+    twitter: { card: 'summary_large_image', title, description, images: OG_IMAGES },
+  }
 }
 
 export default function Page({ params }: { params: { lang: Lang } }) {
