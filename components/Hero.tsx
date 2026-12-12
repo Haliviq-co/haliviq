@@ -27,7 +27,7 @@ export default function Hero({ lang, tr }: Props) {
           <source src="/images/hero/hero-restores.mp4" type="video/mp4" />
         </video>
         {/* Mobile: fade the bottom of the video into the dark copy block */}
-        <div className="absolute inset-0 lg:hidden" style={{ background: 'linear-gradient(180deg, rgba(5,3,16,0.35) 0%, rgba(5,3,16,0) 30%, rgba(5,3,16,0) 70%, #050310 100%)' }} />
+        <div className="absolute inset-0 lg:hidden" style={{ background: 'linear-gradient(180deg, rgba(5,3,16,0.75) 0%, rgba(5,3,16,0.3) 14%, rgba(5,3,16,0) 30%, rgba(5,3,16,0) 70%, #050310 100%)' }} />
         {/* Desktop: light shade top and bottom only, so the full frame stays visible (like haliviq.app) */}
         <div className="absolute inset-0 hidden lg:block" style={{ background: 'linear-gradient(90deg, rgba(5,3,16,0.55) 0%, rgba(5,3,16,0) 32%), linear-gradient(270deg, rgba(5,3,16,0.45) 0%, rgba(5,3,16,0) 25%), linear-gradient(180deg, rgba(5,3,16,0.45) 0%, rgba(5,3,16,0) 14%, rgba(5,3,16,0) 55%, rgba(5,3,16,0.85) 100%)' }} />
       </div>
@@ -45,7 +45,7 @@ export default function Hero({ lang, tr }: Props) {
             <h1 className="t-display fade-up mb-5 lg:mb-8 text-[clamp(2.5rem,4.2vw,4.75rem)]" style={{ animationDelay: '0.1s', color: '#fff', lineHeight: 1.02, letterSpacing: '-0.02em' }}>
               {h.h1a}{' '}
               <span style={{ background: 'linear-gradient(135deg,var(--accent) 0%,var(--accent-2) 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>{h.h1b}</span>{' '}
-              {h.h1c}
+              <span className="whitespace-nowrap">{h.h1c}</span>
             </h1>
 
             {/* Mobile: copy sits under the headline */}
