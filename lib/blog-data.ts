@@ -5,10 +5,11 @@ import { aiBizArticles } from './blog/aibiz'
 import { designArticles } from './blog/design'
 import { caseArticles } from './blog/cases'
 import { vibeArticles } from './blog/vibe'
+import { qaArticles } from './blog/qa'
 
 export type { Article, BlogCat }
 
-export const articles: Article[] = [...techArticles, ...tech2Articles, ...aiBizArticles, ...designArticles, ...caseArticles, ...vibeArticles]
+export const articles: Article[] = [...techArticles, ...tech2Articles, ...aiBizArticles, ...designArticles, ...caseArticles, ...vibeArticles, ...qaArticles]
   .sort((a, b) => (a.date < b.date ? 1 : -1))
 
 export const blogCategories: BlogCat[] = ['Technology', 'AI', 'Design', 'Business', 'Case Study']
