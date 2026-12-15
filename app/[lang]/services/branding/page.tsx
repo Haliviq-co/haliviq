@@ -31,7 +31,7 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
 export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
   const params = await props.params;
   const isEN = params.lang === 'en'
-  const badge    = isEN ? 'Brand Strategy & Identity Agency in Bangkok' : 'ดีไซน์ / สร้างแบรนด์'
+  const badge    = isEN ? 'Design / Brand Strategy & Identity' : 'ดีไซน์ / สร้างแบรนด์'
   const title    = isEN ? 'Build the Brand' : 'สร้างแบรนด์ก่อน'
   const subtitle = isEN ? 'Before You Build the Website' : 'แล้วจึงสร้างเว็บไซต์'
   const heroDesc = isEN

@@ -157,15 +157,15 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       {q: 'ทดสอบด้วยมือด้วยไหม?', a: 'ทำ เราใช้การทดสอบแบบสำรวจควบคู่กับระบบอัตโนมัติ เพราะแต่ละแบบพบปัญหาที่อีกแบบพลาด'}
     ]
   const related     = isEN ? [
+      {label: 'Software Testing Services', href: '/services/qa-testing'},
       {label: 'Application Modernization', href: '/services/application-modernization'},
       {label: 'Cloud Services & Migration', href: '/services/cloud-services-migration'},
-      {label: 'Cybersecurity', href: '/services/cybersecurity'},
-      {label: 'Managed Services & Support', href: '/services/support-maintenance'}
+      {label: 'Cybersecurity', href: '/services/cybersecurity'}
     ] : [
+      {label: 'บริการทดสอบ QA และรับเขียน Test Case', href: '/services/qa-testing'},
       {label: 'ปรับปรุงระบบเดิม', href: '/services/application-modernization'},
       {label: 'Cloud Services & Migration', href: '/services/cloud-services-migration'},
-      {label: 'ความปลอดภัยไซเบอร์', href: '/services/cybersecurity'},
-      {label: 'บริการดูแลระบบ', href: '/services/support-maintenance'}
+      {label: 'ความปลอดภัยไซเบอร์', href: '/services/cybersecurity'}
     ]
 
   const qaLines = [

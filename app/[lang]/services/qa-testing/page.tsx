@@ -135,15 +135,15 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       {q: 'ผลิตภัณฑ์ที่เปิดใช้งานแล้วให้ตรวจได้ไหม?', a: 'ได้ เราทดสอบแบบสำรวจและ Regression บนสำเนา staging ที่ใช้ข้อมูลใกล้เคียงระบบจริง หรือทดสอบบนระบบจริงอย่างระมัดระวังเฉพาะ flow ที่แค่ดูข้อมูล ลูกค้าหลายรายให้เราเข้าไปตรวจหลังมีเสียงบ่นจากลูกค้า หรือหลังปล่อยเวอร์ชันที่พลาด'}
     ]
   const related     = isEN ? [
+      {label: 'QA Engineering & Test Automation', href: '/services/quality-assurance-testing'},
       {label: 'Backend & API', href: '/services/backend-api'},
       {label: 'Cloud & DevOps', href: '/services/cloud-devops'},
-      {label: 'Web Development', href: '/services/web-development'},
-      {label: 'Mobile Apps', href: '/services/mobile-apps'}
+      {label: 'Web Development', href: '/services/web-development'}
     ] : [
+      {label: 'รับทำ Test Automation', href: '/services/quality-assurance-testing'},
       {label: 'Backend & API', href: '/services/backend-api'},
       {label: 'Cloud & DevOps', href: '/services/cloud-devops'},
-      {label: 'Web Development', href: '/services/web-development'},
-      {label: 'Mobile Apps', href: '/services/mobile-apps'}
+      {label: 'Web Development', href: '/services/web-development'}
     ]
   return (
     <ServiceLayout

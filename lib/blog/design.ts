@@ -407,7 +407,7 @@ export const designArticles: Article[] = [
     en: {
       title: 'Designing for Thai Script: Line Height, Line Breaking and Font Pairing',
       excerpt: 'Thai has stacked vowels and tone marks, no spaces between words, and looks smaller than Latin at the same size. These are the typography rules that keep it comfortable to read.',
-      metaTitle: 'Thai Typography Guide: Line Height, Line Breaks & Font Pairing for Web/UI',
+      metaTitle: 'Thai Typography Guide: Line Height, Line Breaks & Fonts',
       metaDescription: 'Thai vowels clipped or lines breaking mid-word? Practical rules for Thai line height, line breaking without spaces, pairing Thai with Latin fonts, size and numerals.',
       intro: 'Thai is not a case of swapping the font and moving on. It has vowels above and below the consonant, tone marks stacked over those vowels, and sentences written without spaces between words. Apply settings tuned for Latin script and you get cramped lines, tone marks colliding with the line above, or words split in the wrong place. This article collects what web and app designers should know.',
       sections: [
