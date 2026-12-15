@@ -1,5 +1,6 @@
 export type TilLang = {
   title: string
+  metaTitle?: string  // optional search-result title; falls back to title
   excerpt: string
   problem: string[]   // "What happened" — 1-2 paragraphs
   why: string[]       // "Why it happens" — 1-2 paragraphs

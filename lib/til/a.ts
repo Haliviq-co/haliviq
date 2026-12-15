@@ -230,6 +230,7 @@ const HeavyList = memo(function HeavyList({ query }: { query: string }) {
     },
     en: {
       title: "useEffect cleanup running twice in Strict Mode isn't a bug to fix",
+      metaTitle: "React useEffect Runs Twice in Strict Mode: Why & How to Fix",
       excerpt: "In development, React 18 mounts, unmounts and re-mounts your component on purpose to surface effects that are not idempotent. If running it twice breaks something, such as a duplicate subscription or a double request, the effect was already unsafe. Fix the cleanup rather than turning Strict Mode off.",
       problem: [
         "While building a screen in development, our useEffect ran twice on the first load. A subscription was opened two times and a request was sent twice, and our first instinct was to turn off Strict Mode to make it stop.",

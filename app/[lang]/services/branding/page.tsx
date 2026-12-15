@@ -31,11 +31,11 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
 export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
   const params = await props.params;
   const isEN = params.lang === 'en'
-  const badge    = isEN ? 'Design / Brand Strategy & Identity' : 'ดีไซน์ / สร้างแบรนด์'
+  const badge    = isEN ? 'Brand Strategy & Identity Agency in Bangkok' : 'ดีไซน์ / สร้างแบรนด์'
   const title    = isEN ? 'Build the Brand' : 'สร้างแบรนด์ก่อน'
   const subtitle = isEN ? 'Before You Build the Website' : 'แล้วจึงสร้างเว็บไซต์'
   const heroDesc = isEN
-    ? 'A website is the place customers meet your brand, so the brand should be settled first. Haliviq helps you decide who you are for and how you stand apart, designs the identity, and then carries it into the website, app and LINE. Choose individual services or a package.'
+    ? 'A website is the place customers meet your brand, so the brand should be settled first. Haliviq, a brand strategy and identity agency in Bangkok, helps you decide who you are for and how you stand apart, designs the identity, and then carries it into the website, app and LINE. Choose individual services or a package.'
     : 'เว็บไซต์คือที่ที่ลูกค้าพบแบรนด์ของคุณ จึงควรกำหนดแบรนด์ให้ชัดก่อน Haliviq ช่วยให้คุณตัดสินใจว่าแบรนด์ทำเพื่อใคร และต่างจากคู่แข่งอย่างไร ออกแบบอัตลักษณ์ แล้วนำไปใช้บนเว็บไซต์ แอป และ LINE เลือกใช้เป็นบริการเดี่ยวหรือแพ็กเกจรวมก็ได้'
   const whyTitle = isEN ? 'Why settle the brand before the website' : 'เหตุผลที่ควรกำหนดแบรนด์ก่อนสร้างเว็บไซต์'
   const whyDesc  = isEN

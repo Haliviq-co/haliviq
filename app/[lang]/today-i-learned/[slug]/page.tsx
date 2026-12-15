@@ -23,7 +23,7 @@ export async function generateMetadata(props: { params: Promise<{ lang: string; 
   if (!n) return {}
   const lang = params.lang === 'en' ? 'en' : 'th'
   const l = n[lang]
-  const title = `${l.title} | Today I Learned | Haliviq`
+  const title = l.metaTitle ? `${l.metaTitle} | Haliviq` : `${l.title} | Today I Learned | Haliviq`
   const url = `https://www.haliviq.com/${lang}/today-i-learned/${n.slug}`
   return {
     title,
