@@ -135,7 +135,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang; slug: 
         <section className="py-16" style={{ background: 'var(--bg-1)', borderTop: '1px solid rgb(var(--fg) / 0.06)' }}>
           <div className="max-w-7xl mx-auto px-6 lg:px-10">
             <p className="t-label mb-8">{isEN ? 'More notes' : 'โน้ตอื่น ๆ'}</p>
-            <div className="grid sm:grid-cols-3 gap-5">
+            <div className="card-slider card-slider-3">
               {more.map((m) => (
                 <Link key={m.slug} href={`/${lang}/today-i-learned/${m.slug}`} className="group block rounded-2xl p-6 transition-all hover:-translate-y-1" style={card}>
                   <span className="text-xs tracking-widest uppercase" style={{ color: 'var(--accent)', fontWeight: 500 }}>{m.topic}</span>

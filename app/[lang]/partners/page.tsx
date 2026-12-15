@@ -116,7 +116,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
                 {isEN ? 'Built for the Right Fit' : 'เลือกพาร์ทเนอร์ที่เข้ากัน'}
               </h2>
             </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="card-slider card-slider-4">
               {partnerTypes.map(p => (
                 <div key={p.title} className="p-7 border border-[color:var(--line)] rounded-2xl hover:border-[var(--purple)]/30 hover:-translate-y-1 transition-all duration-300">
                   <div className="w-12 h-12 rounded-xl bg-[var(--purple-bg)] flex items-center justify-center mb-5">
@@ -138,7 +138,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
                 {isEN ? <>What You Get<br />as a Partner</> : <>สิ่งที่คุณได้รับ<br />ในฐานะพาร์ทเนอร์</>}
               </h2>
             </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="card-slider card-slider-3">
               {benefits.map(b => (
                 <div key={b.title} className="bg-[var(--bg)] p-7 border border-[color:var(--line)] rounded-2xl hover:border-[var(--purple)]/30 hover:-translate-y-1 transition-all duration-300">
                   <div className="w-12 h-12 rounded-xl bg-[var(--purple-bg)] flex items-center justify-center mb-5">

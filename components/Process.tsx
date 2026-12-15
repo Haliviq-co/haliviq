@@ -13,7 +13,7 @@ export default function Process({ tr }: Props) {
             <span style={{background:'linear-gradient(135deg,var(--purple),var(--lime))',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent',backgroundClip:'text'}}>{p.h2b}</span>
           </h2>
         </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="card-slider card-slider-4">
           {p.steps.map((s) => (
             <div key={s.no} className="card p-7 group">
               <div className="flex items-center justify-between mb-4">

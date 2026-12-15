@@ -209,7 +209,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
             <p className="mb-14" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1.2rem', fontWeight: 400, maxWidth: 640 }}>
               {isEN ? 'What we build for publishers, broadcasters, and creators, and what each tool does for audiences and for your own team.' : 'ระบบที่เราสร้างให้สำนักพิมพ์ สถานี และครีเอเตอร์ และสิ่งที่แต่ละเครื่องมือทำให้ทั้งผู้ชมและทีมของคุณ'}
             </p>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="card-slider card-slider-3">
               {capabilities.map((c) => (
                 <div key={c.title} className="p-8 rounded-2xl" style={{ background: 'rgb(var(--fg) / 0.03)', border: '1px solid rgb(var(--fg) / 0.07)' }}>
                   <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-6" style={{ background: 'rgba(83,195,215,0.12)' }}>
@@ -264,7 +264,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
             <p className="mb-14" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1.2rem', fontWeight: 400, maxWidth: 640 }}>
               {isEN ? 'Three typical projects, covering what is built, who uses it, and how it earns or saves money.' : 'ตัวอย่างโปรเจกต์ทั่วไปสามแบบ ว่าสร้างอะไร ใครใช้ และช่วยหาเงินหรือประหยัดเงินได้อย่างไร'}
             </p>
-            <div className="grid lg:grid-cols-3 gap-6">
+            <div className="card-slider card-slider-3">
               {useCases.map((u) => (
                 <div key={u.no} className="p-8 rounded-2xl" style={{ background: 'rgb(var(--fg) / 0.03)', border: '1px solid rgb(var(--fg) / 0.07)' }}>
                   <div

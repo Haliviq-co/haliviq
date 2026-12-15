@@ -252,7 +252,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang; slug: 
         <section className="bg-[var(--bg-1)] border-t border-[color:var(--line)] py-16">
           <div className="max-w-7xl mx-auto px-6 lg:px-10">
             <p className="t-label mb-8">{isEN ? 'Related articles' : 'บทความที่เกี่ยวข้อง'}</p>
-            <div className="grid sm:grid-cols-3 gap-6">
+            <div className="card-slider card-slider-3">
               {related.map((r) => (
                 <Link key={r.slug} href={`/${lang}/blog/${r.slug}`} className="group border border-[color:var(--line)] bg-[var(--bg)] rounded-3xl overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
                   <div className="relative w-full overflow-hidden" style={{ aspectRatio: '16/10' }}>

@@ -298,7 +298,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
             title={L('สิ่งที่คนไข้ต้องการจากเว็บโรงพยาบาล', 'What patients need from a hospital website')}
             lead={L('ทุกฟีเจอร์ออกแบบให้คนไข้หาข้อมูล ตัดสินใจ และนัดหมายได้เองจากมือถือในไม่กี่นาที', 'Every feature is designed so a patient can find answers, decide and book from a phone in a few minutes.')}
           />
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="card-slider card-slider-3">
             {patientSide.map((c) => <IconCard key={c.title} item={c} />)}
           </div>
 
@@ -308,7 +308,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
               title={L('ระบบหลังบ้านที่ทำให้ทีมทำงานง่ายขึ้น', 'Back-office systems that make the team’s work easier')}
               lead={L('เว็บที่ดีต้องช่วยลดงานของเคาน์เตอร์ Call Center และการเงิน ไม่ใช่เพิ่มงาน', 'A good website should take work off the front desk, the call centre and finance, not add to it.')}
             />
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="card-slider card-slider-3">
               {hospitalSide.map((c) => <IconCard key={c.title} item={c} />)}
             </div>
           </div>
@@ -355,7 +355,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
               title={L('ข้อมูลสุขภาพต้องปลอดภัยตั้งแต่วันแรก', 'Health data has to be safe from day one')}
               lead={L('โรงพยาบาลถือข้อมูลที่อ่อนไหวที่สุดของคนไข้ เราจึงวางเรื่องนี้ไว้ในการออกแบบ ไม่ได้มาเติมทีหลัง', 'Hospitals hold patients’ most sensitive data, so we design for it from the start instead of adding it later.')}
             />
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="card-slider card-slider-3">
               {trust.map((c) => <IconCard key={c.title} item={c} />)}
             </div>
           </div>
@@ -395,7 +395,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
               title={L('6 ข้อที่ควรถามก่อนจ้างทำเว็บโรงพยาบาล', '6 questions to ask before hiring a hospital web team')}
               lead={L('ใช้ได้ไม่ว่าคุณจะเลือกเราหรือไม่ก็ตาม', 'Useful whether you choose us or not.')}
             />
-            <div className="grid md:grid-cols-2 gap-5">
+            <div className="card-slider">
               {guide.map((g, i) => (
                 <div key={g.title} className="p-7 rounded-2xl flex gap-5" style={cardStyle}>
                   <span className="font-mono shrink-0 w-10 h-10 rounded-full flex items-center justify-center" style={{ background: 'rgba(123,110,246,0.15)', color: 'var(--accent)', fontWeight: 600 }}>{i + 1}</span>

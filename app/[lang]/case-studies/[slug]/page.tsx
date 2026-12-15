@@ -527,7 +527,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang; slug: 
             <h2 className="t-display leading-relaxed text-[clamp(1.6rem,3vw,2.3rem)] mb-10" style={{ color: 'var(--ink)' }}>
               <span aria-hidden="true" className="inline-block w-4 h-4 rounded-full mr-4 align-middle" style={{ background: 'var(--accent)', boxShadow: '0 0 22px 4px rgb(123 110 246 / 0.55)' }} />{c.keyFeaturesHeading}
             </h2>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="card-slider card-slider-3">
               {c.keyFeatures.map((group, gi) => (
                 <div key={group.title} className="group relative overflow-hidden rounded-[28px] p-7 transition-all duration-300 hover:-translate-y-1" style={{ background: 'linear-gradient(150deg, rgb(var(--fg) / 0.07), rgb(var(--fg) / 0.02))', border: '1px solid rgb(var(--fg) / 0.1)', boxShadow: 'inset 0 1px 0 rgb(var(--fg) / 0.06)' }}>
                   <span aria-hidden="true" className="absolute -top-16 -right-16 w-44 h-44 rounded-full opacity-60 group-hover:opacity-100 transition-opacity" style={{ background: 'radial-gradient(circle, rgb(123 110 246 / 0.35), transparent 70%)' }} />

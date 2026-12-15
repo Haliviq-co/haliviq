@@ -61,7 +61,7 @@ export default function ServiceDetails({ lang, color, whyTitle, whyDesc, whyPoin
           <div className={wrap}>
             <p className="t-label mb-4">{en ? 'What we do' : 'สิ่งที่เราทำให้'}</p>
             <h2 className={h2}>{en ? 'What is included' : 'บริการนี้ครอบคลุมอะไรบ้าง'}</h2>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-10">
+            <div className="card-slider card-slider-3 mt-10">
               {features.map((f) => (
                 <article key={f.title} className="card p-7">
                   <i className={`ti ${f.icon}`} style={{ fontSize: 26, color }} aria-hidden="true" />
@@ -80,7 +80,7 @@ export default function ServiceDetails({ lang, color, whyTitle, whyDesc, whyPoin
           <div className={wrap}>
             <p className="t-label mb-4">{en ? 'How we work' : 'ขั้นตอนการทำงาน'}</p>
             <h2 className={h2}>{en ? 'Clear steps, no surprises' : 'ทุกขั้นตอนชัดเจน ไม่มีเซอร์ไพรส์'}</h2>
-            <ol className="grid md:grid-cols-2 gap-5 mt-10">
+            <ol className="card-slider mt-10">
               {steps.map((s) => (
                 <li key={s.no} className="flex gap-5 p-6 rounded-2xl" style={{ border: '1px solid var(--line)', background: 'var(--card)' }}>
                   <span className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 font-mono text-sm" style={{ color, border: `1px solid ${color}` }}>{s.no}</span>
