@@ -120,7 +120,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
         {/* Pillars */}
         <section className="pb-24 pt-4" style={{ background: 'var(--bg)' }}>
           <div className="max-w-7xl mx-auto px-6 lg:px-10 py-12">
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="card-slider card-slider-4">
               {a.pillars.map((p: { title: string; desc: string }, i: number) => (
                 <div key={i} className="rounded-2xl p-6" style={{ background: 'rgb(var(--fg) / 0.04)', border: '1px solid rgb(var(--fg) / 0.08)' }}>
                   <span className="inline-flex items-center justify-center w-9 h-9 rounded-full text-sm mb-4" style={{ fontWeight: 700, background: 'rgba(155,107,255,0.18)', color: 'var(--accent)' }}>
@@ -210,7 +210,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
                 {isEN ? 'Our AI Services' : 'บริการด้าน AI ของเรา'}
               </p>
             </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-4xl mx-auto">
+            <div className="card-slider card-slider-3 max-w-4xl mx-auto">
               {[
                 {
                   icon: 'ti-message-chatbot',
@@ -285,7 +285,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
               </p>
             </div>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="card-slider card-slider-3">
               {team.map((m) => (
                 <div
                   key={m.name}

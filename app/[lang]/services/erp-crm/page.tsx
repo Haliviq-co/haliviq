@@ -170,7 +170,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
         <h2 className="t-display mb-4" style={{ color: 'var(--ink)', fontSize: 'clamp(2rem,4vw,3rem)' }}>{aiTitle}</h2>
         <p className="mb-12" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1.15rem', maxWidth: 780 }}>{aiIntro}</p>
 
-        <div className="grid md:grid-cols-3 gap-5">
+        <div className="card-slider card-slider-3">
           {aiJobs.map((j) => (
             <div key={j.title} className="p-7 rounded-2xl" style={{ background: 'rgb(var(--fg) / 0.03)', border: '1px solid rgb(var(--fg) / 0.07)' }}>
               <div className="w-11 h-11 rounded-xl flex items-center justify-center mb-4" style={{ background: 'rgba(123,110,246,0.15)' }}>
