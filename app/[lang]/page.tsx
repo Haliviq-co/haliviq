@@ -48,9 +48,9 @@ export default function HomePage({ params }: { params: { lang: string } }) {
         email: 'info@haliviq.com',
         address: {
           '@type': 'PostalAddress',
-          streetAddress: 'Spaces Building, Phaya Thai Road, 4th Floor, Room 402, Ratchathewi',
+          streetAddress: 'True Digital Park East, 101 Sukhumvit Road, Bang Chak, Phra Khanong',
           addressLocality: 'Bangkok',
-          postalCode: '10400',
+          postalCode: '10260',
           addressCountry: 'TH',
         },
         areaServed: ['TH', 'SG', 'MY', 'ID', 'VN', 'PH'],
