@@ -184,7 +184,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
               </div>
               <Tile className="aspect-[4/3]"><CultureArt /></Tile>
             </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="card-slider card-slider-4">
               {values.map(v => (
                 <div key={v.title} className="p-7 rounded-2xl group hover:-translate-y-1 hover:border-[rgba(123,110,246,0.5)] transition-all duration-300" style={card}>
                   <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style={{ background: 'rgba(123,110,246,0.18)' }}>
@@ -226,7 +226,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
                 {isEN ? <>We care for our team<br /><span style={G}>like we care for clients</span></> : <>ดูแลทีม<br /><span style={G}>เหมือนดูแลลูกค้า</span></>}
               </h2>
             </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="card-slider card-slider-4">
               {benefits.map(b => (
                 <div key={b.title} className="p-7 rounded-2xl hover:-translate-y-1 hover:border-[rgba(123,110,246,0.5)] transition-all duration-300" style={card}>
                   <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style={{ background: 'rgba(83,195,215,0.15)' }}>
@@ -299,7 +299,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
                 {isEN ? <>Straightforward<br /><span style={G}>No Time Wasted</span></> : <>ตรงไปตรงมา<br /><span style={G}>ไม่เสียเวลา</span></>}
               </h2>
             </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="card-slider card-slider-4">
               {steps.map(step => (
                 <div key={step.no} className="rounded-2xl p-7 hover:-translate-y-1 hover:border-[rgba(123,110,246,0.5)] transition-all duration-300" style={card}>
                   <div className="flex items-center justify-between mb-5">

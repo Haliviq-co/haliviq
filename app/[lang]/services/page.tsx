@@ -211,7 +211,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
                 {isEN ? 'Built for Your Scale' : 'ออกแบบให้เหมาะกับขนาดธุรกิจคุณ'}
               </h2>
             </div>
-            <div className="grid sm:grid-cols-2 gap-6">
+            <div className="card-slider">
               {segments.map((seg) => (
                 <Link key={seg.title} href={`${prefix}${seg.href}`} className="group bg-[var(--bg)] border border-[color:var(--line)] rounded-2xl p-8 block transition-colors hover:border-[var(--purple-light)]/50">
                   <div className="w-12 h-12 rounded-xl bg-[var(--purple-bg)] flex items-center justify-center mb-6">
