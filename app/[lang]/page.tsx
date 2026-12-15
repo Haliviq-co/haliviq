@@ -55,7 +55,10 @@ export default async function HomePage(props: { params: Promise<{ lang: string }
           postalCode: '10260',
           addressCountry: 'TH',
         },
-        areaServed: ['TH', 'SG', 'MY', 'ID', 'VN', 'PH'],
+        areaServed: [
+          ...['Bangkok', 'Nonthaburi', 'Pathum Thani', 'Samut Prakan', 'Samut Sakhon', 'Nakhon Pathom'].map((name) => ({ '@type': 'AdministrativeArea', name: `${name}, Thailand` })),
+          ...['TH', 'SG', 'MY', 'ID', 'VN', 'PH'].map((name) => ({ '@type': 'Country', name })),
+        ],
         knowsAbout: ['UX/UI design', 'Artificial intelligence', 'Web development', 'Mobile app development', 'PDPA compliance'],
         sameAs: [lang === 'en' ? 'https://www.facebook.com/haliviqco' : 'https://www.facebook.com/haliviq', lang === 'en' ? 'https://www.instagram.com/haliviq.co' : 'https://www.instagram.com/haliviq.asia', 'https://lin.ee/zyTrkx4'],
       },
