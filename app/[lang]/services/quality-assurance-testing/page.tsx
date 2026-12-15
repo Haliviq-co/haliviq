@@ -402,6 +402,13 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
         <div className="mt-16 lg:mt-24">
           <FAQ embedded lang={params.lang} h2={isEN ? 'FAQ' : 'คำถามที่พบบ่อย'} subtitle={isEN ? 'Straight answers about how we test.' : 'คำตอบตรงไปตรงมาเกี่ยวกับวิธีที่เราทดสอบ'} items={darkFaqs.map((f) => ({ q: f.q, a: f.a }))} />
         </div>
+
+        <p className="mt-10" style={{ color: 'rgb(var(--fg) / 0.75)', fontSize: '1.02rem' }}>
+          {isEN ? 'Need a one-off pre-launch test or test cases written for you? ' : 'ต้องการทดสอบระบบครั้งเดียวก่อนเปิดตัว หรือให้เราเขียน Test Case ให้? '}
+          <Link href={`${prefix}/services/qa-testing`} className="underline underline-offset-4" style={{ color: 'var(--purple)' }}>
+            {isEN ? 'See our software testing service' : 'ดูบริการทดสอบ QA และรับเขียน Test Case'}
+          </Link>
+        </p>
       </div>
     </section>
 
