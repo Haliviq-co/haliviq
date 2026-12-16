@@ -668,3 +668,5 @@ html[data-theme="light"] .ad-video-frame { border: 6px solid #fff !important; bo
   html[data-theme="light"] .ad-video-block { display: none; }
   html[data-theme="light"] .ad-video-frame { margin: 0 -1.25rem; border: 0 !important; border-radius: 0; box-shadow: none !important; }
 }
+/* Light mode: no wide letter-spacing anywhere (Thai reads badly when spaced out). Dark mode unchanged. */
+html[data-theme="light"] :is(.tracking-widest, .pill, .tracking-wider, .tracking-wide, [class*="tracking-["], .t-label, [style*="letter-spacing:0."], [style*="letter-spacing:."], [style*="letter-spacing: 0."], [style*="letter-spacing: ."]) { letter-spacing: normal !important; }
