@@ -49,7 +49,7 @@
 }
 
 /* ── Theme tokens ─────────────────────────────────────────────────────────
-   Dark is the default (the brand look). html[data-theme="light"] swaps the
+   Dark tokens sit on :root; the head script sets html[data-theme="light"] by default, which swaps the
    tokens; .theme-dark pins a section (hero, footer, mock UI) to dark in both.
    --fg is an RGB triplet so translucent tints work: rgb(var(--fg) / .08). */
 :root, .theme-dark {

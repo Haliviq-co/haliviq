@@ -4,16 +4,16 @@ import { useEffect, useState } from 'react'
 type Theme = 'dark' | 'light'
 
 // Cute sun / moon pill. The knob slides, the moon swaps for a sun, stars twinkle
-// at night and a little cloud drifts in by day. Dark is the default theme.
+// at night and a little cloud drifts in by day. Light is the default theme.
 export default function ThemeToggle({ lang = 'th' }: { lang?: 'th' | 'en' }) {
-  const [theme, setTheme] = useState<Theme>('dark')
+  const [theme, setTheme] = useState<Theme>('light')
 
   // Re-assert the saved theme on mount: if React ever re-renders <html> (e.g. recovering
   // from a hydration mismatch on a page), it would otherwise drop the attribute.
   useEffect(() => {
     let saved: string | null = null
     try { saved = localStorage.getItem('haliviq-theme') } catch {}
-    const t: Theme = saved === 'light' ? 'light' : 'dark'
+    const t: Theme = saved === 'dark' ? 'dark' : 'light'
     document.documentElement.setAttribute('data-theme', t)
     setTheme(t)
   }, [])
