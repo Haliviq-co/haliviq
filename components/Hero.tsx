@@ -11,7 +11,7 @@ type Props = { lang: Lang; tr: T }
   - Mobile: video on top, copy on a dark block underneath.
   The dark section is pinned to the dark theme. In light mode it is hidden and a
   separate light layout (banner style: black + purple headline, video
-  on a lavender block) shows instead. Only the visible layout's video plays.
+  on a lavender block; full width on mobile) shows instead. Only the visible layout's video plays.
 */
 export default function Hero({ lang, tr }: Props) {
   const h = tr.hero
@@ -48,7 +48,7 @@ export default function Hero({ lang, tr }: Props) {
     <>
     {/* Light mode hero */}
     <section className="hero-light relative overflow-hidden" style={{ background: 'var(--bg)' }}>
-      <div className="max-w-7xl mx-auto px-5 lg:px-10 pt-24 lg:pt-36 pb-14 lg:pb-20 grid lg:grid-cols-[1fr_1.15fr] gap-10 lg:gap-14 items-center">
+      <div className="max-w-7xl mx-auto px-5 lg:px-10 pt-16 lg:pt-36 pb-14 lg:pb-20 grid lg:grid-cols-[1fr_1.15fr] gap-10 lg:gap-14 items-center">
         <div>
           <span className="inline-block fade-up rounded-full mb-6"
             style={{ background: '#EEEDFB', color: '#5A4ED4', fontWeight: 700, fontSize: 'clamp(0.7rem,1vw,0.8rem)', letterSpacing: '0.16em', textTransform: 'uppercase', padding: '9px 18px' }}>
@@ -78,10 +78,11 @@ export default function Hero({ lang, tr }: Props) {
           </div>
         </div>
 
-        {/* Video on a lavender block, like the banners */}
-        <div className="relative fade-up" style={{ animationDelay: '0.2s' }}>
-          <div aria-hidden="true" className="absolute" style={{ inset: '-6% -4% -8% 8%', borderRadius: 48, background: 'linear-gradient(135deg,#E6E2FC 0%,#D2CBF9 100%)', transform: 'rotate(-3deg)' }} />
-          <div className="relative overflow-hidden aspect-video" style={{ borderRadius: 28, boxShadow: '0 30px 60px rgba(90,78,212,.25)', border: '6px solid #fff' }}>
+        {/* Mobile: video first, full screen width (edge to edge, no frame).
+            Desktop: video on a lavender block, like the banners. */}
+        <div className="relative fade-up order-first lg:order-none -mx-5 lg:mx-0" style={{ animationDelay: '0.2s' }}>
+          <div aria-hidden="true" className="absolute hidden lg:block" style={{ inset: '-6% -4% -8% 8%', borderRadius: 48, background: 'linear-gradient(135deg,#E6E2FC 0%,#D2CBF9 100%)', transform: 'rotate(-3deg)' }} />
+          <div className="relative overflow-hidden aspect-video lg:rounded-[28px] lg:border-[6px] lg:border-white lg:shadow-[0_30px_60px_rgba(90,78,212,.25)]">
             <video ref={lightVid} muted loop playsInline preload="none" poster="/images/hero/hero-restores.jpg" aria-hidden="true"
               className="absolute inset-0 w-full h-full object-cover object-center">
               {sources}
