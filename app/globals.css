@@ -49,7 +49,7 @@
 }
 
 /* ── Theme tokens ─────────────────────────────────────────────────────────
-   Dark is the default (the brand look). html[data-theme="light"] swaps the
+   Dark tokens sit on :root; the head script sets html[data-theme="light"] by default, which swaps the
    tokens; .theme-dark pins a section (hero, footer, mock UI) to dark in both.
    --fg is an RGB triplet so translucent tints work: rgb(var(--fg) / .08). */
 :root, .theme-dark {
@@ -74,23 +74,25 @@
 }
 html[data-theme="light"] {
   color-scheme: light;
-  --bg:        #FFFFFF;
-  --bg-deep:   #F1F0FA;
-  --bg-1:      #F7F7FC;
+  /* Banner look: cool off-white page, lavender bands, white cards, violet accents */
+  --bg:        #F5F5FA;
+  --bg-deep:   #E6DCFC;
+  --bg-1:      #EEE7FD;
   --card:      #FFFFFF;
-  --ink:       #0A0A0F;
-  --fg:        10 10 15;
-  --text-2:    #3D3D55;
-  --text-3:    #6E6E88;
-  --line:      #E4E4EC;
-  --line-soft: #F0F0F6;
-  --accent:    #5A4ED4;
+  --ink:       #0E0B1A;
+  --fg:        14 11 26;
+  --text-2:    #3B3552;
+  --text-3:    #6B6584;
+  --line:      #E2D9F9;
+  --line-soft: #EEE8FC;
+  --accent:    #7C4FE8;
   --on-accent: #FFFFFF;
-  --accent-2:  #1F8CA1;
+  --accent-2:  #9A6BF3;
   --panel:     #FFFFFF;
-  --shadow-c:  26 27 46;
-  --purple-bg: #EEEDFB;
-  --lime-bg:   #E9F7F9;
+  --shadow-c:  92 60 190;
+  --purple-bg: #EAE1FD;
+  --lime-bg:   #F0EAFD;
+  --gradient-text: linear-gradient(120deg, #7C4FE8 0%, #A57BF2 100%);
 }
 .theme-dark { color: var(--ink); }
 body, header, section, footer { transition: background-color .25s ease, border-color .25s ease; }
@@ -644,3 +646,13 @@ ol.card-slider { list-style: none; }
   .price-slider { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 24px 14px 0; margin-right: -24px; scrollbar-width: thin; scrollbar-color: rgba(123,110,246,.6) transparent; }
   .price-slider > * { flex: 0 0 calc((100% - 16px) / 1.5); min-width: 260px; scroll-snap-align: start; }
 }
+
+/* Light mode, banner style: white cards lift off the lavender bands with a soft violet shadow */
+html[data-theme="light"] body { background: var(--bg); }
+html[data-theme="light"] .btn-primary { background: #7C4FE8; }
+html[data-theme="light"] .btn-primary:hover { background: #6A3DD8; box-shadow: 0 8px 24px rgba(124,79,232,.30); }
+html[data-theme="light"] .t-label { background-image: linear-gradient(135deg, #7C4FE8 0%, #A57BF2 100%); }
+/* Homepage hero: one layout per theme (dark mode unchanged) */
+.hero-light { display: none; }
+html[data-theme="light"] .hero-light { display: block; }
+html[data-theme="light"] .hero-dark { display: none; }
