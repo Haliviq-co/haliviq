@@ -666,6 +666,7 @@ html[data-theme="light"] .ad-video-frame { border: 6px solid #fff !important; bo
 /* Light mode, mobile: brand film fills the screen width (no frame, no lavender block). */
 @media (max-width: 1023px) {
   html[data-theme="light"] .ad-video-block { display: none; }
+  html[data-theme="light"] .ad-video { padding-bottom: 0; }
   html[data-theme="light"] .ad-video-frame { margin: 0 -1.25rem; border: 0 !important; border-radius: 0; box-shadow: none !important; }
 }
 /* Light mode: no wide letter-spacing anywhere (Thai reads badly when spaced out). Dark mode unchanged. */
