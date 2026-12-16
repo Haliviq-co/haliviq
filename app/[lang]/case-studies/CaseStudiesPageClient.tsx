@@ -234,7 +234,7 @@ export default function CaseStudiesPageClient({ params }: { params: { lang: Lang
           <div className="relative max-w-7xl mx-auto px-6 lg:px-10 pt-20 lg:pt-28 pb-16">
             <div className="mb-16">
               <p className="t-label mb-5">{isEN ? 'Case Studies' : 'Case Studies'}</p>
-              <h1 className="t-display text-[clamp(3rem,7vw,6.5rem)] leading-relaxed mb-6" style={{ color: 'var(--ink)' }}>
+              <h1 className="t-display text-[clamp(3rem,7vw,6.5rem)] leading-relaxed mb-6" style={{ color: 'var(--heading)' }}>
                 {isEN ? <>Real work,<br /><span style={{ background:'linear-gradient(135deg,var(--purple) 0%,var(--purple-light) 50%,var(--lime) 100%)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text' }}>Real results</span></> : <>ผลงานจริง<br /><span style={{ background:'linear-gradient(135deg,var(--purple) 0%,var(--purple-light) 50%,var(--lime) 100%)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text' }}>ผลลัพธ์ที่วัดได้</span></>}
               </h1>
               <p className="text-sm max-w-2xl leading-relaxed" style={{ color: 'rgb(var(--fg) / 0.75)', fontWeight: 400 }}>
@@ -316,7 +316,7 @@ export default function CaseStudiesPageClient({ params }: { params: { lang: Lang
                 <div key={g.label}>
                   <div className="flex items-end justify-between mb-8">
                     <div>
-                      <h2 className="t-display text-[clamp(1.8rem,3vw,2.6rem)] leading-none mb-2" style={{ color: 'var(--ink)' }}>{g.label}</h2>
+                      <h2 className="t-display text-[clamp(1.8rem,3vw,2.6rem)] leading-none mb-2" style={{ color: 'var(--heading)' }}>{g.label}</h2>
                       <p className="text-sm" style={{ color: 'var(--accent-2)', fontWeight: 400 }}>
                         {isEN ? 'Projects we have delivered for clients in this industry.' : 'งานที่เราทำให้ลูกค้าในอุตสาหกรรมนี้'}
                       </p>
@@ -364,7 +364,7 @@ export default function CaseStudiesPageClient({ params }: { params: { lang: Lang
                           <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs" style={{ background: 'rgb(var(--fg) / 0.9)', color: 'var(--purple)', fontWeight: 500 }}>{c.result}</span>
                         </div>
                         <p className="text-xs mb-1.5" style={{ color: 'rgb(var(--fg) / 0.45)', fontWeight: 400 }}>{c.client}</p>
-                        <h3 className="text-[color:var(--ink)] leading-snug mb-2 group-hover:text-[color:var(--accent)] transition-colors" style={{ fontWeight: 500, fontSize: '0.98rem' }}>{c.title}</h3>
+                        <h3 className="text-[color:var(--heading)] leading-snug mb-2 group-hover:text-[color:var(--accent)] transition-colors" style={{ fontWeight: 500, fontSize: '0.98rem' }}>{c.title}</h3>
                         <p style={{ color: 'rgb(var(--fg) / 0.55)', fontWeight: 400, fontSize: '0.8rem', lineHeight: 1.5 }} className="mb-4 line-clamp-5">{c.desc}</p>
                         <span className="text-sm flex items-center gap-1.5 group-hover:gap-2.5 transition-all" style={{ color: 'var(--accent)', fontWeight: 400 }}>
                           {isEN ? 'View Case Study' : 'ดูรายละเอียด'} <i className="ti ti-arrow-up-right" style={{ fontSize: 13 }} aria-hidden="true" />

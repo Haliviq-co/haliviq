@@ -39,7 +39,7 @@ export default function WhatWeDo({ lang, tr }: Props) {
       <div className="relative max-w-6xl mx-auto px-4 lg:px-10">
         <h2
           className="t-display mb-14 lg:mb-20"
-          style={{ color: 'var(--ink)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}
+          style={{ color: 'var(--heading)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}
         >
           {w.h2}
         </h2>
@@ -86,7 +86,7 @@ export default function WhatWeDo({ lang, tr }: Props) {
                             WebkitTextFillColor: 'transparent',
                             backgroundClip: 'text',
                           }
-                        : { color: 'rgb(var(--fg) / 0.88)' }),
+                        : { color: 'var(--heading-soft)' }),
                     }}
                   >
                     {item.heading}

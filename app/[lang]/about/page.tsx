@@ -92,7 +92,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
           />
           <div className="relative max-w-5xl mx-auto px-6 lg:px-10 pt-20 lg:pt-28 pb-16 text-center">
             <p className="t-label mb-5" style={{ color: 'rgb(var(--fg) / 0.6)' }}>{a.label}</p>
-            <h1 className="t-display text-[clamp(2.6rem,5.5vw,4.8rem)] leading-relaxed mb-6" style={{ color: 'var(--ink)' }}>
+            <h1 className="t-display text-[clamp(2.6rem,5.5vw,4.8rem)] leading-relaxed mb-6" style={{ color: 'var(--heading)' }}>
               {a.h2a}
               <br />
               <span style={{ background: 'linear-gradient(135deg,var(--purple) 0%,var(--purple-light) 50%,var(--lime) 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
@@ -126,7 +126,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
                   <span className="inline-flex items-center justify-center w-9 h-9 rounded-full text-sm mb-4" style={{ fontWeight: 700, background: 'rgba(155,107,255,0.18)', color: 'var(--accent)' }}>
                     0{i + 1}
                   </span>
-                  <h4 className="text-[color:var(--ink)] mb-2" style={{ fontWeight: 500, fontSize: '1.1rem' }}>{p.title}</h4>
+                  <h4 className="text-[color:var(--heading)] mb-2" style={{ fontWeight: 500, fontSize: '1.1rem' }}>{p.title}</h4>
                   <p className="text-sm leading-relaxed" style={{ color: 'rgb(var(--fg) / 0.65)', fontWeight: 400 }}>{p.desc}</p>
                 </div>
               ))}
@@ -149,7 +149,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
               <p className="t-label mb-5" style={{ color: 'rgb(var(--fg) / 0.6)' }}>
                 {isEN ? 'Our Story' : 'ความเป็นมาของเรา'}
               </p>
-              <h2 className="t-display text-[clamp(2rem,4.2vw,3.4rem)] mb-2" style={{ color: 'var(--ink)' }}>
+              <h2 className="t-display text-[clamp(2rem,4.2vw,3.4rem)] mb-2" style={{ color: 'var(--heading)' }}>
                 {isEN ? 'Haliviq and ' : 'HALIVIQ กับ'}
                 <span style={{ background: 'linear-gradient(135deg,var(--purple) 0%,var(--purple-light) 50%,var(--lime) 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
                   {isEN ? 'Our Approach to AI' : 'แนวคิดด้าน AI'}
@@ -200,7 +200,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
                   <div className="w-11 h-11 rounded-xl flex items-center justify-center mb-4 mx-auto" style={{ background: 'rgba(123,110,246,0.15)' }}>
                     <i className={`ti ${f.icon}`} style={{ fontSize: 20, color: 'var(--accent)' }} aria-hidden="true" />
                   </div>
-                  <h4 className="text-[color:var(--ink)]" style={{ fontWeight: 500, fontSize: '0.98rem' }}>{isEN ? f.titleEN : f.titleTH}</h4>
+                  <h4 className="text-[color:var(--heading)]" style={{ fontWeight: 500, fontSize: '0.98rem' }}>{isEN ? f.titleEN : f.titleTH}</h4>
                 </div>
               ))}
             </div>
@@ -238,7 +238,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
                   <div className="w-11 h-11 rounded-xl flex items-center justify-center mb-4" style={{ background: 'rgba(123,110,246,0.15)' }}>
                     <i className={`ti ${s.icon}`} style={{ fontSize: 20, color: 'var(--accent)' }} aria-hidden="true" />
                   </div>
-                  <h4 className="text-[color:var(--ink)] mb-2" style={{ fontWeight: 500, fontSize: '1.05rem' }}>{isEN ? s.titleEN : s.titleTH}</h4>
+                  <h4 className="text-[color:var(--heading)] mb-2" style={{ fontWeight: 500, fontSize: '1.05rem' }}>{isEN ? s.titleEN : s.titleTH}</h4>
                   <p className="text-sm leading-relaxed" style={{ color: 'rgb(var(--fg) / 0.65)', fontWeight: 400 }}>{isEN ? s.descEN : s.descTH}</p>
                 </div>
               ))}
@@ -272,7 +272,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
               <p className="t-label mb-5" style={{ color: 'rgb(var(--fg) / 0.6)' }}>
                 {isEN ? 'Leadership' : 'ทีมผู้บริหาร'}
               </p>
-              <h2 className="t-display text-[clamp(2rem,4.2vw,3.4rem)] mb-5" style={{ color: 'var(--ink)' }}>
+              <h2 className="t-display text-[clamp(2rem,4.2vw,3.4rem)] mb-5" style={{ color: 'var(--heading)' }}>
                 {isEN ? 'The People Behind ' : 'คนที่อยู่เบื้องหลัง '}
                 <span style={{ background: 'linear-gradient(135deg,var(--purple) 0%,var(--purple-light) 50%,var(--lime) 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
                   Haliviq
@@ -303,7 +303,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
                     <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(180deg, transparent 60%, rgba(10,8,18,0.7) 100%)' }} />
                   </div>
                   <div className="p-6">
-                    <h3 className="text-[color:var(--ink)] mb-1" style={{ fontWeight: 500, fontSize: '1.25rem' }}>
+                    <h3 className="text-[color:var(--heading)] mb-1" style={{ fontWeight: 500, fontSize: '1.25rem' }}>
                       {m.name} <span style={{ color: 'var(--accent-2)', fontWeight: 500 }}>&ldquo;{m.nickname}&rdquo;</span>
                     </h3>
                     <p className="text-sm" style={{ color: 'rgb(var(--fg) / 0.6)', fontWeight: 400 }}>

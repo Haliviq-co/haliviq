@@ -122,7 +122,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
               {c.badge}
             </span>
 
-            <h1 className="t-display text-[clamp(1.5rem,3.2vw,2.5rem)] mb-6" style={{ color: 'var(--ink)', lineHeight: 1.4 }}>
+            <h1 className="t-display text-[clamp(1.5rem,3.2vw,2.5rem)] mb-6" style={{ color: 'var(--heading)', lineHeight: 1.4 }}>
               {c.h1}
             </h1>
 
@@ -169,7 +169,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
         {/* Objectives */}
         <section className="pb-16 lg:pb-24">
           <div className="max-w-5xl mx-auto px-6 lg:px-10">
-            <h2 className="t-display leading-relaxed text-[clamp(1.5rem,2.8vw,2.1rem)] mb-6" style={{ color: 'var(--ink)' }}>
+            <h2 className="t-display leading-relaxed text-[clamp(1.5rem,2.8vw,2.1rem)] mb-6" style={{ color: 'var(--heading)' }}>
               {c.objectivesHeading}
             </h2>
             <div className="rounded-2xl p-8" style={{ background: 'rgb(var(--fg) / 0.03)', border: '1px solid rgb(var(--fg) / 0.08)' }}>
@@ -188,7 +188,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
         {/* Deliverables */}
         <section className="pb-16 lg:pb-24">
           <div className="max-w-5xl mx-auto px-6 lg:px-10">
-            <h2 className="t-display leading-relaxed text-[clamp(1.5rem,2.8vw,2.1rem)] mb-6" style={{ color: 'var(--ink)' }}>
+            <h2 className="t-display leading-relaxed text-[clamp(1.5rem,2.8vw,2.1rem)] mb-6" style={{ color: 'var(--heading)' }}>
               {c.deliverablesHeading}
             </h2>
             <div className="rounded-2xl p-8" style={{ background: 'rgb(var(--fg) / 0.03)', border: '1px solid rgb(var(--fg) / 0.08)' }}>
@@ -207,7 +207,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
         {/* Approach */}
         <section className="pb-16 lg:pb-24">
           <div className="max-w-5xl mx-auto px-6 lg:px-10">
-            <h2 className="t-display leading-relaxed text-[clamp(1.5rem,2.8vw,2.1rem)] mb-10" style={{ color: 'var(--ink)' }}>
+            <h2 className="t-display leading-relaxed text-[clamp(1.5rem,2.8vw,2.1rem)] mb-10" style={{ color: 'var(--heading)' }}>
               {c.approachHeading}
             </h2>
             <div className="card-slider">
@@ -230,7 +230,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
         {/* Tech */}
         <section className="pb-16 lg:pb-24">
           <div className="max-w-5xl mx-auto px-6 lg:px-10">
-            <h2 className="t-display leading-relaxed text-[clamp(1.5rem,2.8vw,2.1rem)] mb-6" style={{ color: 'var(--ink)' }}>
+            <h2 className="t-display leading-relaxed text-[clamp(1.5rem,2.8vw,2.1rem)] mb-6" style={{ color: 'var(--heading)' }}>
               {c.techHeading}
             </h2>
             <div className="flex flex-wrap gap-3">
@@ -251,7 +251,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
         {/* Results */}
         <section className="pb-16 lg:pb-24">
           <div className="max-w-5xl mx-auto px-6 lg:px-10">
-            <h2 className="t-display leading-relaxed text-[clamp(1.5rem,2.8vw,2.1rem)] mb-6" style={{ color: 'var(--ink)' }}>
+            <h2 className="t-display leading-relaxed text-[clamp(1.5rem,2.8vw,2.1rem)] mb-6" style={{ color: 'var(--heading)' }}>
               {c.resultsHeading}
             </h2>
             <ul className="flex flex-col gap-3">

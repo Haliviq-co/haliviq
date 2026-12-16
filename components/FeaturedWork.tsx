@@ -20,7 +20,7 @@ export default function FeaturedWork({ lang, tr }: Props) {
       />
 
       <div className="relative max-w-7xl mx-auto px-4 lg:px-10">
-        <h2 className="t-display mb-14 lg:mb-20" style={{ color: 'var(--ink)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
+        <h2 className="t-display mb-14 lg:mb-20" style={{ color: 'var(--heading)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
           {fw.h2}
         </h2>
 
@@ -61,7 +61,7 @@ export default function FeaturedWork({ lang, tr }: Props) {
                   >
                     {it.tag}
                   </p>
-                  <h3 className="t-display mb-5" style={{ color: 'var(--ink)', fontSize: 'clamp(1.6rem,2.8vw,2.4rem)', lineHeight: 1.15 }}>
+                  <h3 className="t-display mb-5" style={{ color: 'var(--heading)', fontSize: 'clamp(1.6rem,2.8vw,2.4rem)', lineHeight: 1.15 }}>
                     {it.title}
                   </h3>
                   <p className="t-body mb-9" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1rem', lineHeight: 1.75, maxWidth: 460 }}>

@@ -77,7 +77,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
           <div className="max-w-7xl mx-auto px-6 lg:px-10 pt-20 lg:pt-28 pb-20">
             <div className="max-w-3xl">
               <p className="t-label mb-5">{isEN ? 'Partner Program' : 'โปรแกรมพาร์ทเนอร์'}</p>
-              <h1 className="t-display text-[clamp(3rem,6.5vw,6rem)] text-[color:var(--ink)] leading-relaxed mb-8">
+              <h1 className="t-display text-[clamp(3rem,6.5vw,6rem)] text-[color:var(--heading)] leading-relaxed mb-8">
                 {isEN ? <>Grow Together<br /><span style={{ background:'linear-gradient(135deg,var(--purple) 0%,var(--purple-light) 50%,var(--lime) 100%)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text' }}>with Haliviq</span></> : <>เติบโตไปด้วยกัน<br /><span style={{ background:'linear-gradient(135deg,var(--purple) 0%,var(--purple-light) 50%,var(--lime) 100%)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text' }}>กับ Haliviq</span></>}
               </h1>
               <p className="t-body text-lg leading-relaxed max-w-2xl">
@@ -110,7 +110,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
           <div className="max-w-7xl mx-auto px-6 lg:px-10">
             <div className="text-center max-w-2xl mx-auto mb-16">
               <p className="t-label mb-5">{isEN ? 'Who We Partner With' : 'เราเป็นพาร์ทเนอร์กับใคร'}</p>
-              <h2 className="t-display text-[clamp(2rem,4vw,3.5rem)] text-[color:var(--ink)]">
+              <h2 className="t-display text-[clamp(2rem,4vw,3.5rem)] text-[color:var(--heading)]">
                 {isEN ? 'Built for the Right Fit' : 'เลือกพาร์ทเนอร์ที่เข้ากัน'}
               </h2>
             </div>
@@ -120,7 +120,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
                   <div className="w-12 h-12 rounded-xl bg-[var(--purple-bg)] flex items-center justify-center mb-5">
                     <i className={`ti ${p.icon}`} style={{ fontSize:22, color:'var(--purple)' }} aria-hidden="true" />
                   </div>
-                  <h3 className="text-[color:var(--ink)] mb-2" style={{ fontWeight:500, fontSize:'1.3rem' }}>{p.title}</h3>
+                  <h3 className="text-[color:var(--heading)] mb-2" style={{ fontWeight:500, fontSize:'1.3rem' }}>{p.title}</h3>
                   <p className="t-body text-sm leading-relaxed">{p.desc}</p>
                 </div>
               ))}
@@ -132,7 +132,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
           <div className="max-w-7xl mx-auto px-6 lg:px-10">
             <div className="text-center max-w-2xl mx-auto mb-16">
               <p className="t-label mb-5">{isEN ? 'Partner Benefits' : 'สิทธิประโยชน์'}</p>
-              <h2 className="t-display text-[clamp(2rem,4vw,3.5rem)] text-[color:var(--ink)]">
+              <h2 className="t-display text-[clamp(2rem,4vw,3.5rem)] text-[color:var(--heading)]">
                 {isEN ? <>What You Get<br />as a Partner</> : <>สิ่งที่คุณได้รับ<br />ในฐานะพาร์ทเนอร์</>}
               </h2>
             </div>
@@ -142,7 +142,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
                   <div className="w-12 h-12 rounded-xl bg-[var(--purple-bg)] flex items-center justify-center mb-5">
                     <i className={`ti ${b.icon}`} style={{ fontSize:22, color:'var(--purple)' }} aria-hidden="true" />
                   </div>
-                  <h3 className="text-[color:var(--ink)] mb-2" style={{ fontWeight:500, fontSize:'1.3rem' }}>{b.title}</h3>
+                  <h3 className="text-[color:var(--heading)] mb-2" style={{ fontWeight:500, fontSize:'1.3rem' }}>{b.title}</h3>
                   <p className="t-body text-sm leading-relaxed">{b.desc}</p>
                 </div>
               ))}
@@ -154,7 +154,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
           <div className="cta-dots absolute inset-0 pointer-events-none" />
           <div className="relative max-w-3xl mx-auto px-6 lg:px-10 text-center">
             <p className="text-[color:rgb(var(--fg)/0.6)] text-xs tracking-widest uppercase mb-6 font-mono">{isEN ? 'Become a Partner' : 'เป็นพาร์ทเนอร์'}</p>
-            <h2 className="t-display text-[color:var(--ink)] text-[clamp(2rem,5vw,4.5rem)] mb-6 leading-tight">
+            <h2 className="t-display text-[color:var(--heading)] text-[clamp(2rem,5vw,4.5rem)] mb-6 leading-tight">
               {isEN ? <>Ready to grow<br />together?</> : <>พร้อมเติบโต<br />ไปด้วยกันไหม?</>}
             </h2>
             <p className="text-[color:rgb(var(--fg)/0.85)] mb-10 max-w-lg mx-auto" style={{ fontWeight:400 }}>

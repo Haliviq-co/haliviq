@@ -81,7 +81,7 @@ export default function LatestThinking({ lang, tr }: Props) {
       <div className="relative max-w-[1600px] mx-auto px-4 lg:px-10">
         <div className="flex flex-wrap items-end justify-between gap-6 mb-10 lg:mb-12">
           <div>
-            <h2 className="t-display mb-3" style={{ color: 'var(--ink)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
+            <h2 className="t-display mb-3" style={{ color: 'var(--heading)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
               {lt.h2}
             </h2>
             <p
@@ -138,7 +138,7 @@ export default function LatestThinking({ lang, tr }: Props) {
               <div className="flex flex-col gap-3 px-1.5 pb-2 lg:px-1 lg:pb-1">
                 <h3
                   className="t-display transition-colors duration-300"
-                  style={{ color: 'var(--ink)', fontSize: '1rem', lineHeight: 1.5, fontWeight: 600 }}
+                  style={{ color: 'var(--heading)', fontSize: '1rem', lineHeight: 1.5, fontWeight: 600 }}
                 >
                   <span className="group-hover:opacity-80 transition-opacity">{post.title}</span>
                 </h3>

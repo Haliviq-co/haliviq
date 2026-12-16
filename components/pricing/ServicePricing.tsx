@@ -14,7 +14,7 @@ export default function ServicePricing({ lang, keys }: { lang: Lang; keys: strin
       <div className="mx-auto max-w-7xl px-6">
         <div className="mx-auto max-w-3xl text-center">
           <p style={{ color: 'var(--accent-2)', fontWeight: 600 }}>{isEN ? 'Pricing' : 'ราคาแพ็กเกจ'}</p>
-          <h2 className="mt-3 font-semibold" style={{ color: 'var(--ink)', fontSize: 'clamp(2rem,4.2vw,3.25rem)', lineHeight: 1.15 }}>
+          <h2 className="mt-3 font-semibold" style={{ color: 'var(--heading)', fontSize: 'clamp(2rem,4.2vw,3.25rem)', lineHeight: 1.15 }}>
             {isEN ? 'Choose the package that fits' : 'เลือกแพ็กเกจที่เหมาะกับคุณ'}
           </h2>
           <p className="mx-auto mt-4" style={{ color: 'rgb(var(--fg) / 0.8)', fontSize: '1.05rem', maxWidth: 620 }}>
