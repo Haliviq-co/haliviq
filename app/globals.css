@@ -656,3 +656,13 @@ html[data-theme="light"] .t-label { background-image: linear-gradient(135deg, #7
 .hero-light { display: none; }
 html[data-theme="light"] .hero-light { display: block; }
 html[data-theme="light"] .hero-dark { display: none; }
+/* Brand-film section ("From chaos to clarity"): dark in dark mode, banner-style light in light mode */
+.ad-video-block { display: none; }
+html[data-theme="light"] .ad-video { background: #F5F5FA !important; color: #0E0B1A; }
+html[data-theme="light"] .ad-video-glow { background: radial-gradient(ellipse 55% 45% at 50% 65%, rgba(201,177,250,0.35) 0%, rgba(245,245,250,0) 70%) !important; }
+html[data-theme="light"] .ad-video-pill { background: #EAE1FD !important; color: #6A3DD8 !important; }
+html[data-theme="light"] .ad-video-title { color: #0E0B1A !important; }
+html[data-theme="light"] .ad-video-grad { background: none !important; -webkit-text-fill-color: #9A6BF3 !important; color: #9A6BF3 !important; }
+html[data-theme="light"] .ad-video-sub { color: #3B3552 !important; }
+html[data-theme="light"] .ad-video-block { display: block; inset: -4% -3% -6% 6%; border-radius: 48px; background: linear-gradient(135deg, #DCCBFC 0%, #C9B1FA 100%); transform: rotate(-2deg); }
+html[data-theme="light"] .ad-video-frame { border: 6px solid #fff !important; box-shadow: 0 30px 70px rgba(92,60,190,.25) !important; }
