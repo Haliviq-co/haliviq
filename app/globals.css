@@ -659,3 +659,8 @@ html[data-theme="light"] .ad-video-grad { background: none !important; -webkit-t
 html[data-theme="light"] .ad-video-sub { color: #3D3D55 !important; }
 html[data-theme="light"] .ad-video-block { display: block; inset: -4% -3% -6% 6%; border-radius: 48px; background: linear-gradient(135deg, #E6E2FC 0%, #D2CBF9 100%); transform: rotate(-2deg); }
 html[data-theme="light"] .ad-video-frame { border: 6px solid #fff !important; box-shadow: 0 30px 70px rgba(90,78,212,.25) !important; }
+/* Light mode, mobile: brand film fills the screen width (no frame, no lavender block). */
+@media (max-width: 1023px) {
+  html[data-theme="light"] .ad-video-block { display: none; }
+  html[data-theme="light"] .ad-video-frame { margin: 0 -1.25rem; border: 0 !important; border-radius: 0; box-shadow: none !important; }
+}
