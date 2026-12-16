@@ -54,7 +54,7 @@ export default function Hero({ lang, tr }: Props) {
             style={{ background: '#EEEDFB', color: '#5A4ED4', fontWeight: 700, fontSize: 'clamp(0.7rem,1vw,0.8rem)', letterSpacing: '0.16em', textTransform: 'uppercase', padding: '9px 18px' }}>
             {tag}
           </span>
-          <h1 className="t-display fade-up text-[clamp(2.3rem,3.9vw,4.1rem)]" style={{ animationDelay: '0.1s', color: '#0A0A0F', lineHeight: 1.12, letterSpacing: '-0.02em' }}>
+          <h1 className="t-display fade-up text-[clamp(2.3rem,3.9vw,4.1rem)]" style={{ animationDelay: '0.1s', color: 'var(--heading)', lineHeight: 1.12, letterSpacing: '-0.02em' }}>
             {h.h1a}{' '}<br />
             <span className="whitespace-nowrap" style={{ color: '#7B6EF6' }}>{h.h1b}</span>{' '}<br />
             <span className="whitespace-nowrap" style={{ color: '#7B6EF6' }}>{h.h1c}</span>

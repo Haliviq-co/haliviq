@@ -149,7 +149,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
             <p className="mb-5 text-xs tracking-widest uppercase" style={{ color: 'var(--accent-2)', fontWeight: 600 }}>
               {isEN ? 'Key Challenges' : 'ความท้าทายหลัก'}
             </p>
-            <h2 className="t-display mb-4" style={{ color: 'var(--ink)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
+            <h2 className="t-display mb-4" style={{ color: 'var(--heading)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
               {isEN ? 'What Education Providers Are Up Against' : 'สิ่งที่สถาบันการศึกษาต้องพบ'}
             </h2>
             <p className="mb-14" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1.2rem', fontWeight: 400, maxWidth: 640 }}>
@@ -165,7 +165,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
                       <i className={`ti ${c.icon}`} style={{ fontSize: 20, color: 'var(--accent)' }} aria-hidden="true" />
                     </div>
                     <div>
-                      <h3 className="mb-2" style={{ color: 'var(--ink)', fontWeight: 600, fontSize: '1.35rem' }}>{c.title}</h3>
+                      <h3 className="mb-2" style={{ color: 'var(--heading)', fontWeight: 600, fontSize: '1.35rem' }}>{c.title}</h3>
                       <p className="leading-relaxed" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1.1rem', fontWeight: 400 }}>{c.desc}</p>
                     </div>
                   </div>
@@ -201,7 +201,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
             <p className="mb-5 text-xs tracking-widest uppercase" style={{ color: 'var(--accent-2)', fontWeight: 600 }}>
               {isEN ? 'Capabilities' : 'ความสามารถ'}
             </p>
-            <h2 className="t-display mb-4" style={{ color: 'var(--ink)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
+            <h2 className="t-display mb-4" style={{ color: 'var(--heading)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
               {isEN ? 'Our Capabilities' : 'ความสามารถของเรา'}
             </h2>
             <p className="mb-14" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1.2rem', fontWeight: 400, maxWidth: 640 }}>
@@ -213,7 +213,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
                   <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-6" style={{ background: 'rgba(83,195,215,0.12)' }}>
                     <i className={`ti ${c.icon}`} style={{ fontSize: 24, color: 'var(--accent-2)' }} aria-hidden="true" />
                   </div>
-                  <h3 className="mb-3" style={{ color: 'var(--ink)', fontWeight: 600, fontSize: '1.3rem' }}>{c.title}</h3>
+                  <h3 className="mb-3" style={{ color: 'var(--heading)', fontWeight: 600, fontSize: '1.3rem' }}>{c.title}</h3>
                   <p className="leading-relaxed" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1.1rem', fontWeight: 400 }}>{c.desc}</p>
                 </div>
               ))}
@@ -227,7 +227,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
             <p className="mb-5 text-xs tracking-widest uppercase" style={{ color: 'var(--accent-2)', fontWeight: 600 }}>
               {isEN ? 'Tech Stack' : 'เทคโนโลยีที่ใช้'}
             </p>
-            <h2 className="t-display mb-4" style={{ color: 'var(--ink)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
+            <h2 className="t-display mb-4" style={{ color: 'var(--heading)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
               {isEN ? 'Technologies We Use' : 'เทคโนโลยีที่เราใช้'}
             </h2>
             <p className="mb-12" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1.2rem', fontWeight: 400, maxWidth: 640 }}>
@@ -256,7 +256,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
             <p className="mb-5 text-xs tracking-widest uppercase" style={{ color: 'var(--accent-2)', fontWeight: 600 }}>
               {isEN ? 'Use Cases' : 'ตัวอย่างการใช้งาน'}
             </p>
-            <h2 className="t-display mb-4" style={{ color: 'var(--ink)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
+            <h2 className="t-display mb-4" style={{ color: 'var(--heading)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
               {isEN ? 'What We Build for Education' : 'สิ่งที่เราสร้างให้วงการการศึกษา'}
             </h2>
             <p className="mb-14" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1.2rem', fontWeight: 400, maxWidth: 640 }}>
@@ -277,7 +277,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
                   >
                     {u.no}
                   </div>
-                  <h3 className="mb-3" style={{ color: 'var(--ink)', fontWeight: 600, fontSize: '1.3rem' }}>{u.title}</h3>
+                  <h3 className="mb-3" style={{ color: 'var(--heading)', fontWeight: 600, fontSize: '1.3rem' }}>{u.title}</h3>
                   <p className="leading-relaxed" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1.1rem', fontWeight: 400 }}>{u.desc}</p>
                 </div>
               ))}

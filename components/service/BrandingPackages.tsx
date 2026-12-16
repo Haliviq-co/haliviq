@@ -8,7 +8,7 @@ export default function BrandingPackages({ pkgs, heading, intro, forLabel, parts
   return (
     <section className="py-24 lg:py-32" style={{ background: 'var(--bg)' }}>
       <div className="max-w-6xl mx-auto px-4 lg:px-10">
-        <h2 className="t-display mb-4" style={{ color: 'var(--ink)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>{heading}</h2>
+        <h2 className="t-display mb-4" style={{ color: 'var(--heading)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>{heading}</h2>
         <p className="mb-10 max-w-2xl" style={{ fontSize: '1.05rem', lineHeight: 1.75, color: 'rgb(var(--fg) / 0.75)' }}>{intro}</p>
 
         <nav aria-label={heading} className="flex flex-wrap gap-2 mb-14">
@@ -24,7 +24,7 @@ export default function BrandingPackages({ pkgs, heading, intro, forLabel, parts
             <article key={p.name} id={`pkg-${k}`} className="grid lg:grid-cols-[120px_minmax(0,1fr)] gap-x-10 gap-y-4 py-12" style={{ borderBottom: '1px solid rgb(var(--fg) / 0.12)', scrollMarginTop: 100 }}>
               <span aria-hidden="true" style={{ fontWeight: 700, fontSize: '3rem', lineHeight: 1, ...GRAD }}>{String(k + 1).padStart(2, '0')}</span>
               <div>
-                <h3 className="t-display mb-4" style={{ color: 'var(--ink)', fontSize: 'clamp(1.4rem,3vw,2.25rem)', lineHeight: 1.3 }}>{p.name}</h3>
+                <h3 className="t-display mb-4" style={{ color: 'var(--heading)', fontSize: 'clamp(1.4rem,3vw,2.25rem)', lineHeight: 1.3 }}>{p.name}</h3>
                 <p className="t-label mb-1.5">{situationLabel}</p>
                 <p className="mb-6 max-w-3xl" style={{ color: 'var(--ink)', lineHeight: 1.75, fontSize: '1.05rem' }}>{p.status}</p>
                 <p className="mb-2 max-w-3xl" style={{ color: 'var(--ink)', fontWeight: 500 }}>{forLabel} {p.who}</p>

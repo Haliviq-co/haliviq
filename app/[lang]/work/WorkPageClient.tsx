@@ -164,7 +164,7 @@ export default function WorkPageClient({ params }: { params: { lang: Lang } }) {
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <div>
                 <p className="t-label mb-5">{isEN ? 'Our Work' : 'ผลงานของเรา'}</p>
-                <h1 className="t-display text-[clamp(3rem,7vw,6.5rem)] leading-relaxed" style={{ color: 'var(--ink)' }}>
+                <h1 className="t-display text-[clamp(3rem,7vw,6.5rem)] leading-relaxed" style={{ color: 'var(--heading)' }}>
                   {isEN ? 'Products We Are' : 'ผลงานที่เรา'}<br />
                   <span style={{ background: 'linear-gradient(135deg,var(--purple) 0%,var(--purple-light) 50%,var(--lime) 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
                     {isEN ? 'Proud Of' : 'ภูมิใจนำเสนอ'}
@@ -188,7 +188,7 @@ export default function WorkPageClient({ params }: { params: { lang: Lang } }) {
                 <div key={sg.key}>
                   <div className="flex items-end justify-between mb-8">
                     <div className="max-w-xl">
-                      <h2 className="t-display text-[clamp(1.6rem,2.8vw,2.4rem)] leading-tight mb-2" style={{ color:'var(--ink)' }}>{sg.label}</h2>
+                      <h2 className="t-display text-[clamp(1.6rem,2.8vw,2.4rem)] leading-tight mb-2" style={{ color:'var(--heading)' }}>{sg.label}</h2>
                       <p className="text-sm mb-1.5" style={{ color:'rgb(var(--fg) / 0.6)', fontWeight:400, lineHeight:1.5 }}>
                         {(sg as any).desc}
                       </p>
@@ -244,7 +244,7 @@ export default function WorkPageClient({ params }: { params: { lang: Lang } }) {
                           </span>
                         </div>
                         <p className="text-xs mb-1.5" style={{ color:'var(--accent)', fontWeight:400 }}>{p.client}</p>
-                        <h3 className="text-[color:var(--ink)] leading-snug mb-2 group-hover:text-[color:var(--accent)] transition-colors" style={{ fontWeight:500, fontSize:'0.98rem' }}>{p.title}</h3>
+                        <h3 className="text-[color:var(--heading)] leading-snug mb-2 group-hover:text-[color:var(--accent)] transition-colors" style={{ fontWeight:500, fontSize:'0.98rem' }}>{p.title}</h3>
                         <p style={{ color:'rgb(var(--fg) / 0.55)', fontWeight:400, fontSize:'0.8rem', lineHeight:1.5 }} className="mb-4 line-clamp-5">{p.desc}</p>
                         <span className="text-sm flex items-center gap-1.5 group-hover:gap-2.5 transition-all" style={{ color:'var(--accent)', fontWeight:400 }}>
                           {isEN ? 'View project' : 'ดูรายละเอียด'} <i className="ti ti-arrow-up-right" style={{ fontSize:13 }} aria-hidden="true" />

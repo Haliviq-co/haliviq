@@ -73,7 +73,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
               <span className="px-3 py-1 rounded-full text-xs" style={{ background: 'rgba(123,110,246,0.15)', color: 'var(--accent)' }}>{n.topic}</span>
               <time className="text-xs" style={{ color: 'rgb(var(--fg) / 0.5)' }} dateTime={n.date}>{formatDate(n.date, lang)}</time>
             </div>
-            <h1 className="t-display text-[clamp(1.9rem,4.2vw,3rem)] mb-6" style={{ color: 'var(--ink)', lineHeight: 1.4 }}>{l.title}</h1>
+            <h1 className="t-display text-[clamp(1.9rem,4.2vw,3rem)] mb-6" style={{ color: 'var(--heading)', lineHeight: 1.4 }}>{l.title}</h1>
             <p style={{ color: 'rgb(var(--fg) / 0.7)', fontSize: '1.1rem', lineHeight: 1.85 }}>{l.excerpt}</p>
           </div>
         </section>
@@ -82,7 +82,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
         <article className="min-w-0 max-w-3xl mx-auto lg:mx-0 w-full">
           {blocks.map(([h, ps_]) => (
             <section key={h}>
-              <h2 className="t-display" style={{ ...h2s, color: 'var(--ink)' }}>{h}</h2>
+              <h2 className="t-display" style={{ ...h2s, color: 'var(--heading)' }}>{h}</h2>
               {ps_.map((p, i) => <p key={i} style={ps}>{p}</p>)}
               {h === blocks[2][0] && l.code && (
                 <div className="my-6 rounded-2xl overflow-hidden" style={{ border: '1px solid rgb(var(--fg) / 0.12)', background: '#0D0C1A' }}>
@@ -137,7 +137,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
               {more.map((m) => (
                 <Link key={m.slug} href={`/${lang}/today-i-learned/${m.slug}`} className="group block rounded-2xl p-6 transition-all hover:-translate-y-1" style={card}>
                   <span className="text-xs tracking-widest uppercase" style={{ color: 'var(--accent)', fontWeight: 500 }}>{m.topic}</span>
-                  <h3 className="mt-3 group-hover:text-[color:var(--accent)] transition-colors" style={{ color: 'var(--ink)', fontWeight: 500, fontSize: '1rem', lineHeight: 1.55 }}>{m[lang].title}</h3>
+                  <h3 className="mt-3 group-hover:text-[color:var(--accent)] transition-colors" style={{ color: 'var(--heading)', fontWeight: 500, fontSize: '1rem', lineHeight: 1.55 }}>{m[lang].title}</h3>
                 </Link>
               ))}
             </div>
@@ -147,7 +147,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
         <section className="relative overflow-hidden" style={{ background: 'var(--bg-deep)' }}>
           <div className="absolute left-0 right-0 bottom-0 pointer-events-none" style={{ height: 220, background: 'radial-gradient(ellipse 70% 100% at 50% 100%, rgba(123,110,246,0.3) 0%, transparent 75%)' }} />
           <div className="relative max-w-3xl mx-auto px-6 py-20 text-center">
-            <h2 className="t-display text-[clamp(1.5rem,3.4vw,2.4rem)] mb-5" style={{ color: 'var(--ink)', lineHeight: 1.4 }}>{isEN ? "We'd love to hear what you're building." : 'เราอยากฟังว่าคุณกำลังสร้างอะไรอยู่'}</h2>
+            <h2 className="t-display text-[clamp(1.5rem,3.4vw,2.4rem)] mb-5" style={{ color: 'var(--heading)', lineHeight: 1.4 }}>{isEN ? "We'd love to hear what you're building." : 'เราอยากฟังว่าคุณกำลังสร้างอะไรอยู่'}</h2>
             <Link href={`/${lang}/contact`} className="btn-primary">{isEN ? 'Talk to us' : 'คุยกับเรา'}</Link>
           </div>
         </section>

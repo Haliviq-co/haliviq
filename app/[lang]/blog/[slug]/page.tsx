@@ -133,7 +133,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
               <span className="text-xs text-[color:var(--text-3)]">·</span>
               <time className="text-xs text-[color:var(--text-3)]" dateTime={a.date}>{formatDate(a.date, lang)}</time>
             </div>
-            <h1 className="t-display text-[clamp(2rem,4.6vw,3.4rem)] text-[color:var(--ink)] mb-7" style={{ lineHeight: 1.35 }}>{l.title}</h1>
+            <h1 className="t-display text-[clamp(2rem,4.6vw,3.4rem)] text-[color:var(--heading)] mb-7" style={{ lineHeight: 1.35 }}>{l.title}</h1>
             <p className="text-lg text-[color:var(--text-2)] mb-9" style={{ lineHeight: 1.85 }}>{l.intro}</p>
             <div className="flex items-center gap-4 pb-8 border-b border-[color:var(--line)]">
               <div className="w-11 h-11 rounded-full flex items-center justify-center text-white text-sm" style={{ background: 'var(--purple)' }}>H</div>
@@ -155,7 +155,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
         <article className="min-w-0 max-w-3xl mx-auto lg:mx-0 w-full">
           {l.sections.map((s, i) => (
             <section key={s.h}>
-              <h2 className="t-display text-[color:var(--ink)]" style={h2}>{s.h}</h2>
+              <h2 className="t-display text-[color:var(--heading)]" style={h2}>{s.h}</h2>
               {s.p.map((para, j) => (
                 <p key={j} className="text-base text-[color:var(--text-2)] mb-5" style={{ lineHeight: 1.95 }}>{para}</p>
               ))}
@@ -259,7 +259,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
                       <span className="text-xs px-3 py-1 rounded-full" style={{ background: 'var(--purple-bg)', color: 'var(--purple)' }}>{catLabel[r.cat][lang]}</span>
                       <span className="text-xs text-[color:var(--text-3)]">{r.readMin} {isEN ? 'min' : 'นาที'}</span>
                     </div>
-                    <h3 className="text-[color:var(--ink)] group-hover:text-[var(--purple)] transition-colors" style={{ fontWeight: 600, fontSize: '1rem', lineHeight: 1.55 }}>{r[lang].title}</h3>
+                    <h3 className="text-[color:var(--heading)] group-hover:text-[var(--purple)] transition-colors" style={{ fontWeight: 600, fontSize: '1rem', lineHeight: 1.55 }}>{r[lang].title}</h3>
                   </div>
                 </Link>
               ))}

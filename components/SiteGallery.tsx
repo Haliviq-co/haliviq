@@ -24,7 +24,7 @@ export default function SiteGallery({ slug, lang, client }: { slug: string; lang
   return (
     <section className="pb-16 lg:pb-24">
       <div className="max-w-6xl mx-auto px-6 lg:px-10">
-        <h2 className="t-display text-[clamp(1.5rem,3vw,2.3rem)] mb-3" style={{ color: 'var(--ink)', lineHeight: 1.4 }}>
+        <h2 className="t-display text-[clamp(1.5rem,3vw,2.3rem)] mb-3" style={{ color: 'var(--heading)', lineHeight: 1.4 }}>
           <span aria-hidden="true" className="inline-block w-4 h-4 rounded-full mr-4 align-middle" style={{ background: 'var(--accent)', boxShadow: '0 0 22px 4px rgb(123 110 246 / 0.55)' }} />
           {en ? 'The live website' : 'หน้าเว็บไซต์จริง'}
         </h2>

@@ -200,7 +200,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
               {c.badge}
             </span>
 
-            <h1 className="t-display text-[clamp(1.5rem,3.4vw,2.6rem)] mb-6" style={{ color: 'var(--ink)', lineHeight: 1.4 }}>
+            <h1 className="t-display text-[clamp(1.5rem,3.4vw,2.6rem)] mb-6" style={{ color: 'var(--heading)', lineHeight: 1.4 }}>
               {c.title}
             </h1>
 
@@ -228,7 +228,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
         {/* About the project + hero image */}
         <section className="pb-16 lg:pb-24">
           <div className="max-w-5xl mx-auto px-6 lg:px-10">
-            <h2 className="t-display leading-relaxed text-[clamp(1.6rem,3vw,2.3rem)] mb-6" style={{ color: 'var(--ink)' }}>
+            <h2 className="t-display leading-relaxed text-[clamp(1.6rem,3vw,2.3rem)] mb-6" style={{ color: 'var(--heading)' }}>
               <span aria-hidden="true" className="inline-block w-4 h-4 rounded-full mr-4 align-middle" style={{ background: 'var(--accent)', boxShadow: '0 0 22px 4px rgb(123 110 246 / 0.55)' }} />{lang === 'en' ? 'About the project' : 'เกี่ยวกับโปรเจกต์'}
             </h2>
             <p className="max-w-3xl mb-8" style={{ color: 'rgb(var(--fg) / 0.78)', fontWeight: 400, fontSize: 'clamp(1.05rem,1.6vw,1.3rem)', lineHeight: 1.75 }}>
@@ -261,7 +261,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
         {/* The Challenge + Our Solution */}
         <section className="pb-16 lg:pb-24">
           <div className="max-w-5xl mx-auto px-6 lg:px-10">
-          <h2 className="t-display leading-relaxed text-[clamp(1.6rem,3vw,2.3rem)] mb-3" style={{ color: 'var(--ink)' }}>
+          <h2 className="t-display leading-relaxed text-[clamp(1.6rem,3vw,2.3rem)] mb-3" style={{ color: 'var(--heading)' }}>
             <span aria-hidden="true" className="inline-block w-4 h-4 rounded-full mr-4 align-middle" style={{ background: 'var(--accent)', boxShadow: '0 0 22px 4px rgb(123 110 246 / 0.55)' }} />{lang === 'en' ? 'Challenge & Solution' : 'โจทย์และแนวทาง'}
           </h2>
           <p className="mb-6 max-w-2xl" style={{ color: 'rgb(var(--fg) / 0.6)', fontSize: '1rem', lineHeight: 1.7 }}>
@@ -309,7 +309,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
         {/* Our Approach */}
         <section className="pb-16 lg:pb-24">
           <div className="max-w-5xl mx-auto px-6 lg:px-10">
-            <h2 className="t-display leading-relaxed text-[clamp(1.6rem,3vw,2.3rem)] mb-10" style={{ color: 'var(--ink)' }}>
+            <h2 className="t-display leading-relaxed text-[clamp(1.6rem,3vw,2.3rem)] mb-10" style={{ color: 'var(--heading)' }}>
               <span aria-hidden="true" className="inline-block w-4 h-4 rounded-full mr-4 align-middle" style={{ background: 'var(--accent)', boxShadow: '0 0 22px 4px rgb(123 110 246 / 0.55)' }} />{c.approachHeading}
             </h2>
             <div className="card-slider">
@@ -340,7 +340,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
                     <span aria-hidden="true" className="absolute pointer-events-none" style={{ top: -60, right: i % 2 ? 'auto' : -80, left: i % 2 ? -80 : 'auto', width: 420, height: 420, borderRadius: '50%', background: 'radial-gradient(circle, rgb(123 110 246 / 0.16), transparent 65%)' }} />
                     <div className={`relative grid gap-10 items-start ${(u.images && u.images.length) ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]' : ''}`}>
                       <div>
-                        <h2 className="t-display leading-relaxed text-[clamp(1.6rem,3vw,2.3rem)] mb-6" style={{ color: 'var(--ink)' }}>
+                        <h2 className="t-display leading-relaxed text-[clamp(1.6rem,3vw,2.3rem)] mb-6" style={{ color: 'var(--heading)' }}>
                           <span aria-hidden="true" className="inline-block w-4 h-4 rounded-full mr-4 align-middle" style={{ background: 'var(--accent)', boxShadow: '0 0 22px 4px rgb(123 110 246 / 0.55)' }} />{en ? 'UI Solution' : 'โซลูชัน UI'} {String(i + 1).padStart(2, '0')}
                         </h2>
                         <p className="mb-5 max-w-xl" style={{ color: 'var(--ink)', fontSize: 'clamp(1.1rem,1.8vw,1.4rem)', lineHeight: 1.6, fontWeight: 400 }}>{en ? u.problem.en : u.problem.th}</p>
@@ -431,7 +431,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
           return (
             <section className="pb-16 lg:pb-24">
               <div className="max-w-5xl mx-auto px-6 lg:px-10">
-                <h2 className="t-display leading-relaxed text-[clamp(1.6rem,3vw,2.3rem)] mb-3" style={{ color: 'var(--ink)' }}>
+                <h2 className="t-display leading-relaxed text-[clamp(1.6rem,3vw,2.3rem)] mb-3" style={{ color: 'var(--heading)' }}>
                   <span aria-hidden="true" className="inline-block w-4 h-4 rounded-full mr-4 align-middle" style={{ background: 'var(--accent)', boxShadow: '0 0 22px 4px rgb(123 110 246 / 0.55)' }} />
                   {st.flowKind === 'project' ? (en ? 'Project Flow' : 'ผังขั้นตอนโครงการ') : (en ? 'User Flow' : 'ผังการใช้งาน (User Flow)')}
                 </h2>
@@ -483,7 +483,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
               <div className="max-w-5xl mx-auto px-6 lg:px-10">
                 {st.built && (
                   <div className="mb-14">
-                    <h2 className="t-display leading-relaxed text-[clamp(1.6rem,3vw,2.3rem)] mb-6" style={{ color: 'var(--ink)' }}>
+                    <h2 className="t-display leading-relaxed text-[clamp(1.6rem,3vw,2.3rem)] mb-6" style={{ color: 'var(--heading)' }}>
                       <span aria-hidden="true" className="inline-block w-4 h-4 rounded-full mr-4 align-middle" style={{ background: 'var(--accent)', boxShadow: '0 0 22px 4px rgb(123 110 246 / 0.55)' }} />{en ? 'What We Developed' : 'สิ่งที่เราพัฒนา'}
                     </h2>
                     <div className="grid sm:grid-cols-2 gap-4">
@@ -496,7 +496,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
                     </div>
                   </div>
                 )}
-                <h2 className="t-display leading-relaxed text-[clamp(1.6rem,3vw,2.3rem)] mb-3" style={{ color: 'var(--ink)' }}>
+                <h2 className="t-display leading-relaxed text-[clamp(1.6rem,3vw,2.3rem)] mb-3" style={{ color: 'var(--heading)' }}>
                   <span aria-hidden="true" className="inline-block w-4 h-4 rounded-full mr-4 align-middle" style={{ background: 'var(--accent)', boxShadow: '0 0 22px 4px rgb(123 110 246 / 0.55)' }} />{en ? 'Languages & Technology' : 'ภาษาและเทคโนโลยีที่ใช้'}
                 </h2>
                 <p className="mb-8" style={{ color: 'rgb(var(--fg) / 0.6)', fontSize: '0.92rem', lineHeight: 1.6 }}>
@@ -522,7 +522,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
         {/* Key Features */}
         <section className="pb-24 lg:pb-32">
           <div className="max-w-5xl mx-auto px-6 lg:px-10">
-            <h2 className="t-display leading-relaxed text-[clamp(1.6rem,3vw,2.3rem)] mb-10" style={{ color: 'var(--ink)' }}>
+            <h2 className="t-display leading-relaxed text-[clamp(1.6rem,3vw,2.3rem)] mb-10" style={{ color: 'var(--heading)' }}>
               <span aria-hidden="true" className="inline-block w-4 h-4 rounded-full mr-4 align-middle" style={{ background: 'var(--accent)', boxShadow: '0 0 22px 4px rgb(123 110 246 / 0.55)' }} />{c.keyFeaturesHeading}
             </h2>
             <div className="card-slider card-slider-3">
@@ -532,7 +532,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
                   <span className="relative w-12 h-12 rounded-full flex items-center justify-center mb-5" style={{ background: 'radial-gradient(circle at 30% 25%, rgb(123 110 246 / 0.4), rgb(var(--fg) / 0.05))', border: '1px solid rgb(var(--fg) / 0.14)', fontWeight: 800 }}>
                     <span style={{ background: 'linear-gradient(135deg, var(--purple-light) 0%, var(--lime) 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>{String(gi + 1).padStart(2, '0')}</span>
                   </span>
-                  <h3 className="relative mb-4" style={{ color: 'var(--ink)', fontWeight: 500, fontSize: '1.15rem', lineHeight: 1.4 }}>{group.title}</h3>
+                  <h3 className="relative mb-4" style={{ color: 'var(--heading)', fontWeight: 500, fontSize: '1.15rem', lineHeight: 1.4 }}>{group.title}</h3>
                   <ul className="relative flex flex-col gap-3">
                     {group.bullets.map((b) => (
                       <li key={b} className="flex items-start gap-3">

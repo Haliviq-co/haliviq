@@ -59,6 +59,8 @@
   --bg-1:      #0B0A16;
   --card:      #0E0C1D;
   --ink:       #FFFFFF;
+  --heading:   #FFFFFF;
+  --heading-soft: rgb(255 255 255 / 0.88);
   --fg:        255 255 255;
   --text-2:    rgb(255 255 255 / 0.78);
   --text-3:    rgb(255 255 255 / 0.55);
@@ -79,6 +81,8 @@ html[data-theme="light"] {
   --bg-1:      #F7F7FC;
   --card:      #FFFFFF;
   --ink:       #0A0A0F;
+  --heading:   #2D1F78; /* deep purple headings in light mode */
+  --heading-soft: #2D1F78;
   --fg:        10 10 15;
   --text-2:    #3D3D55;
   --text-3:    #6E6E88;
@@ -104,7 +108,7 @@ html { scroll-behavior: smooth; overflow-x: clip; font-size: 100%; }
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-main);
   font-weight: 500;
-  color: var(--ink);
+  color: var(--heading);
   line-height: 1.196; /* +4% from 1.15, headings were touching/overlapping */
 }
 
@@ -140,7 +144,7 @@ body {
   font-weight: 700;
   line-height: 1.092; /* +4% from 1.05, headings were touching/overlapping */
   letter-spacing: -0.02em;
-  color: var(--ink);
+  color: var(--heading);
 }
 .t-label {
   font-family: var(--font-main);
@@ -607,7 +611,7 @@ html[data-theme="light"] .cta-final a[href$="/contact"]:hover { background: #EEE
 /* Light mode: dark mock windows / floating cards (pinned with .theme-dark and a hard-coded dark inline background) follow the light tokens. */
 html[data-theme="light"] .theme-dark:is([style*="#141329" i],[style*="rgb(20, 19, 41)"],[style*="#1B1A33" i],[style*="rgb(27, 26, 51)"],[style*="#15112A" i],[style*="rgb(21, 17, 42)"],[style*="#0F1424" i],[style*="rgb(15, 20, 36)"],[style*="#171232" i],[style*="rgb(23, 18, 50)"]) {
   color-scheme: light;
-  --bg:#FFFFFF; --bg-deep:#F1F0FA; --bg-1:#F7F7FC; --card:#FFFFFF; --ink:#0A0A0F; --fg:10 10 15;
+  --bg:#FFFFFF; --bg-deep:#F1F0FA; --bg-1:#F7F7FC; --card:#FFFFFF; --ink:#0A0A0F; --heading:#2D1F78; --heading-soft:#2D1F78; --fg:10 10 15;
   --text-2:#3D3D55; --text-3:#6E6E88; --line:#E4E4EC; --line-soft:#F0F0F6; --accent:#5A4ED4; --accent-2:#1F8CA1;
   --panel:#FFFFFF; --shadow-c:26 27 46; --purple-bg:#EEEDFB; --lime-bg:#E9F7F9;
   color: var(--ink);
@@ -654,7 +658,7 @@ html[data-theme="light"] .hero-dark { display: none; }
 html[data-theme="light"] .ad-video { background: #FFFFFF !important; color: #0A0A0F; }
 html[data-theme="light"] .ad-video-glow { background: radial-gradient(ellipse 55% 45% at 50% 65%, rgba(169,156,248,0.35) 0%, rgba(255,255,255,0) 70%) !important; }
 html[data-theme="light"] .ad-video-pill { background: #EEEDFB !important; color: #5A4ED4 !important; }
-html[data-theme="light"] .ad-video-title { color: #0A0A0F !important; }
+html[data-theme="light"] .ad-video-title { color: #2D1F78 !important; }
 html[data-theme="light"] .ad-video-grad { background: none !important; -webkit-text-fill-color: #7B6EF6 !important; color: #7B6EF6 !important; }
 html[data-theme="light"] .ad-video-sub { color: #3D3D55 !important; }
 html[data-theme="light"] .ad-video-block { display: block; inset: -4% -3% -6% 6%; border-radius: 48px; background: linear-gradient(135deg, #E6E2FC 0%, #D2CBF9 100%); transform: rotate(-2deg); }
