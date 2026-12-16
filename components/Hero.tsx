@@ -1,5 +1,6 @@
 'use client'
 import Link from 'next/link'
+import { useEffect, useRef } from 'react'
 import { type Lang, type T } from '@/lib/i18n'
 
 type Props = { lang: Lang; tr: T }
@@ -8,23 +9,105 @@ type Props = { lang: Lang; tr: T }
   Hero laid out like haliviq.app:
   - Desktop: full-bleed team video, pill tag + big headline + buttons bottom-left, short copy bottom-right.
   - Mobile: video on top, copy on a dark block underneath.
-  The section is pinned to the dark theme so it reads the same in light mode.
+  The dark section is pinned to the dark theme. In light mode it is hidden and a
+  separate light layout (banner style: off-white, black + violet headline, video
+  on a lavender block) shows instead. Only the visible layout's video plays.
 */
 export default function Hero({ lang, tr }: Props) {
   const h = tr.hero
   const prefix = `/${lang}`
   const tag = lang === 'th' ? 'ความคิดของคน · อนาคตที่ฉลาดขึ้น' : 'Human ideas. Intelligent future.'
   const start = lang === 'th' ? 'เริ่มโปรเจกต์' : 'Start a Project'
+  const darkVid = useRef<HTMLVideoElement>(null)
+  const lightVid = useRef<HTMLVideoElement>(null)
+
+  // Play only the video of the layout that is showing; follow the theme toggle.
+  useEffect(() => {
+    const sync = () => {
+      const light = document.documentElement.getAttribute('data-theme') === 'light'
+      const on = light ? lightVid.current : darkVid.current
+      const off = light ? darkVid.current : lightVid.current
+      off?.pause()
+      if (on) { on.preload = 'auto'; on.play().catch(() => {}) }
+    }
+    sync()
+    const mo = new MutationObserver(sync)
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+    return () => mo.disconnect()
+  }, [])
+
+  const sources = (
+    <>
+      {/* AV1 first (sharp 1080p at ~2.3 MB); H.264 fallback for browsers without AV1 */}
+      <source src="/images/hero/hero-restores-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"' />
+      <source src="/images/hero/hero-restores.mp4" type="video/mp4" />
+    </>
+  )
 
   return (
-    <section className="theme-dark relative overflow-hidden" style={{ background: '#050310' }}>
+    <>
+    {/* Light mode hero */}
+    <section className="hero-light relative overflow-hidden" style={{ background: 'var(--bg)' }}>
+      <div className="max-w-7xl mx-auto px-5 lg:px-10 pt-24 lg:pt-36 pb-14 lg:pb-20 grid lg:grid-cols-[1fr_1.15fr] gap-10 lg:gap-14 items-center">
+        <div>
+          <span className="inline-block fade-up rounded-full mb-6"
+            style={{ background: '#EAE1FD', color: '#6A3DD8', fontWeight: 700, fontSize: 'clamp(0.7rem,1vw,0.8rem)', letterSpacing: '0.16em', textTransform: 'uppercase', padding: '9px 18px' }}>
+            {tag}
+          </span>
+          <h1 className="t-display fade-up text-[clamp(2.3rem,3.9vw,4.1rem)]" style={{ animationDelay: '0.1s', color: '#0E0B1A', lineHeight: 1.12, letterSpacing: '-0.02em' }}>
+            {h.h1a}{' '}<br />
+            <span className="whitespace-nowrap" style={{ color: '#9A6BF3' }}>{h.h1b}</span>{' '}<br />
+            <span className="whitespace-nowrap" style={{ color: '#9A6BF3' }}>{h.h1c}</span>
+          </h1>
+          <div className="fade-up mt-6 mb-7" style={{ animationDelay: '0.15s', width: 120, height: 5, borderRadius: 3, background: '#9A6BF3' }} />
+          <p className="fade-up mb-8 max-w-xl" style={{ animationDelay: '0.2s', fontSize: '1.05rem', lineHeight: 1.7, color: '#3B3552' }}>
+            {h.sub}
+          </p>
+          <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:gap-4 fade-up" style={{ animationDelay: '0.3s' }}>
+            <Link href={`${prefix}/contact`}
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full transition-transform hover:scale-[1.03]"
+              style={{ fontSize: '1rem', fontWeight: 600, padding: '15px 22px', background: '#7C4FE8', color: '#fff', boxShadow: '0 10px 28px rgba(124,79,232,.28)' }}>
+              {start}
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h9M7 3l4 4-4 4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </Link>
+            <Link href={`${prefix}/work`}
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full transition-colors hover:bg-white"
+              style={{ fontSize: '1rem', fontWeight: 600, padding: '15px 22px', color: '#6A3DD8', border: '1.5px solid #CDB8FA', background: 'rgba(255,255,255,0.6)' }}>
+              {h.btn2}
+            </Link>
+          </div>
+        </div>
+
+        {/* Video on a lavender block, like the banners */}
+        <div className="relative fade-up" style={{ animationDelay: '0.2s' }}>
+          <div aria-hidden="true" className="absolute" style={{ inset: '-6% -4% -8% 8%', borderRadius: 48, background: 'linear-gradient(135deg,#DCCBFC 0%,#C9B1FA 100%)', transform: 'rotate(-3deg)' }} />
+          <div className="relative overflow-hidden aspect-video" style={{ borderRadius: 28, boxShadow: '0 30px 60px rgba(92,60,190,.25)', border: '6px solid #fff' }}>
+            <video ref={lightVid} muted loop playsInline preload="none" poster="/images/hero/hero-restores.jpg" aria-hidden="true"
+              className="absolute inset-0 w-full h-full object-cover object-center">
+              {sources}
+            </video>
+          </div>
+        </div>
+      </div>
+
+      {/* Stats as white cards */}
+      <div className="max-w-7xl mx-auto px-5 lg:px-10 pb-16 lg:pb-20 grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-5">
+        {h.statsN.map((n, i) => (
+          <div key={i} className="rounded-2xl text-center py-5 px-3" style={{ background: '#fff', border: '1px solid #E2D9F9', boxShadow: '0 8px 24px rgba(92,60,190,.08)' }}>
+            <div className="stat-num" style={{ color: '#7C4FE8', fontSize: '1.6rem' }}>{n}</div>
+            <div className="text-sm mt-1" style={{ color: '#3B3552' }}>{h.stats[i]}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    {/* Dark mode hero */}
+    <section className="hero-dark theme-dark relative overflow-hidden" style={{ background: '#050310' }}>
       {/* Video: always the full 16:9 frame (never cropped) — a top block on mobile, full width behind the copy on desktop */}
       <div className="relative w-full aspect-video lg:absolute lg:inset-x-0 lg:top-0">
-        <video autoPlay muted loop playsInline preload="auto" poster="/images/hero/hero-restores.jpg" aria-hidden="true"
+        <video ref={darkVid} muted loop playsInline preload="none" poster="/images/hero/hero-restores.jpg" aria-hidden="true"
           className="absolute inset-0 w-full h-full object-cover object-center">
-          {/* AV1 first (sharp 1080p at ~2.3 MB); H.264 fallback for browsers without AV1 */}
-          <source src="/images/hero/hero-restores-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"' />
-          <source src="/images/hero/hero-restores.mp4" type="video/mp4" />
+          {sources}
         </video>
         {/* Mobile: fade the bottom of the video into the dark copy block */}
         <div className="absolute inset-0 lg:hidden" style={{ background: 'linear-gradient(180deg, rgba(5,3,16,0.75) 0%, rgba(5,3,16,0.3) 14%, rgba(5,3,16,0) 30%, rgba(5,3,16,0) 70%, #050310 100%)' }} />
@@ -88,5 +171,6 @@ export default function Hero({ lang, tr }: Props) {
         </div>
       </div>
     </section>
+    </>
   )
 }
