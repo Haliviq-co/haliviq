@@ -52,7 +52,7 @@ function IconCard({ item }: { item: Item }) {
       <div className="w-11 h-11 rounded-xl flex items-center justify-center mb-5" style={{ background: 'rgba(123,110,246,0.15)' }}>
         <i className={`ti ${item.icon}`} style={{ fontSize: 20, color: 'var(--accent)' }} aria-hidden="true" />
       </div>
-      <h3 className="mb-2" style={{ color: 'var(--ink)', fontWeight: 600, fontSize: '1.2rem' }}>{item.title}</h3>
+      <h3 className="mb-2" style={{ color: 'var(--heading)', fontWeight: 600, fontSize: '1.2rem' }}>{item.title}</h3>
       <p className="leading-relaxed" style={bodyText}>{item.desc}</p>
     </div>
   )
@@ -326,7 +326,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
                     <i className={`ti ${j.icon}`} style={{ fontSize: 24, color: 'var(--accent)' }} aria-hidden="true" />
                     <span className="font-mono" style={{ fontSize: 12, color: 'rgb(var(--fg) / 0.5)' }}>0{i + 1}</span>
                   </div>
-                  <h3 className="mb-1.5" style={{ color: 'var(--ink)', fontWeight: 600, fontSize: '1.1rem' }}>{j.title}</h3>
+                  <h3 className="mb-1.5" style={{ color: 'var(--heading)', fontWeight: 600, fontSize: '1.1rem' }}>{j.title}</h3>
                   <p className="leading-relaxed" style={{ ...bodyText, fontSize: '0.95rem' }}>{j.desc}</p>
                 </div>
               ))}
@@ -400,7 +400,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
                 <div key={g.title} className="p-7 rounded-2xl flex gap-5" style={cardStyle}>
                   <span className="font-mono shrink-0 w-10 h-10 rounded-full flex items-center justify-center" style={{ background: 'rgba(123,110,246,0.15)', color: 'var(--accent)', fontWeight: 600 }}>{i + 1}</span>
                   <div>
-                    <h3 className="mb-2" style={{ color: 'var(--ink)', fontWeight: 600, fontSize: '1.15rem' }}>{g.title}</h3>
+                    <h3 className="mb-2" style={{ color: 'var(--heading)', fontWeight: 600, fontSize: '1.15rem' }}>{g.title}</h3>
                     <p className="leading-relaxed" style={bodyText}>{g.desc}</p>
                   </div>
                 </div>
@@ -422,7 +422,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
                     <div className="relative z-10 w-16 h-16 rounded-full flex items-center justify-center mb-6 font-mono" style={{ background: 'linear-gradient(135deg, var(--purple) 0%, var(--purple-dark) 100%)', boxShadow: '0 8px 24px -8px rgba(123,110,246,0.6)', color: '#fff', fontSize: '1.05rem', fontWeight: 600 }}>
                       {s.no}
                     </div>
-                    <h3 className="mb-2" style={{ color: 'var(--ink)', fontWeight: 600, fontSize: '1.2rem' }}>{s.title}</h3>
+                    <h3 className="mb-2" style={{ color: 'var(--heading)', fontWeight: 600, fontSize: '1.2rem' }}>{s.title}</h3>
                     <p className="leading-relaxed" style={{ ...bodyText, fontSize: '1rem' }}>{s.desc}</p>
                   </div>
                 ))}
@@ -453,7 +453,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       <section className="cta-final theme-dark relative overflow-hidden" style={{ background: 'var(--bg)' }}>
         <div className="absolute left-0 right-0 bottom-0 pointer-events-none" style={{ height: 260, background: 'radial-gradient(ellipse 70% 100% at 50% 100%, rgba(123,110,246,0.35) 0%, rgba(83,195,215,0.08) 45%, transparent 75%)' }} />
         <div className="relative max-w-7xl mx-auto px-4 lg:px-10 py-28 lg:py-36">
-          <h2 className="t-display mb-5" style={{ color: 'var(--ink)', fontSize: 'clamp(2.25rem,5vw,3.8rem)', lineHeight: 1.25 }}>
+          <h2 className="t-display mb-5" style={{ color: 'var(--heading)', fontSize: 'clamp(2.25rem,5vw,3.8rem)', lineHeight: 1.25 }}>
             {L('อยากให้คนไข้นัดหมายได้เองภายในนาทีเดียว?', 'Want patients booking on their own in a minute?')}
           </h2>
           <p className="mb-10" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1.2rem', fontWeight: 400, maxWidth: 720 }}>

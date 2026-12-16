@@ -50,7 +50,7 @@ function GalleryCard({ it, prefix, height, index }: { it: Item; prefix: string; 
         >
           {it.tag}
         </p>
-        <h3 style={{ color: 'var(--ink)', fontWeight: 500, fontSize: '0.95rem', lineHeight: 1.3 }}>{it.title}</h3>
+        <h3 style={{ color: 'var(--heading)', fontWeight: 500, fontSize: '0.95rem', lineHeight: 1.3 }}>{it.title}</h3>
       </div>
     </Link>
   )
@@ -65,7 +65,7 @@ export default function PortfolioGallery({ lang, tr }: Props) {
     <section className="relative overflow-hidden pb-24 lg:pb-32" style={{ background: 'var(--bg)' }}>
       <div className="relative max-w-7xl mx-auto px-4 lg:px-10">
         <div className="flex flex-wrap items-end justify-between gap-6 mb-10 lg:mb-12">
-          <h2 className="t-display" style={{ color: 'var(--ink)', fontSize: 'clamp(1.75rem,3.2vw,2.5rem)' }}>
+          <h2 className="t-display" style={{ color: 'var(--heading)', fontSize: 'clamp(1.75rem,3.2vw,2.5rem)' }}>
             {pg.h2}
           </h2>
         </div>

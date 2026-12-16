@@ -21,7 +21,7 @@ export default function Work({ lang, tr }: Props) {
 
         {/* Header */}
         <div className="flex items-end justify-between mb-8">
-          <h2 className="t-display text-[clamp(1.8rem,4vw,3rem)] text-[color:var(--ink)]">
+          <h2 className="t-display text-[clamp(1.8rem,4vw,3rem)] text-[color:var(--heading)]">
             <span style={{fontWeight:400}}>{w.label}</span>
             {' '}
             <span style={{fontWeight:400, color:'var(--text-3)', fontSize:'clamp(0.9rem,1.8vw,1.3rem)'}}>
@@ -65,7 +65,7 @@ export default function Work({ lang, tr }: Props) {
 
               {/* Text */}
               <div className="theme-dark absolute bottom-0 left-0 right-0 p-4" style={{ background: 'transparent' }}>
-                <h3 className="text-[color:var(--ink)] leading-snug mb-1" style={{fontWeight:400, fontSize:'0.95rem'}}>
+                <h3 className="text-[color:var(--heading)] leading-snug mb-1" style={{fontWeight:400, fontSize:'0.95rem'}}>
                   {isEN ? c.title_en : c.title_th}
                 </h3>
                 <p className="text-[color:rgb(var(--fg)/0.55)] text-xs" style={{fontWeight:400}}>

@@ -130,7 +130,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
                   <span className="w-2 h-2 rounded-full bg-[var(--lime)] animate-pulse inline-block" />
                   <span className="t-label" style={{ fontSize: '0.7rem', color: 'var(--accent)' }}>{isEN ? 'Now Hiring 12 Positions' : 'กำลังเปิดรับ 12 ตำแหน่ง'}</span>
                 </div>
-                <h1 className="t-display text-[clamp(3rem,6.5vw,5.6rem)] leading-relaxed mb-8" style={{ color: 'var(--ink)' }}>
+                <h1 className="t-display text-[clamp(3rem,6.5vw,5.6rem)] leading-relaxed mb-8" style={{ color: 'var(--heading)' }}>
                   {isEN ? <>Bring human ideas.<br /><span style={G}>Build the intelligent</span><br />future with us</> : <>เอาความคิดของคนมาเป็นตัวตั้ง<br /><span style={G}>แล้วสร้างอนาคต</span><br />ที่ฉลาดขึ้นด้วยกัน</>}
                 </h1>
                 <p className="text-lg leading-relaxed mb-10 max-w-lg" style={muted}>
@@ -174,7 +174,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
             <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center mb-20">
               <div>
                 <p className="t-label mb-5" style={{ color: 'rgb(var(--fg) / 0.6)' }}>{isEN ? 'Our Culture' : 'วัฒนธรรมองค์กร'}</p>
-                <h2 className="t-display text-[clamp(2.2rem,4.5vw,4rem)] leading-tight mb-8" style={{ color: 'var(--ink)' }}>
+                <h2 className="t-display text-[clamp(2.2rem,4.5vw,4rem)] leading-tight mb-8" style={{ color: 'var(--heading)' }}>
                   {isEN ? <>No<br /><span style={G}>Micromanagement</span></> : <>ที่นี่ไว้ใจกัน<br /><span style={G}>ไม่ตามจี้งาน</span></>}
                 </h2>
                 <p className="text-sm leading-relaxed mb-6" style={muted}>
@@ -192,7 +192,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
                   <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style={{ background: 'rgba(123,110,246,0.18)' }}>
                     <i className={`ti ${v.icon}`} style={{ fontSize: 22, color: 'var(--accent)' }} aria-hidden="true" />
                   </div>
-                  <h3 className="mb-2" style={{ color: 'var(--ink)', fontWeight: 500, fontSize: '1.3rem' }}>{v.title}</h3>
+                  <h3 className="mb-2" style={{ color: 'var(--heading)', fontWeight: 500, fontSize: '1.3rem' }}>{v.title}</h3>
                   <p className="text-sm leading-relaxed" style={muted}>{v.desc}</p>
                 </div>
               ))}
@@ -205,7 +205,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
           <div className="max-w-7xl mx-auto px-6 lg:px-10">
             <div className="mb-12">
               <p className="t-label mb-4" style={{ color: 'rgb(var(--fg) / 0.6)' }}>{isEN ? 'Life at Haliviq' : 'ชีวิตที่ Haliviq'}</p>
-              <h2 className="t-display text-[clamp(2rem,4vw,3.5rem)]" style={{ color: 'var(--ink)' }}>
+              <h2 className="t-display text-[clamp(2rem,4vw,3.5rem)]" style={{ color: 'var(--heading)' }}>
                 {isEN ? <>Great Work,<br /><span style={G}>Great Life</span></> : <>งานดี<br /><span style={G}>ชีวิตก็ดี</span></>}
               </h2>
             </div>
@@ -224,7 +224,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
           <div className="max-w-7xl mx-auto px-6 lg:px-10">
             <div className="text-center max-w-2xl mx-auto mb-16">
               <p className="t-label mb-5" style={{ color: 'rgb(var(--fg) / 0.6)' }}>{isEN ? 'Benefits' : 'สวัสดิการ'}</p>
-              <h2 className="t-display text-[clamp(2rem,4.5vw,3.8rem)] leading-tight" style={{ color: 'var(--ink)' }}>
+              <h2 className="t-display text-[clamp(2rem,4.5vw,3.8rem)] leading-tight" style={{ color: 'var(--heading)' }}>
                 {isEN ? <>We care for our team<br /><span style={G}>like we care for clients</span></> : <>ดูแลทีม<br /><span style={G}>เหมือนดูแลลูกค้า</span></>}
               </h2>
             </div>
@@ -234,7 +234,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
                   <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style={{ background: 'rgba(83,195,215,0.15)' }}>
                     <i className={`ti ${b.icon}`} style={{ fontSize: 22, color: 'var(--accent-2)' }} aria-hidden="true" />
                   </div>
-                  <h3 className="mb-2" style={{ color: 'var(--ink)', fontWeight: 500, fontSize: '1.25rem' }}>{b.title}</h3>
+                  <h3 className="mb-2" style={{ color: 'var(--heading)', fontWeight: 500, fontSize: '1.25rem' }}>{b.title}</h3>
                   <p className="text-sm leading-relaxed" style={muted}>{b.desc}</p>
                 </div>
               ))}
@@ -248,7 +248,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-16">
               <div>
                 <p className="t-label mb-5" style={{ color: 'rgb(var(--fg) / 0.6)' }}>{isEN ? 'Open Roles' : 'ตำแหน่งงาน'}</p>
-                <h2 className="t-display text-[clamp(2rem,4.5vw,3.8rem)] leading-tight" style={{ color: 'var(--ink)' }}>
+                <h2 className="t-display text-[clamp(2rem,4.5vw,3.8rem)] leading-tight" style={{ color: 'var(--heading)' }}>
                   {isEN ? <>12 open positions<br /><span style={G}>Starting now</span></> : <>เปิดรับ 12 ตำแหน่ง<br /><span style={G}>สมัครได้เลย</span></>}
                 </h2>
               </div>
@@ -268,7 +268,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
                       <a key={job.title} href={`mailto:info@haliviq.com?subject=${encodeURIComponent(job.title)}`} className="group block rounded-2xl p-7 hover:-translate-y-0.5 hover:border-[rgba(123,110,246,0.5)] transition-all duration-300" style={card}>
                         <div className="flex items-start justify-between mb-4">
                           <div>
-                            <h3 className="mb-2 group-hover:text-[color:var(--accent)] transition-colors" style={{ color: 'var(--ink)', fontWeight: 500, fontSize: '1.3rem' }}>{job.title}</h3>
+                            <h3 className="mb-2 group-hover:text-[color:var(--accent)] transition-colors" style={{ color: 'var(--heading)', fontWeight: 500, fontSize: '1.3rem' }}>{job.title}</h3>
                             <div className="flex items-center gap-2">
                               <span className="text-sm px-2.5 py-1 rounded-full" style={{ background: 'rgb(var(--fg) / 0.07)', color: 'rgb(var(--fg) / 0.7)', fontWeight: 400 }}>{job.type}</span>
                               <span className="text-sm px-2.5 py-1 rounded-full" style={{ background: 'rgba(83,195,215,0.15)', color: 'var(--accent-2)', fontWeight: 400 }}>{job.level}</span>
@@ -297,7 +297,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
           <div className="max-w-7xl mx-auto px-6 lg:px-10">
             <div className="mb-16 text-center">
               <p className="t-label mb-5" style={{ color: 'rgb(var(--fg) / 0.6)' }}>{isEN ? 'Application Process' : 'ขั้นตอนการสมัคร'}</p>
-              <h2 className="t-display text-[clamp(2rem,4vw,3.5rem)]" style={{ color: 'var(--ink)' }}>
+              <h2 className="t-display text-[clamp(2rem,4vw,3.5rem)]" style={{ color: 'var(--heading)' }}>
                 {isEN ? <>Straightforward<br /><span style={G}>No Time Wasted</span></> : <>ตรงไปตรงมา<br /><span style={G}>ไม่เสียเวลา</span></>}
               </h2>
             </div>
@@ -311,7 +311,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
                     <span className="text-sm font-mono" style={{ color: 'rgb(var(--fg) / 0.5)' }}>{step.time}</span>
                   </div>
                   <span className="text-sm font-mono block mb-2" style={{ color: 'var(--accent-2)' }}>{step.no}</span>
-                  <h3 className="mb-2" style={{ color: 'var(--ink)', fontWeight: 500, fontSize: '1.3rem' }}>{step.title}</h3>
+                  <h3 className="mb-2" style={{ color: 'var(--heading)', fontWeight: 500, fontSize: '1.3rem' }}>{step.title}</h3>
                   <p className="text-sm leading-relaxed" style={muted}>{step.desc}</p>
                 </div>
               ))}
@@ -325,7 +325,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
           <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[760px] h-[760px] rounded-full pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(123,110,246,0.28) 0%, transparent 65%)' }} />
           <div className="relative max-w-4xl mx-auto px-6 lg:px-10 text-center">
             <p className="text-xs tracking-widest uppercase mb-6 font-mono" style={{ color: 'rgb(var(--fg) / 0.55)' }}>{isEN ? 'No role that fits?' : 'ยังไม่พบตำแหน่งที่ใช่?'}</p>
-            <h2 className="t-display text-[clamp(2.2rem,5vw,4.6rem)] mb-8 leading-tight" style={{ color: 'var(--ink)' }}>
+            <h2 className="t-display text-[clamp(2.2rem,5vw,4.6rem)] mb-8 leading-tight" style={{ color: 'var(--heading)' }}>
               {isEN ? <>Send your CV first.<br /><span style={G}>We will find a place for you.</span></> : <>ส่ง CV มาก่อน<br /><span style={G}>แล้วเราจะหาที่ให้</span></>}
             </h2>
             <p className="text-base mb-6 max-w-xl mx-auto" style={muted}>

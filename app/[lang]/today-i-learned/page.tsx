@@ -43,7 +43,7 @@ export default function Page(props: { params: Promise<{ lang: Lang }> }) {
         <section className="pt-[112px] pb-16 lg:pb-24" style={{ background: 'var(--bg)' }}>
           <div className="max-w-7xl mx-auto px-6 lg:px-10">
             <p className="text-xs tracking-widest uppercase mb-5" style={{ color: 'var(--accent)', fontWeight: 400, letterSpacing: '0.2em' }}>{isEN ? 'Insights' : 'Insights'}</p>
-            <h1 className="t-display text-[clamp(2.6rem,6vw,4.5rem)] leading-relaxed mb-6" style={{ color: 'var(--ink)' }}>
+            <h1 className="t-display text-[clamp(2.6rem,6vw,4.5rem)] leading-relaxed mb-6" style={{ color: 'var(--heading)' }}>
               {isEN ? 'Today I Learned' : 'Today I Learned'}
             </h1>
             <p className="max-w-2xl mb-10" style={{ color: 'rgb(var(--fg) / 0.6)', fontWeight: 400, fontSize: '1rem', lineHeight: 1.6 }}>
@@ -88,7 +88,7 @@ export default function Page(props: { params: Promise<{ lang: Lang }> }) {
                     <span className="text-xs tracking-widest uppercase" style={{ color: topicColors[n.topic] || 'var(--purple-light)', fontWeight: 500, letterSpacing: '0.08em' }}>{n.topic}</span>
                     <span className="text-xs" style={{ color: 'rgb(var(--fg) / 0.4)', fontWeight: 400 }}>{n.date}</span>
                   </div>
-                  <h3 className="mb-3 group-hover:text-[color:var(--accent)] transition-colors" style={{ color: 'var(--ink)', fontWeight: 500, fontSize: '1.05rem', lineHeight: 1.5 }}>{n.title}</h3>
+                  <h3 className="mb-3 group-hover:text-[color:var(--accent)] transition-colors" style={{ color: 'var(--heading)', fontWeight: 500, fontSize: '1.05rem', lineHeight: 1.5 }}>{n.title}</h3>
                   <p style={{ color: 'rgb(var(--fg) / 0.55)', fontWeight: 400, fontSize: '0.85rem', lineHeight: 1.6 }}>{n.excerpt}</p>
                   <span className="mt-4 inline-flex items-center gap-1.5 text-sm group-hover:gap-2.5 transition-all" style={{ color: 'var(--accent)' }}>{isEN ? 'Read note' : 'อ่านโน้ต'} <i className="ti ti-arrow-up-right" style={{ fontSize: 13 }} aria-hidden="true" /></span>
                 </Link>

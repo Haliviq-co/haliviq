@@ -30,7 +30,7 @@ export default function About({ tr }: Props) {
                 <div className="w-8 h-8 rounded-xl bg-[var(--purple-bg)] flex items-center justify-center mb-4">
                   <span className="inline-flex items-center justify-center w-8 h-8 rounded-full text-sm" style={{fontWeight:700,background:'var(--purple-bg)',color:'var(--purple)'}}>0{i+1}</span>
                 </div>
-                <h4 className="text-[color:var(--ink)] mb-2" style={{fontWeight:500,fontSize:'1.3rem'}}>{p.title}</h4>
+                <h4 className="text-[color:var(--heading)] mb-2" style={{fontWeight:500,fontSize:'1.3rem'}}>{p.title}</h4>
                 <p className="t-body" style={{fontSize:'0.95rem',fontWeight:400}}>{p.desc}</p>
               </div>
             ))}

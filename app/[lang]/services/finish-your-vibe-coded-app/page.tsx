@@ -332,7 +332,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
         <p className="mb-5 text-xs tracking-widest uppercase" style={{ color: 'var(--accent-2)', fontWeight: 600 }}>
           {isEN ? 'Capabilities' : 'ความสามารถ'}
         </p>
-        <h2 className="t-display mb-4" style={{ color: 'var(--ink)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
+        <h2 className="t-display mb-4" style={{ color: 'var(--heading)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
           {isEN ? 'Key Capabilities' : 'ความสามารถหลัก'}
         </h2>
         <p className="mb-12" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1.2rem', fontWeight: 400 }}>
@@ -347,7 +347,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
                   <i className={`ti ${c.icon}`} style={{ fontSize: 20, color: 'var(--accent)' }} aria-hidden="true" />
                 </div>
                 <div>
-                  <h3 className="mb-2" style={{ color: 'var(--ink)', fontWeight: 600, fontSize: '1.35rem' }}>{c.title}</h3>
+                  <h3 className="mb-2" style={{ color: 'var(--heading)', fontWeight: 600, fontSize: '1.35rem' }}>{c.title}</h3>
                   <p className="leading-relaxed" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1.1rem', fontWeight: 400 }}>{c.desc}</p>
                 </div>
               </div>
@@ -359,7 +359,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
           <p className="mb-5 text-xs tracking-widest uppercase" style={{ color: 'var(--accent-2)', fontWeight: 600 }}>
             {isEN ? 'Tools We Support' : 'เครื่องมือที่รองรับ'}
           </p>
-          <h2 className="t-display mb-4" style={{ color: 'var(--ink)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
+          <h2 className="t-display mb-4" style={{ color: 'var(--heading)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
             {isEN ? 'Technologies We Work With' : 'เทคโนโลยีที่เราทำงานด้วย'}
           </h2>
           <p className="mb-12" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1.2rem', fontWeight: 400, maxWidth: 640 }}>
@@ -390,7 +390,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
           <p className="mb-5 text-xs tracking-widest uppercase" style={{ color: 'var(--accent-2)', fontWeight: 600 }}>
             {isEN ? 'How We Work' : 'วิธีการทำงาน'}
           </p>
-          <h2 className="t-display mb-4" style={{ color: 'var(--ink)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
+          <h2 className="t-display mb-4" style={{ color: 'var(--heading)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
             {isEN ? 'Our Approach' : 'แนวทางการทำงานของเรา'}
           </h2>
           <p className="mb-16" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1.2rem', fontWeight: 400, maxWidth: 640 }}>
@@ -419,7 +419,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
                   >
                     {s.no}
                   </div>
-                  <h3 className="mb-2" style={{ color: 'var(--ink)', fontWeight: 600, fontSize: '1.2rem' }}>{s.title}</h3>
+                  <h3 className="mb-2" style={{ color: 'var(--heading)', fontWeight: 600, fontSize: '1.2rem' }}>{s.title}</h3>
                   <p className="leading-relaxed" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1rem', fontWeight: 400 }}>{s.desc}</p>
                 </div>
               ))}
@@ -439,7 +439,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
         <p className="mb-5 text-xs tracking-widest uppercase" style={{ color: 'var(--accent-2)', fontWeight: 600 }}>
           {isEN ? 'Pricing' : 'ราคา'}
         </p>
-        <h2 className="t-display mb-4" style={{ color: 'var(--ink)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
+        <h2 className="t-display mb-4" style={{ color: 'var(--heading)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
           {isEN ? 'Fixed prices. Clear timelines.' : 'ราคาคงที่ ระยะเวลาชัดเจน'}
         </h2>
         <p className="mb-12" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1.2rem', fontWeight: 400 }}>
@@ -448,7 +448,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {pricingTiers.map((t) => (
             <div key={t.name} className="p-8 rounded-2xl flex flex-col" style={{ background: 'rgb(var(--fg) / 0.03)', border: '1px solid rgb(var(--fg) / 0.07)' }}>
-              <h3 className="mb-3" style={{ color: 'var(--ink)', fontWeight: 600, fontSize: '1.15rem' }}>{t.name}</h3>
+              <h3 className="mb-3" style={{ color: 'var(--heading)', fontWeight: 600, fontSize: '1.15rem' }}>{t.name}</h3>
               <p className="t-display mb-1" style={{ color: 'var(--ink)', fontSize: '2rem' }}>{t.price}</p>
               <p className="mb-4 text-sm" style={{ color: 'var(--accent-2)', fontWeight: 600 }}>{t.time}</p>
               <p className="leading-relaxed" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1rem', fontWeight: 400 }}>{t.desc}</p>
@@ -501,7 +501,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
         style={{ height: 260, background: 'radial-gradient(ellipse 70% 100% at 50% 100%, rgba(123,110,246,0.35) 0%, rgba(83,195,215,0.08) 45%, transparent 75%)' }}
       />
       <div className="relative max-w-7xl mx-auto px-4 lg:px-10 py-28 lg:py-36">
-        <h2 className="t-display mb-5 leading-tight" style={{ color: 'var(--ink)', fontSize: 'clamp(2.5rem,5.5vw,4.2rem)' }}>
+        <h2 className="t-display mb-5 leading-tight" style={{ color: 'var(--heading)', fontSize: 'clamp(2.5rem,5.5vw,4.2rem)' }}>
           {isEN ? 'Have a project in mind?' : 'มีโปรเจกต์ในใจแล้วใช่ไหม?'}
         </h2>
         <p className="mb-10" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1.25rem', fontWeight: 400 }}>

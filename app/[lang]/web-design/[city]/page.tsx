@@ -83,7 +83,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang; city: 
         <section className="relative overflow-hidden pt-[120px] pb-16" style={{ background: 'var(--bg)' }}>
           <div className="mx-auto max-w-5xl px-6">
             <p style={{ color: 'var(--accent-2)', fontWeight: 600 }}>{c.name}, {c.state} · {c.local ? c.county : 'Remote team, US-based'}</p>
-            <h1 className="mt-3 font-semibold" style={{ color: 'var(--ink)', fontSize: 'clamp(2.2rem,5vw,3.75rem)', lineHeight: 1.1 }}>
+            <h1 className="mt-3 font-semibold" style={{ color: 'var(--heading)', fontSize: 'clamp(2.2rem,5vw,3.75rem)', lineHeight: 1.1 }}>
               Website design for {c.name} restaurants and small businesses
             </h1>
             <p className="mt-6" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1.15rem', maxWidth: 720 }}>{c.intro}</p>
@@ -109,7 +109,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang; city: 
                       <i className={`ti ${p.icon}`} style={{ fontSize: 20, color: 'var(--accent)' }} aria-hidden="true" />
                     </div>
                     <div>
-                      <h2 className="mb-2" style={{ color: 'var(--ink)', fontWeight: 600, fontSize: '1.3rem' }}>{p.title}</h2>
+                      <h2 className="mb-2" style={{ color: 'var(--heading)', fontWeight: 600, fontSize: '1.3rem' }}>{p.title}</h2>
                       <p className="leading-relaxed" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1.05rem' }}>{p.body}</p>
                     </div>
                   </div>
@@ -117,7 +117,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang; city: 
               ))}
             </div>
             <div className="mt-14">
-              <h2 className="font-semibold" style={{ color: 'var(--ink)', fontSize: 'clamp(1.8rem,3.5vw,2.6rem)' }}>{c.angle.title}</h2>
+              <h2 className="font-semibold" style={{ color: 'var(--heading)', fontSize: 'clamp(1.8rem,3.5vw,2.6rem)' }}>{c.angle.title}</h2>
               <p className="mt-4" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1.1rem', maxWidth: 760 }}>{c.angle.body}</p>
             </div>
           </div>
@@ -127,7 +127,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang; city: 
           <div className="mx-auto max-w-7xl px-6">
             <div className="mx-auto max-w-3xl text-center">
               <p style={{ color: 'var(--accent-2)', fontWeight: 600 }}>Pricing</p>
-              <h2 className="mt-3 font-semibold" style={{ color: 'var(--ink)', fontSize: 'clamp(2rem,4.2vw,3.25rem)' }}>Website packages for {c.name} businesses</h2>
+              <h2 className="mt-3 font-semibold" style={{ color: 'var(--heading)', fontSize: 'clamp(2rem,4.2vw,3.25rem)' }}>Website packages for {c.name} businesses</h2>
               <p className="mx-auto mt-4" style={{ color: 'rgb(var(--fg) / 0.8)', maxWidth: 620 }}>
                 Already have a site? Moving it to faster hosting starts from $100, and a self-edit admin for your menu and photos from $480.
               </p>

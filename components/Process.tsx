@@ -20,7 +20,7 @@ export default function Process({ tr }: Props) {
                 <span style={{fontWeight:700,fontSize:'3rem',lineHeight:1,background:'linear-gradient(135deg,var(--purple),var(--lime))',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent',backgroundClip:'text'}}>{s.no}</span>
                 <span className="pill text-xs">{s.time}</span>
               </div>
-              <h3 className="text-[color:var(--ink)] leading-snug mb-3 group-hover:text-[var(--purple)] transition-colors" style={{fontWeight:500,fontSize:'1.3rem'}}>{s.title}</h3>
+              <h3 className="text-[color:var(--heading)] leading-snug mb-3 group-hover:text-[var(--purple)] transition-colors" style={{fontWeight:500,fontSize:'1.3rem'}}>{s.title}</h3>
               <p className="t-body" style={{fontSize:'0.82rem',fontWeight:400}}>{s.desc}</p>
             </div>
           ))}

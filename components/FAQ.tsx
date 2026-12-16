@@ -41,7 +41,7 @@ export default function FAQ({ lang, tr, items: itemsProp, h2, subtitle, gradient
         <h2
           className="t-display mb-3"
           style={{
-            color: 'var(--ink)',
+            color: 'var(--heading)',
             fontSize: 'clamp(2.25rem,4.5vw,3.5rem)',
             ...(true
               ? {

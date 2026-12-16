@@ -41,7 +41,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
         <section className="relative overflow-hidden pt-[120px] pb-24" style={{ background: 'var(--bg)' }}>
           <div className="mx-auto max-w-5xl px-6">
             <p style={{ color: 'var(--accent-2)', fontWeight: 600 }}>United States</p>
-            <h1 className="mt-3 font-semibold" style={{ color: 'var(--ink)', fontSize: 'clamp(2.2rem,5vw,3.75rem)', lineHeight: 1.1 }}>
+            <h1 className="mt-3 font-semibold" style={{ color: 'var(--heading)', fontSize: 'clamp(2.2rem,5vw,3.75rem)', lineHeight: 1.1 }}>
               Website design for small businesses and restaurants
             </h1>
             <p className="mt-6" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1.15rem', maxWidth: 720 }}>
@@ -58,7 +58,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
             <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {states.map((st) => (
                 <div key={st} className="rounded-2xl p-6" style={{ background: 'rgb(var(--fg) / 0.03)', border: '1px solid rgb(var(--fg) / 0.08)' }}>
-                  <h2 className="font-semibold" style={{ color: 'var(--ink)', fontSize: '1.3rem' }}>{st}</h2>
+                  <h2 className="font-semibold" style={{ color: 'var(--heading)', fontSize: '1.3rem' }}>{st}</h2>
                   <ul className="mt-3 space-y-2">
                     {US_CITIES.filter((c) => c.state === st).map((c) => (
                       <li key={c.slug}>

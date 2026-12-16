@@ -39,7 +39,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
           <div className="mx-auto max-w-7xl px-6">
             <div className="mx-auto max-w-3xl text-center">
               <p style={{ color: 'var(--accent-2)', fontWeight: 600 }}>{isEN ? 'Pricing' : 'ราคา'}</p>
-              <h1 className="mt-3 font-semibold" style={{ color: 'var(--ink)', fontSize: 'clamp(2.2rem,5vw,3.75rem)', lineHeight: 1.1 }}>
+              <h1 className="mt-3 font-semibold" style={{ color: 'var(--heading)', fontSize: 'clamp(2.2rem,5vw,3.75rem)', lineHeight: 1.1 }}>
                 {isEN ? 'Choose the package that fits your business' : 'เลือกแพ็กเกจที่เหมาะกับธุรกิจของคุณ'}
               </h1>
               <p className="mx-auto mt-5" style={{ color: 'rgb(var(--fg) / 0.8)', fontSize: '1.1rem', maxWidth: 640 }}>

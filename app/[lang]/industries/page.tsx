@@ -235,7 +235,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
           />
           <div className="relative max-w-5xl mx-auto px-6 lg:px-10 pt-20 lg:pt-28 pb-16 text-center">
             <p className="t-label mb-5">{isEN ? 'Industries' : 'อุตสาหกรรม'}</p>
-            <h1 className="t-display text-[clamp(2.6rem,5.5vw,4.8rem)] leading-relaxed mb-6" style={{ color: 'var(--ink)' }}>
+            <h1 className="t-display text-[clamp(2.6rem,5.5vw,4.8rem)] leading-relaxed mb-6" style={{ color: 'var(--heading)' }}>
               {isEN ? (
                 <>Built for Your<br /><span style={{ background: 'linear-gradient(135deg,var(--purple) 0%,var(--purple-light) 50%,var(--lime) 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>Industry</span></>
               ) : (
@@ -265,7 +265,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
                       ? <div className="ind-cover" aria-hidden="true"><IndustryHero kind={it.slug} isEN={isEN} /></div>
                       : <IndustryVisual slug={it.slug} />}
                   </div>
-                  <h3 className="text-[color:var(--ink)] mb-2.5" style={{ fontWeight: 500, fontSize: '1.2rem' }}>{it.title}</h3>
+                  <h3 className="text-[color:var(--heading)] mb-2.5" style={{ fontWeight: 500, fontSize: '1.2rem' }}>{it.title}</h3>
                   <p className="text-sm leading-relaxed mb-4" style={{ color: 'rgb(var(--fg) / 0.85)', fontWeight: 400 }}>{it.desc}</p>
                   <span className="inline-flex items-center gap-1.5 text-sm mt-auto" style={{ color: 'var(--accent-2)', fontWeight: 500 }}>
                     {isEN ? 'Learn more' : 'ดูเพิ่มเติม'}

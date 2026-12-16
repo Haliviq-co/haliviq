@@ -53,7 +53,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
           <div className="absolute -top-40 -left-32 w-[560px] h-[560px] rounded-full pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(123,110,246,0.28) 0%, transparent 70%)', filter: 'blur(20px)' }} />
           <div className="relative max-w-3xl mx-auto px-6 lg:px-10 pt-20 lg:pt-28 pb-16 text-center">
             <p className="t-label mb-5" style={{ color: 'rgb(var(--fg) / 0.6)' }}>{isEN ? 'Legal' : 'กฎหมาย'}</p>
-            <h1 className="t-display text-[clamp(2.4rem,5vw,4rem)] leading-relaxed mb-5" style={{ color: 'var(--ink)' }}>{isEN ? 'Cookie Policy' : 'นโยบายคุกกี้'}</h1>
+            <h1 className="t-display text-[clamp(2.4rem,5vw,4rem)] leading-relaxed mb-5" style={{ color: 'var(--heading)' }}>{isEN ? 'Cookie Policy' : 'นโยบายคุกกี้'}</h1>
             <p className="text-sm" style={{ color: 'rgb(var(--fg) / 0.5)', fontWeight: 400 }}>{lastUpdated}</p>
           </div>
         </section>
@@ -61,7 +61,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
           <div className="max-w-3xl mx-auto px-6 lg:px-10 py-12 space-y-10">
             {sections.map((s) => (
               <div key={s.title}>
-                <h2 className="mb-3" style={{ color: 'var(--ink)', fontWeight: 500, fontSize: '1.3rem' }}>{s.title}</h2>
+                <h2 className="mb-3" style={{ color: 'var(--heading)', fontWeight: 500, fontSize: '1.3rem' }}>{s.title}</h2>
                 <p className="leading-relaxed" style={{ color: 'rgb(var(--fg) / 0.7)', fontSize: '1rem', fontWeight: 400 }}>{s.body}</p>
               </div>
             ))}

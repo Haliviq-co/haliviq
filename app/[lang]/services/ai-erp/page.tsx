@@ -121,7 +121,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
   const postHeroSlot = (
     <section style={{ background: 'var(--bg)' }}>
       <div className="max-w-7xl mx-auto px-4 lg:px-10 py-16 lg:py-20">
-        <h2 className="t-display mb-8" style={{ color: 'var(--ink)', fontSize: 'clamp(1.75rem,3.5vw,2.5rem)', maxWidth: 820 }}>{demoTitle}</h2>
+        <h2 className="t-display mb-8" style={{ color: 'var(--heading)', fontSize: 'clamp(1.75rem,3.5vw,2.5rem)', maxWidth: 820 }}>{demoTitle}</h2>
         <ol className="grid md:grid-cols-5 gap-3">
           {demo.map((d, i) => (
             <li key={d} className="relative p-5 rounded-2xl" style={{ background: 'rgb(var(--fg) / 0.03)', border: '1px solid rgb(var(--fg) / 0.07)' }}>

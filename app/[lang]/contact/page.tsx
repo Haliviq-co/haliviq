@@ -87,7 +87,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
             <div className="grid lg:grid-cols-2 gap-x-16 lg:gap-x-24 gap-y-16 lg:gap-y-0 items-start">
               <div className="lg:col-start-1 lg:row-start-1">
                 <p className="t-label mb-5">{isEN ? 'Get in Touch' : 'ติดต่อเรา'}</p>
-                <h1 className="t-display text-[clamp(3rem,6vw,5.5rem)] leading-relaxed mb-8" style={{ color: 'var(--ink)' }}>
+                <h1 className="t-display text-[clamp(3rem,6vw,5.5rem)] leading-relaxed mb-8" style={{ color: 'var(--heading)' }}>
                   {isEN
                     ? <>Let&apos;s build<br /><span style={{ background: 'linear-gradient(135deg,var(--purple) 0%,var(--purple-light) 50%,#53C3D7 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>something great</span></>
                     : <>มาสร้าง<br /><span style={{ background: 'linear-gradient(135deg,var(--purple) 0%,var(--purple-light) 50%,#53C3D7 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>สิ่งดี ๆ ด้วยกัน</span></>}
@@ -113,7 +113,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
               </div>
 
               <div className="contact-card rounded-3xl p-[15px] sm:p-8 lg:p-10 lg:sticky lg:top-24 lg:col-start-2 lg:row-start-1 lg:row-span-3" style={{ border: '1px solid rgb(var(--fg) / 0.08)' }}>
-                <h2 className="mb-8" style={{ fontWeight: 500, fontSize: '1.3rem', color: 'var(--ink)' }}>{isEN ? 'Tell us about your project' : 'ประเมินโปรเจกต์ของคุณ'}</h2>
+                <h2 className="mb-8" style={{ fontWeight: 500, fontSize: '1.3rem', color: 'var(--heading)' }}>{isEN ? 'Tell us about your project' : 'ประเมินโปรเจกต์ของคุณ'}</h2>
                 <ContactFormShell lang={lang}>
                   <div className="card-slider">
                     <div>

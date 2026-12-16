@@ -169,7 +169,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
     <section className="relative overflow-hidden" style={{ background: 'var(--bg)' }}>
       <div className="relative max-w-7xl mx-auto px-4 lg:px-10 py-16 lg:py-24">
         <p className="mb-5 text-xs tracking-widest uppercase" style={{ color: 'var(--accent-2)', fontWeight: 600 }}>{aiTag}</p>
-        <h2 className="t-display mb-4" style={{ color: 'var(--ink)', fontSize: 'clamp(2rem,4vw,3rem)' }}>{aiTitle}</h2>
+        <h2 className="t-display mb-4" style={{ color: 'var(--heading)', fontSize: 'clamp(2rem,4vw,3rem)' }}>{aiTitle}</h2>
         <p className="mb-12" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1.15rem', maxWidth: 780 }}>{aiIntro}</p>
 
         <div className="card-slider card-slider-3">
@@ -178,7 +178,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
               <div className="w-11 h-11 rounded-xl flex items-center justify-center mb-4" style={{ background: 'rgba(123,110,246,0.15)' }}>
                 <i className={`ti ${j.icon}`} style={{ fontSize: 20, color: 'var(--accent)' }} aria-hidden="true" />
               </div>
-              <h3 className="mb-2" style={{ color: 'var(--ink)', fontWeight: 600, fontSize: '1.25rem' }}>{j.title}</h3>
+              <h3 className="mb-2" style={{ color: 'var(--heading)', fontWeight: 600, fontSize: '1.25rem' }}>{j.title}</h3>
               <p className="leading-relaxed" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1.05rem' }}>{j.desc}</p>
             </div>
           ))}

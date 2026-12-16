@@ -65,7 +65,7 @@ export default function ServiceDetails({ lang, color, whyTitle, whyDesc, whyPoin
               {features.map((f) => (
                 <article key={f.title} className="card p-7">
                   <i className={`ti ${f.icon}`} style={{ fontSize: 26, color }} aria-hidden="true" />
-                  <h3 className="mt-4 mb-3 text-[1.25rem]" style={{ color: 'var(--ink)', fontWeight: 500 }}>{f.title}</h3>
+                  <h3 className="mt-4 mb-3 text-[1.25rem]" style={{ color: 'var(--heading)', fontWeight: 500 }}>{f.title}</h3>
                   <p className="t-body leading-relaxed">{f.desc}</p>
                   {f.detail && <p className="t-body text-sm mt-4 pt-4 opacity-70" style={{ borderTop: '1px solid var(--line)' }}>{f.detail}</p>}
                 </article>
@@ -85,7 +85,7 @@ export default function ServiceDetails({ lang, color, whyTitle, whyDesc, whyPoin
                 <li key={s.no} className="flex gap-5 p-6 rounded-2xl" style={{ border: '1px solid var(--line)', background: 'var(--card)' }}>
                   <span className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 font-mono text-sm" style={{ color, border: `1px solid ${color}` }}>{s.no}</span>
                   <div>
-                    <h3 className="mb-2 text-[1.1rem]" style={{ color: 'var(--ink)', fontWeight: 500 }}>{s.title}</h3>
+                    <h3 className="mb-2 text-[1.1rem]" style={{ color: 'var(--heading)', fontWeight: 500 }}>{s.title}</h3>
                     <p className="t-body leading-relaxed">{s.desc}</p>
                     {s.detail && <p className="t-body text-sm mt-2 opacity-70">{s.detail}</p>}
                   </div>

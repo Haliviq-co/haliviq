@@ -59,6 +59,8 @@
   --bg-1:      #0B0A16;
   --card:      #0E0C1D;
   --ink:       #FFFFFF;
+  --heading:   #FFFFFF;
+  --heading-soft: rgb(255 255 255 / 0.88);
   --fg:        255 255 255;
   --text-2:    rgb(255 255 255 / 0.78);
   --text-3:    rgb(255 255 255 / 0.55);
@@ -79,6 +81,8 @@ html[data-theme="light"] {
   --bg-1:      #F7F7FC;
   --card:      #FFFFFF;
   --ink:       #0A0A0F;
+  --heading:   #2D1F78; /* deep purple headings in light mode */
+  --heading-soft: #2D1F78;
   --fg:        10 10 15;
   --text-2:    #3D3D55;
   --text-3:    #6E6E88;
@@ -104,7 +108,7 @@ html { scroll-behavior: smooth; overflow-x: clip; font-size: 100%; }
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-main);
   font-weight: 500;
-  color: var(--ink);
+  color: var(--heading);
   line-height: 1.196; /* +4% from 1.15, headings were touching/overlapping */
 }
 
@@ -140,7 +144,7 @@ body {
   font-weight: 700;
   line-height: 1.092; /* +4% from 1.05, headings were touching/overlapping */
   letter-spacing: -0.02em;
-  color: var(--ink);
+  color: var(--heading);
 }
 .t-label {
   font-family: var(--font-main);
@@ -607,7 +611,7 @@ html[data-theme="light"] .cta-final a[href$="/contact"]:hover { background: #EEE
 /* Light mode: dark mock windows / floating cards (pinned with .theme-dark and a hard-coded dark inline background) follow the light tokens. */
 html[data-theme="light"] .theme-dark:is([style*="#141329" i],[style*="rgb(20, 19, 41)"],[style*="#1B1A33" i],[style*="rgb(27, 26, 51)"],[style*="#15112A" i],[style*="rgb(21, 17, 42)"],[style*="#0F1424" i],[style*="rgb(15, 20, 36)"],[style*="#171232" i],[style*="rgb(23, 18, 50)"]) {
   color-scheme: light;
-  --bg:#FFFFFF; --bg-deep:#F1F0FA; --bg-1:#F7F7FC; --card:#FFFFFF; --ink:#0A0A0F; --fg:10 10 15;
+  --bg:#FFFFFF; --bg-deep:#F1F0FA; --bg-1:#F7F7FC; --card:#FFFFFF; --ink:#0A0A0F; --heading:#2D1F78; --heading-soft:#2D1F78; --fg:10 10 15;
   --text-2:#3D3D55; --text-3:#6E6E88; --line:#E4E4EC; --line-soft:#F0F0F6; --accent:#5A4ED4; --accent-2:#1F8CA1;
   --panel:#FFFFFF; --shadow-c:26 27 46; --purple-bg:#EEEDFB; --lime-bg:#E9F7F9;
   color: var(--ink);
@@ -654,8 +658,45 @@ html[data-theme="light"] .hero-dark { display: none; }
 html[data-theme="light"] .ad-video { background: #FFFFFF !important; color: #0A0A0F; }
 html[data-theme="light"] .ad-video-glow { background: radial-gradient(ellipse 55% 45% at 50% 65%, rgba(169,156,248,0.35) 0%, rgba(255,255,255,0) 70%) !important; }
 html[data-theme="light"] .ad-video-pill { background: #EEEDFB !important; color: #5A4ED4 !important; }
-html[data-theme="light"] .ad-video-title { color: #0A0A0F !important; }
+html[data-theme="light"] .ad-video-title { color: #2D1F78 !important; }
 html[data-theme="light"] .ad-video-grad { background: none !important; -webkit-text-fill-color: #7B6EF6 !important; color: #7B6EF6 !important; }
 html[data-theme="light"] .ad-video-sub { color: #3D3D55 !important; }
 html[data-theme="light"] .ad-video-block { display: block; inset: -4% -3% -6% 6%; border-radius: 48px; background: linear-gradient(135deg, #E6E2FC 0%, #D2CBF9 100%); transform: rotate(-2deg); }
 html[data-theme="light"] .ad-video-frame { border: 6px solid #fff !important; box-shadow: 0 30px 70px rgba(90,78,212,.25) !important; }
+/* Light mode, mobile: brand film fills the screen width (no frame, no lavender block). */
+@media (max-width: 1023px) {
+  html[data-theme="light"] .ad-video-block { display: none; }
+  html[data-theme="light"] .ad-video { padding-bottom: 0; }
+  html[data-theme="light"] .ad-video-frame { margin: 0 -1.25rem; border: 0 !important; border-radius: 0; box-shadow: none !important; }
+}
+/* Light mode: no wide letter-spacing anywhere (Thai reads badly when spaced out). Dark mode unchanged. */
+html[data-theme="light"] :is(.tracking-widest, .pill, .tracking-wider, .tracking-wide, [class*="tracking-["], .t-label, [style*="letter-spacing:0."], [style*="letter-spacing:."], [style*="letter-spacing: 0."], [style*="letter-spacing: ."]) { letter-spacing: normal !important; }
+
+/* Light mode: mock windows / floating cards get pastel colors and more motion.
+   Outer card: slow-drifting pastel gradient + gentle bob (cards that already bob via .hx-bob keep their own motion).
+   Inner panels: soft white glass with a slow shimmer. Dark mode unchanged. */
+@keyframes pastelDrift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes mockBob { 0%,100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+@keyframes panelShimmer { 0% { background-position: 130% 0; } 60%,100% { background-position: -30% 0; } }
+html[data-theme="light"] .theme-dark:is([style*="#141329" i],[style*="rgb(20, 19, 41)"],[style*="#1B1A33" i],[style*="rgb(27, 26, 51)"],[style*="#15112A" i],[style*="rgb(21, 17, 42)"],[style*="#0F1424" i],[style*="rgb(15, 20, 36)"],[style*="#171232" i],[style*="rgb(23, 18, 50)"]) {
+  background: linear-gradient(125deg, #DCD4FF 0%, #CDEFF3 30%, #FFE3CF 55%, #F8D5EC 75%, #DCD4FF 100%) !important;
+  background-size: 300% 300% !important;
+  border-color: #C9BFFA !important;
+  box-shadow: 0 26px 55px -26px rgba(90,78,212,.35) !important;
+  animation: pastelDrift 16s ease-in-out infinite, mockBob 6s ease-in-out infinite;
+}
+html[data-theme="light"] .theme-dark:is([style*="#141329" i],[style*="rgb(20, 19, 41)"],[style*="#1B1A33" i],[style*="rgb(27, 26, 51)"],[style*="#15112A" i],[style*="rgb(21, 17, 42)"],[style*="#0F1424" i],[style*="rgb(15, 20, 36)"],[style*="#171232" i],[style*="rgb(23, 18, 50)"]).hx-bob { animation: pastelDrift 16s ease-in-out infinite, hxBob 4s ease-in-out infinite; animation-delay: 0s, var(--d,0s); }
+html[data-theme="light"] .theme-dark:is([style*="#141329" i],[style*="rgb(20, 19, 41)"],[style*="#1B1A33" i],[style*="rgb(27, 26, 51)"],[style*="#15112A" i],[style*="rgb(21, 17, 42)"],[style*="#0F1424" i],[style*="rgb(15, 20, 36)"],[style*="#171232" i],[style*="rgb(23, 18, 50)"]) :is([style*="#141329" i],[style*="rgb(20, 19, 41)"],[style*="#1B1A33" i],[style*="rgb(27, 26, 51)"],[style*="#15112A" i],[style*="rgb(21, 17, 42)"],[style*="#0F1424" i],[style*="rgb(15, 20, 36)"],[style*="#171232" i],[style*="rgb(23, 18, 50)"]):not(.theme-dark) {
+  background: linear-gradient(110deg, rgba(255,255,255,.5) 40%, rgba(255,255,255,.9) 50%, rgba(255,255,255,.5) 60%) !important;
+  background-size: 250% 100% !important;
+  border-color: rgba(255,255,255,.9) !important;
+}
+html[data-theme="light"] .theme-dark:is([style*="#141329" i],[style*="rgb(20, 19, 41)"],[style*="#1B1A33" i],[style*="rgb(27, 26, 51)"],[style*="#15112A" i],[style*="rgb(21, 17, 42)"],[style*="#0F1424" i],[style*="rgb(15, 20, 36)"],[style*="#171232" i],[style*="rgb(23, 18, 50)"]) :is([style*="#141329" i],[style*="rgb(20, 19, 41)"],[style*="#1B1A33" i],[style*="rgb(27, 26, 51)"],[style*="#15112A" i],[style*="rgb(21, 17, 42)"],[style*="#0F1424" i],[style*="rgb(15, 20, 36)"],[style*="#171232" i],[style*="rgb(23, 18, 50)"]):not(.theme-dark):not([class*="hx-"]) { animation: panelShimmer 5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="light"] .theme-dark:is([style*="#141329" i],[style*="rgb(20, 19, 41)"],[style*="#1B1A33" i],[style*="rgb(27, 26, 51)"],[style*="#15112A" i],[style*="rgb(21, 17, 42)"],[style*="#0F1424" i],[style*="rgb(15, 20, 36)"],[style*="#171232" i],[style*="rgb(23, 18, 50)"]), html[data-theme="light"] .theme-dark:is([style*="#141329" i],[style*="rgb(20, 19, 41)"],[style*="#1B1A33" i],[style*="rgb(27, 26, 51)"],[style*="#15112A" i],[style*="rgb(21, 17, 42)"],[style*="#0F1424" i],[style*="rgb(15, 20, 36)"],[style*="#171232" i],[style*="rgb(23, 18, 50)"]) :is([style*="#141329" i],[style*="rgb(20, 19, 41)"],[style*="#1B1A33" i],[style*="rgb(27, 26, 51)"],[style*="#15112A" i],[style*="rgb(21, 17, 42)"],[style*="#0F1424" i],[style*="rgb(15, 20, 36)"],[style*="#171232" i],[style*="rgb(23, 18, 50)"]):not(.theme-dark) { animation: none !important; }
+}
+/* Keep the motion these mock pieces already had (the pastel rules above would replace it). */
+html[data-theme="light"] .svc-ping-ring { animation: svcRing 2.8s ease-in-out infinite !important; }
+html[data-theme="light"] .hs-card { animation: hsCard 4s ease-in-out infinite !important; }
+html[data-theme="light"] .hs-bump { animation: hsBump 3.6s ease-in-out infinite !important; }
+@media (prefers-reduced-motion: reduce) { html[data-theme="light"] :is(.svc-ping-ring,.hs-card,.hs-bump) { animation: none !important; } }

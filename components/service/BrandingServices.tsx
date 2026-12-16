@@ -14,7 +14,7 @@ export default function BrandingServices({ items, heading, intro, whenLabel }: {
         style={{ top: '-20%', right: '-10%', width: '55%', aspectRatio: '1/1', background: 'radial-gradient(circle, rgba(123,110,246,0.18) 0%, transparent 70%)', filter: 'blur(40px)' }}
       />
       <div className="relative max-w-6xl mx-auto px-4 lg:px-10">
-        <h2 className="t-display mb-4" style={{ color: 'var(--ink)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>{heading}</h2>
+        <h2 className="t-display mb-4" style={{ color: 'var(--heading)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>{heading}</h2>
         <p className="mb-14 lg:mb-16 max-w-2xl" style={{ fontSize: '1.05rem', lineHeight: 1.75, color: 'rgb(var(--fg) / 0.75)' }}>{intro}</p>
 
         <div style={{ borderTop: '1px solid rgb(var(--fg) / 0.12)' }}>
@@ -37,7 +37,7 @@ export default function BrandingServices({ items, heading, intro, whenLabel }: {
                       transition: 'color .35s ease',
                       ...(on
                         ? { background: 'linear-gradient(90deg, var(--purple) 0%, var(--lime-light) 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }
-                        : { color: 'rgb(var(--fg) / 0.88)' }),
+                        : { color: 'var(--heading-soft)' }),
                     }}
                   >
                     {item.title}
