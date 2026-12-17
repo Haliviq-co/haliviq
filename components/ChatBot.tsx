@@ -877,7 +877,7 @@ export default function ChatBot({ lang }: { lang: Lang }) {
                   <BotBubble text={m.text} fresh={m.fresh} onTick={toEnd}>
                 {(m.agent || m.meet) && (
                   <div className="flex flex-col gap-2 mt-2">
-                    {m.agent && CHANNELS.map((c) => (
+                    {m.agent && CHANNELS.filter((c) => isEN || c.id !== 'whatsapp').map((c) => (
                       <a key={c.id} href={isEN && c.id === 'whatsapp' ? 'https://wa.me/12063793643' : c.href} onClick={() => copySummary(c.label)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 px-3.5 py-2 rounded-2xl text-[13px]" style={{ background: c.bg, color: '#fff', fontWeight: 600 }}>
                         <ChannelIcon id={c.id} />{isEN ? `Chat on ${c.label}` : `คุยทาง ${c.label}`}
                       </a>

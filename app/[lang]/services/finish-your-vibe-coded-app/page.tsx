@@ -458,14 +458,14 @@ export default function Page({ params }: { params: { lang: Lang } }) {
         </p>
         <div className="mt-10 flex flex-wrap items-center gap-4">
           <a
-            href={`${isEN ? 'https://wa.me/12063793643' : 'https://wa.me/66909149236'}?text=${encodeURIComponent(isEN ? 'Hi Haliviq, I need help fixing an app I built with AI.' : 'สวัสดีครับ อยากให้ช่วยแก้แอปที่สร้างด้วย AI ครับ')}`}
+            href={isEN ? `https://wa.me/12063793643?text=${encodeURIComponent('Hi Haliviq, I need help fixing an app I built with AI.')}` : 'https://lin.ee/zyTrkx4'}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-8 py-4 rounded-xl text-base font-medium transition-opacity hover:opacity-90"
-            style={{ background: '#25D366', color: '#fff', fontWeight: 600 }}
+            style={{ background: isEN ? '#25D366' : '#06C755', color: '#fff', fontWeight: 600 }}
           >
-            <i className="ti ti-brand-whatsapp" style={{ fontSize: 19 }} aria-hidden="true" />
-            {isEN ? 'Message us on WhatsApp' : 'ทักทาง WhatsApp'}
+            <i className={`ti ${isEN ? 'ti-brand-whatsapp' : 'ti-brand-line'}`} style={{ fontSize: 19 }} aria-hidden="true" />
+            {isEN ? 'Message us on WhatsApp' : 'ทักทาง LINE'}
           </a>
           <Link
             href={`${prefix}/contact`}
@@ -507,14 +507,14 @@ export default function Page({ params }: { params: { lang: Lang } }) {
         </p>
         <div className="flex flex-wrap items-center gap-6">
           <a
-            href={`${isEN ? 'https://wa.me/12063793643' : 'https://wa.me/66909149236'}?text=${encodeURIComponent(isEN ? 'Hi Haliviq, I need help fixing an app I built with AI.' : 'สวัสดีครับ อยากให้ช่วยแก้แอปที่สร้างด้วย AI ครับ')}`}
+            href={isEN ? `https://wa.me/12063793643?text=${encodeURIComponent('Hi Haliviq, I need help fixing an app I built with AI.')}` : 'https://lin.ee/zyTrkx4'}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-8 py-4 rounded-xl text-base font-medium transition-opacity hover:opacity-90"
-            style={{ background: '#25D366', color: '#fff', fontWeight: 600 }}
+            style={{ background: isEN ? '#25D366' : '#06C755', color: '#fff', fontWeight: 600 }}
           >
-            <i className="ti ti-brand-whatsapp" style={{ fontSize: 19 }} aria-hidden="true" />
-            {isEN ? 'Message us on WhatsApp' : 'ทักทาง WhatsApp'}
+            <i className={`ti ${isEN ? 'ti-brand-whatsapp' : 'ti-brand-line'}`} style={{ fontSize: 19 }} aria-hidden="true" />
+            {isEN ? 'Message us on WhatsApp' : 'ทักทาง LINE'}
           </a>
           <Link
             href={`${prefix}/contact`}
