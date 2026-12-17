@@ -87,6 +87,9 @@ export default function Hero({ lang, tr }: Props) {
               className="absolute inset-0 w-full h-full object-cover object-center">
               {sources}
             </video>
+            {/* Mobile: soft fade at the bottom so the video melts into the page */}
+            <div aria-hidden="true" className="absolute inset-0 lg:hidden pointer-events-none"
+              style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0) 50%, rgba(255,255,255,0.55) 78%, var(--bg) 100%)' }} />
           </div>
         </div>
       </div>
@@ -111,9 +114,9 @@ export default function Hero({ lang, tr }: Props) {
           {sources}
         </video>
         {/* Mobile: fade the bottom of the video into the dark copy block */}
-        <div className="absolute inset-0 lg:hidden" style={{ background: 'linear-gradient(180deg, rgba(5,3,16,0.75) 0%, rgba(5,3,16,0.3) 14%, rgba(5,3,16,0) 30%, rgba(5,3,16,0) 70%, #050310 100%)' }} />
+        <div className="absolute inset-0 lg:hidden" style={{ background: 'linear-gradient(180deg, rgba(5,3,16,0.75) 0%, rgba(5,3,16,0.3) 14%, rgba(5,3,16,0) 30%, rgba(5,3,16,0) 50%, rgba(5,3,16,0.55) 78%, #050310 100%)' }} />
         {/* Desktop: light shade top and bottom only, so the full frame stays visible (like haliviq.app) */}
-        <div className="absolute inset-0 hidden lg:block" style={{ background: 'linear-gradient(90deg, rgba(5,3,16,0.55) 0%, rgba(5,3,16,0) 32%), linear-gradient(270deg, rgba(5,3,16,0.45) 0%, rgba(5,3,16,0) 25%), linear-gradient(180deg, rgba(5,3,16,0.45) 0%, rgba(5,3,16,0) 14%, rgba(5,3,16,0) 55%, rgba(5,3,16,0.85) 100%)' }} />
+        <div className="absolute inset-0 hidden lg:block" style={{ background: 'linear-gradient(90deg, rgba(5,3,16,0.55) 0%, rgba(5,3,16,0) 32%), linear-gradient(270deg, rgba(5,3,16,0.45) 0%, rgba(5,3,16,0) 25%), linear-gradient(180deg, rgba(5,3,16,0.45) 0%, rgba(5,3,16,0) 14%, rgba(5,3,16,0) 45%, rgba(5,3,16,0.6) 78%, #050310 100%)' }} />
       </div>
 
       <div className="relative" style={{ zIndex: 3 }}>
