@@ -38,9 +38,9 @@ export default function Hero({ lang, tr }: Props) {
 
   const sources = (
     <>
-      {/* AV1 first (sharp 1080p at ~2.3 MB); H.264 fallback for browsers without AV1 */}
-      <source src="/images/hero/hero-restores-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"' />
-      <source src="/images/hero/hero-restores.mp4" type="video/mp4" />
+      {/* AV1 first (sharp 1080p at ~1.6 MB); H.264 fallback for browsers without AV1 */}
+      <source src="/images/hero/hero-natural-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"' />
+      <source src="/images/hero/hero-natural.mp4" type="video/mp4" />
     </>
   )
 
@@ -48,7 +48,7 @@ export default function Hero({ lang, tr }: Props) {
     <>
     {/* Light mode hero */}
     <section className="hero-light relative overflow-hidden" style={{ background: 'var(--bg)' }}>
-      <div className="max-w-7xl mx-auto px-5 lg:px-10 pt-16 lg:pt-36 pb-14 lg:pb-20 grid lg:grid-cols-[1fr_1.15fr] gap-10 lg:gap-14 items-center">
+      <div className="max-w-7xl mx-auto px-5 lg:px-10 pt-14 lg:pt-36 pb-14 lg:pb-20 grid lg:grid-cols-[1fr_1.15fr] gap-10 lg:gap-14 items-center">
         <div>
           <span className="inline-block fade-up rounded-full mb-6"
             style={{ background: '#EEEDFB', color: '#5A4ED4', fontWeight: 700, fontSize: 'clamp(0.7rem,1vw,0.8rem)', letterSpacing: '0.16em', textTransform: 'uppercase', padding: '9px 18px' }}>
@@ -83,10 +83,13 @@ export default function Hero({ lang, tr }: Props) {
         <div className="relative fade-up order-first lg:order-none -mx-5 lg:mx-0" style={{ animationDelay: '0.2s' }}>
           <div aria-hidden="true" className="absolute hidden lg:block" style={{ inset: '-6% -4% -8% 8%', borderRadius: 48, background: 'linear-gradient(135deg,#E6E2FC 0%,#D2CBF9 100%)', transform: 'rotate(-3deg)' }} />
           <div className="relative overflow-hidden aspect-video lg:rounded-[28px] lg:border-[6px] lg:border-white lg:shadow-[0_30px_60px_rgba(90,78,212,.25)]">
-            <video ref={lightVid} muted loop playsInline preload="none" poster="/images/hero/hero-restores.jpg" aria-hidden="true"
+            <video ref={lightVid} muted loop playsInline preload="none" poster="/images/hero/hero-natural.jpg" aria-hidden="true"
               className="absolute inset-0 w-full h-full object-cover object-center">
               {sources}
             </video>
+            {/* Mobile: soft fade at the bottom so the video melts into the page */}
+            <div aria-hidden="true" className="absolute inset-0 lg:hidden pointer-events-none"
+              style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0) 65%, rgba(255,255,255,0.55) 86%, var(--bg) 100%)' }} />
           </div>
         </div>
       </div>
@@ -106,14 +109,14 @@ export default function Hero({ lang, tr }: Props) {
     <section className="hero-dark theme-dark relative overflow-hidden" style={{ background: '#050310' }}>
       {/* Video: always the full 16:9 frame (never cropped) — a top block on mobile, full width behind the copy on desktop */}
       <div className="relative w-full aspect-video lg:absolute lg:inset-x-0 lg:top-0">
-        <video ref={darkVid} muted loop playsInline preload="none" poster="/images/hero/hero-restores.jpg" aria-hidden="true"
+        <video ref={darkVid} muted loop playsInline preload="none" poster="/images/hero/hero-natural.jpg" aria-hidden="true"
           className="absolute inset-0 w-full h-full object-cover object-center">
           {sources}
         </video>
         {/* Mobile: fade the bottom of the video into the dark copy block */}
-        <div className="absolute inset-0 lg:hidden" style={{ background: 'linear-gradient(180deg, rgba(5,3,16,0.75) 0%, rgba(5,3,16,0.3) 14%, rgba(5,3,16,0) 30%, rgba(5,3,16,0) 70%, #050310 100%)' }} />
+        <div className="absolute inset-0 lg:hidden" style={{ background: 'linear-gradient(180deg, rgba(5,3,16,0.75) 0%, rgba(5,3,16,0.3) 14%, rgba(5,3,16,0) 30%, rgba(5,3,16,0) 65%, rgba(5,3,16,0.55) 86%, #050310 100%)' }} />
         {/* Desktop: light shade top and bottom only, so the full frame stays visible (like haliviq.app) */}
-        <div className="absolute inset-0 hidden lg:block" style={{ background: 'linear-gradient(90deg, rgba(5,3,16,0.55) 0%, rgba(5,3,16,0) 32%), linear-gradient(270deg, rgba(5,3,16,0.45) 0%, rgba(5,3,16,0) 25%), linear-gradient(180deg, rgba(5,3,16,0.45) 0%, rgba(5,3,16,0) 14%, rgba(5,3,16,0) 55%, rgba(5,3,16,0.85) 100%)' }} />
+        <div className="absolute inset-0 hidden lg:block" style={{ background: 'linear-gradient(90deg, rgba(5,3,16,0.55) 0%, rgba(5,3,16,0) 32%), linear-gradient(270deg, rgba(5,3,16,0.45) 0%, rgba(5,3,16,0) 25%), linear-gradient(180deg, rgba(5,3,16,0.45) 0%, rgba(5,3,16,0) 14%, rgba(5,3,16,0) 58%, rgba(5,3,16,0.6) 84%, #050310 100%)' }} />
       </div>
 
       <div className="relative" style={{ zIndex: 3 }}>

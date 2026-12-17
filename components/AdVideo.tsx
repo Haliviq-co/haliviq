@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { type Lang } from '@/lib/i18n'
 
 /*
@@ -9,6 +9,7 @@ import { type Lang } from '@/lib/i18n'
 */
 export default function AdVideo({ lang }: { lang: Lang }) {
   const ref = useRef<HTMLVideoElement>(null)
+  const [muted, setMuted] = useState(true)
 
   useEffect(() => {
     const v = ref.current
@@ -22,7 +23,9 @@ export default function AdVideo({ lang }: { lang: Lang }) {
       }
     }, { threshold: 0.35 })
     io.observe(v)
-    return () => io.disconnect()
+    const onVol = () => setMuted(v.muted)
+    v.addEventListener('volumechange', onVol)
+    return () => { io.disconnect(); v.removeEventListener('volumechange', onVol) }
   }, [])
 
   const th = lang === 'th'
@@ -50,12 +53,20 @@ export default function AdVideo({ lang }: { lang: Lang }) {
         <div aria-hidden="true" className="ad-video-block absolute" />
         <div className="ad-video-frame relative rounded-2xl lg:rounded-3xl overflow-hidden aspect-video"
           style={{ border: '1px solid rgba(169,156,248,0.25)', boxShadow: '0 40px 120px -30px rgba(91,78,212,0.55)' }}>
-          <video ref={ref} muted loop playsInline preload="none" poster="/videos/haliviq-ad.jpg?v=3" controls
+          <video ref={ref} muted loop playsInline preload="none" poster="/videos/haliviq-film.jpg?v=6" controls
             className="absolute inset-0 w-full h-full object-cover" aria-label={th ? 'วิดีโอแนะนำ HALIVIQ' : 'HALIVIQ brand film'}>
-            {/* AV1 first (~7.7 MB), H.264 fallback (~7.9 MB) */}
-            <source src="/videos/haliviq-ad-av1.mp4?v=3" type='video/mp4; codecs="av01.0.08M.08"' />
-            <source src="/videos/haliviq-ad.mp4?v=3" type="video/mp4" />
+            {/* AV1 first (~9 MB), H.264 fallback (~12 MB); both carry the English dialogue */}
+            <source src="/videos/haliviq-film-av1.mp4?v=6" type='video/mp4; codecs="av01.0.08M.08"' />
+            <source src="/videos/haliviq-film.mp4?v=6" type="video/mp4" />
           </video>
+          {muted && (
+            <button type="button" onClick={() => { const v = ref.current; if (!v) return; v.muted = false; v.currentTime = 0; v.play().catch(() => {}) }}
+              className="absolute top-3 right-3 lg:top-5 lg:right-5 inline-flex items-center gap-2 rounded-full transition-transform hover:scale-[1.04]"
+              style={{ background: 'rgba(255,255,255,0.92)', color: '#3B2FA8', fontWeight: 600, fontSize: '0.85rem', padding: '8px 14px', boxShadow: '0 6px 18px rgba(0,0,0,.18)' }}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>
+              {th ? 'เปิดเสียง' : 'Play with sound'}
+            </button>
+          )}
         </div>
         </div>
       </div>
