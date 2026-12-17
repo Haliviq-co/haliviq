@@ -48,7 +48,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
               You talk directly to the people who build your site, by WhatsApp and video call, at a fixed price.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
-              <a href={`https://wa.me/66909149236?text=${encodeURIComponent("Hi Haliviq, I'm interested in a website for my business.")}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl px-7 py-4 font-semibold" style={{ background: '#25D366', color: '#fff' }}>
+              <a href={`https://wa.me/12063793643?text=${encodeURIComponent("Hi Haliviq, I'm interested in a website for my business.")}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl px-7 py-4 font-semibold" style={{ background: '#25D366', color: '#fff' }}>
                 <i className="ti ti-brand-whatsapp" style={{ fontSize: 19 }} aria-hidden="true" /> Message us on WhatsApp
               </a>
               <Link href="/en/pricing" className="inline-flex items-center gap-2 rounded-xl px-7 py-4 font-medium" style={{ border: '1px solid rgb(var(--fg) / 0.3)', color: 'var(--ink)' }}>See prices</Link>

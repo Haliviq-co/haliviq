@@ -55,9 +55,8 @@ export default function Page({ params }: { params: { lang: Lang } }) {
   ]
 
   const channels = isEN ? [
-    { icon: 'ti-brand-whatsapp', title: 'WhatsApp', value: '+66 90 914 9236', sub: 'Chat with us', href: 'https://wa.me/66909149236' },
+    { icon: 'ti-brand-whatsapp', title: 'WhatsApp (US)', value: '+1 (206) 379-3643', sub: 'Message our US team on WhatsApp', href: 'https://wa.me/12063793643' },
     { icon: 'ti-mail', title: 'Sales', value: 'info@haliviq.com', sub: 'New projects & partnerships', href: 'mailto:info@haliviq.com' },
-    { icon: 'ti-brand-whatsapp', title: 'Phone (US)', value: '+1 (206) 379-3643', sub: 'Message our US team on WhatsApp', href: 'https://wa.me/66909149236' },
     { icon: 'ti-video', title: 'Book a call', value: 'Free 30-min video call', sub: 'Pick a time, Google Meet', href: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0je6QG4mvfhRlih-PGXzRyFuCp-M3VyWFMwv8cbGiikwZ9Lo_17rWIR7q_ssEg92l9juim9xXE' },
     { icon: 'ti-map-pin', title: 'USA', value: 'Shelton, Washington', sub: 'Serving clients across the US', href: '#' },
   ] : [
