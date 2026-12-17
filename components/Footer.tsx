@@ -28,12 +28,14 @@ export default function Footer({ lang, tr }: Props) {
             {lang === 'en' ? 'Our Global Offices' : 'สำนักงานของเรา'}
           </h2>
           <p className="mb-10" style={{ color: 'rgb(var(--fg) / 0.65)', fontSize: '1.05rem', fontWeight: 400 }}>
-            {lang === 'en' ? 'Our main studio is in Bangkok, with an office address in the USA as well. Call us, message us on LINE or WhatsApp, or send an email, and we will get back to you within 24 hours.' : 'สำนักงานหลักของเราอยู่ที่กรุงเทพฯ และมีที่อยู่สำนักงานในสหรัฐอเมริกาด้วย โทรหาเรา ทักผ่าน LINE หรือ WhatsApp หรือส่งอีเมลมาก็ได้ เราตอบกลับภายใน 24 ชั่วโมง'}
+            {lang === 'en' ? 'Our main studio is in Bangkok, with an office address in the USA as well. Call us, message us on LINE or WhatsApp, or send an email, and we will get back to you within 24 hours.' : 'สำนักงานหลักของเราอยู่ที่กรุงเทพฯ และมีที่อยู่สำนักงานในสหรัฐอเมริกาด้วย โทรหาเรา ทักผ่าน LINE หรือส่งอีเมลมาก็ได้ เราตอบกลับภายใน 24 ชั่วโมง'}
           </p>
           <div className="grid sm:grid-cols-2 gap-5 max-w-3xl mx-auto">
             {[
               { label: f.thailandLabel, lines: f.addressLines as string[], phone: f.phone, tel: 'tel:+66909189009', icon: 'ti-phone' },
-              { label: f.usaLabel, lines: f.usaAddressLines as string[], phone: f.usaPhone, tel: 'https://wa.me/12063793643', icon: 'ti-brand-whatsapp' },
+              lang === 'en'
+                ? { label: f.usaLabel, lines: f.usaAddressLines as string[], phone: f.usaPhone, tel: 'https://wa.me/12063793643', icon: 'ti-brand-whatsapp' }
+                : { label: f.usaLabel, lines: f.usaAddressLines as string[], phone: 'info@haliviq.com', tel: 'mailto:info@haliviq.com', icon: 'ti-mail' },
             ].map(o => (
               <a key={o.label} href={o.tel} {...(o.tel.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="glass-hover block rounded-xl p-8" style={{ border: '1px solid rgb(var(--fg) / 0.1)' }}>
                 <p className="mb-4 uppercase" style={{ color: 'var(--ink)', fontWeight: 600, fontSize: '1.15rem', letterSpacing: '0.04em' }}>{o.label}</p>
@@ -64,7 +66,7 @@ export default function Footer({ lang, tr }: Props) {
 
             <div className="mt-3" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '0.85rem', fontWeight: 400, lineHeight: 1.8 }}>
               <p>{f.phone}</p>
-              <p>WhatsApp: <a href={lang === 'en' ? 'https://wa.me/12063793643' : 'https://wa.me/66909149236'} target="_blank" rel="noopener noreferrer" className="hover:text-[color:var(--ink)] transition-colors">{f.whatsapp}</a></p>
+              {lang === 'en' && <p>WhatsApp: <a href="https://wa.me/12063793643" target="_blank" rel="noopener noreferrer" className="hover:text-[color:var(--ink)] transition-colors">{f.whatsapp}</a></p>}
               <p>LINE: {f.line}</p>
               <p>{f.salesLabel}: info@haliviq.com</p>
               <p>{f.supportLabel}: info@haliviq.com</p>
