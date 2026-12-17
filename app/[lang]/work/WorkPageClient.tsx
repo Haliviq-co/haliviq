@@ -228,7 +228,7 @@ export default function WorkPageClient({ params }: { params: { lang: Lang } }) {
                       <CardTag
                         key={p.id}
                         {...cardProps}
-                        className="group shrink-0 w-[300px] snap-start rounded-2xl p-4 transition-all duration-300 hover:-translate-y-1 cursor-pointer block"
+                        className="group shrink-0 w-[calc((100%-1.25rem)/1.15)] sm:w-[300px] snap-start rounded-2xl p-4 transition-all duration-300 hover:-translate-y-1 cursor-pointer block"
                         style={{ background:'rgb(var(--fg) / 0.03)', border:'1px solid rgb(var(--fg) / 0.08)' }}
                       >
                         <div className="relative h-36 rounded-xl flex items-center justify-center mb-4 overflow-hidden" style={cover ? undefined : { background: gradients[i % gradients.length] }}>
