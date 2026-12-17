@@ -38,9 +38,9 @@ export default function Hero({ lang, tr }: Props) {
 
   const sources = (
     <>
-      {/* AV1 first (sharp 1080p at ~2.3 MB); H.264 fallback for browsers without AV1 */}
-      <source src="/images/hero/hero-restores-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"' />
-      <source src="/images/hero/hero-restores.mp4" type="video/mp4" />
+      {/* AV1 first (sharp 1080p at ~1.6 MB); H.264 fallback for browsers without AV1 */}
+      <source src="/images/hero/hero-natural-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"' />
+      <source src="/images/hero/hero-natural.mp4" type="video/mp4" />
     </>
   )
 
@@ -83,7 +83,7 @@ export default function Hero({ lang, tr }: Props) {
         <div className="relative fade-up order-first lg:order-none -mx-5 lg:mx-0" style={{ animationDelay: '0.2s' }}>
           <div aria-hidden="true" className="absolute hidden lg:block" style={{ inset: '-6% -4% -8% 8%', borderRadius: 48, background: 'linear-gradient(135deg,#E6E2FC 0%,#D2CBF9 100%)', transform: 'rotate(-3deg)' }} />
           <div className="relative overflow-hidden aspect-video lg:rounded-[28px] lg:border-[6px] lg:border-white lg:shadow-[0_30px_60px_rgba(90,78,212,.25)]">
-            <video ref={lightVid} muted loop playsInline preload="none" poster="/images/hero/hero-restores.jpg" aria-hidden="true"
+            <video ref={lightVid} muted loop playsInline preload="none" poster="/images/hero/hero-natural.jpg" aria-hidden="true"
               className="absolute inset-0 w-full h-full object-cover object-center">
               {sources}
             </video>
@@ -106,7 +106,7 @@ export default function Hero({ lang, tr }: Props) {
     <section className="hero-dark theme-dark relative overflow-hidden" style={{ background: '#050310' }}>
       {/* Video: always the full 16:9 frame (never cropped) — a top block on mobile, full width behind the copy on desktop */}
       <div className="relative w-full aspect-video lg:absolute lg:inset-x-0 lg:top-0">
-        <video ref={darkVid} muted loop playsInline preload="none" poster="/images/hero/hero-restores.jpg" aria-hidden="true"
+        <video ref={darkVid} muted loop playsInline preload="none" poster="/images/hero/hero-natural.jpg" aria-hidden="true"
           className="absolute inset-0 w-full h-full object-cover object-center">
           {sources}
         </video>
