@@ -10,7 +10,7 @@ export const socialLinks: { name: string; url: string; svg: ReactNode }[] = [
 export default function SocialIcons({ className = '', tone, lang }: { className?: string; tone?: 'accent'; lang?: string }) {
   return (
     <div className={`flex gap-3 ${tone === 'accent' ? 'social-accent' : ''} ${className}`}>
-      {socialLinks.filter((l) => l.url && l.url !== '#').map(({ name, url: baseUrl, svg }) => {
+      {socialLinks.filter((l) => l.url && l.url !== '#' && (lang === 'en' || l.name !== 'WhatsApp')).map(({ name, url: baseUrl, svg }) => {
         // The English pages point to the English Facebook page; Thai pages keep the original one.
         const url = lang === 'en' ? (name === 'Facebook' ? 'https://www.facebook.com/haliviqco' : name === 'Instagram' ? 'https://www.instagram.com/haliviq.co' : name === 'WhatsApp' ? 'https://wa.me/12063793643' : baseUrl) : baseUrl
         return (
