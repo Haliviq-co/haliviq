@@ -240,7 +240,7 @@ export default function Navbar({ lang, tr, transparent = false }: Props) {
       }`} style={{ background: transparent && !scrolled ? 'transparent' : 'color-mix(in srgb, var(--bg) 92%, transparent)' }}>
         {/* Brand gradient hairline across the very top edge */}
         <div className="h-[3px] w-full" style={{background:'linear-gradient(90deg, var(--purple-dark) 0%, var(--purple) 30%, var(--purple-light) 60%, var(--lime) 100%)', opacity: isTransparent && !scrolled ? 1 : 0, transition:'opacity 0.3s'}}/>
-        <div className="max-w-7xl mx-auto px-4 lg:px-6 flex items-center justify-between h-[60px]">
+        <div className="max-w-7xl mx-auto px-4 lg:px-6 flex items-center justify-between h-[52px] lg:h-[60px]">
 
           <Link href={`${prefix}`}>
             <img src="/haliviq-logo-light.svg" alt="Haliviq" className="logo-for-dark h-6 lg:h-9 w-auto transition-all duration-300"/>

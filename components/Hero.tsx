@@ -48,7 +48,7 @@ export default function Hero({ lang, tr }: Props) {
     <>
     {/* Light mode hero */}
     <section className="hero-light relative overflow-hidden" style={{ background: 'var(--bg)' }}>
-      <div className="max-w-7xl mx-auto px-5 lg:px-10 pt-16 lg:pt-36 pb-14 lg:pb-20 grid lg:grid-cols-[1fr_1.15fr] gap-10 lg:gap-14 items-center">
+      <div className="max-w-7xl mx-auto px-5 lg:px-10 pt-14 lg:pt-36 pb-14 lg:pb-20 grid lg:grid-cols-[1fr_1.15fr] gap-10 lg:gap-14 items-center">
         <div>
           <span className="inline-block fade-up rounded-full mb-6"
             style={{ background: '#EEEDFB', color: '#5A4ED4', fontWeight: 700, fontSize: 'clamp(0.7rem,1vw,0.8rem)', letterSpacing: '0.16em', textTransform: 'uppercase', padding: '9px 18px' }}>
