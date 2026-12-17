@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: { params: { lang: Lang; city:
 }
 
 const WA_LINK = (city: string, st: string) =>
-  `https://wa.me/66909149236?text=${encodeURIComponent(`Hi Haliviq, I have a business in ${city}, ${st} and I'm interested in a website.`)}`
+  `https://wa.me/12063793643?text=${encodeURIComponent(`Hi Haliviq, I have a business in ${city}, ${st} and I'm interested in a website.`)}`
 
 export default function Page({ params }: { params: { lang: Lang; city: string } }) {
   const c = WA_CITIES.find((x) => x.slug === params.city)

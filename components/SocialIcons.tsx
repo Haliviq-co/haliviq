@@ -12,7 +12,7 @@ export default function SocialIcons({ className = '', tone, lang }: { className?
     <div className={`flex gap-3 ${tone === 'accent' ? 'social-accent' : ''} ${className}`}>
       {socialLinks.filter((l) => l.url && l.url !== '#').map(({ name, url: baseUrl, svg }) => {
         // The English pages point to the English Facebook page; Thai pages keep the original one.
-        const url = lang === 'en' ? (name === 'Facebook' ? 'https://www.facebook.com/haliviqco' : name === 'Instagram' ? 'https://www.instagram.com/haliviq.co' : baseUrl) : baseUrl
+        const url = lang === 'en' ? (name === 'Facebook' ? 'https://www.facebook.com/haliviqco' : name === 'Instagram' ? 'https://www.instagram.com/haliviq.co' : name === 'WhatsApp' ? 'https://wa.me/12063793643' : baseUrl) : baseUrl
         return (
         <a key={name} href={url} target="_blank" rel="noopener noreferrer" aria-label={name}
           className="w-9 h-9 rounded-full flex items-center justify-center transition-all hover:scale-110"
