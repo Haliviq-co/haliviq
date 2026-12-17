@@ -53,11 +53,11 @@ export default function AdVideo({ lang }: { lang: Lang }) {
         <div aria-hidden="true" className="ad-video-block absolute" />
         <div className="ad-video-frame relative rounded-2xl lg:rounded-3xl overflow-hidden aspect-video"
           style={{ border: '1px solid rgba(169,156,248,0.25)', boxShadow: '0 40px 120px -30px rgba(91,78,212,0.55)' }}>
-          <video ref={ref} muted loop playsInline preload="none" poster="/videos/haliviq-film.jpg?v=2" controls
+          <video ref={ref} muted loop playsInline preload="none" poster="/videos/haliviq-film.jpg?v=3" controls
             className="absolute inset-0 w-full h-full object-cover" aria-label={th ? 'วิดีโอแนะนำ HALIVIQ' : 'HALIVIQ brand film'}>
             {/* AV1 first (~9 MB), H.264 fallback (~12 MB); both carry the English dialogue */}
-            <source src="/videos/haliviq-film-av1.mp4?v=2" type='video/mp4; codecs="av01.0.08M.08"' />
-            <source src="/videos/haliviq-film.mp4?v=2" type="video/mp4" />
+            <source src="/videos/haliviq-film-av1.mp4?v=3" type='video/mp4; codecs="av01.0.08M.08"' />
+            <source src="/videos/haliviq-film.mp4?v=3" type="video/mp4" />
           </video>
           {muted && (
             <button type="button" onClick={() => { const v = ref.current; if (!v) return; v.muted = false; v.currentTime = 0; v.play().catch(() => {}) }}
