@@ -132,7 +132,7 @@ export default function LatestThinking({ lang, tr }: Props) {
               href={`${prefix}/blog/${post.slug}`}
               // Phones and tablets: 2.5 cards in view, so the half card shows there is more to swipe.
               // Desktop: up to 5 cards, 210-280px each.
-              className="group flex-none snap-start flex flex-col gap-3 p-2.5 lg:gap-5 lg:p-5 rounded-2xl lg:rounded-3xl border border-[color:rgb(var(--fg)/0.1)] hover:border-[var(--purple)]/50 transition-colors duration-300 w-[calc((100%-2.5rem)/2.5)] lg:w-[clamp(210px,calc((100%-5rem)/5),280px)]"
+              className="group flex-none snap-start flex flex-col gap-3 p-4 lg:gap-5 lg:p-5 rounded-2xl lg:rounded-3xl border border-[color:rgb(var(--fg)/0.1)] hover:border-[var(--purple)]/50 transition-colors duration-300 w-[calc((100%-1.25rem)/1.15)] lg:w-[clamp(210px,calc((100%-5rem)/5),280px)]"
             >
               <ArticleImage src={post.img} i={i} top={post.top} alt={post.title} />
               <div className="flex flex-col gap-3 px-1.5 pb-2 lg:px-1 lg:pb-1">
