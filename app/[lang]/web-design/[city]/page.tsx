@@ -35,7 +35,7 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang; ci
 }
 
 const WA_LINK = (city: string, st: string) =>
-  `https://wa.me/66909149236?text=${encodeURIComponent(`Hi Haliviq, I have a business in ${city}, ${st} and I'm interested in a website.`)}`
+  `https://wa.me/12063793643?text=${encodeURIComponent(`Hi Haliviq, I have a business in ${city}, ${st} and I'm interested in a website.`)}`
 
 export default async function Page(props: { params: Promise<{ lang: Lang; city: string }> }) {
   const params = await props.params

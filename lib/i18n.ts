@@ -664,7 +664,7 @@ export const t = {
       usaAddressLines: ['Shelton, Washington', 'Serving clients across the US'],
       usaPhone: '+1 (206) 379-3643',
       phone: '+66 90 918 9009',
-      whatsapp: '+66 90 914 9236',
+      whatsapp: '+1 (206) 379-3643',
       line: '@haliviq',
       website: 'www.haliviq.com',
       langLabel: 'Language',

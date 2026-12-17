@@ -460,7 +460,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
         </p>
         <div className="mt-10 flex flex-wrap items-center gap-4">
           <a
-            href={`https://wa.me/66909149236?text=${encodeURIComponent(isEN ? 'Hi Haliviq, I need help fixing an app I built with AI.' : 'สวัสดีครับ อยากให้ช่วยแก้แอปที่สร้างด้วย AI ครับ')}`}
+            href={`${isEN ? 'https://wa.me/12063793643' : 'https://wa.me/66909149236'}?text=${encodeURIComponent(isEN ? 'Hi Haliviq, I need help fixing an app I built with AI.' : 'สวัสดีครับ อยากให้ช่วยแก้แอปที่สร้างด้วย AI ครับ')}`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-8 py-4 rounded-xl text-base font-medium transition-opacity hover:opacity-90"
@@ -509,7 +509,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
         </p>
         <div className="flex flex-wrap items-center gap-6">
           <a
-            href={`https://wa.me/66909149236?text=${encodeURIComponent(isEN ? 'Hi Haliviq, I need help fixing an app I built with AI.' : 'สวัสดีครับ อยากให้ช่วยแก้แอปที่สร้างด้วย AI ครับ')}`}
+            href={`${isEN ? 'https://wa.me/12063793643' : 'https://wa.me/66909149236'}?text=${encodeURIComponent(isEN ? 'Hi Haliviq, I need help fixing an app I built with AI.' : 'สวัสดีครับ อยากให้ช่วยแก้แอปที่สร้างด้วย AI ครับ')}`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-8 py-4 rounded-xl text-base font-medium transition-opacity hover:opacity-90"
