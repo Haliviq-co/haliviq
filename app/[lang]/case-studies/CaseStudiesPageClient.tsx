@@ -277,7 +277,7 @@ export default function CaseStudiesPageClient({ params }: { params: { lang: Lang
 
                   <div className="lg:hidden order-2 -mx-6 px-6 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-3" style={{ scrollbarWidth: 'none' }}>
                     {featureCards.map((c, i) => (
-                      <div key={c.title} className="snap-center shrink-0 w-[80%] sm:w-[46%] rounded-2xl p-5" style={{ background: 'rgb(var(--fg) / 0.05)', border: '1px solid rgb(var(--fg) / 0.08)' }}>
+                      <div key={c.title} className="snap-start shrink-0 w-[calc((100vw-2.5rem)/1.15)] sm:w-[46%] rounded-2xl p-5" style={{ background: 'rgb(var(--fg) / 0.05)', border: '1px solid rgb(var(--fg) / 0.08)' }}>
                         <div className="w-10 h-10 rounded-lg flex items-center justify-center mb-3" style={{ background: i < 3 ? 'rgba(123,110,246,0.18)' : 'rgba(196,232,106,0.18)' }}>
                           <i className={`ti ${c.icon}`} style={{ fontSize: 18, color: i < 3 ? 'var(--accent)' : 'var(--accent-2)' }} aria-hidden="true" />
                         </div>
@@ -351,7 +351,7 @@ export default function CaseStudiesPageClient({ params }: { params: { lang: Lang
                       <Link
                         key={c.id}
                         href={(c as any).slug ? `/${lang}/case-studies/${(c as any).slug}` : `/${lang}/work`}
-                        className="group shrink-0 w-[280px] snap-start rounded-2xl p-4 transition-all duration-300 hover:-translate-y-1"
+                        className="group shrink-0 w-[calc((100%-1.25rem)/1.15)] sm:w-[280px] snap-start rounded-2xl p-4 transition-all duration-300 hover:-translate-y-1"
                         style={{ background: 'rgb(var(--fg) / 0.03)', border: '1px solid rgb(var(--fg) / 0.08)' }}
                       >
                         <div className="h-32 rounded-xl flex items-center justify-center mb-4 relative overflow-hidden" style={cover ? undefined : { background: gradients[i % gradients.length] }}>

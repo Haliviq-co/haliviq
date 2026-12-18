@@ -74,7 +74,7 @@ export default function Testimonials({ lang, reviews: rv, videos: vd, sample: sm
 
         <div key={mob ? 'm' : page} className="tm-strip tm-slide flex gap-3 overflow-x-auto snap-x snap-mandatory items-stretch pb-2 sm:grid sm:grid-cols-1 lg:grid-cols-2 sm:gap-4 sm:overflow-visible sm:pb-0 sm:items-stretch" style={{ scrollbarWidth: 'none' }}>
           {shown.map((r, i) => (
-            <article key={i} className="grid sm:grid-cols-[170px_1fr] gap-y-3 sm:gap-y-5 p-4 sm:p-6 rounded-2xl sm:rounded-3xl text-[13px] sm:text-[15px] shrink-0 snap-start basis-[85%] sm:basis-auto" style={{ background: 'rgb(var(--fg) / 0.04)', border: `1px solid ${border}` }}>
+            <article key={i} className="grid sm:grid-cols-[170px_1fr] gap-y-3 sm:gap-y-5 p-4 sm:p-6 rounded-2xl sm:rounded-3xl text-[13px] sm:text-[15px] shrink-0 snap-start basis-[calc((100%-0.75rem)/1.15)] sm:basis-auto" style={{ background: 'rgb(var(--fg) / 0.04)', border: `1px solid ${border}` }}>
               <div className="sm:pr-5 sm:border-r flex sm:block items-center gap-3 sm:gap-4" style={{ borderColor: border }}>
                 <div className="w-11 h-11 sm:w-16 sm:h-16 rounded-full flex items-center justify-center shrink-0 font-semibold text-lg sm:text-2xl" style={{ background: 'linear-gradient(135deg,#7B6EF6,#53C3D7)', color: '#fff' }}>{r.name.replace(/^คุณ/, '').charAt(0)}</div>
                 <div className="sm:mt-5">
