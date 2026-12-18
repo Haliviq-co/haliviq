@@ -33,6 +33,8 @@ const svcLabel: Record<string, { en: string; th: string }> = {
   'erp-crm': { en: 'ERP & CRM', th: 'ระบบ ERP และ CRM' },
   'brand-experience': { en: 'Brand Experience', th: 'ประสบการณ์แบรนด์' },
   'qa-testing': { en: 'QA & Software Testing', th: 'บริการทดสอบ QA' },
+  'line-mini-apps': { en: 'LINE Mini Apps', th: 'LINE Mini App' },
+  'mobile-apps': { en: 'Mobile Apps', th: 'ทำแอปมือถือ' },
 }
 const svcFor: Record<string, string[]> = {
   'nextjs-perf': ['web-development'],
@@ -56,6 +58,9 @@ const svcFor: Record<string, string[]> = {
   'case-admire-homes': ['erp-crm', 'ux-ui-design'],
   'case-meko-hospital': ['brand-experience', 'ux-ui-design'],
   'how-to-write-test-cases': ['qa-testing'],
+  'shop-app-or-line-oa': ['line-mini-apps', 'mobile-apps'],
+  'clinic-booking-no-missed-appointments': ['line-mini-apps', 'web-development'],
+  'before-hiring-web-developer-checklist': ['web-development', 'qa-testing'],
 }
 
 // Slugs not in generateStaticParams get the site 404 (app/not-found.tsx).

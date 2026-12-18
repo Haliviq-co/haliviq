@@ -1,0 +1,467 @@
+import type { Article } from '@/lib/blog-types'
+
+// Plain-Thai posts for shop and small-business owners (drafted from Soro topics, rewritten and checked by hand).
+export const shopArticles: Article[] = [
+  {
+    slug: 'shop-app-or-line-oa',
+    cat: 'Business',
+    date: '2026-12-17',
+    readMin: 6,
+    tags: ['LINE OA', 'LINE Mini App', 'mobile app', 'small business', 'Thailand'],
+    related: ['how-to-write-test-cases', 'mobile-payments-asean', 'build-vs-buy'],
+    th: {
+      title: 'ร้านเล็กต้องมีแอปไหม หรือแค่ LINE OA ก็พอ',
+      excerpt: 'หลายร้านอยากมีแอปของตัวเอง แต่ลูกค้าไม่อยากโหลดแอปเพิ่ม บทความนี้ช่วยดูว่าร้านคุณควรเริ่มจาก LINE OA, LINE Mini App หรือทำแอปจริง',
+      metaTitle: 'ร้านเล็กต้องมีแอปไหม หรือแค่ LINE OA ก็พอ',
+      metaDescription: 'เทียบให้เห็นชัด LINE OA, LINE Mini App และแอปมือถือของร้านเอง แบบไหนเหมาะกับร้านเล็ก ร้านต่างจังหวัด และควรเริ่มจากตรงไหนก่อน',
+      intro: 'เจ้าของร้านหลายคนเคยคิดว่า "ร้านเราน่าจะมีแอปเป็นของตัวเองบ้าง" แต่พอถามลูกค้าจริงๆ ส่วนใหญ่ไม่อยากโหลดแอปเพิ่มในมือถือ คำถามที่ควรถามก่อนจึงไม่ใช่ "ทำแอปเท่าไร" แต่เป็น "ลูกค้าของเราใช้อะไรอยู่แล้วทุกวัน" ซึ่งสำหรับคนไทยส่วนใหญ่ คำตอบคือ LINE',
+      sections: [
+        {
+          h: 'LINE OA ทำอะไรได้บ้าง',
+          p: [
+            'LINE OA คือบัญชี LINE ของร้าน ลูกค้ากดเพิ่มเพื่อนแล้วทักมาคุยได้เลย ร้านส่งโปรโมชัน ตอบคำถาม รับออเดอร์ และแจ้งข่าวได้ในที่เดียว ลูกค้าไม่ต้องโหลดอะไรเพิ่ม',
+            'สำหรับร้านที่เพิ่งเริ่ม LINE OA มักพอแล้ว โดยเฉพาะถ้าลูกค้าส่วนใหญ่เป็นขาประจำในพื้นที่ ข้อจำกัดคือพอออเดอร์เยอะขึ้น การรับออเดอร์ผ่านแชตจะเริ่มจดตกหล่น ตอบไม่ทัน และนับยอดยาก',
+          ],
+        },
+        {
+          h: 'LINE Mini App คือขั้นกลางที่หลายร้านมองข้าม',
+          p: [
+            'LINE Mini App คือหน้าร้านเล็กๆ ที่เปิดในแอป LINE ได้เลย ลูกค้าเลือกสินค้า จองคิว สะสมแต้ม หรือดูประวัติการซื้อได้ โดยไม่ต้องโหลดแอปใหม่',
+            'ข้อดีคือออเดอร์ไม่ต้องพิมพ์ในแชตอีกต่อไป ข้อมูลเข้าระบบเป็นรายการชัดเจน ร้านดูยอดในมือถือได้ เหมาะกับร้านที่ลูกค้าสั่งซ้ำบ่อย เช่น ร้านอาหาร ร้านกาแฟ ร้านเสริมสวย หรือร้านที่มีระบบสมาชิก',
+          ],
+          list: [
+            'ลูกค้าไม่ต้องโหลดแอปเพิ่ม เปิดจาก LINE ได้เลย',
+            'รับออเดอร์หรือจองคิวเป็นรายการ ไม่ต้องอ่านแชตทีละข้อความ',
+            'สะสมแต้ม คูปอง และส่งข่าวหาลูกค้าที่เคยซื้อได้',
+            'เจ้าของร้านดูยอดขายในมือถือได้ทุกวัน',
+          ],
+        },
+        {
+          h: 'เมื่อไหร่ถึงควรทำแอปของร้านเอง',
+          p: [
+            'แอปของร้านเองเหมาะเมื่อลูกค้าใช้งานบ่อยมากจริงๆ เช่น เปิดทุกวันหรือหลายครั้งต่อสัปดาห์ ต้องใช้ความสามารถของมือถือเต็มที่ เช่น แจ้งเตือนแบบละเอียด แผนที่ติดตามรถส่งของ หรือใช้งานตอนไม่มีเน็ต',
+            'อีกกรณีคือธุรกิจที่มีลูกค้าจำนวนมากและอยากคุมประสบการณ์ทั้งหมดเอง ไม่อยากขึ้นกับแพลตฟอร์มอื่น แต่ต้องเตรียมใจว่าแอปต้องมีคนดูแลต่อเนื่อง ทั้งอัปเดตตามมือถือรุ่นใหม่และแก้ปัญหาที่ลูกค้าแจ้งมา',
+          ],
+          quote: 'อย่าเริ่มจากคำถามว่าอยากมีแอปไหม ให้เริ่มจากว่าลูกค้าใช้อะไรอยู่แล้วทุกวัน',
+        },
+        {
+          h: 'วิธีเลือกแบบง่ายๆ',
+          p: [
+            'ลองตอบคำถามสามข้อนี้ ถ้าตอบว่า "ไม่" เกือบทุกข้อ LINE OA ก็เพียงพอ ถ้าเริ่มมี "ใช่" สักข้อสองข้อ LINE Mini App น่าจะคุ้ม ถ้าตอบ "ใช่" ทุกข้อ ค่อยคุยเรื่องทำแอปของร้านเอง',
+          ],
+          list: [
+            'ออเดอร์ต่อวันเยอะจนตอบแชตไม่ทันหรือจดผิดบ่อยไหม',
+            'ลูกค้าซื้อซ้ำหรือจองซ้ำเป็นประจำไหม',
+            'ร้านต้องการให้ลูกค้าเปิดใช้งานแทบทุกวันไหม',
+          ],
+        },
+        {
+          h: 'เริ่มเล็กแล้วค่อยขยาย',
+          p: [
+            'ทางที่ปลอดภัยที่สุดสำหรับร้านส่วนใหญ่คือเริ่มจากสิ่งที่ลูกค้าใช้อยู่แล้ว เปิด LINE OA ให้เป็นระบบก่อน พอออเดอร์เยอะขึ้นค่อยเพิ่ม LINE Mini App และเก็บแอปของร้านเองไว้เป็นขั้นต่อไปเมื่อมีเหตุผลชัดเจน',
+            'ข้อมูลลูกค้าและออเดอร์ที่เก็บไว้ตั้งแต่วันนี้ จะใช้ต่อได้ทุกขั้น ไม่ต้องเริ่มนับหนึ่งใหม่ ถ้าอยากรู้ว่าร้านคุณควรเริ่มจากตรงไหน ทักมาคุยกับทีม Haliviq ได้เลย',
+          ],
+        },
+      ],
+      takeaways: [
+        'เริ่มจากสิ่งที่ลูกค้าใช้อยู่แล้วทุกวัน ซึ่งส่วนใหญ่คือ LINE',
+        'LINE OA พอสำหรับร้านที่เพิ่งเริ่มและออเดอร์ยังไม่เยอะ',
+        'LINE Mini App เหมาะกับร้านที่ลูกค้าสั่งซ้ำหรือจองคิวบ่อย',
+        'แอปของร้านเองคุ้มเมื่อลูกค้าเปิดใช้แทบทุกวัน และมีคนดูแลต่อเนื่อง',
+      ],
+      figCaption: 'สามขั้นของร้านบนมือถือ: LINE OA, LINE Mini App และแอปของร้านเอง',
+      faq: [
+        { q: 'LINE Mini App ต้องให้ลูกค้าโหลดอะไรไหม?', a: 'ไม่ต้อง ลูกค้าเปิดจากแอป LINE ที่มีอยู่แล้วได้เลย เช่น กดจากเมนูใน LINE OA ของร้าน' },
+        { q: 'ทำ LINE OA ก่อน แล้วค่อยทำ Mini App ทีหลังได้ไหม?', a: 'ได้ และเป็นทางที่แนะนำ ลูกค้าที่เพิ่มเพื่อนไว้แล้วจะใช้ Mini App ต่อได้ทันที' },
+        { q: 'ร้านต่างจังหวัดใช้แบบนี้ได้ไหม?', a: 'ได้ทุกจังหวัด เพราะทุกอย่างอยู่บนมือถือและ LINE ทีมงานคุยและส่งงานผ่านออนไลน์ได้' },
+      ],
+    },
+    en: {
+      title: 'Does a Small Shop Need an App, or Is LINE OA Enough?',
+      excerpt: 'Many shop owners want their own app, but customers rarely want to download another one. Here is how to choose between LINE OA, a LINE Mini App and a full app.',
+      metaTitle: 'Small Shop App or LINE OA? How to Choose',
+      metaDescription: 'A plain comparison of LINE OA, LINE Mini Apps and a shop’s own mobile app for small businesses in Thailand, and where to start first.',
+      intro: 'Many shop owners have thought "we should have our own app". Ask customers, though, and most do not want another app on their phone. So the first question is not how much an app costs but what your customers already use every day. For most people in Thailand, that is LINE.',
+      sections: [
+        {
+          h: 'What LINE OA can do',
+          p: [
+            'LINE OA is your shop’s LINE account. Customers add it as a friend and message you directly. You can send promotions, answer questions, take orders and post news in one place, and customers install nothing.',
+            'For a shop that is just starting, LINE OA is often enough, especially with mostly local regulars. The limit appears as orders grow: taking orders in chat leads to missed messages, slow replies and totals that are hard to count.',
+          ],
+        },
+        {
+          h: 'LINE Mini App: the middle step many shops skip',
+          p: [
+            'A LINE Mini App is a small storefront that opens inside LINE. Customers can pick products, book a slot, collect points or see past orders without installing a new app.',
+            'Orders stop arriving as chat messages and become clear records, and the owner can check sales on a phone. It suits shops with repeat customers, such as restaurants, cafés, salons or anything with a membership.',
+          ],
+          list: [
+            'No extra download: it opens from LINE',
+            'Orders and bookings arrive as a list, not a stream of chat',
+            'Points, coupons and messages to past customers',
+            'Daily sales visible on the owner’s phone',
+          ],
+        },
+        {
+          h: 'When your own app makes sense',
+          p: [
+            'Your own app fits when customers use it very often, daily or several times a week, or when you need the phone’s full abilities, such as detailed notifications, live delivery tracking or offline use.',
+            'It also fits larger businesses that want full control of the experience. Plan for ongoing care: updates for new phones and fixes for issues customers report.',
+          ],
+          quote: 'Do not start with "do we want an app?" Start with what your customers already use every day.',
+        },
+        {
+          h: 'A simple way to choose',
+          p: [
+            'Answer these three questions. Mostly "no" means LINE OA is enough. One or two "yes" answers suggest a LINE Mini App. "Yes" to all three is when to discuss your own app.',
+          ],
+          list: [
+            'Are there so many orders that chat replies fall behind or mistakes happen?',
+            'Do customers reorder or rebook regularly?',
+            'Do you need customers to open it almost every day?',
+          ],
+        },
+        {
+          h: 'Start small, then grow',
+          p: [
+            'The safest path for most shops is to start with what customers already use: set up LINE OA properly, add a Mini App when orders grow, and keep a full app for when there is a clear reason.',
+            'The customer and order data you collect today carries over to every step. If you want to know where your shop should start, talk to the Haliviq team.',
+          ],
+        },
+      ],
+      takeaways: [
+        'Start with what customers already use every day, usually LINE',
+        'LINE OA is enough for new shops with modest order volume',
+        'A LINE Mini App suits repeat orders and bookings',
+        'Your own app pays off when customers open it almost daily and someone maintains it',
+      ],
+      figCaption: 'Three steps for a shop on mobile: LINE OA, LINE Mini App and your own app',
+      faq: [
+        { q: 'Do customers need to install anything for a LINE Mini App?', a: 'No. It opens from the LINE app they already have, for example from your LINE OA menu.' },
+        { q: 'Can we start with LINE OA and add a Mini App later?', a: 'Yes, and that is the recommended path. Customers who already follow you can use the Mini App straight away.' },
+        { q: 'Does this work for shops outside Bangkok?', a: 'Yes, anywhere in Thailand. Everything runs on phones and LINE, and the work can be done online.' },
+      ],
+    },
+  },
+  {
+    slug: 'clinic-booking-no-missed-appointments',
+    cat: 'Business',
+    date: '2026-12-17',
+    readMin: 6,
+    tags: ['clinic booking', 'appointment system', 'LINE booking', 'clinic', 'Thailand'],
+    related: ['shop-app-or-line-oa', 'thailand-pdpa-guide', 'case-dsk-aesthetics'],
+    th: {
+      title: 'ระบบจองคิวคลินิก: เลิกลืมนัด เลิกคิวชน ลูกค้าจองเองได้ใน LINE',
+      excerpt: 'คลินิกส่วนใหญ่ยังรับนัดทางโทรศัพท์และจดในสมุด ทำให้คิวชนและลูกค้าลืมมา บทความนี้เล่าว่าระบบจองคิวช่วยอะไรได้ และควรมีอะไรบ้าง',
+      metaTitle: 'ระบบจองคิวคลินิก เลิกลืมนัด เลิกคิวชน',
+      metaDescription: 'ระบบจองคิวคลินิกช่วยอะไรได้บ้าง ลูกค้าจองเองผ่าน LINE ส่งเตือนก่อนนัด ลดคิวชนและคนไม่มาตามนัด พร้อมเช็กลิสต์สิ่งที่ระบบควรมี',
+      intro: 'คลินิกความงาม คลินิกทันตกรรม หรือคลินิกสัตว์หลายแห่ง ยังรับนัดทางโทรศัพท์แล้วจดลงสมุดหรือปฏิทินกระดาษ วันที่คนไข้เยอะ พนักงานต้องรับสายไปด้วย ดูแลคนไข้หน้าเคาน์เตอร์ไปด้วย ผลคือจดนัดผิด คิวชนกัน และคนไข้ลืมมาโดยไม่มีใครเตือน',
+      sections: [
+        {
+          h: 'ปัญหาที่คลินิกเจอบ่อย',
+          p: [
+            'ปัญหาส่วนใหญ่ไม่ได้มาจากคนทำงานไม่ดี แต่มาจากการที่ข้อมูลนัดอยู่หลายที่ บางนัดอยู่ในสมุด บางนัดอยู่ในแชต LINE บางนัดจำไว้ในหัว พอมีคนลาหรือเปลี่ยนกะ ข้อมูลก็หาย',
+          ],
+          list: [
+            'คนไข้สองคนได้คิวเดียวกัน เพราะจดคนละที่',
+            'คนไข้ลืมนัด ไม่มีใครโทรเตือน เก้าอี้ว่างทั้งชั่วโมง',
+            'พนักงานรับสายทั้งวัน ไม่มีเวลาดูแลคนที่อยู่หน้าร้าน',
+            'อยากรู้ว่าเดือนนี้มีนัดกี่ราย ต้องนั่งนับในสมุด',
+          ],
+        },
+        {
+          h: 'ระบบจองคิวช่วยอะไรได้',
+          p: [
+            'ระบบจองคิวคือปฏิทินกลางที่ทุกคนในคลินิกเห็นตรงกัน คนไข้เลือกวันเวลาว่างได้เองผ่านลิงก์หรือเมนูใน LINE ระบบไม่ยอมให้จองช่วงที่เต็มแล้ว คิวจึงไม่ชน',
+            'ก่อนถึงวันนัด ระบบส่งข้อความเตือนให้อัตโนมัติ คนไข้กดยืนยันหรือขอเลื่อนได้เอง พนักงานไม่ต้องโทรไล่ทีละคน และเจ้าของคลินิกเปิดดูได้ในมือถือว่าวันนี้มีนัดกี่ราย ใครยืนยันแล้ว ใครยังไม่ยืนยัน',
+          ],
+          quote: 'ข้อความเตือนก่อนนัดหนึ่งข้อความ ช่วยให้เก้าอี้ไม่ว่างฟรีได้หลายชั่วโมงต่อเดือน',
+        },
+        {
+          h: 'ระบบที่ดีควรมีอะไรบ้าง',
+          p: [
+            'ไม่จำเป็นต้องมีทุกอย่างตั้งแต่วันแรก แต่ควรเช็กว่าระบบที่เลือกทำสิ่งเหล่านี้ได้ หรือเพิ่มได้ภายหลัง',
+          ],
+          list: [
+            'คนไข้จองเองได้ผ่าน LINE หรือลิงก์ ไม่ต้องโหลดแอป',
+            'ตั้งเวลาทำงานแยกตามหมอหรือพนักงานแต่ละคน และตามประเภทบริการที่ใช้เวลาไม่เท่ากัน',
+            'ส่งข้อความเตือนก่อนนัด และให้คนไข้ยืนยันหรือเลื่อนเองได้',
+            'พนักงานลงนัดแทนคนไข้ที่โทรมาได้ในปฏิทินเดียวกัน',
+            'ดูสรุปจำนวนนัด คนที่ไม่มา และบริการยอดนิยมได้ในมือถือ',
+            'เก็บข้อมูลคนไข้อย่างปลอดภัย และขอความยินยอมตาม PDPA',
+          ],
+        },
+        {
+          h: 'เรื่องข้อมูลคนไข้ต้องระวัง',
+          p: [
+            'ข้อมูลของคนไข้ เช่น ชื่อ เบอร์โทร และประวัติการรักษา เป็นข้อมูลส่วนบุคคล บางส่วนเป็นข้อมูลอ่อนไหว ระบบที่ใช้ควรจำกัดว่าใครเห็นอะไรได้บ้าง และไม่ควรส่งรายละเอียดการรักษาผ่านข้อความเตือนนัด',
+            'เรื่อง PDPA แต่ละคลินิกมีรายละเอียดต่างกัน ถ้าไม่แน่ใจควรปรึกษาผู้เชี่ยวชาญด้านกฎหมายก่อนเริ่มเก็บข้อมูลจริง',
+          ],
+        },
+        {
+          h: 'เริ่มยังไงให้พนักงานใช้ได้จริง',
+          p: [
+            'ระบบที่ดีที่สุดคือระบบที่พนักงานยอมใช้ทุกวัน ควรเริ่มจากเปิดให้จองออนไลน์ควบคู่กับรับโทรศัพท์แบบเดิมไปก่อน ให้ทุกนัดไม่ว่าจะมาจากทางไหน ถูกลงในปฏิทินเดียวกัน ใช้สักสองสามสัปดาห์จนทุกคนคล่อง แล้วค่อยเพิ่มข้อความเตือนและรายงาน',
+            'ถ้าอยากรู้ว่าคลินิกของคุณควรเริ่มจากตรงไหน ทักมาคุยกับทีม Haliviq ได้เลย',
+          ],
+        },
+      ],
+      takeaways: [
+        'คิวชนและลืมนัดส่วนใหญ่มาจากข้อมูลนัดที่อยู่หลายที่',
+        'ปฏิทินกลางที่ทุกคนเห็นตรงกันช่วยกันคิวชนได้ตั้งแต่ต้น',
+        'ข้อความเตือนก่อนนัดช่วยลดคนไม่มาโดยไม่ต้องโทรไล่',
+        'ระวังข้อมูลคนไข้ และอย่าส่งรายละเอียดการรักษาในข้อความเตือน',
+        'เริ่มควบคู่กับวิธีเดิม แล้วค่อยเพิ่มฟีเจอร์เมื่อพนักงานคล่อง',
+      ],
+      figCaption: 'ปฏิทินนัดกลาง: คนไข้จองเอง ระบบเตือนก่อนนัด และเจ้าของดูได้ในมือถือ',
+      faq: [
+        { q: 'คนไข้สูงอายุที่ไม่ถนัดจองออนไลน์ทำยังไง?', a: 'ยังโทรมาได้เหมือนเดิม พนักงานลงนัดแทนในปฏิทินเดียวกัน ระบบจึงไม่ชนกับคนที่จองออนไลน์' },
+        { q: 'ใช้กับคลินิกที่มีหมอหลายคนได้ไหม?', a: 'ได้ ควรเลือกระบบที่ตั้งเวลาทำงานแยกรายคนและแยกตามประเภทบริการได้' },
+        { q: 'ต้องเลิกใช้สมุดนัดทันทีไหม?', a: 'ไม่จำเป็น ใช้ควบคู่กันช่วงแรกได้ ขอแค่ทุกนัดถูกลงในระบบด้วย' },
+      ],
+    },
+    en: {
+      title: 'Clinic Booking Systems: No More Missed or Double-Booked Appointments',
+      excerpt: 'Many clinics still take bookings by phone and write them in a book, which leads to clashes and no-shows. What a booking system fixes, and what it should include.',
+      metaTitle: 'Clinic Booking System: Stop No-Shows and Clashes',
+      metaDescription: 'How a clinic booking system helps: patients book themselves via LINE, reminders go out before visits, clashes and no-shows drop. A checklist of what to look for.',
+      intro: 'Many aesthetic, dental and veterinary clinics still take bookings by phone and write them in a book or paper calendar. On busy days, staff juggle calls and patients at the counter. Bookings get written down wrong, slots clash, and patients forget to come because nobody reminded them.',
+      sections: [
+        {
+          h: 'Common problems',
+          p: [
+            'Most problems are not about careless staff. They come from bookings living in several places: some in a book, some in LINE chats, some in someone’s head. When a person is off or shifts change, information is lost.',
+          ],
+          list: [
+            'Two patients get the same slot because it was noted in two places',
+            'A patient forgets, nobody called, and a chair sits empty for an hour',
+            'Staff spend the day on the phone instead of with patients in front of them',
+            'Counting this month’s bookings means going through the book by hand',
+          ],
+        },
+        {
+          h: 'What a booking system fixes',
+          p: [
+            'A booking system is one shared calendar everyone sees. Patients pick an open time through a link or a LINE menu, and the system will not accept a slot that is already full, so clashes stop.',
+            'Before each visit it sends a reminder automatically, and patients confirm or reschedule themselves. Staff stop calling one by one, and the owner can see on a phone how many visits are booked today and who has confirmed.',
+          ],
+          quote: 'One reminder message can save many empty chair-hours a month.',
+        },
+        {
+          h: 'What a good system should include',
+          p: [
+            'You do not need everything on day one, but check that the system can do these, or add them later.',
+          ],
+          list: [
+            'Patients book via LINE or a link, no app download',
+            'Separate working hours per doctor or staff member, and per service length',
+            'Reminders before visits, with self-service confirm or reschedule',
+            'Staff can add phone bookings into the same calendar',
+            'A phone-friendly summary of bookings, no-shows and popular services',
+            'Secure storage of patient data and PDPA consent',
+          ],
+        },
+        {
+          h: 'Be careful with patient data',
+          p: [
+            'Names, phone numbers and treatment history are personal data, and some of it is sensitive. The system should limit who can see what, and reminders should never include treatment details.',
+            'PDPA details differ between clinics. If unsure, consult a legal professional before collecting real data.',
+          ],
+        },
+        {
+          h: 'How to start so staff actually use it',
+          p: [
+            'The best system is the one staff use every day. Start by offering online booking alongside phone calls, with every booking, whatever its source, going into the same calendar. After a few weeks, once everyone is comfortable, add reminders and reports.',
+            'If you want to know where your clinic should start, talk to the Haliviq team.',
+          ],
+        },
+      ],
+      takeaways: [
+        'Clashes and no-shows mostly come from bookings kept in several places',
+        'One shared calendar prevents clashes from the start',
+        'Reminders cut no-shows without phoning everyone',
+        'Protect patient data and keep treatment details out of reminders',
+        'Run alongside the old way first, then add features',
+      ],
+      figCaption: 'One shared booking calendar: patients book themselves, reminders go out, the owner checks on a phone',
+      faq: [
+        { q: 'What about older patients who prefer phoning?', a: 'They can keep calling. Staff add the booking to the same calendar, so it never clashes with online bookings.' },
+        { q: 'Does it work for clinics with several doctors?', a: 'Yes. Choose a system that sets hours per person and per service type.' },
+        { q: 'Do we have to stop using the booking book right away?', a: 'No. Use both at first, as long as every booking also goes into the system.' },
+      ],
+    },
+  },
+  {
+    slug: 'before-hiring-web-developer-checklist',
+    cat: 'Business',
+    date: '2026-12-17',
+    readMin: 7,
+    tags: ['hire web developer', 'freelancer vs agency', 'website project', 'checklist', 'Thailand'],
+    related: ['build-vs-buy', 'how-to-write-test-cases', 'shop-app-or-line-oa'],
+    th: {
+      title: 'เช็กลิสต์ก่อนจ้างคนทำเว็บหรือแอป ไม่ให้โดนทิ้งงาน',
+      excerpt: 'จ้างฟรีแลนซ์หรือบริษัทดี จ่ายเงินยังไงให้ปลอดภัย และต้องขออะไรตอนส่งงาน เช็กลิสต์ที่เจ้าของร้านควรรู้ก่อนเซ็นสัญญา',
+      metaTitle: 'เช็กลิสต์ก่อนจ้างคนทำเว็บ ไม่ให้โดนทิ้งงาน',
+      metaDescription: 'ก่อนจ้างทำเว็บหรือแอป ต้องถามอะไร จ้างฟรีแลนซ์หรือบริษัทดี แบ่งจ่ายเงินยังไง และต้องได้อะไรตอนส่งงาน เช็กลิสต์สำหรับเจ้าของร้านและธุรกิจเล็ก',
+      intro: 'เรื่องที่เจ้าของร้านเล่าให้ฟังบ่อยที่สุดคือ "เคยจ้างคนทำเว็บแล้วติดต่อไม่ได้" งานค้างครึ่งทาง จะแก้อะไรก็ไม่รู้ต้องเข้าตรงไหน บางรายแม้แต่ชื่อเว็บก็ไม่ได้เป็นชื่อของร้านเอง เรื่องแบบนี้ป้องกันได้ถ้าตกลงให้ชัดตั้งแต่ก่อนเริ่มงาน',
+      sections: [
+        {
+          h: 'ฟรีแลนซ์หรือบริษัท เลือกยังไง',
+          p: [
+            'ฟรีแลนซ์เหมาะกับงานเล็ก ขอบเขตชัด เช่น เว็บแนะนำร้านไม่กี่หน้า ข้อดีคือคุยตรงกับคนทำ ข้อควรระวังคือถ้าเขาไม่ว่างหรือเลิกรับงาน อาจไม่มีใครดูแลต่อ',
+            'บริษัทหรือทีมเหมาะกับงานที่มีหลายส่วน เช่น ระบบรับออเดอร์ ระบบจองคิว หรือแอป เพราะมีคนออกแบบ คนเขียนระบบ และคนทดสอบ ถ้าคนหนึ่งลา งานก็ยังเดินต่อได้ ไม่ว่าเลือกแบบไหน เช็กลิสต์ด้านล่างใช้ได้เหมือนกัน',
+          ],
+        },
+        {
+          h: 'ก่อนเริ่มงาน ต้องถามอะไรบ้าง',
+          p: [
+            'คำตอบของคำถามเหล่านี้บอกได้มากกว่าราคา ถ้าอีกฝ่ายตอบไม่ได้หรือเลี่ยง ให้ระวังไว้ก่อน',
+          ],
+          list: [
+            'ขอดูผลงานที่ใช้งานจริง และขอเบอร์ลูกค้าเก่าไว้สอบถาม',
+            'งานนี้ทำอะไรได้บ้าง และอะไรไม่รวม (เขียนเป็นข้อๆ)',
+            'ใช้เวลากี่สัปดาห์ แบ่งเป็นช่วงไหนบ้าง จะได้เห็นงานเมื่อไร',
+            'ถ้าอยากแก้หลังส่งงาน คิดยังไง แก้ได้กี่รอบ',
+            'ส่งงานแล้วใครดูแลต่อ ถ้าเว็บล่มต้องติดต่อใคร',
+          ],
+        },
+        {
+          h: 'แบ่งจ่ายเงินตามงานที่เห็น',
+          p: [
+            'อย่าจ่ายเต็มจำนวนก่อนเริ่มงาน ทางที่ปลอดภัยคือแบ่งจ่ายเป็นงวดตามงานที่เห็นจริง เช่น งวดแรกตอนเริ่ม งวดถัดไปตอนเห็นหน้าตาเว็บหรือระบบที่กดใช้ได้ และงวดสุดท้ายตอนส่งมอบครบ',
+            'ทุกงวดควรระบุให้ชัดว่าต้องเห็นอะไรก่อนจ่าย ไม่ใช่แค่ "ทำไปแล้วครึ่งหนึ่ง" เพราะคำว่าครึ่งหนึ่งวัดไม่ได้',
+          ],
+          quote: 'จ่ายเงินตามงานที่เห็น ไม่ใช่ตามเวลาที่ผ่านไป',
+        },
+        {
+          h: 'ตอนส่งงาน ต้องได้อะไรบ้าง',
+          p: [
+            'ข้อนี้สำคัญที่สุด และเป็นต้นเหตุของปัญหา "โดนทิ้งงานแล้วแก้อะไรไม่ได้" เกือบทุกครั้ง ทุกอย่างต่อไปนี้ควรเป็นชื่อร้านหรือชื่อคุณเอง',
+          ],
+          list: [
+            'ชื่อเว็บ (โดเมน) จดในชื่อร้านหรือชื่อคุณ',
+            'บัญชีที่ใช้เปิดเว็บ (โฮสติ้ง) เป็นบัญชีของคุณ หรือคุณเข้าได้',
+            'ไฟล์งานและโค้ดทั้งหมด หรือสิทธิ์เข้าถึงที่เก็บโค้ด',
+            'รหัสผ่านทุกระบบที่เกี่ยวข้อง และวิธีเปลี่ยนรหัส',
+            'คู่มือสั้นๆ ว่าแก้ข้อความ รูป หรือราคาเองได้ยังไง',
+          ],
+        },
+        {
+          h: 'สัญญาณเตือนที่ควรระวัง',
+          p: [
+            'ถ้าเจอข้อใดข้อหนึ่งต่อไปนี้ ให้คุยให้ชัดก่อนเซ็น หรือพิจารณาเจ้าอื่น',
+          ],
+          list: [
+            'ขอเงินเต็มจำนวนก่อนเริ่ม',
+            'ไม่ยอมจดชื่อเว็บในชื่อของคุณ',
+            'ไม่มีเอกสารบอกขอบเขตงาน มีแต่คุยปากเปล่า',
+            'สัญญาว่าจะติดอันดับหนึ่ง Google หรือรับประกันยอดขาย',
+            'ไม่ทดสอบบนมือถือจริงก่อนส่งงาน',
+          ],
+        },
+        {
+          h: 'สรุป',
+          p: [
+            'การจ้างทำเว็บหรือแอปไม่จำเป็นต้องน่ากลัว ขอแค่ตกลงขอบเขตงาน แบ่งจ่ายตามงานที่เห็น และให้ทุกอย่างเป็นชื่อของคุณตั้งแต่วันแรก ถ้าอยากให้ช่วยดูว่าใบเสนอราคาที่ได้มาครบหรือยัง ทักมาคุยกับทีม Haliviq ได้เลย',
+          ],
+        },
+      ],
+      takeaways: [
+        'ฟรีแลนซ์เหมาะกับงานเล็ก ทีมเหมาะกับงานที่มีหลายส่วน',
+        'ขอดูผลงานจริงและเขียนขอบเขตงานเป็นข้อๆ',
+        'แบ่งจ่ายเงินตามงานที่เห็น ไม่จ่ายเต็มก่อนเริ่ม',
+        'ชื่อเว็บ บัญชี และโค้ดต้องเป็นของคุณ',
+        'ระวังคนที่รับประกันอันดับ Google หรือยอดขาย',
+      ],
+      figCaption: 'เช็กลิสต์ก่อนจ้าง: ขอบเขตงาน การแบ่งจ่าย และของที่ต้องได้ตอนส่งงาน',
+      faq: [
+        { q: 'ถ้าเคยโดนทิ้งงานไปแล้ว ยังกู้เว็บคืนได้ไหม?', a: 'ได้ในหลายกรณี ขึ้นกับว่าชื่อเว็บและบัญชีเปิดเว็บเป็นชื่อใคร ควรเช็กสองอย่างนี้ก่อนเป็นอันดับแรก' },
+        { q: 'ควรมีสัญญาเป็นลายลักษณ์อักษรไหม แม้เป็นงานเล็ก?', a: 'ควรมี อย่างน้อยเป็นเอกสารสั้นๆ ที่ระบุขอบเขตงาน ระยะเวลา งวดจ่าย และสิ่งที่ต้องส่งมอบ' },
+        { q: 'จ้างทีมต่างจังหวัดหรือกรุงเทพฯ ต่างกันไหม?', a: 'ไม่ต่างมาก งานส่วนใหญ่คุยและส่งผ่านออนไลน์ได้ สิ่งสำคัญคือเช็กลิสต์ในบทความนี้' },
+      ],
+    },
+    en: {
+      title: 'Checklist Before Hiring a Web or App Developer',
+      excerpt: 'Freelancer or agency, how to pay safely, and what you must receive at handover: a checklist for shop owners before signing.',
+      metaTitle: 'Checklist Before Hiring a Web Developer',
+      metaDescription: 'What to ask before hiring someone to build your website or app, freelancer versus agency, how to split payments and what to get at handover.',
+      intro: 'The story shop owners tell most often is "we hired someone to build our website and then couldn’t reach them". The work stalls halfway, nobody knows how to change anything, and sometimes even the domain is not in the shop’s name. All of this can be prevented by agreeing clearly before work starts.',
+      sections: [
+        {
+          h: 'Freelancer or agency?',
+          p: [
+            'A freelancer suits small, well-defined work, such as a few-page shop website. You talk directly to the person doing the work, but if they become unavailable there may be nobody to continue.',
+            'An agency or team suits work with several parts, such as ordering, booking or an app, because design, development and testing are covered and work continues if one person is away. Either way, the checklist below applies.',
+          ],
+        },
+        {
+          h: 'Questions to ask before starting',
+          p: [
+            'The answers tell you more than the price. If they cannot answer or avoid the question, be careful.',
+          ],
+          list: [
+            'Show live work and give a past client to contact',
+            'What is included and what is not, written as a list',
+            'How many weeks, in which phases, and when you will see progress',
+            'How changes after handover are charged and how many rounds are included',
+            'Who looks after it after launch, and who to call if it goes down',
+          ],
+        },
+        {
+          h: 'Pay in stages, for work you can see',
+          p: [
+            'Never pay the full amount up front. Pay in stages tied to visible work: one at the start, one when you can see and click through the site or system, and the last at full handover.',
+            'Each stage should say exactly what you must see before paying, not "half done", because half done cannot be measured.',
+          ],
+          quote: 'Pay for work you can see, not for time that has passed.',
+        },
+        {
+          h: 'What you must receive at handover',
+          p: [
+            'This matters most, and it is behind almost every "abandoned project we can’t fix" story. Everything below should be in your or your shop’s name.',
+          ],
+          list: [
+            'The domain, registered to you or the shop',
+            'The hosting account, owned by you or accessible to you',
+            'All files and code, or access to the code repository',
+            'Passwords for every related system, and how to change them',
+            'A short guide to editing text, images or prices yourself',
+          ],
+        },
+        {
+          h: 'Warning signs',
+          p: [
+            'If you see any of these, clarify before signing or consider someone else.',
+          ],
+          list: [
+            'Asks for full payment before starting',
+            'Will not register the domain in your name',
+            'No written scope, only verbal promises',
+            'Promises the top spot on Google or guaranteed sales',
+            'Does not test on real phones before handover',
+          ],
+        },
+        {
+          h: 'Summary',
+          p: [
+            'Hiring someone to build a website or app does not have to be risky. Agree the scope, pay for work you can see, and keep everything in your name from day one. If you want a second opinion on a quote, talk to the Haliviq team.',
+          ],
+        },
+      ],
+      takeaways: [
+        'Freelancers suit small jobs; teams suit multi-part projects',
+        'See real work and write the scope as a list',
+        'Pay in stages for visible work, never all up front',
+        'Domain, accounts and code must be yours',
+        'Be wary of guaranteed Google rankings or sales',
+      ],
+      figCaption: 'Before you hire: scope, staged payments and what you receive at handover',
+      faq: [
+        { q: 'We were already abandoned. Can we recover the site?', a: 'Often yes. It depends whose name the domain and hosting account are in, so check those two first.' },
+        { q: 'Do we need a written contract even for small jobs?', a: 'Yes, at least a short document covering scope, timeline, payment stages and deliverables.' },
+        { q: 'Does it matter if the team is in Bangkok or elsewhere?', a: 'Not much. Most work is discussed and delivered online. The checklist matters more than location.' },
+      ],
+    },
+  },
+]
