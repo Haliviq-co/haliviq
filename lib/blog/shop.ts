@@ -298,7 +298,7 @@ export const shopArticles: Article[] = [
     date: '2026-12-17',
     readMin: 7,
     tags: ['hire web developer', 'freelancer vs agency', 'website project', 'checklist', 'Thailand'],
-    related: ['build-vs-buy', 'how-to-write-test-cases', 'shop-app-or-line-oa'],
+    related: ['choose-custom-web-app-development-company', 'build-vs-buy', 'how-to-write-test-cases'],
     th: {
       title: 'เช็กลิสต์ก่อนจ้างคนทำเว็บหรือแอป ไม่ให้โดนทิ้งงาน',
       excerpt: 'จ้างฟรีแลนซ์หรือบริษัทดี จ่ายเงินยังไงให้ปลอดภัย และต้องขออะไรตอนส่งงาน เช็กลิสต์ที่เจ้าของร้านควรรู้ก่อนเซ็นสัญญา',

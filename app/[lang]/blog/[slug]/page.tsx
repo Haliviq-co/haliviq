@@ -61,6 +61,7 @@ const svcFor: Record<string, string[]> = {
   'shop-app-or-line-oa': ['line-mini-apps', 'mobile-apps'],
   'clinic-booking-no-missed-appointments': ['line-mini-apps', 'web-development'],
   'before-hiring-web-developer-checklist': ['web-development', 'qa-testing'],
+  'choose-custom-web-app-development-company': ['web-development', 'ux-ui-design'],
 }
 
 // Slugs not in generateStaticParams get the site 404 (app/not-found.tsx).

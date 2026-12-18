@@ -8,7 +8,7 @@ export const soroArticles: Article[] = [
     date: '2026-12-17',
     readMin: 7,
     tags: ['Custom Web App Development', 'Software Development Company', 'Discovery', 'UX', 'Engineering Quality', 'AI'],
-    related: ['build-vs-buy', 'legacy-modernization', 'ux-research'],
+    related: ['before-hiring-web-developer-checklist', 'build-vs-buy', 'legacy-modernization'],
     th: {
       title: `วิธีเลือกบริษัทรับทำเว็บแอปแบบสั่งทำ ให้ได้ระบบที่ใช้งานได้จริง`,
       excerpt: `เว็บแอปที่ดีไม่ได้เริ่มจากรายการฟีเจอร์ แต่เริ่มจากปัญหาในงานจริง นี่คือสิ่งที่ควรดูก่อนเลือกทีมมาทำ ตั้งแต่การวางแผน ดีไซน์ งานโค้ด ไปจนถึงการดูแลหลังเปิดใช้`,
