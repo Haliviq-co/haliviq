@@ -8,7 +8,7 @@ type Config = { db: boolean; apollo: boolean; ai: boolean; brevo: boolean; brevo
 const KEY = 'hv_staff_key'
 
 const STATUS_TH: Record<LeadStatus, string> = {
-  new: 'ใหม่', audited: 'ตรวจแล้ว', qualified: 'น่าสนใจ', contacted: 'ติดต่อแล้ว', replied: 'ตอบกลับ', won: 'ปิดได้', lost: 'ไม่สำเร็จ', skip: 'ข้าม',
+  new: 'ใหม่', audited: 'ตรวจแล้ว', qualified: 'น่าสนใจ', contacted: 'ติดต่อแล้ว', replied: 'ตอบกลับ', demo: 'เดโมแล้ว', won: 'ปิดได้', lost: 'ไม่สำเร็จ', skip: 'ข้าม',
 }
 
 const ERR_TH: Record<string, string> = {
@@ -176,7 +176,7 @@ export default function LeadHunterPage() {
     b: leads.filter((l) => l.grade === 'B').length,
     pending: leads.filter((l) => !l.audited_at && l.status !== 'skip').length,
     synced: leads.filter((l) => l.brevo_synced_at).length,
-    active: leads.filter((l) => ['contacted', 'replied'].includes(l.status)).length,
+    active: leads.filter((l) => ['contacted', 'replied', 'demo'].includes(l.status)).length,
     won: leads.filter((l) => l.status === 'won').length,
   }), [leads])
 
@@ -342,10 +342,10 @@ function LeadCard({ l, open, busy, config, onToggle, onAudit, onPush, onDelete, 
   l: Lead; open: boolean; busy?: string; config: Config | null
   onToggle: () => void; onAudit: () => void; onPush: () => void; onDelete: () => void; onUpdate: (p: Partial<Lead>) => Promise<boolean>
 }) {
-  const [form, setForm] = useState({ email: l.email || '', contact_name: l.contact_name || '', contact_title: l.contact_title || '', phone: l.phone || '', notes: l.notes || '' })
+  const [form, setForm] = useState({ email: l.email || '', contact_name: l.contact_name || '', contact_title: l.contact_title || '', phone: l.phone || '', notes: l.notes || '', referred_by: l.referred_by || '' })
   const [copied, setCopied] = useState(false)
-  useEffect(() => { setForm({ email: l.email || '', contact_name: l.contact_name || '', contact_title: l.contact_title || '', phone: l.phone || '', notes: l.notes || '' }) }, [l])
-  const dirty = form.email !== (l.email || '') || form.contact_name !== (l.contact_name || '') || form.contact_title !== (l.contact_title || '') || form.phone !== (l.phone || '') || form.notes !== (l.notes || '')
+  useEffect(() => { setForm({ email: l.email || '', contact_name: l.contact_name || '', contact_title: l.contact_title || '', phone: l.phone || '', notes: l.notes || '', referred_by: l.referred_by || '' }) }, [l])
+  const dirty = form.email !== (l.email || '') || form.contact_name !== (l.contact_name || '') || form.contact_title !== (l.contact_title || '') || form.phone !== (l.phone || '') || form.notes !== (l.notes || '') || form.referred_by !== (l.referred_by || '')
   const a = l.audit
   const site = l.website || `https://${l.domain}`
   const meta = [l.industry, [l.city, l.country].filter(Boolean).join(', '), l.employees ? `${l.employees.toLocaleString()} คน` : '', a?.platform].filter(Boolean).join(' · ')
@@ -427,7 +427,8 @@ function LeadCard({ l, open, busy, config, onToggle, onAudit, onPush, onDelete, 
               <div style={{ gridColumn: '1 / -1' }}><label style={label}>อีเมล</label><input style={input} type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></div>
               <div><label style={label}>ชื่อผู้ติดต่อ</label><input style={input} value={form.contact_name} onChange={(e) => setForm({ ...form, contact_name: e.target.value })} /></div>
               <div><label style={label}>ตำแหน่ง</label><input style={input} value={form.contact_title} onChange={(e) => setForm({ ...form, contact_title: e.target.value })} /></div>
-              <div style={{ gridColumn: '1 / -1' }}><label style={label}>โทรศัพท์</label><input style={input} value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} /></div>
+              <div><label style={label}>โทรศัพท์</label><input style={input} value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} /></div>
+              <div><label style={label}>แนะนำโดย</label><input style={input} placeholder="ชื่อเซลส์สำรอง / ลูกค้าเดิม" value={form.referred_by} onChange={(e) => setForm({ ...form, referred_by: e.target.value })} /></div>
               <div style={{ gridColumn: '1 / -1' }}><label style={label}>บันทึก</label><textarea style={{ ...input, resize: 'vertical' }} rows={3} value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} /></div>
             </div>
             {a && a.emails.length > 1 && <div style={{ fontSize: 13, opacity: 0.7, marginTop: 6 }}>อีเมลที่พบในเว็บ: {a.emails.join(', ')}</div>}
@@ -437,7 +438,7 @@ function LeadCard({ l, open, busy, config, onToggle, onAudit, onPush, onDelete, 
               <button style={{ ...btn, color: SEV_COLOR.high, borderColor: 'rgba(255,122,122,.4)' }} disabled={!!busy} onClick={onDelete}>ลบ</button>
             </div>
             <div style={{ fontSize: 12, opacity: 0.55, marginTop: 10, lineHeight: 1.6 }}>
-              ที่มา: {l.source === 'apollo' ? 'Apollo' : 'เพิ่มเอง'} · เพิ่มเมื่อ {fmtDate(l.created_at)}
+              ที่มา: {l.source === 'apollo' ? 'Apollo' : 'เพิ่มเอง'}{l.referred_by ? ` · แนะนำโดย ${l.referred_by}` : ''} · เพิ่มเมื่อ {fmtDate(l.created_at)}
               {l.brevo_synced_at && <> · ส่ง Brevo {fmtDate(l.brevo_synced_at)}</>}
               {l.linkedin && <> · <a href={l.linkedin} target="_blank" rel="noopener noreferrer" style={{ color: 'inherit' }}>LinkedIn</a></>}
             </div>
