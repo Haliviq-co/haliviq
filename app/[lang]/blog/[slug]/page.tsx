@@ -71,7 +71,7 @@ export function generateMetadata({ params }: { params: { lang: string; slug: str
   const lang = params.lang === 'en' ? 'en' : 'th'
   const l = a[lang]
   const url = `https://www.haliviq.com/${lang}/blog/${a.slug}`
-  const img = `https://www.haliviq.com${coverOf(a)}`
+  const img = `https://www.haliviq.com${coverOf(a, lang)}`
   return {
     title: l.metaTitle,
     description: l.metaDescription,
@@ -99,7 +99,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
     '@type': 'Article',
     headline: l.title,
     description: l.metaDescription,
-    image: `https://www.haliviq.com${coverOf(a)}`,
+    image: `https://www.haliviq.com${coverOf(a, lang)}`,
     datePublished: a.date,
     dateModified: a.date,
     inLanguage: lang,
@@ -147,7 +147,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
 
         <div className="max-w-6xl mx-auto px-6 lg:px-10 mb-14">
           <div className="relative w-full rounded-3xl overflow-hidden bg-[var(--bg)]" style={{ aspectRatio: '16/8' }}>
-            <img loading="lazy" decoding="async" src={coverOf(a)} alt={l.title} className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: topPos }} />
+            <img loading="lazy" decoding="async" src={coverOf(a, lang)} alt={l.title} className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: topPos }} />
           </div>
         </div>
 
@@ -252,7 +252,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
               {related.map((r) => (
                 <Link key={r.slug} href={`/${lang}/blog/${r.slug}`} className="group border border-[color:var(--line)] bg-[var(--bg)] rounded-3xl overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
                   <div className="relative w-full overflow-hidden" style={{ aspectRatio: '16/10' }}>
-                    <img src={coverOf(r)} alt={r[lang].title} loading="lazy" className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: r.cat === 'Case Study' ? 'center top' : 'center' }} />
+                    <img src={coverOf(r, lang)} alt={r[lang].title} loading="lazy" className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: r.cat === 'Case Study' ? 'center top' : 'center' }} />
                   </div>
                   <div className="p-6">
                     <div className="flex items-center gap-2 mb-3">

@@ -62,7 +62,7 @@ export default function BlogClient({ lang, newsletter }: { lang: Lang; newslette
             <Link href={`/${lang}/blog/${featured.slug}`} className="group block rounded-3xl overflow-hidden" style={{ border: '1px solid rgb(var(--fg) / 0.1)' }}>
               <div className="grid lg:grid-cols-2">
                 <div className="relative min-h-[260px] lg:min-h-[380px] overflow-hidden">
-                  <img src={coverOf(featured)} alt={f.title} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" style={{ objectPosition: objPos(featured) }} />
+                  <img src={coverOf(featured, lang)} alt={f.title} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" style={{ objectPosition: objPos(featured) }} />
                 </div>
                 <div className="adaptive-panel p-8 lg:p-12 flex flex-col justify-center">
                   <div className="flex items-center gap-3 mb-5">
@@ -129,7 +129,7 @@ export default function BlogClient({ lang, newsletter }: { lang: Lang; newslette
                   <Link key={a.slug} href={`/${lang}/blog/${a.slug}`} className="group flex flex-col rounded-3xl overflow-hidden transition-all duration-300 hover:-translate-y-1"
                     style={{ background: 'rgb(var(--fg) / 0.035)', border: '1px solid rgb(var(--fg) / 0.1)' }}>
                     <div className="relative w-full overflow-hidden" style={{ aspectRatio: '16/10' }}>
-                      <img src={coverOf(a)} alt={l.title} loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" style={{ objectPosition: objPos(a) }} />
+                      <img src={coverOf(a, lang)} alt={l.title} loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" style={{ objectPosition: objPos(a) }} />
                     </div>
                     <div className="p-6 flex flex-col flex-1">
                       <div className="flex items-center gap-3 mb-4">
