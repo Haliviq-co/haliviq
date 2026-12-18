@@ -100,7 +100,7 @@ export async function POST(req: Request) {
           if (!(LEAD_STATUSES as readonly string[]).includes(p.status)) return fail('bad_status')
           patch.status = p.status as LeadStatus
         }
-        for (const k of ['notes', 'email', 'contact_name', 'contact_title', 'company', 'phone'] as const) {
+        for (const k of ['notes', 'email', 'contact_name', 'contact_title', 'company', 'phone', 'referred_by'] as const) {
           if (typeof p[k] === 'string') patch[k] = s(p[k], k === 'notes' ? 4000 : 200) || null
         }
         if (patch.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(patch.email)) return fail('bad_email')
