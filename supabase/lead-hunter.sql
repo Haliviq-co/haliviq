@@ -26,12 +26,13 @@ create table if not exists public.leads (
   email text,
 
   status text not null default 'new'
-    check (status in ('new', 'audited', 'qualified', 'contacted', 'replied', 'won', 'lost', 'skip')),
+    check (status in ('new', 'audited', 'qualified', 'contacted', 'replied', 'demo', 'won', 'lost', 'skip')),
   score integer,
   grade text,
   audit jsonb,
   ai jsonb,
   notes text,
+  referred_by text,                        -- partner / backup salesperson / customer who referred this lead
 
   audited_at timestamptz,
   brevo_synced_at timestamptz
