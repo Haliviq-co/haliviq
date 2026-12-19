@@ -464,4 +464,152 @@ export const shopArticles: Article[] = [
       ],
     },
   },
+  {
+    slug: 'check-shop-stock-on-phone',
+    cat: 'Business',
+    date: '2026-12-19',
+    readMin: 6,
+    tags: ['inventory', 'stock control', 'small business', 'mobile', 'Thailand'],
+    related: ['shop-app-or-line-oa', 'before-hiring-web-developer-checklist', 'clinic-booking-no-missed-appointments'],
+    th: {
+      title: 'วิธีเช็กสต็อกร้านค้าด้วยมือถือ ให้ของไม่ขาด',
+      excerpt: 'ลูกค้าถามว่ามีของไหม แต่ต้องเดินไปดูหลังร้านก่อนทุกครั้ง บทความนี้บอกวิธีเริ่มเช็กสต็อกในมือถือแบบง่ายๆ รู้ของเข้าออก รู้ของใกล้หมด แม้อยู่นอกร้าน',
+      metaTitle: 'วิธีเช็กสต็อกร้านค้าด้วยมือถือ ให้ของไม่ขาด',
+      metaDescription: 'วิธีเช็กสต็อกร้านค้าด้วยมือถือแบบง่าย ตั้งชื่อสินค้าให้ตรงกัน ตัดของทันทีที่ขาย ตั้งเตือนของใกล้หมด และขายหลายช่องทางโดยของไม่เกิน เริ่มได้ทีละขั้น',
+      intro: 'ลูกค้าโทรมาถามว่ายังมีของไหม คนเฝ้าร้านต้องเดินไปดูชั้น ดูหลังร้าน หรือโทรถามอีกคนก่อนตอบ เรื่องนี้เกิดทุกวันในร้านวัสดุก่อสร้าง ร้านอะไหล่ ร้านขายส่ง และร้านของฝาก การเช็กสต็อกด้วยมือถือไม่ได้แปลว่าต้องเปลี่ยนทุกอย่างในวันเดียว แค่ทำให้ทุกคนในร้านเห็นตัวเลขชุดเดียวกัน แล้วหยิบมือถือขึ้นมาดูได้เลย',
+      sections: [
+        {
+          h: 'ทำไมสต็อกในร้านถึงไม่ตรง',
+          p: [
+            'ส่วนใหญ่ไม่ได้เกิดจากใครทำพลาดคนเดียว แต่เพราะข้อมูลอยู่หลายที่ คนหนึ่งจดขายลงสมุด อีกคนรับของเข้าในกระดาษ ลูกหลานตอบลูกค้าใน LINE แล้วลืมบอกหน้าร้าน พอถึงวันนับของก็เจอตัวเลขคนละชุด',
+            'ถ้าตัวเลขอยู่ในมือถือที่เดียว เจ้าของร้านไม่ต้องรอถามคนที่ร้าน จะไปส่งของ ไปสวน หรืออยู่บ้าน ก็เปิดดูได้ว่าเหลือเท่าไร ขายอะไรไปแล้ว และอะไรควรสั่งเพิ่ม',
+          ],
+        },
+        {
+          h: 'เริ่มจากตั้งชื่อสินค้าให้ตรงกัน',
+          p: [
+            'ของทุกชิ้นควรมีชื่อเดียว รหัสเดียว และหน่วยนับเดียว เช่น ปูนนับเป็นถุง น้ำดื่มนับเป็นแพ็ก ถ้าคนหนึ่งพิมพ์ว่า "น็อตเบอร์ 10" อีกคนพิมพ์ว่า "น็อตสิบ" ในมือถือจะกลายเป็นของสองรายการ',
+            'ไม่ต้องใส่ของทุกชิ้นตั้งแต่วันแรก เริ่มจากของขายดี ของราคาแพง และของที่ถ้าหมดแล้วเสียลูกค้า ที่เหลือค่อยเพิ่มทีหลัง',
+          ],
+          list: [
+            'ของเข้ามา บันทึกทันที',
+            'ขายออก ตัดทันที',
+            'ของเสีย ของคืน ของที่หยิบไปใช้เอง ก็ต้องลงด้วย',
+          ],
+        },
+        {
+          h: 'ตั้งเตือนของใกล้หมดตามการขายจริง',
+          p: [
+            'คำว่า "ใกล้หมด" ของแต่ละสินค้าไม่เท่ากัน นมในร้านกาแฟอาจต้องสั่งตั้งแต่เหลือไม่กี่กล่อง เพราะของมาส่งพรุ่งนี้ไม่ทัน แต่อะไหล่ที่ขายเดือนละชิ้นไม่ต้องเก็บไว้เยอะ',
+            'ตั้งจำนวนขั้นต่ำเฉพาะของที่ขาดแล้วเสียยอดขายมากที่สุดก่อน ถ้าตั้งทุกชิ้นจะมีเตือนเต็มจอจนไม่มีใครอ่าน ใช้ไปสักพักแล้วค่อยปรับตัวเลข',
+          ],
+          quote: 'มือถือควรบอกให้รู้ก่อนลูกค้าถาม ไม่ใช่รอให้ชั้นว่างแล้วค่อยรู้',
+        },
+        {
+          h: 'ขายหลายช่องทาง ต้องตัดของจากที่เดียวกัน',
+          p: [
+            'ร้านที่รับออเดอร์ทั้งหน้าร้าน LINE Facebook และ Shopee ถ้าต่างคนต่างจด มีโอกาสขายของชิ้นเดียวให้ลูกค้าสองคน ต้องให้ทุกออเดอร์ตัดของจากรายการเดียวกัน',
+            'แยก "จอง" กับ "ขายแล้ว" ให้ชัด ลูกค้าจองแล้วยังไม่โอน ให้ตั้งเวลาจองไว้ ครบเวลาแล้วไม่ยืนยัน ของต้องกลับมาขายได้ ไม่อย่างนั้นของจะค้างในระบบทั้งที่ยังวางอยู่บนชั้น',
+          ],
+        },
+        {
+          h: 'ค่อยๆ เริ่ม ดีกว่าทำครบแล้วไม่มีใครใช้',
+          p: [
+            'หลายร้านพลาดเพราะอยากทำทุกอย่างตั้งแต่วันแรก ทั้งของเก่า รายชื่อลูกค้า และรายงานหลายแบบ ใช้ไปไม่กี่วันคนในร้านรู้สึกยุ่งกว่าเดิม แล้วก็กลับไปจดสมุด',
+            'ลองเริ่มกับของกลุ่มเดียวก่อน เช่น ของขายดีในร้านกาแฟ หรืออะไหล่ที่ขายเร็วในอู่ ให้คนรับของ คนขาย และเจ้าของลองใช้วิธีเดียวกันจนคล่อง ถ้าร้านอยู่ต่างจังหวัดที่เน็ตไม่ค่อยดี ต้องคิดไว้ก่อนว่าวันเน็ตล่มจะจดยังไง แล้วค่อยลงทีหลัง',
+          ],
+        },
+        {
+          h: 'เมื่อไหร่ควรมีระบบของร้านเอง',
+          p: [
+            'ร้านที่มีของไม่กี่รายการและขายคนเดียว ใช้วิธีง่ายๆ หรือแอปสำเร็จรูปก่อนก็พอ แต่ถ้าเริ่มมีหลายคน หลายสาขา หลายช่องทาง หรือนับของทีไรไม่ตรง นั่นคือสัญญาณว่าควรมีระบบที่ทำมาให้เข้ากับร้าน',
+            'ระบบที่ดีต้องทำตามจังหวะงานของร้าน ร้านยา ร้านอาหาร และร้านอะไหล่รับของและขายของไม่เหมือนกัน ถ้าอยากรู้ว่าร้านคุณควรเริ่มตรงไหน ทักทีม Haliviq ทาง LINE @haliviq หรือโทร 090-918-9009 คุยฟรี หรือลองคิดราคาคร่าวๆ เองที่หน้าเครื่องคิดราคาบนเว็บเรา',
+          ],
+        },
+      ],
+      takeaways: [
+        'ทำให้ทุกคนในร้านเห็นตัวเลขชุดเดียวกันในมือถือ',
+        'ตั้งชื่อ รหัส และหน่วยนับของแต่ละสินค้าให้ตรงกัน',
+        'ตั้งเตือนของใกล้หมดเฉพาะของที่ขาดแล้วเสียยอดขาย',
+        'ทุกช่องทางขายต้องตัดของจากรายการเดียวกัน',
+        'เริ่มกับของกลุ่มเดียวก่อน แล้วค่อยขยาย',
+      ],
+      figCaption: 'ของเข้า ขายออก และเตือนของใกล้หมด ดูได้ในมือถือเครื่องเดียว',
+      faq: [
+        { q: 'ร้านเล็กต้องลงทุนทำระบบเลยไหม', a: 'ไม่จำเป็น ถ้าของไม่เยอะและขายคนเดียว เริ่มจากแอปสำเร็จรูปหรือตารางง่ายๆ ก่อนได้ ค่อยทำระบบของร้านเองเมื่อมีหลายคน หลายสาขา หรือหลายช่องทาง' },
+        { q: 'เน็ตที่ร้านไม่ค่อยดี ใช้ได้ไหม', a: 'ได้ แต่ต้องวางวิธีไว้ก่อน เช่น ให้จดไว้ในเครื่องแล้วส่งข้อมูลเมื่อสัญญาณกลับมา และให้ทุกคนรู้ว่าวันเน็ตล่มต้องทำยังไง' },
+        { q: 'ขายทั้งหน้าร้านและ Shopee จะไม่ให้ของเกินทำยังไง', a: 'ให้ทุกออเดอร์ตัดของจากรายการเดียวกัน และตั้งเวลาจองสำหรับลูกค้าที่ยังไม่โอน ครบเวลาแล้วของกลับมาขายได้' },
+      ],
+    },
+    en: {
+      title: 'How to Check Your Shop’s Stock on Your Phone',
+      excerpt: 'Customers ask if you have something and someone has to walk to the back to check. Here is a simple way to track stock on a phone: what came in, what sold and what is running low.',
+      metaTitle: 'How to Check Shop Stock on Your Phone (Simple Guide)',
+      metaDescription: 'A simple way for small shops to track stock on a phone: consistent item names, deduct on every sale, low-stock alerts and multi-channel selling without overselling.',
+      intro: 'A customer calls to ask if something is in stock, and someone has to check the shelf, the back room or call a colleague before answering. It happens every day in hardware stores, spare-parts shops, wholesalers and souvenir shops. Tracking stock on a phone does not mean changing everything at once. It starts with everyone in the shop seeing the same numbers, one tap away.',
+      sections: [
+        {
+          h: 'Why shop stock never matches',
+          p: [
+            'It is rarely one person’s mistake. The data lives in too many places: one person writes sales in a notebook, another logs deliveries on paper, a family member answers customers on LINE and forgets to tell the counter. On count day, the numbers do not agree.',
+            'With one set of numbers on a phone, the owner does not need to call the shop. Out on a delivery or at home, they can see what is left, what sold and what to reorder.',
+          ],
+        },
+        {
+          h: 'Start with consistent item names',
+          p: [
+            'Every item needs one name, one code and one unit: cement by the bag, water by the pack. If one person types "M10 bolt" and another types "bolt size 10", the phone shows two different items.',
+            'You do not need every item on day one. Start with best sellers, expensive items and anything that loses you customers when it runs out.',
+          ],
+          list: [
+            'Goods arrive: record them right away',
+            'Goods sold: deduct right away',
+            'Damaged, returned or used in-house: record those too',
+          ],
+        },
+        {
+          h: 'Set low-stock alerts from real sales',
+          p: [
+            '"Running low" differs by item. A café may need to reorder milk with a few cartons left because delivery takes a day, while a part that sells once a month does not need deep stock.',
+            'Set minimums first for items where running out costs the most sales. Alerts on everything just fill the screen and get ignored. Adjust the numbers after a few weeks.',
+          ],
+          quote: 'Your phone should warn you before a customer asks, not after the shelf is empty.',
+        },
+        {
+          h: 'Selling on several channels? Deduct from one list',
+          p: [
+            'If orders come in at the counter, on LINE, Facebook and Shopee, and everyone keeps their own notes, you will sell the same item twice. Every order must deduct from the same list.',
+            'Separate "reserved" from "sold". If a customer reserves but has not paid, set a time limit. When it passes without confirmation, the item goes back on sale instead of sitting in the system while it is still on the shelf.',
+          ],
+        },
+        {
+          h: 'Start small rather than build everything nobody uses',
+          p: [
+            'Many shops try to do everything on day one: old stock, customer lists, several reports. After a few days the team finds it harder than before and goes back to the notebook.',
+            'Start with one group of items, such as a café’s best sellers or a garage’s fast-moving parts, until the person receiving goods, the person selling and the owner all use it the same way. If the shop has patchy internet, agree beforehand how to record sales when the connection drops.',
+          ],
+        },
+        {
+          h: 'When it is time for your own system',
+          p: [
+            'A shop with few items and one person selling can start with a ready-made app. When you have several staff, branches or sales channels, or counts never match, it is time for a system built around how your shop works.',
+            'A pharmacy, a restaurant and a parts shop receive and sell goods differently. To find where your shop should start, book a free call with the Haliviq team, or try the cost calculator on our site for a rough price.',
+          ],
+        },
+      ],
+      takeaways: [
+        'Give everyone in the shop the same numbers on their phone',
+        'Use one name, code and unit for every item',
+        'Set low-stock alerts only where running out costs sales',
+        'Every sales channel deducts from one list',
+        'Start with one group of items, then expand',
+      ],
+      figCaption: 'Stock in, sales out and low-stock alerts on one phone',
+      faq: [
+        { q: 'Does a small shop need to build a system right away?', a: 'No. With few items and one seller, a ready-made app or simple sheet is enough to start. Build your own system once you have several staff, branches or channels.' },
+        { q: 'Will it work with poor internet at the shop?', a: 'Yes, if you plan for it: record on the device and sync when the signal returns, and make sure everyone knows what to do when the connection drops.' },
+        { q: 'How do I avoid overselling between the counter and Shopee?', a: 'Have every order deduct from one list, and give unpaid reservations a time limit so items return to sale automatically.' },
+      ],
+    },
+  },
 ]
