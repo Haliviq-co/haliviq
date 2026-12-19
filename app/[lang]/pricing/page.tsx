@@ -48,6 +48,11 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
                   : 'ราคาเริ่มต้นของทุกบริการ ราคาจริงจะสรุปหลังคุยฟรี 30 นาที เมื่อเราเข้าใจงานของคุณแล้ว'}
               </p>
             </div>
+            <p className="mt-6 text-center">
+              <a href={`/${lang}/cost-calculator`} className="underline" style={{ color: 'var(--accent)', fontWeight: 600 }}>
+                {isEN ? 'Need several services? Add them up with the cost calculator →' : 'อยากทำหลายอย่าง? รวมราคาด้วยเครื่องคิดราคา →'}
+              </a>
+            </p>
             <div className="mt-12">
               <PricingPlans lang={lang} />
             </div>

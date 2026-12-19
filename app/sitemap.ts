@@ -12,6 +12,7 @@ const staticRoutes = [
   'careers',
   'case-studies',
   'contact',
+  'cost-calculator',
   'pricing',
   'industries',
   'industries/aerospace-defense',
