@@ -48,7 +48,7 @@ export default function LatestThinking({ lang, tr }: Props) {
   const picked: typeof articles = []
   for (const a of articles) if (!picked.some((x) => x.cat === a.cat)) picked.push(a)
   for (const a of articles) if (picked.length < 6 && !picked.includes(a)) picked.push(a)
-  const items = picked.map((a) => ({ slug: a.slug, img: coverOf(a), top: a.cat === 'Case Study', title: a[lang].title, excerpt: a[lang].excerpt }))
+  const items = picked.map((a) => ({ slug: a.slug, img: coverOf(a, lang), top: a.cat === 'Case Study', title: a[lang].title, excerpt: a[lang].excerpt }))
   const prefix = `/${lang}`
   const scrollerRef = useRef<HTMLDivElement>(null)
 
