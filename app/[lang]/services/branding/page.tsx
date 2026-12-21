@@ -13,10 +13,10 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
   const params = await props.params;
   const isEN = params.lang === 'en'
   const title = isEN
-    ? 'Brand Strategy & Identity Services in Bangkok | Haliviq'
+    ? 'Branding & Rebranding Agency in Bangkok | Haliviq'
     : 'บริการสร้างแบรนด์ กลยุทธ์และอัตลักษณ์ กรุงเทพฯ | Haliviq'
   const description = isEN
-    ? 'Haliviq builds brands from research and positioning to logo, identity, guidelines and a website that carries the brand. Choose single services or a package.'
+    ? 'Bangkok branding agency for new and established businesses: research, positioning, rebranding, logo, identity, guidelines and a website that carries the brand.'
     : 'Haliviq สร้างแบรนด์ตั้งแต่การวิจัย วางตำแหน่ง ออกแบบโลโก้และอัตลักษณ์ คู่มือแบรนด์ ไปจนถึงเว็บไซต์ที่สื่อแบรนด์ เลือกเป็นบริการเดี่ยวหรือแพ็กเกจรวมได้'
   const url = `https://www.haliviq.com/${params.lang}/services/branding`
   return {

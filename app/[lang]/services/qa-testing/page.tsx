@@ -12,10 +12,10 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
   const isEN = params.lang === 'en'
   const title = isEN
     ? "Software Testing Services in Bangkok | Haliviq"
-    : "รับทดสอบระบบ รับเขียน Test Case | บริการ QA | Haliviq"
+    : "บริการทดสอบ QA ซอฟต์แวร์ รับเขียน Test Case | Haliviq"
   const description = isEN
     ? "Haliviq tests websites and apps in Bangkok: manual and automated testing, load and security checks on real devices, with clear bug reports before you launch."
-    : "บริการทดสอบ QA ครบวงจร: รับทดสอบระบบ ทดสอบโปรแกรม เว็บและแอป รับเขียน Test Case และ Test Script ทั้งทดสอบด้วยมือและอัตโนมัติ บนอุปกรณ์จริง พร้อมรายงานบั๊กก่อนเปิดตัว"
+    : "บริการทดสอบ QA ซอฟต์แวร์ครบวงจร: รับทดสอบระบบ ทดสอบโปรแกรม เว็บและแอป รับเขียน Test Case และ Test Script ทั้งทดสอบด้วยมือและอัตโนมัติ บนอุปกรณ์จริง พร้อมรายงานบั๊กก่อนเปิดตัว"
   const url = `https://www.haliviq.com/${params.lang}/services/qa-testing`
   return {
     title,
