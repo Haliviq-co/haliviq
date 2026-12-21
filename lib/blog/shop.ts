@@ -612,4 +612,156 @@ export const shopArticles: Article[] = [
       ],
     },
   },
+  {
+    slug: 'automate-repetitive-shop-work',
+    cat: 'Business',
+    date: '2026-12-20',
+    readMin: 6,
+    tags: ['workflow automation', 'small business', 'orders', 'mobile', 'Thailand'],
+    related: ['check-shop-stock-on-phone', 'clinic-booking-no-missed-appointments', 'shop-app-or-line-oa'],
+    th: {
+      title: 'ลดงานซ้ำในร้าน ด้วยระบบที่ส่งต่องานให้เอง',
+      excerpt: 'ออเดอร์เข้า LINE มีคนจดสมุด อีกคนพิมพ์ใบสั่ง อีกคนเดินไปเช็กของ ตกเย็นเจ้าของต้องนั่งไล่ว่าอะไรส่งแล้ว บทความนี้บอกวิธีเริ่มให้ระบบช่วยส่งต่องานซ้ำๆ ทีละเรื่อง',
+      metaTitle: 'Workflow Automation คืออะไร ลดงานซ้ำในร้านได้อย่างไร',
+      metaDescription: 'Workflow automation สำหรับร้านค้าแบบเข้าใจง่าย ลดงานจดซ้ำ ออเดอร์ตกหล่น และลืมนัด เริ่มจากงานเดียวที่เกิดทุกวัน ไล่งานเดิมให้เห็นภาพ แล้วค่อยขยาย',
+      intro: 'ลูกค้าทักมาสั่งของใน LINE คนหนึ่งจดลงสมุด อีกคนพิมพ์ใบสั่ง อีกคนเดินไปเช็กของในโกดัง ตกเย็นเจ้าของร้านต้องนั่งไล่ดูว่าออเดอร์ไหนส่งแล้ว ออเดอร์ไหนยังค้าง ตรงนี้แหละที่ workflow automation ช่วยได้ มันไม่ใช่การเอาเครื่องมือยากๆ มาให้คนในร้านใช้ไม่เป็น แต่คือให้ข้อมูลที่มีอยู่แล้วเดินไปถึงคนที่ต้องใช้เอง ไม่ต้องพิมพ์ซ้ำหลายรอบ',
+      sections: [
+        {
+          h: 'Workflow automation ในภาษาคนทำร้าน',
+          p: [
+            'พูดง่ายๆ คือกรอกครั้งเดียว แล้วทุกคนเห็นข้อมูลชุดเดียวกัน ร้านวัสดุก่อสร้างที่รับออเดอร์ทั้งหน้าร้าน โทรศัพท์ และ LINE พนักงานกรอกรายการครั้งเดียว คนจัดของเห็นทันที ของถูกตัดจากจำนวนคงเหลือ คนรับเงินเห็นยอดเดียวกัน ลูกค้าโทรมาเร่งก็เปิดดูได้เลยว่าถึงไหนแล้ว',
+            'อัตโนมัติไม่ได้แปลว่าไม่ต้องมีคน งานตรวจของก่อนส่ง ยืนยันนัด หรือดูแลลูกค้า ยังต้องใช้คน แต่ระบบช่วยตัดงานจด งานค้น และงานบอกต่อที่ซ้ำกันออกไป',
+          ],
+        },
+        {
+          h: 'ร้านคุณเสียเวลากับเรื่องไหนอยู่',
+          p: [
+            'ดูจากงานที่เกิดทุกวัน มีเรื่องไหนที่พนักงานทำซ้ำ หรือเจ้าของต้องคอยตามเองเป็นประจำ ปัญหาแต่ละร้านต่างกัน แต่ต้นเหตุมักเหมือนกัน คือข้อมูลอยู่คนละที่',
+          ],
+          list: [
+            'ร้านอะไหล่: ของมีแต่หาไม่เจอ ขายไปแล้วแต่ตัวเลขไม่เปลี่ยน',
+            'ร้านขายส่ง: ราคาหลายแบบจนคิดผิด',
+            'ร้านอาหาร ร้านกาแฟ: รับออเดอร์หลายช่องทางจนตกหล่น',
+            'คลินิก ร้านเสริมสวย รีสอร์ต: ตอบเรื่องคิวซ้ำๆ ลืมนัด คิวชน',
+            'ร้านรับซื้อผลผลิต: ต้องรวมตัวเลขจากหลายคนก่อนรู้ยอดวันนี้',
+            'ร้านออนไลน์: ไล่เช็ก Facebook LINE Shopee ว่าใครโอนแล้ว',
+          ],
+        },
+        {
+          h: 'เริ่มจากงานเดียวที่เห็นผลทุกวัน',
+          p: [
+            'เลือกงานที่เกิดบ่อย มีหลายคนทำ และถ้าพลาดแล้วกระทบลูกค้าหรือเงินโดยตรง ร้านที่สต็อกไม่ตรง เริ่มจากให้การขายทุกช่องทางตัดของจากรายการเดียวกัน คลินิกหรือร้านเสริมสวย เริ่มจากตารางจองคิวที่ทุกคนเห็นเหมือนกัน รีสอร์ตหรือโฮมสเตย์ เริ่มจากรับจองให้ห้องว่าง ราคา และชื่อแขกอยู่ที่เดียว ไม่ต้องเปิดแชตหลายกลุ่ม',
+            'ทำทีละเรื่องดีกว่าเปลี่ยนทุกอย่างในวันเดียว คนในร้านได้เรียนรู้จากงานจริง เจ้าของก็เห็นชัดว่าส่วนไหนช่วยได้ ส่วนไหนต้องปรับ',
+          ],
+          quote: 'ไม่ต้องเริ่มจากระบบใหญ่ เริ่มจากงานที่ทำให้เสียเวลาทุกวันก่อน',
+        },
+        {
+          h: 'ก่อนทำระบบ ไล่งานเดิมให้เห็นภาพ',
+          p: [
+            'เล่าง่ายๆ ว่าลูกค้าทักมาแล้ว ใครรับเรื่อง ใครเช็กของ ใครเตรียมของ ใครรับเงิน ใครบอกลูกค้าว่าส่งแล้ว ระหว่างทางจดไว้ที่ไหนบ้าง ตรงไหนต้องโทรถามกันทุกวัน ทำแบบนี้จะเห็นงานที่ไม่จำเป็น เช่น เขียนชื่อและเบอร์ลูกค้าซ้ำสามที่ หรือถ่ายรูปสมุดส่งเข้ากลุ่มทุกเย็น',
+            'กำหนดด้วยว่าใครทำอะไรได้ คนรับออเดอร์เห็นราคาและจำนวนของ แต่ไม่ต้องแก้ยอดย้อนหลังได้ทุกคน เจ้าของเปิดดูยอดขาย ของขายดี และออเดอร์ค้างในมือถือได้เอง ข้อมูลลูกค้าอย่างชื่อและเบอร์ ให้เก็บเท่าที่จำเป็นและดูแลให้ดี',
+          ],
+        },
+        {
+          h: 'ทำให้คนในร้านใช้ง่าย ไม่ใช่งานเพิ่มอีกก้อน',
+          p: [
+            'ระบบที่ดีสำหรับร้านไม่ควรมีปุ่มเยอะ หน้ารับออเดอร์กรอกเท่าที่จำเป็น หน้าดูยอดเห็นแค่ที่เจ้าของอยากรู้ วันนี้ขายได้เท่าไร อะไรยังไม่ส่ง ของอะไรใกล้หมด ถ้ายังต้องกรอกซ้ำหลายที่ หรือเจ้าของยังต้องนั่งรวมยอดเองทุกสิ้นเดือน แปลว่ายังแก้ไม่ตรงจุด',
+            'ก่อนเปิดใช้ ให้คนที่ใช้ทุกวันลองกับเรื่องจริง ลูกค้าสั่งเพิ่มหลังยืนยันแล้ว เลื่อนนัด ของหมด คืนสินค้า ยกเลิกออเดอร์ แล้วดูว่ายอดรวมกับจำนวนของเปลี่ยนถูกไหม ช่วงแรกใช้สมุดคู่กันไปก่อนก็ได้ ไม่ต้องฝืนย้ายทุกอย่างทันที',
+          ],
+        },
+        {
+          h: 'สัญญาณว่าถึงเวลาเริ่มแล้ว',
+          p: [
+            'ออเดอร์ตกหล่น ของหมดโดยไม่รู้ คิวลูกค้าชน หรือไม่รู้ยอดขายวันนี้จนกว่าจะปิดร้าน ถ้าเจออย่างใดอย่างหนึ่ง ก็ควรเริ่มจัดงานให้เป็นระบบได้แล้ว ไม่ต้องรอให้ร้านใหญ่ ร้านที่เก็บข้อมูลเป็นที่ตั้งแต่วันนี้ จะเพิ่มคน เพิ่มช่องทางขาย หรือเปิดสาขาได้ง่ายกว่า',
+            'อยากรู้ว่าร้านคุณควรเริ่มตรงไหน ทักทีม Haliviq ทาง LINE @haliviq หรือโทร 090-918-9009 คุยฟรี เราช่วยไล่ดูงานจริงแล้วบอกตรงๆ ว่าอะไรควรทำก่อน อะไรยังไม่ต้องรีบ หรือลองคิดราคาคร่าวๆ เองที่หน้าเครื่องคิดราคาบนเว็บเรา',
+          ],
+        },
+      ],
+      takeaways: [
+        'กรอกครั้งเดียว ให้ทุกคนเห็นข้อมูลชุดเดียวกัน',
+        'เลือกงานที่เกิดทุกวันและพลาดแล้วเสียเงินก่อน',
+        'ไล่งานเดิมให้เห็นว่าใครทำอะไร จดซ้ำที่ไหน',
+        'ให้คนที่ใช้จริงลองกับเรื่องจริงก่อนเปิดใช้',
+        'ทำทีละเรื่อง แล้วค่อยขยาย',
+      ],
+      figCaption: 'ออเดอร์เข้าครั้งเดียว ส่งต่อถึงคนจัดของ คนรับเงิน และเจ้าของร้านเอง',
+      faq: [
+        { q: 'ร้านเล็กจำเป็นต้องมี workflow automation ไหม', a: 'ไม่ต้องทำใหญ่ ถ้ามีงานที่จดซ้ำหรือตามกันทุกวัน เริ่มแก้แค่เรื่องนั้นก่อนก็คุ้มแล้ว' },
+        { q: 'ทำแล้วไม่ต้องใช้พนักงานแล้วใช่ไหม', a: 'ไม่ใช่ ระบบตัดงานจด งานค้น และงานบอกต่อ แต่การตรวจของ ดูแลลูกค้า และตัดสินใจยังต้องใช้คน' },
+        { q: 'พนักงานไม่ถนัดเทคโนโลยี จะใช้ได้ไหม', a: 'ได้ ถ้าออกแบบจากงานจริง ปุ่มน้อย กรอกเท่าที่จำเป็น และให้ลองใช้ก่อนเปิดจริง ช่วงแรกใช้คู่กับสมุดได้' },
+      ],
+    },
+    en: {
+      title: 'Workflow Automation for Small Shops: Cut the Repeat Work',
+      excerpt: 'An order arrives on LINE, one person writes it down, another types the order slip, another checks the stockroom, and the owner spends the evening chasing what shipped. Here is how to let a system pass the work along, one task at a time.',
+      metaTitle: 'Workflow Automation for Small Shops: Where to Start',
+      metaDescription: 'Plain-language workflow automation for small shops: stop re-entering orders, missing deliveries and double-booking. Start with one daily task, map how work flows today, then grow.',
+      intro: 'A customer orders on LINE. One person writes it in a notebook, another types an order slip, another walks to the stockroom to check. In the evening the owner goes through it all to see what shipped and what is still waiting. This is where workflow automation helps. It is not about tools your staff cannot use. It is about letting information you already have reach the people who need it, without typing it again.',
+      sections: [
+        {
+          h: 'Workflow automation in shop terms',
+          p: [
+            'Enter it once, and everyone sees the same record. A hardware store taking orders at the counter, by phone and on LINE enters each order once: the packer sees it right away, stock is deducted, the cashier sees the same total, and when a customer calls to chase, anyone can check where it is.',
+            'Automation does not mean no people. Checking goods before delivery, confirming appointments and looking after customers still need people. The system removes the repeated writing, searching and passing on of messages.',
+          ],
+        },
+        {
+          h: 'Where is your shop losing time?',
+          p: [
+            'Look at daily work. Which tasks do staff repeat, and what does the owner keep chasing? Problems differ by shop, but the cause is usually the same: information lives in different places.',
+          ],
+          list: [
+            'Spare-parts shops: items in stock but hard to find, sold items not deducted',
+            'Wholesalers: several price lists and calculation mistakes',
+            'Restaurants and cafés: orders from many channels get missed',
+            'Clinics, salons and resorts: the same booking questions, missed or double-booked appointments',
+            'Produce buyers: totals gathered from several people before anyone knows today’s volume',
+            'Online sellers: checking Facebook, LINE and Shopee to see who has paid',
+          ],
+        },
+        {
+          h: 'Start with one task that matters every day',
+          p: [
+            'Pick work that happens often, involves several people and costs money or customers when it goes wrong. A shop with stock that never matches can start by having every channel deduct from one list. A clinic or salon can start with one booking schedule everyone sees. A resort or homestay can start by keeping availability, rates and guest names in one place instead of several chat groups.',
+            'One task at a time beats changing everything in a day. Staff learn on real work, and the owner sees clearly what helps and what needs adjusting.',
+          ],
+          quote: 'Do not start with a big system. Start with the task that wastes time every day.',
+        },
+        {
+          h: 'Map today’s work before building anything',
+          p: [
+            'Describe it simply: when a customer messages, who takes it, who checks stock, who packs, who takes payment, who tells the customer it shipped? Where is it written down along the way, and where do people call each other every day? This shows the waste, such as a customer’s name and number written in three places, or photos of the notebook posted to a group every evening.',
+            'Decide who can do what. Order takers see prices and quantities but do not all need to edit past totals. The owner should see sales, best sellers and pending orders on a phone. Keep only the customer data you need, and look after it.',
+          ],
+        },
+        {
+          h: 'Make it easy, not one more job',
+          p: [
+            'A good shop system has few buttons. The order screen asks only for what is needed. The owner’s screen shows what matters: today’s sales, what has not shipped, what is running low. If staff still enter data in several places, or the owner still adds up totals at month end, the real problem has not been solved.',
+            'Before launch, have daily users try real situations: extra items after confirmation, a rescheduled appointment, an out-of-stock item, a return, a cancellation. Check that totals and stock change correctly. Running the notebook alongside for a while is fine.',
+          ],
+        },
+        {
+          h: 'Signs it is time to start',
+          p: [
+            'Missed orders, surprise stock-outs, clashing appointments or not knowing today’s sales until closing time. Any one of these means it is time to organise the work. You do not have to wait until you are big: a shop that keeps its data in one place now finds it easier to add staff, channels or branches later.',
+            'To find where your shop should start, book a free call with the Haliviq team. We look at how you work today and tell you plainly what to do first and what can wait, or try the cost calculator on our site for a rough price.',
+          ],
+        },
+      ],
+      takeaways: [
+        'Enter once, and everyone sees the same record',
+        'Start with daily work that costs money when it goes wrong',
+        'Map who does what and where data gets re-entered',
+        'Test with real situations and real users before launch',
+        'One task at a time, then expand',
+      ],
+      figCaption: 'One order, passed automatically to the packer, the cashier and the owner',
+      faq: [
+        { q: 'Does a small shop need workflow automation?', a: 'Not a big system. If a task gets re-entered or chased every day, fixing just that one is worth it.' },
+        { q: 'Does it replace staff?', a: 'No. It removes repeated writing, searching and messaging. Checking goods, caring for customers and making decisions still need people.' },
+        { q: 'Will staff who are not tech-savvy cope?', a: 'Yes, if it is designed around real work with few buttons and only the fields needed, and tested before launch. You can run it alongside the notebook at first.' },
+      ],
+    },
+  },
 ]

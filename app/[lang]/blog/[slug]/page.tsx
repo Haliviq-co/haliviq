@@ -60,6 +60,7 @@ const svcFor: Record<string, string[]> = {
   'how-to-write-test-cases': ['qa-testing'],
   'shop-app-or-line-oa': ['line-mini-apps', 'mobile-apps'],
   'check-shop-stock-on-phone': ['erp-crm', 'line-mini-apps'],
+  'automate-repetitive-shop-work': ['erp-crm', 'line-mini-apps'],
   'clinic-booking-no-missed-appointments': ['line-mini-apps', 'web-development'],
   'before-hiring-web-developer-checklist': ['web-development', 'qa-testing'],
   'choose-custom-web-app-development-company': ['web-development', 'ux-ui-design'],
