@@ -1,3 +1,5 @@
+const mergedWork = require('./lib/merged-work.json')
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
@@ -11,6 +13,8 @@ const nextConfig = {
       // haliviq.com -> www.haliviq.com (as on Vercel)
       { source: '/:path*', has: [{ type: 'host', value: 'haliviq.com' }], destination: 'https://www.haliviq.com/:path*', permanent: true },
       { source: '/', destination: '/en', permanent: true },
+      // /work pages that duplicated their case study (see lib/work-links.ts)
+      ...mergedWork.map((slug) => ({ source: `/:lang(en|th)/work/${slug}`, destination: `/:lang/case-studies/${slug}`, permanent: true })),
     ]
   },
 }

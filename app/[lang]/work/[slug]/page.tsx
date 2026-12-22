@@ -7,6 +7,7 @@ import Footer from '@/components/Footer'
 import FloatingCta from '@/components/FloatingCta'
 import { t, type Lang } from '@/lib/i18n'
 import { workProjects, getWorkProject } from '@/lib/work-data'
+import { hasWorkPage } from '@/lib/work-links'
 import { alt } from '@/lib/seo'
 
 // Slugs not in generateStaticParams get the site 404 (app/not-found.tsx).
@@ -16,7 +17,7 @@ export const dynamicParams = false
 
 export async function generateStaticParams() {
   const langs: Lang[] = ['th', 'en']
-  return langs.flatMap((lang) => workProjects.map((w) => ({ lang, slug: w.slug })))
+  return langs.flatMap((lang) => workProjects.filter((w) => hasWorkPage(w.slug)).map((w) => ({ lang, slug: w.slug })))
 }
 
 export async function generateMetadata(props: { params: Promise<{ lang: Lang; slug: string }> }): Promise<Metadata> {
