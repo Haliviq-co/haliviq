@@ -1,0 +1,76 @@
+name: Soro drafts → PR
+
+# Once a day, read the Soro RSS feed and open a DRAFT pull request with any new
+# articles saved as raw drafts in drafts/soro/. Nothing is published or deployed:
+# each draft is rewritten into lib/blog/*.ts by hand, reviewed, then deployed.
+
+on:
+  schedule:
+    - cron: '0 19 * * *'   # 02:00 Bangkok time
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: soro-drafts
+  cancel-in-progress: false
+
+jobs:
+  drafts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cloudflare
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Skip if a drafts PR is still open
+        id: open
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          N=$(gh pr list --state open --json headRefName -q '[.[] | select(.headRefName | startswith("soro/drafts-"))] | length')
+          echo "count=$N" >> "$GITHUB_OUTPUT"
+          [ "$N" = "0" ] || echo "A Soro drafts PR is still open; finish it first."
+
+      - name: Pull new Soro articles
+        id: pull
+        if: steps.open.outputs.count == '0'
+        env:
+          SORO_RSS_URL: ${{ secrets.SORO_RSS_URL }}
+        run: |
+          node scripts/soro-rss-drafts.mjs | tee out.txt
+          NEW=$(sed -n '/^NEW:/,$p' out.txt | tail -n +2 | grep -v '^$' || true)
+          {
+            echo 'new<<EOF'
+            echo "$NEW"
+            echo 'EOF'
+          } >> "$GITHUB_OUTPUT"
+          rm out.txt
+
+      - name: Open draft PR
+        if: steps.pull.outputs.new != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NEW: ${{ steps.pull.outputs.new }}
+        run: |
+          BRANCH="soro/drafts-$(date -u +%Y%m%d-%H%M)"
+          git config user.name 'haliviq-drafts-bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -b "$BRANCH"
+          git add drafts/soro
+          git commit -m "Soro drafts: $(echo "$NEW" | wc -l | tr -d ' ') new (raw, not published)"
+          git push origin "$BRANCH"
+          LIST=$(echo "$NEW" | sed 's/^/- drafts\/soro\//; s/$/.md/')
+          gh pr create --draft --base cloudflare --head "$BRANCH" \
+            --title "Soro drafts: $(date -u +%Y-%m-%d)" \
+            --body "New raw drafts from Soro (not published):
+
+          $LIST
+
+          Next: rewrite each into lib/blog/*.ts in plain Thai, add images and service links, check facts, then delete the raw draft file before merging. Do not merge raw drafts as-is."
