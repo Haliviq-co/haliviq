@@ -63,6 +63,7 @@ const svcFor: Record<string, string[]> = {
   'check-shop-stock-on-phone': ['erp-crm', 'line-mini-apps'],
   'automate-repetitive-shop-work': ['erp-crm', 'line-mini-apps'],
   'shop-website-features': ['web-development', 'line-mini-apps'],
+  'ai-for-small-shops': ['ai', 'automation'],
   'clinic-booking-no-missed-appointments': ['line-mini-apps', 'web-development'],
   'before-hiring-web-developer-checklist': ['web-development', 'qa-testing'],
   'choose-custom-web-app-development-company': ['web-development', 'ux-ui-design'],

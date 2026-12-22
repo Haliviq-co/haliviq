@@ -350,6 +350,28 @@ export const PRICING: PricedService[] = [
     },
     "tiers": [
       {
+        "name": "Mini",
+        "th": 35000,
+        "us": null,
+        "monthly": false,
+        "time": {
+          "th": "",
+          "en": ""
+        },
+        "fit": {
+          "th": "ร้านเล็กที่ลูกค้าถามเรื่องเดิมใน LINE ทุกวัน",
+          "en": "Small shops that get the same questions on LINE every day"
+        },
+        "inc": {
+          "th": "แชตบอตใน LINE, ตอบคำถามที่พบบ่อยไม่เกิน 30 ข้อ, ส่งต่อคนเมื่อไม่รู้, ภาษาไทย, แก้หลังส่งงาน 1 รอบ",
+          "en": "Chatbot on LINE, up to 30 common questions, hands over to a person when unsure, Thai language, 1 round of changes after delivery"
+        },
+        "exc": {
+          "th": "แชตบอตบนเว็บ เรียนรู้จากเอกสาร เชื่อมสต็อก ยอดขาย หรือระบบจอง ค่าใช้งาน AI รายเดือน (แยก)",
+          "en": "Website chatbot, learning from documents, stock, sales or booking integration, monthly AI usage cost (separate)"
+        }
+      },
+      {
         "name": "Starter",
         "th": 80000,
         "us": 10000,

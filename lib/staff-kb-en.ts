@@ -158,7 +158,7 @@ Price factors: depends on number of screens, membership, payments, integrations.
 
 ## AI Assistant / business-specific chatbot
 What it is: an AI assistant that answers customers or staff from the business's own data, such as web chat or LINE, helping answer questions and hand over to sales.
-Thai: 80,000 – 335,000 THB | USA: $10,000 – $50,000 | Typical time: 1–3 months
+Thai: 35,000 – 335,000 THB | USA: $10,000 – $50,000 | Typical time: 1–3 months
 Price factors: depends on data volume, number of channels and integrations. Monthly AI API cost is separate.
 
 ## AI Voice Agent
@@ -366,7 +366,7 @@ AI is our number two selling point. We put it in ERP so the system "thinks for y
 - Anomaly alerts: for example unusual sales, scrap rate spikes, abnormal machines
 - Answer questions from internal documents and manuals: staff ask and get answers from company documents
 - Help fill in documents: read a purchase order or invoice and enter it into the system
-Price: AI is included from the Standard level up, or bought separately as an AI Assistant (Thai: 80,000 – 335,000 THB | USA: $10,000 – $50,000). Monthly AI API cost is separate. Never promise accuracy.
+Price: AI is included from the Standard level up, or bought separately as an AI Assistant (Thai: 35,000 – 335,000 THB | USA: $10,000 – $50,000). Monthly AI API cost is separate. Never promise accuracy.
 ## AI examples by industry
 - Factory: scrap forecasting, machine alerts, production planning
 - Logistics: route planning, real-time job tracking, arrival time estimates
@@ -732,6 +732,11 @@ Sales use real work as proof. Pick the case closest to the customer's business o
 - dsk|health,web,ux,ai,crm|DSK (aesthetic clinic): business consulting, website, UX/UI and an AI-assisted CRM to earn trust and keep leads warm
 - meko-international-hospital|health,brand,web|MEKO International Hospital (aesthetic hospital): brand, website and graphics giving one polished look across web, social and print
 # Packages per service (prices are estimates, not confirmed, Thai and USA always separate, check with the team lead before quoting)
+## P:ai Mini
+Thai: from 35,000 THB | USA: No USA price (Thailand only)
+Best for: Small shops that get the same questions on LINE every day
+Includes: Chatbot on LINE, up to 30 common questions, hands over to a person when unsure, Thai language, 1 round of changes after delivery
+Excludes: Website chatbot, learning from documents, stock, sales or booking integration, monthly AI usage cost (separate)
 ## P:ai Starter
 Thai: 80,000 – 150,000 THB | USA: $10,000 – $20,000 | Typical time: 3–5 weeks
 Best for: Businesses starting to cut chat workload

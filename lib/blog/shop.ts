@@ -913,4 +913,184 @@ export const shopArticles: Article[] = [
       ],
     },
   },
+  {
+    slug: 'ai-for-small-shops',
+    cat: 'AI',
+    date: '2026-12-22',
+    readMin: 6,
+    tags: ['AI for small business', 'small shop', 'AI assistant', 'AI cost', 'Thailand'],
+    related: ['automate-repetitive-shop-work', 'check-shop-stock-on-phone', 'shop-app-or-line-oa'],
+    th: {
+      title: 'ร้านค้าใช้ AI ทำอะไรได้บ้าง และต้องมีงบเท่าไร',
+      excerpt: 'AI ไม่ได้มีไว้ให้บริษัทใหญ่อย่างเดียว ร้านค้าก็ใช้ได้ บทความนี้บอกว่างานไหนลองเองได้เลยวันนี้ งานไหนต้องจ้างทำ และงบต่างกันตรงไหน',
+      metaTitle: 'ร้านค้าใช้ AI ทำอะไรได้บ้าง งบเท่าไรถึงพอ',
+      metaDescription: 'ร้านค้าใช้ AI ทำอะไรได้บ้าง เขียนโพสต์ อ่านบิล สรุปยอดขาย แปลภาษาคุยกับลูกค้า พร้อมบอกว่าแบบไหนเริ่มได้ฟรี และแบบไหนต้องจ้างทำระบบ AI ให้ร้าน',
+      intro: 'ปิดร้านแล้วยังต้องนั่งคิดแคปชัน ไล่บวกบิล แล้วตอบแชตที่ค้างอยู่อีก งานพวกนี้ AI ช่วยได้ และหลายอย่างลองได้เลยคืนนี้โดยไม่ต้องจ้างใคร แต่บางอย่างต้องทำระบบให้ร้านโดยเฉพาะ ซึ่งใช้งบคนละเรื่องกัน บทความนี้แยกให้ดูว่าอะไรเป็นอะไร จะได้ไม่จ่ายเกินจำเป็น',
+      sections: [
+        {
+          h: 'งานที่ลองเองได้เลย มีมือถือก็พอ',
+          p: [
+            'แอปอย่าง ChatGPT หรือ Gemini พิมพ์คุยเป็นภาษาไทยได้เลย บอกมันเหมือนบอกเด็กในร้านที่เพิ่งมาทำงานวันแรก ยิ่งบอกละเอียด ยิ่งได้ของที่ใช้ได้',
+          ],
+          list: [
+            'เขียนโพสต์ขายของ: ลองพิมพ์ว่า "เขียนโพสต์ขายปลาเค็มกางมุ้ง ภาษาเป็นกันเอง ไม่เกิน 4 บรรทัด"',
+            'ร่างคำตอบลูกค้า: ก๊อปคำถามยากๆ ไปให้มันช่วยร่าง แล้วแก้เป็นคำพูดของร้านก่อนส่ง',
+            'แปลภาษา: ร้านที่มีลูกค้ามาเลย์ จีน หรือฝรั่ง ให้มันช่วยแปลเมนูกับป้ายราคาได้',
+            'ช่วยคิดโปรโมชัน: เล่าว่าช่วงไหนเงียบ ของอะไรค้าง แล้วขอมา 5 แบบ เลือกอันที่ทำไหว',
+          ],
+        },
+        {
+          h: 'งานที่ต้องทำระบบให้ร้าน',
+          p: [
+            'แอปทั่วไปไม่รู้ว่าร้านคุณเหลือของกี่ชิ้น หรือเมื่อวานขายได้เท่าไร ถ้าอยากให้ AI ทำงานกับข้อมูลของร้านจริงๆ ต้องมีคนมาต่อให้',
+            'ข้อแม้คือร้านต้องมีข้อมูลให้มันอ่านก่อน ถ้ายอดขายยังอยู่ในสมุดหลายเล่ม ให้เริ่มจากจดลงมือถือให้เป็นที่เดียวกันก่อน แล้วค่อยใส่ AI ทีหลัง',
+          ],
+          list: [
+            'อ่านบิลแทนการนั่งพิมพ์: ถ่ายรูปบิลที่ซื้อของเข้าร้าน ให้ AI ดึงชื่อของ จำนวน และราคาออกมา แล้วให้คนดูอีกรอบก่อนบันทึก',
+            'สรุปยอดให้ตอนเย็น: วันนี้ขายอะไรไปบ้าง อะไรขายดี อะไรใกล้หมด อ่านจบในมือถือ',
+            'ถามข้อมูลร้านได้เลย: พิมพ์ถามว่า "เดือนนี้ปูนขายไปกี่ถุง" แทนการเปิดสมุดย้อนดู',
+          ],
+          quote: 'AI เก่งแค่ไหน ก็สรุปยอดที่ไม่มีใครจดไว้ไม่ได้',
+        },
+        {
+          h: 'แล้วต้องมีงบเท่าไร',
+          p: [
+            'แบ่งง่ายๆ เป็น 3 ขั้น เริ่มจากขั้นแรกก่อนเสมอ ของ Haliviq ตัวที่เล็กสุดคือแชตบอตตอบคำถามที่ลูกค้าถามบ่อยใน LINE ราคาเต็มเริ่มที่ 35,000 บาท ส่วนงานที่ต้องต่อกับยอดขายหรือสต็อก เช่นอ่านบิลหรือสรุปยอด ราคาสูงกว่านี้ ต้องคุยกันก่อนถึงจะบอกได้ ราคาล่าสุดดูได้ที่หน้าราคาบนเว็บเรา',
+            'ถ้าจ้างทำ อย่าลืมถามค่าใช้จ่ายหลังทำเสร็จด้วย เพราะ AI มักมีค่าใช้งานรายเดือนที่คิดตามการใช้จริง แยกจากค่าทำระบบ',
+          ],
+          list: [
+            'ลองเอง: แอป AI หลายตัวมีแบบใช้ฟรี เสียแค่เวลานั่งลอง',
+            'จ่ายรายเดือน: ถ้าใช้ทุกวันจนแบบฟรีไม่พอ ค่อยขยับไปแบบเสียเงิน ดูราคาในแอปก่อนสมัคร และเลือกแบบที่ยกเลิกเองได้',
+            'จ้างทำให้ร้าน: ราคาขึ้นกับว่าให้ AI ทำงานกี่อย่าง และต้องต่อกับอะไรบ้าง',
+          ],
+        },
+        {
+          h: 'คุ้มไหม ลองคิดแบบนี้',
+          p: [
+            'ก่อนจ่ายเงิน จับเวลาดูว่างานนั้นกินเวลาวันละกี่นาที สมมติว่านั่งพิมพ์บิลวันละ 1 ชั่วโมง เดือนหนึ่งก็ราว 30 ชั่วโมง ลองคิดว่าถ้าได้เวลานั้นคืนมา คุณจะเอาไปทำอะไร แล้วเทียบกับเงินที่ต้องจ่าย',
+            'ถ้างานนั้นทำแค่อาทิตย์ละ 10 นาที ยังไม่ต้องจ้างทำ ใช้แอปฟรีไปก่อนก็พอ',
+          ],
+        },
+        {
+          h: 'เรื่องที่อย่าเพิ่งปล่อยให้ AI ทำเอง',
+          p: [
+            'AI ตอบผิดได้ และมักตอบผิดแบบมั่นใจ งานที่พลาดแล้วเสียเงินหรือเสียลูกค้า ต้องมีคนดูก่อนเสมอ',
+            'และอย่าเอารูปบัตรประชาชน เลขบัญชี หรือเบอร์ลูกค้าไปใส่ในแอป AI ทั่วไป ข้อมูลลูกค้าเป็นเรื่องที่ร้านต้องรับผิดชอบ',
+          ],
+          list: [
+            'ตั้งราคา ให้ส่วนลด หรือยืนยันว่ามีของ',
+            'ตัวเลขเงิน ภาษี และยอดโอน ต้องเทียบกับของจริงทุกครั้ง',
+            'เรื่องยา สุขภาพ หรือคำแนะนำที่อาจเป็นอันตราย',
+          ],
+        },
+        {
+          h: 'เริ่มยังไงให้ได้ผลใน 1 อาทิตย์',
+          p: [
+            'เลือกงานเดียวที่เบื่อที่สุด แล้วให้ AI ช่วยงานนั้นทุกวันจนครบ 7 วัน จดไว้ว่าประหยัดเวลาได้เท่าไร และต้องแก้งานมันบ่อยไหม ครบอาทิตย์จะรู้เองว่าควรใช้ต่อ เปลี่ยนงาน หรือถึงเวลาทำระบบให้ร้าน',
+            'ถ้าไม่แน่ใจว่างานของร้านใช้ AI ได้ไหม เล่าให้ทีม Haliviq ฟังได้ทาง LINE @haliviq หรือโทร 090-918-9009 คุยฟรี ถ้าแอปฟรีก็พอแล้ว เราจะบอกตรงๆ',
+          ],
+        },
+      ],
+      takeaways: [
+        'เขียนโพสต์ แปลภาษา ร่างคำตอบ ลองเองได้เลย ไม่ต้องจ้าง',
+        'อยากให้ AI รู้ยอดขายหรือของในร้าน ต้องทำระบบให้',
+        'จดข้อมูลให้อยู่ที่เดียวก่อน แล้วค่อยใส่ AI',
+        'เรื่องเงิน ราคา และข้อมูลลูกค้า ต้องมีคนดูเสมอ',
+        'เริ่มทีละงาน ลอง 7 วัน แล้วค่อยตัดสินใจจ่าย',
+      ],
+      figCaption: 'ถ่ายรูปบิล ให้ AI ดึงรายการออกมา แล้วคนในร้านตรวจอีกรอบ',
+      faq: [
+        { q: 'ร้านเล็กๆ จำเป็นต้องใช้ AI ไหม', a: 'ไม่จำเป็น ถ้างานยังทำทันและไม่พลาด แต่ถ้าต้องนั่งทำงานเดิมซ้ำๆ ทุกคืน ลองแบบฟรีดูก่อนก็ไม่เสียหาย' },
+        { q: 'ใช้คอมไม่เก่ง ใช้ AI ได้ไหม', a: 'ได้ ถ้าพิมพ์ LINE เป็น ก็พิมพ์คุยกับ AI ได้ หลายแอปกดพูดแทนพิมพ์ได้ด้วย' },
+        { q: 'จ้างทำ AI ให้ร้าน ต้องเตรียมอะไรบ้าง', a: 'เตรียมงานที่อยากให้ช่วย 1–2 อย่าง กับตัวอย่างของจริง เช่น บิล 10 ใบ หรือยอดขายเดือนล่าสุด แค่นี้ก็เริ่มคุยได้' },
+        { q: 'AI จะมาแทนคนในร้านไหม', a: 'งานในบทความนี้ยังต้องมีคนตรวจ AI ช่วยตัดงานซ้ำออก คนในร้านจะได้มีเวลาดูแลลูกค้ามากขึ้น' },
+      ],
+    },
+    en: {
+      title: 'What Can AI Do for a Small Shop, and What Does It Cost?',
+      excerpt: 'Some AI jobs cost nothing but an evening of trying. Others need a system built around your shop. Here is how to tell them apart before you spend anything.',
+      metaTitle: 'AI for Small Shops: What It Can Do and What It Costs',
+      metaDescription: 'What AI can do for a small shop: write posts, translate menus, read supplier bills and sum up sales. What you can try for free and what needs a custom build.',
+      intro: 'The shop is closed, but there is still a post to write, a stack of supplier bills to add up and messages to answer. AI can help with all of that. Some of it you can try tonight on your phone. Some of it needs a system built around your shop, which is a different budget altogether. This guide separates the two so you do not pay for more than you need.',
+      sections: [
+        {
+          h: 'What you can try tonight with just a phone',
+          p: [
+            'Apps such as ChatGPT and Gemini work in plain language. Brief them the way you would brief a new hire on their first day: the more detail you give, the more usable the result.',
+          ],
+          list: [
+            'Sales posts: "Write a friendly post about our new cold brew, four lines at most."',
+            'Customer replies: paste in a tricky question, ask for a draft, then rewrite it in your own voice before sending.',
+            'Translation: menus, price signs and short messages for visitors who speak another language.',
+            'Promotion ideas: explain when the shop is quiet and what is not selling, ask for five ideas and pick one you can actually run.',
+          ],
+        },
+        {
+          h: 'What needs a system built for your shop',
+          p: [
+            'A general app does not know how many units you have left or what you sold yesterday. For AI to work with your own numbers, someone has to connect it to them.',
+            'It also needs something to read. If your sales live in three different notebooks, get them into one place on your phone first and add AI later.',
+          ],
+          list: [
+            'Reading supplier bills: photograph the bill, let AI pull out items, quantities and prices, then have a person check them before saving.',
+            'An evening summary: what sold, what sold best and what is running low, short enough to read on your phone.',
+            'Asking your own data: type "how many bags of cement did we sell this month?" instead of leafing back through a notebook.',
+          ],
+          quote: 'However good the AI is, it cannot add up sales nobody wrote down.',
+        },
+        {
+          h: 'What it costs',
+          p: [
+            'Think of it as three steps, and always start with the first. We do not quote a single price for custom work here because the scope changes it so much: a bot that answers common questions is a far smaller job than one that reads your stock. Our pricing page lists current starting prices.',
+            'If you do have something built, ask what it costs to run. AI usually carries a monthly usage fee on top of the build.',
+          ],
+          list: [
+            'Try it yourself: many AI apps have a free version, so all you spend is time.',
+            'Pay monthly: upgrade only when you use it daily and the free version is no longer enough. Check the price in the app and make sure you can cancel.',
+            'Have it built: the price depends on how many jobs the AI does and what it has to connect to.',
+          ],
+        },
+        {
+          h: 'Is it worth paying for?',
+          p: [
+            'Time the job before you spend anything. If typing up bills takes an hour a day, that is roughly 30 hours a month. Decide what those hours are worth to you, then compare that with the cost.',
+            'If the job takes ten minutes a week, a free app is enough.',
+          ],
+        },
+        {
+          h: 'What not to hand over yet',
+          p: [
+            'AI makes mistakes, and it tends to sound confident when it does. Anything that could cost you money or a customer needs a person to check it first.',
+            'Do not paste ID cards, bank details or customer phone numbers into a general AI app. Looking after customer data is your responsibility.',
+          ],
+          list: [
+            'Setting prices, giving discounts or confirming that something is in stock',
+            'Money, tax and transfer amounts, which should always be checked against the real records',
+            'Medicine, health or any advice that could hurt someone',
+          ],
+        },
+        {
+          h: 'A one-week way to start',
+          p: [
+            'Pick the one job you dread most and use AI for it every day for seven days. Note how much time it saves and how often you have to fix its work. By the end of the week you will know whether to keep going, try a different job or have something built.',
+            'Not sure whether AI fits your shop? Tell the Haliviq team what the job looks like through our contact page. The first conversation is free, and if a free app is all you need, we will say so.',
+          ],
+        },
+      ],
+      takeaways: [
+        'Posts, translation and draft replies: try them yourself first',
+        'For AI to know your sales or stock, it has to be connected to your data',
+        'Get your records into one place before adding AI',
+        'Keep a person checking money, prices and customer data',
+        'Try one job for seven days before you pay for anything',
+      ],
+      figCaption: 'Photograph a bill, let AI pull out the items, then have a person check them',
+      faq: [
+        { q: 'Does a small shop really need AI?', a: 'No, not if the work gets done on time and without mistakes. If you repeat the same task every night, a free app is worth a try.' },
+        { q: 'Can I use AI if I am not good with computers?', a: 'Yes. If you can send a text message, you can use an AI app. Many let you speak instead of typing.' },
+        { q: 'What should I prepare before having something built?', a: 'One or two jobs you want help with and some real examples, such as ten supplier bills or last month\'s sales. That is enough for a first conversation.' },
+        { q: 'Will AI replace my staff?', a: 'The jobs in this guide still need a person to check them. AI takes away repetitive work so your team has more time for customers.' },
+      ],
+    },
+  },
 ]
