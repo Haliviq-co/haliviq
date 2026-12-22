@@ -764,4 +764,153 @@ export const shopArticles: Article[] = [
       ],
     },
   },
+  {
+    slug: 'shop-website-features',
+    cat: 'Business',
+    date: '2026-12-21',
+    readMin: 6,
+    tags: ['online store', 'ecommerce features', 'small business', 'web design', 'Thailand'],
+    related: ['shop-app-or-line-oa', 'check-shop-stock-on-phone', 'automate-repetitive-shop-work'],
+    th: {
+      title: 'เว็บขายของสำหรับร้านค้า ควรมีฟีเจอร์อะไรบ้าง',
+      excerpt: 'เว็บขายของที่ดีไม่ใช่แค่หน้าสวย แต่ต้องช่วยให้ลูกค้าสั่งง่ายและคนในร้านทำงานน้อยลง บทความนี้บอกว่าฟีเจอร์ไหนควรมีก่อน และอะไรยังไม่ต้องรีบทำ',
+      metaTitle: 'ฟีเจอร์เว็บขายของสำหรับร้านค้า ที่ควรมีก่อน',
+      metaDescription: 'ฟีเจอร์เว็บขายของสำหรับร้านค้าที่ควรมีก่อน หน้าสินค้าชัด ค้นหาเจอเร็ว รับออเดอร์ไม่ตกหล่น บอกสถานะส่งของ และดูยอดในมือถือ พร้อมสิ่งที่ยังไม่ต้องรีบทำ',
+      intro: 'ลูกค้าทักมาถามราคา ถามสี ถามขนาด คนในร้านตอบเรื่องเดิมทั้งวัน พอตกลงซื้อก็จดออเดอร์ไว้ในแชต แล้วลืมบอกคนแพ็กของ เว็บขายของที่ดีจึงไม่ใช่แค่หน้าสวย แต่ต้องตอบคำถามแทนคนในร้าน และส่งออเดอร์ไปถึงคนที่ต้องทำต่อ ฟีเจอร์ไม่ต้องครบตั้งแต่วันแรก เลือกอันที่แก้ปัญหาของร้านก่อน',
+      sections: [
+        {
+          h: 'หน้าสินค้า ต้องตอบคำถามแทนคนในร้าน',
+          p: [
+            'ก่อนทัก ลูกค้าอยากรู้ไม่กี่เรื่อง ของคืออะไร มีแบบไหน ราคาเท่าไร เหลือไหม และสั่งยังไง ใช้รูปจริง เขียนให้ชัด ช่วยได้มากกว่าคำโฆษณายาวๆ',
+            'ถ้ามีหลายสี หลายขนาด หรือหลายรุ่น ให้ลูกค้าเลือกให้จบก่อนกดสั่ง จะได้ไม่ต้องไล่ถามกันใน LINE ทีหลัง และออเดอร์ผิดน้อยลงด้วย',
+          ],
+          list: [
+            'ร้านวัสดุก่อสร้าง: ขนาด และขายเป็นชิ้น กล่อง หรือเส้น',
+            'ร้านของฝาก อาหารแปรรูป: ขนาดบรรจุ วิธีเก็บ และวันส่งโดยประมาณ',
+            'ร้านกาแฟที่ขายเมล็ด: ขนาดถุงและระดับการคั่ว',
+          ],
+        },
+        {
+          h: 'ช่องค้นหา ถ้าของในร้านมีเยอะ',
+          p: [
+            'ร้านที่มีของหลักสิบรายการ แบ่งหมวดไม่กี่หมวดก็พอ แต่ร้านอะไหล่หรือร้านขายส่งที่มีของเยอะ ต้องมีช่องค้นหาที่พิมพ์ชื่อ รหัส หรือรุ่นรถแล้วเจอเลย',
+            'ลองนึกถึงลูกค้าที่ยืนอยู่หน้าอู่ เขาไม่อยากเลื่อนดูของนาน เขาอยากรู้แค่ว่ามีรุ่นที่ต้องใช้ไหม ถ้าหาเจอเอง ตอนทักมาก็บอกได้เลยว่าเอาตัวไหน',
+          ],
+        },
+        {
+          h: 'รับออเดอร์และรับเงิน ให้ตรงกับวิธีขายของร้าน',
+          p: [
+            'สั่งผ่านเว็บไม่จำเป็นต้องจ่ายจบบนเว็บเสมอไป บางร้านรับพร้อมเพย์ บางร้านต้องเช็กค่าส่งก่อน บางร้านให้มารับหน้าร้าน ถ้าลูกค้าของคุณชอบคุยก่อนซื้อ ให้เลือกของใส่ตะกร้าแล้วส่งรายการเข้า LINE ก็ได้ คนขายไม่ต้องถามชื่อของกับจำนวนซ้ำ',
+            'ที่ขาดไม่ได้คือทุกคนในร้านต้องเห็นออเดอร์เดียวกัน ใครสั่ง สั่งอะไร ส่งที่ไหน จ่ายหรือยัง และตอนนี้ถึงขั้นไหนแล้ว',
+          ],
+          quote: 'ออเดอร์ที่ไม่มีคนรับผิดชอบ จะอยู่ในเว็บหรือในแชตก็ค้างเหมือนกัน',
+        },
+        {
+          h: 'บอกสถานะ ให้ลูกค้าไม่ต้องทักมาตาม',
+          p: [
+            'คำถามที่เจอบ่อยหลังโอนเงินคือ "ส่งหรือยัง" ถ้าลูกค้าเปิดดูเองได้ว่ารับออเดอร์แล้ว กำลังแพ็ก หรือส่งแล้ว คนในร้านก็ไม่ต้องคอยตอบ',
+            'ใช้แค่ 3–4 สถานะ และตกลงกันว่าใครเป็นคนกด ถ้าไม่มีใครกด ลูกค้าจะเห็นข้อมูลเก่าแล้วยิ่งงงกว่าเดิม',
+          ],
+        },
+        {
+          h: 'หลังร้านในมือถือ เห็นเท่าที่ต้องใช้',
+          p: [
+            'เจ้าของร้านควรเปิดมือถือแล้วรู้ว่าวันนี้ขายอะไรไปบ้าง ออเดอร์ไหนยังค้าง และของอะไรใกล้หมด ไม่ต้องมีกราฟเต็มจอ',
+            'เรื่องสต็อก ต้องตกลงกันก่อนว่าจะตัดของตอนไหน ตอนลูกค้ากดสั่ง ตอนจ่ายเงิน หรือตอนแพ็กเสร็จ แล้วเริ่มกับของขายดีก่อน อ่านวิธีทำทีละขั้นได้ในบทความเช็กสต็อกด้วยมือถือ',
+          ],
+        },
+        {
+          h: 'อะไรยังไม่ต้องรีบทำ และเริ่มคุยยังไง',
+          p: [
+            'ร้านที่ขายของไม่กี่อย่าง และลูกค้าส่วนใหญ่เดินเข้าร้าน เริ่มจากหน้าแนะนำร้าน สินค้าเด่น แผนที่ และปุ่มทัก LINE ก็พอ ระบบสมาชิก แต้มสะสม หรือราคาหลายกลุ่ม ค่อยเพิ่มเมื่อต้องใช้จริง',
+            'ก่อนคุยกับคนทำเว็บ ลองจดไว้ว่าออเดอร์มาจากทางไหน ขั้นตอนไหนช้าหรือพลาดบ่อย และลูกค้าถามอะไรซ้ำๆ แล้วทักทีม Haliviq ทาง LINE @haliviq หรือโทร 090-918-9009 คุยฟรี หรือลองคิดราคาคร่าวๆ เองที่หน้าเครื่องคิดราคาบนเว็บเรา',
+          ],
+        },
+      ],
+      takeaways: [
+        'หน้าสินค้าต้องบอกแบบ ราคา ของเหลือ และวิธีสั่งให้ครบ',
+        'ของเยอะต้องมีช่องค้นหาที่ใช้ชื่อ รหัส หรือรุ่นได้',
+        'ทุกคนในร้านต้องเห็นออเดอร์และสถานะเดียวกัน',
+        'ตกลงให้ชัดว่าตัดสต็อกตอนไหน และใครอัปเดตสถานะ',
+        'เริ่มจากฟีเจอร์ที่แก้ปัญหาจริง ที่เหลือค่อยเพิ่ม',
+      ],
+      figCaption: 'ลูกค้าเลือกของ สั่งซื้อ และติดตามสถานะได้ในที่เดียว',
+      faq: [
+        { q: 'ร้านเล็กต้องมีเว็บขายของไหม', a: 'ไม่จำเป็นต้องมีระบบสั่งซื้อเต็มรูปแบบ ถ้าขายของไม่กี่อย่าง เริ่มจากหน้าแนะนำร้าน สินค้าเด่น และปุ่มทัก LINE ก่อนได้' },
+        { q: 'ลูกค้าชอบสั่งทาง LINE ยังต้องมีเว็บไหม', a: 'ใช้คู่กันได้ ให้ลูกค้าเลือกของบนเว็บแล้วส่งรายการเข้า LINE คนขายจะได้ไม่ต้องถามชื่อของและจำนวนซ้ำ' },
+        { q: 'ควรทำฟีเจอร์ไหนก่อน', a: 'เริ่มจากจุดที่ร้านพลาดบ่อยที่สุด ถ้าตอบคำถามเดิมทั้งวันให้ทำหน้าสินค้าให้ชัด ถ้าออเดอร์ตกหล่นให้เริ่มจากระบบรับออเดอร์' },
+      ],
+    },
+    en: {
+      title: 'Online Store Features Small Shops Actually Need',
+      excerpt: 'Most small shops do not need every ecommerce feature on day one. Here is what to build first, what can wait, and how to decide based on where your shop loses time or sales.',
+      metaTitle: 'Online Store Features for Small Business: What to Build First',
+      metaDescription: 'The online store features a small business needs first: clear product pages, search, guest checkout, order status and stock control. Plus what can wait until later.',
+      intro: 'Ask what an online store needs and you will get a list of fifty features. A small shop needs far fewer. The useful ones do one of two things: they help a customer buy without having to ask, or they save your team from handling the same order twice. This guide covers the features worth building first, the questions to settle before you build them, and what you can safely leave for later.',
+      sections: [
+        {
+          h: 'Product pages that answer the question before it is asked',
+          p: [
+            'Shoppers want to know five things: what it is, which options exist, what it costs, whether it is in stock and when it will arrive. Real photos and specific details do more here than marketing copy. If your inbox keeps getting the same question about a product, the answer belongs on its page.',
+            'Make customers choose size, color or model before they can add to cart. Sorting it out by email afterwards is slow, and it is how wrong orders get shipped.',
+          ],
+          list: [
+            'Hardware and building supplies: dimensions, and whether it sells by piece, box or length',
+            'Food and gifts: pack size, storage and estimated delivery date',
+            'Coffee roasters: bag size, roast level and grind',
+            'Auto parts: part number and the vehicles it fits',
+          ],
+        },
+        {
+          h: 'Search, once you have more than a few dozen products',
+          p: [
+            'With a small catalog, a handful of clear categories is enough. With hundreds of items, search becomes the main way people shop. It should accept a name, a part number or a model, and cope with small typos.',
+            'Think of a mechanic with a car on the lift. They will not browse. They want to know whether you have the part, and if your site cannot tell them quickly, another one will.',
+          ],
+        },
+        {
+          h: 'A checkout that matches how you sell',
+          p: [
+            'If you sell standard items at fixed prices, keep checkout short: guest checkout, the payment methods your customers already use, and shipping cost shown before the last step. Do not force people to create an account to buy.',
+            'If you sell bulky, custom or wholesale goods, a full checkout may be the wrong tool. Let customers build a list and request a quote, or reserve online and pick up in store. Either way, everyone on your team should see the same order: who, what, where, paid or not, and what happens next.',
+          ],
+          quote: 'An order nobody owns gets stuck, whether it sits in a dashboard or an inbox.',
+        },
+        {
+          h: 'Order status, so customers do not have to chase you',
+          p: [
+            'Once someone has paid, the next question is where the order is. A confirmation email, a shipping notice with tracking and a simple status page answer it without anyone on your team typing a reply.',
+            'Keep it to three or four statuses, such as received, packing, shipped and ready for pickup. Decide who updates them. A status that never changes worries customers more than having none.',
+          ],
+        },
+        {
+          h: 'Stock and sales you can check from your phone',
+          p: [
+            'As the owner, you need three answers at a glance: what sold today, which orders are waiting and what is running low. A dashboard full of charts is optional.',
+            'Settle one rule before anything is built: does stock go down when the order is placed, when it is paid or when it is packed? If you also sell in store or on a marketplace, every channel has to draw from the same count, or you will sell the same item twice. Our guide to checking shop stock on your phone covers this step by step.',
+          ],
+        },
+        {
+          h: 'What can wait, and how to brief a developer',
+          p: [
+            'Loyalty points, customer accounts, tiered pricing, product recommendations and a mobile app can all come later, once real orders show you need them. If you sell only a few items and most customers walk in, a simple site with your location, hours, main products and a contact button may be all you need for now. A ready-made platform is often enough for a standard store. Custom work makes sense when your pricing, stock or ordering does not fit one.',
+            'Before you talk to a developer, write down where orders come from, which step is slowest or goes wrong most, and what customers ask again and again. That one page is a better brief than a list of features. You can price the work with our cost calculator, or book a free call with the Haliviq team and we will tell you what to build first and what to skip.',
+          ],
+        },
+      ],
+      takeaways: [
+        'Put options, price, stock and delivery on every product page',
+        'Add search that handles part numbers once the catalog grows',
+        'Match checkout to how you sell: pay now, quote or pickup',
+        'Decide when stock is deducted and who updates order status',
+        'Leave loyalty, accounts and apps until orders prove the need',
+      ],
+      figCaption: 'Choose, order and track: the three steps an online store has to get right',
+      faq: [
+        { q: 'What features does a small online store need first?', a: 'Clear product pages, a short checkout or quote request, order notifications, order status and basic stock control. Add search once you have more than a few dozen products.' },
+        { q: 'Should I use a ready-made platform or a custom website?', a: 'A ready-made platform suits standard products at fixed prices. Consider custom work when your pricing, stock, booking or ordering process does not fit, or when staff keep re-entering data between systems.' },
+        { q: 'Does a small shop need a mobile app as well?', a: 'Usually not at the start. A website that works well on phones reaches customers without asking them to install anything. Consider an app when regular customers order often.' },
+      ],
+    },
+  },
 ]
