@@ -110,6 +110,9 @@ export default function PricingPlans({ lang, keys }: { lang: Lang; keys?: string
   const svc = services.find((s) => s.key === key) || services[0]
   const tiers = svc ? svc.tiers.filter((t) => (m === 'th' ? t.th : t.us) != null) : []
 
+  // A Mini tier sits below Starter; keep the "most popular" badge on Standard.
+  const popularShift = tiers[0]?.name === 'Mini' ? 1 : 0
+
   return (
     <div>
       {!svc && <p className="mt-10 text-center" style={{ color: 'rgb(var(--fg) / 0.7)' }}>{c.noMarket}</p>}
@@ -123,7 +126,7 @@ export default function PricingPlans({ lang, keys }: { lang: Lang; keys?: string
       </div>}
 
       {svc && <div key={svc.key + m} className={`mt-8 price-slider items-start md:mr-0 md:grid md:gap-5 md:overflow-visible md:p-0 ${tiers.length >= 4 ? 'md:grid-cols-2 xl:grid-cols-4' : tiers.length === 3 ? 'md:grid-cols-3' : 'md:mx-auto md:max-w-3xl md:grid-cols-2'}`}>
-        {tiers.map((t, i) => <Card key={t.name} tier={t} m={m} lang={lang} i={i} count={tiers.length} />)}
+        {tiers.map((t, i) => <Card key={t.name} tier={t} m={m} lang={lang} i={i - popularShift} count={tiers.length} />)}
       </div>}
     </div>
   )
