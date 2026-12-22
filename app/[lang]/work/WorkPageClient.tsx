@@ -6,6 +6,7 @@ import { t, type Lang } from '@/lib/i18n'
 import Footer from '@/components/Footer'
 import FloatingCta from '@/components/FloatingCta'
 import { getCaseStudy } from '@/lib/case-studies-data'
+import { workHref } from '@/lib/work-links'
 
 const serviceGroupsEN = [
   { key: 'fnb', label: 'F&B', desc: 'Restaurants, dessert shops and a restaurant guide, each with a website built around its photography, with table booking or online ordering where the business needs it.' },
@@ -222,7 +223,7 @@ export default function WorkPageClient({ params }: { params: { lang: Lang } }) {
                   >
                     {items.map((p, i) => {
                       const CardTag: any = (p as any).slug ? Link : 'div'
-                      const cardProps = (p as any).slug ? { href: `/${lang}/work/${(p as any).slug}` } : {}
+                      const cardProps = (p as any).slug ? { href: workHref(lang, (p as any).slug) } : {}
                       const cover = (p as any).slug ? getCaseStudy((p as any).slug)?.[lang]?.heroImage : undefined
                       return (
                       <CardTag

@@ -7,6 +7,7 @@ import Footer from '@/components/Footer'
 import FloatingCta from '@/components/FloatingCta'
 import { t, type Lang } from '@/lib/i18n'
 import { caseStudies, getCaseStudy } from '@/lib/case-studies-data'
+import { hasWorkPage } from '@/lib/work-links'
 import { alt } from '@/lib/seo'
 import { getCaseStack } from '@/lib/case-stack'
 import { PhoneScreen, BrowserScreen } from '@/components/CaseMock'
@@ -547,6 +548,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang; slug: 
               ))}
             </div>
 
+            {hasWorkPage(study.slug) && (
             <div className="mt-14 text-center">
               <Link
                 href={`/${lang}/work/${study.slug}`}
@@ -557,6 +559,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang; slug: 
                 <i className="ti ti-arrow-right" style={{ fontSize: 15 }} aria-hidden="true" />
               </Link>
             </div>
+            )}
           </div>
         </section>
 

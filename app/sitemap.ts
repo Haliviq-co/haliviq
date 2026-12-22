@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { caseStudies } from '@/lib/case-studies-data'
+import { hasWorkPage } from '@/lib/work-links'
 import { articles } from '@/lib/blog-data'
 import { tilNotes } from '@/lib/til-data'
 import { WA_CITIES } from '@/lib/wa-cities'
@@ -106,12 +107,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
         changeFrequency: 'monthly',
         priority: 0.6,
       })
-      entries.push({
-        url: `${BASE_URL}/${lang}/work/${study.slug}`,
-        lastModified: new Date(),
-        changeFrequency: 'monthly',
-        priority: 0.6,
-      })
+      if (hasWorkPage(study.slug)) {
+        entries.push({
+          url: `${BASE_URL}/${lang}/work/${study.slug}`,
+          lastModified: new Date(),
+          changeFrequency: 'monthly',
+          priority: 0.6,
+        })
+      }
     }
   }
 

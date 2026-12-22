@@ -1,3 +1,4 @@
+import { hasWorkPage } from '@/lib/work-links'
 import Link from 'next/link'
 import FAQ from '@/components/FAQ'
 import ArticleSidebar from '@/components/ArticleSidebar'
@@ -219,7 +220,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang; slug: 
           {a.caseSlug && (
             <div className="mt-10 flex flex-wrap gap-3">
               <Link href={`/${lang}/case-studies/${a.caseSlug}`} className="btn-primary">{isEN ? 'See the full case study' : 'ดูกรณีศึกษาฉบับเต็ม'}</Link>
-              <Link href={`/${lang}/work/${a.caseSlug}`} className="btn-outline">{isEN ? 'Project details' : 'รายละเอียดโปรเจกต์'}</Link>
+              {hasWorkPage(a.caseSlug) && <Link href={`/${lang}/work/${a.caseSlug}`} className="btn-outline">{isEN ? 'Project details' : 'รายละเอียดโปรเจกต์'}</Link>}
             </div>
           )}
 
