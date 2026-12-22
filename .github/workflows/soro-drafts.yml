@@ -44,6 +44,7 @@ jobs:
         env:
           SORO_RSS_URL: ${{ secrets.SORO_RSS_URL }}
         run: |
+          set -o pipefail
           node scripts/soro-rss-drafts.mjs | tee out.txt
           NEW=$(sed -n '/^NEW:/,$p' out.txt | tail -n +2 | grep -v '^$' || true)
           {
