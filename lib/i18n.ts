@@ -352,7 +352,7 @@ export const t = {
     hero: {
       badge: 'Human Ideas. Intelligent Future.',
       h1a: 'We Build', h1b: 'Digital Products', h1c: 'That Matter.',
-      sub: 'Strategy, design and engineering sit in one Bangkok team, so the people who shape your idea are still in the room when it ships. We have spent 8+ years building websites, apps, AI tools and internal systems for businesses and organizations across Thailand and Asia.',
+      sub: 'Strategy, design and engineering sit in one team, so the people who shape your idea are still in the room when it ships. We have spent 8+ years building websites, apps, AI tools and internal systems for businesses and organizations across Thailand and Asia.',
       btn1: 'Start a Project', btn2: 'View Our Work',
       currentProject: 'Current Project', mobileApp: 'Mobile Banking\nApp Redesign',
       stats: ['Products Shipped', 'Industry Experience', 'Expert Team', 'Client Retention'],
@@ -520,7 +520,7 @@ export const t = {
       items: [
         {
           q: 'What does Haliviq do?',
-          a: 'Haliviq is a digital product studio in Bangkok. We handle strategy, UX/UI design, web and mobile development, AI, and the back-office systems companies run on. If you only have an idea, we help turn it into something people can use. If you already have a system, we help improve it and make it easier to grow.',
+          a: 'Haliviq is a digital product studio. We handle strategy, UX/UI design, web and mobile development, AI, and the back-office systems companies run on. If you only have an idea, we help turn it into something people can use. If you already have a system, we help improve it and make it easier to grow.',
         },
         {
           q: 'Which companies has Haliviq worked with?',
@@ -603,7 +603,7 @@ export const t = {
     },
     about: {
       label: 'About Haliviq', h2a: 'Human Ideas.', h2b: 'Intelligent Future.',
-      p1: 'Haliviq is a design and AI studio in Bangkok. We start with people: how your users think, how they decide, and where they get stuck. Only then do we pick the technology that helps their ideas go further, instead of asking people to bend around whatever tool is fashionable.',
+      p1: 'Haliviq is a design and AI studio. We start with people: how your users think, how they decide, and where they get stuck. Only then do we pick the technology that helps their ideas go further, instead of asking people to bend around whatever tool is fashionable.',
       p2: 'Our team of 40+ strategists, designers and engineers focuses on two things: UX/UI that people understand at first glance, and AI that does real work, from finding information and summarizing documents to answering customers. On every project you talk to the people doing the work and always know where things stand.',
       stats: ['Projects', 'Experience', 'Retention'],
       pillars: [
@@ -627,7 +627,7 @@ export const t = {
       email: 'info@haliviq.com',
     },
     footer: {
-      desc: 'A digital product studio in Bangkok. We design and build software, from websites and apps to AI systems, that helps your business compete.',
+      desc: 'A digital product studio. We design and build software, from websites and apps to AI systems, that helps your business compete.',
       sections: {
         'Services': [
           {l:'Home',h:''},

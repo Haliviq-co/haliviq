@@ -33,10 +33,10 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
   const params = await props.params;
   const isEN = params.lang === 'en'
   const title = isEN
-    ? "Managed Services & Production Monitoring, Bangkok | Haliviq"
+    ? "Managed Services & Production Monitoring | Haliviq"
     : "บริการ Managed Services เฝ้าระบบและ On-call | Haliviq"
   const description = isEN
-    ? "Haliviq runs production for you in Bangkok: monitoring, on-call incident response, patching and SLAs sized to how critical your system is, 24/7 if needed."
+    ? "Haliviq runs production for you: monitoring, on-call incident response, patching and SLAs sized to how critical your system is, 24/7 if needed."
     : "Haliviq ดูแลระบบจริงให้คุณที่กรุงเทพฯ ทั้งเฝ้าระบบ วิศวกรเวรรับเหตุขัดข้อง อัปเดตและอุดช่องโหว่ พร้อม SLA ตามความสำคัญของระบบ ถึง 24/7 ถ้าต้องการ"
   const url = `https://www.haliviq.com/${params.lang}/services/support-maintenance`
   return {

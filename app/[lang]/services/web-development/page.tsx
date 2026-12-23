@@ -46,10 +46,10 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
   const params = await props.params;
   const isEN = params.lang === 'en'
   const title = isEN
-    ? "Web Development Company in Bangkok, Thailand | Haliviq"
+    ? "Web Development Company | Haliviq"
     : "รับทำเว็บไซต์และเว็บแอป กรุงเทพฯ | Haliviq"
   const description = isEN
-    ? "Haliviq is a web development company in Bangkok. We build fast Next.js websites, e-commerce and web apps with SEO, CMS and local hosting, then support them."
+    ? "Haliviq is a web development company. We build fast Next.js websites, e-commerce and web apps with SEO, CMS and local hosting, then support them."
     : "Haliviq รับทำเว็บไซต์ เว็บ E-Commerce และเว็บแอปที่กรุงเทพฯ ด้วย Next.js โหลดเร็ว ทำ SEO เชื่อม CMS พร้อมดูแลต่อหลังเปิดตัว"
   const url = `https://www.haliviq.com/${params.lang}/services/web-development`
   return {
@@ -69,7 +69,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
   const badge    = isEN ? 'Engineering / Web Development'  : 'Engineering / Web Development'
   const title    = isEN ? 'Web Development'  : 'พัฒนาเว็บไซต์'
   const subtitle = ''
-  const heroDesc = isEN ? 'We build websites and web apps for companies in Bangkok and across Thailand, from a marketing site that has to rank on Google to a customer portal with logins, payments and dashboards. Each one is made with Next.js and TypeScript, tuned to load quickly on a mid-range phone, and connected to a CMS so your own team can edit content. You get clean code you own, a staging site to review before launch, and a team that stays around to fix and improve things afterwards.'  : 'เรารับทำเว็บไซต์และเว็บแอปให้บริษัทในกรุงเทพฯ และทั่วไทย ตั้งแต่เว็บการตลาดที่ต้องติดอันดับ Google ไปจนถึงพอร์ทัลลูกค้าที่มีระบบล็อกอิน ชำระเงิน และ dashboard ทุกงานสร้างด้วย Next.js และ TypeScript ปรับให้โหลดเร็วแม้บนมือถือระดับกลาง และต่อกับ CMS ให้ทีมของคุณแก้เนื้อหาเองได้ คุณจะได้โค้ดที่เป็นของคุณ เว็บ staging ให้ดูก่อนเปิดตัว และทีมที่อยู่ช่วยแก้และปรับปรุงต่อหลังจากนั้น'
+  const heroDesc = isEN ? 'We build websites and web apps for companies across Thailand, from a marketing site that has to rank on Google to a customer portal with logins, payments and dashboards. Each one is made with Next.js and TypeScript, tuned to load quickly on a mid-range phone, and connected to a CMS so your own team can edit content. You get clean code you own, a staging site to review before launch, and a team that stays around to fix and improve things afterwards.'  : 'เรารับทำเว็บไซต์และเว็บแอปให้บริษัทในกรุงเทพฯ และทั่วไทย ตั้งแต่เว็บการตลาดที่ต้องติดอันดับ Google ไปจนถึงพอร์ทัลลูกค้าที่มีระบบล็อกอิน ชำระเงิน และ dashboard ทุกงานสร้างด้วย Next.js และ TypeScript ปรับให้โหลดเร็วแม้บนมือถือระดับกลาง และต่อกับ CMS ให้ทีมของคุณแก้เนื้อหาเองได้ คุณจะได้โค้ดที่เป็นของคุณ เว็บ staging ให้ดูก่อนเปิดตัว และทีมที่อยู่ช่วยแก้และปรับปรุงต่อหลังจากนั้น'
   const whyTitle = isEN ? 'Why a slow website is a business liability'    : 'ทำไมเว็บที่ช้าถึงเป็นภาระของธุรกิจ'
   const whyDesc  = isEN ? 'A one-second delay in page load reduces conversions by 7%. Google also ranks slow sites lower, and first impressions form within 50 milliseconds, before a visitor has read a word. For a Thai audience that mostly browses on a phone, often on mobile data, speed is not a nice extra. It decides whether the page opens, whether the form is filled in and whether the customer comes back, which is why we treat performance as part of the design from the first week.'  : 'หน้าเว็บที่ช้าลง 1 วินาที ทำให้ Conversion ลด 7% Google ยังจัดอันดับเว็บที่ช้าให้ต่ำลง และความประทับใจแรกเกิดภายใน 50 มิลลิวินาที ก่อนที่ผู้เข้าชมจะอ่านอะไรเลย สำหรับผู้ใช้ชาวไทยที่ส่วนใหญ่เข้าเว็บผ่านมือถือ และมักใช้เน็ตมือถือ ความเร็วไม่ใช่ของแถม มันตัดสินว่าหน้าเว็บเปิดขึ้นไหม ฟอร์มถูกกรอกจนจบไหม และลูกค้าจะกลับมาอีกไหม เราจึงถือว่าประสิทธิภาพเป็นส่วนหนึ่งของงานออกแบบตั้งแต่สัปดาห์แรก'
   const ctaTitle = isEN ? 'Ready to build a website that works?'    : 'พร้อมสร้างเว็บที่ได้ผลหรือยัง?'

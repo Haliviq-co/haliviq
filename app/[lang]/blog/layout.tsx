@@ -7,7 +7,7 @@ export async function generateMetadata(props: { params: Promise<{ lang: string }
   const isEN = params.lang === 'en'
   const title = isEN ? 'Blog | Product, UX Design & AI Insights | Haliviq' : 'บทความ | Product, UX Design และ AI | Haliviq'
   const description = isEN
-    ? 'Practical articles from our Bangkok team on product discovery, UX/UI design, Next.js engineering, AI in production and digital strategy, plus project case studies.'
+    ? 'Practical articles from our team on product discovery, UX/UI design, Next.js engineering, AI in production and digital strategy, plus project case studies.'
     : 'บทความจากทีมในกรุงเทพฯ เรื่อง Product Discovery, UX/UI, การพัฒนาด้วย Next.js, AI บนระบบจริง และกลยุทธ์ดิจิทัล พร้อมกรณีศึกษาจากโปรเจกต์'
   const url = `https://www.haliviq.com/${params.lang}/blog`
   return {

@@ -16,7 +16,7 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
     ? 'About Haliviq | Human Ideas. Intelligent Future.'
     : 'เกี่ยวกับ Haliviq | ความคิดของคน สู่อนาคตที่ฉลาดขึ้น'
   const description = isEN
-    ? 'Meet the Bangkok team behind Haliviq. Human Ideas. Intelligent Future. We combine UX/UI design and AI to build products for Thai and Southeast Asian businesses.'
+    ? 'Meet the team behind Haliviq. Human Ideas. Intelligent Future. We combine UX/UI design and AI to build products for Thai and Southeast Asian businesses.'
     : 'รู้จักทีม Haliviq ความคิดของคน สู่อนาคตที่ฉลาดขึ้น เรารวมงานออกแบบ UX/UI กับ AI เพื่อสร้างผลิตภัณฑ์ให้ธุรกิจในไทยและเอเชียตะวันออกเฉียงใต้'
   const siteUrl = `https://www.haliviq.com/${params.lang}/about`
   return {

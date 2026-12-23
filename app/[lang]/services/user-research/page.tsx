@@ -11,10 +11,10 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
   const params = await props.params;
   const isEN = params.lang === 'en'
   const title = isEN
-    ? "User Research Agency in Bangkok | Haliviq"
+    ? "User Research Agency | Haliviq"
     : "รับทำ User Research กรุงเทพฯ | Haliviq"
   const description = isEN
-    ? "Haliviq runs user research in Bangkok and across Thailand: interviews, usability tests and surveys in Thai or English, with findings your team can act on."
+    ? "Haliviq runs user research across Thailand: interviews, usability tests and surveys in Thai or English, with findings your team can act on."
     : "Haliviq รับทำ User Research ทั้งสัมภาษณ์ผู้ใช้ ทดสอบการใช้งาน และแบบสอบถาม เป็นภาษาไทยหรืออังกฤษ สรุปผลให้ทีมของคุณเอาไปตัดสินใจต่อได้ทันที"
   const url = `https://www.haliviq.com/${params.lang}/services/user-research`
   return {
@@ -32,7 +32,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
   const badge    = isEN ? 'Strategy / User Research'  : 'กลยุทธ์ / User Research'
   const title    = isEN ? 'Understand Your Users'  : 'เข้าใจผู้ใช้'
   const subtitle = isEN ? 'At a Deep Level'    : 'อย่างลึกซึ้ง'
-  const heroDesc = isEN ? 'The best products are built by teams who deeply understand the people they serve. Haliviq runs user research in Bangkok and across Thailand, from five-person interview rounds to larger surveys, and turns what people say and do into findings your team can act on. The aim is simple: replace assumptions with evidence, and opinions in the meeting room with what customers actually told us.'  : 'ผลิตภัณฑ์ที่ดีที่สุดมาจากทีมที่เข้าใจคนที่ตัวเองให้บริการอย่างลึกซึ้ง Haliviq ทำ User Research ที่กรุงเทพฯ และทั่วประเทศ ตั้งแต่สัมภาษณ์รอบละ 5 คนไปจนถึงแบบสำรวจขนาดใหญ่ แล้วแปลงสิ่งที่ผู้ใช้พูดและทำจริงเป็นข้อค้นพบที่ทีมของคุณนำไปลงมือได้ เป้าหมายง่ายๆ คือใช้หลักฐานแทนการเดา และใช้สิ่งที่ลูกค้าบอกจริงแทนความเห็นในห้องประชุม'
+  const heroDesc = isEN ? 'The best products are built by teams who deeply understand the people they serve. Haliviq runs user research across Thailand, from five-person interview rounds to larger surveys, and turns what people say and do into findings your team can act on. The aim is simple: replace assumptions with evidence, and opinions in the meeting room with what customers actually told us.'  : 'ผลิตภัณฑ์ที่ดีที่สุดมาจากทีมที่เข้าใจคนที่ตัวเองให้บริการอย่างลึกซึ้ง Haliviq ทำ User Research ที่กรุงเทพฯ และทั่วประเทศ ตั้งแต่สัมภาษณ์รอบละ 5 คนไปจนถึงแบบสำรวจขนาดใหญ่ แล้วแปลงสิ่งที่ผู้ใช้พูดและทำจริงเป็นข้อค้นพบที่ทีมของคุณนำไปลงมือได้ เป้าหมายง่ายๆ คือใช้หลักฐานแทนการเดา และใช้สิ่งที่ลูกค้าบอกจริงแทนความเห็นในห้องประชุม'
   const whyTitle = isEN ? 'Why assumptions are the most expensive thing in product'    : 'ทำไมการเดาถึงแพงที่สุดในการทำผลิตภัณฑ์'
   const whyDesc  = isEN ? 'Every product decision made without user evidence is a bet. Some bets pay off. Most do not. Organisations that win consistently make evidence a prerequisite for investment. Research does not need to be big to help: a handful of well-run conversations often settles arguments that have lasted months inside a team.'  : 'ทุกการตัดสินใจที่ไม่มีหลักฐานจากผู้ใช้คือการเดิมพัน บางครั้งก็ได้ผล แต่ส่วนใหญ่ไม่ องค์กรที่ชนะสม่ำเสมอคือองค์กรที่ถือว่าต้องมีหลักฐานก่อนลงทุน การวิจัยไม่จำเป็นต้องใหญ่ก็ช่วยได้ บางครั้งแค่คุยกับผู้ใช้ไม่กี่คนให้เป็นระบบ ก็ยุติข้อถกเถียงที่ค้างอยู่ในทีมมาหลายเดือนได้'
   const ctaTitle = isEN ? 'Ready to truly understand your users?'    : 'พร้อมเข้าใจผู้ใช้อย่างแท้จริงหรือยัง?'

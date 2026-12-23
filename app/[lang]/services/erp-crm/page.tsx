@@ -12,7 +12,7 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
   const params = await props.params;
   const isEN = params.lang === 'en'
   const title = isEN
-    ? 'ERP & CRM Implementation Company in Bangkok | Haliviq'
+    ? 'ERP & CRM Implementation Company | Haliviq'
     : 'บริษัทรับติดตั้ง ERP และ CRM ที่ปรึกษาระบบ ERP | Haliviq'
   const description = isEN
     ? 'ERP and CRM implementation in Thailand: platform selection, Odoo, SAP, Salesforce or HubSpot setup, data migration, workflow automation, and staff training.'

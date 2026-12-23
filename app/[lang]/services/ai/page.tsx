@@ -34,9 +34,9 @@ export async function generateStaticParams() {
 export async function generateMetadata(props: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
   const params = await props.params
   const isEN = params.lang === 'en'
-  const title = isEN ? 'AI Development Company in Bangkok | AI Agents & RAG | Haliviq' : 'บริษัทพัฒนา AI รับทำ AI Agent และ Chatbot องค์กร | Haliviq'
+  const title = isEN ? 'AI Development Company | AI Agents & RAG | Haliviq' : 'บริษัทพัฒนา AI รับทำ AI Agent และ Chatbot องค์กร | Haliviq'
   const description = isEN
-    ? 'Haliviq is an AI development company in Bangkok. We build AI agents, RAG assistants that answer from your own documents, and LLM features inside your products.'
+    ? 'Haliviq is an AI development company. We build AI agents, RAG assistants that answer from your own documents, and LLM features inside your products.'
     : 'รับพัฒนาระบบ AI สำหรับธุรกิจ: AI Agent, Chatbot ที่ตอบจากเอกสารของบริษัท (RAG) และฟีเจอร์ LLM ในผลิตภัณฑ์ เริ่มจากงานที่ทีมทำด้วยมือ และวัดผลได้จริง'
   const url = `https://www.haliviq.com/${params.lang}/services/ai`
   return {
@@ -56,7 +56,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
   const badge    = isEN ? 'AI & Innovation / AI Development'  : 'AI & นวัตกรรม / พัฒนา AI'
   const title    = isEN ? 'Smarter Products'  : 'ผลิตภัณฑ์ที่ฉลาดขึ้น'
   const subtitle = isEN ? 'Powered by AI'    : 'ด้วยพลัง AI'
-  const heroDesc = isEN ? 'Haliviq is an AI development company in Bangkok. We build AI agents, RAG assistants that answer from your own documents, and LLM features inside your products. Each one starts from a task your team already does by hand, and we measure it against that task before it goes live. The goal is something your staff and customers actually use, not a demo that looks good once in a meeting.'  : 'Haliviq ทำงานพัฒนา AI ที่กรุงเทพฯ เราสร้างเอเจนต์ AI ผู้ช่วยแบบ RAG ที่ตอบจากเอกสารของคุณเอง และฟีเจอร์ LLM ที่ฝังอยู่ในผลิตภัณฑ์ของคุณ ทุกงานเริ่มจากงานที่ทีมคุณทำด้วยมืออยู่ตอนนี้ และเราวัดผลเทียบกับงานนั้นก่อนเปิดใช้งานจริง เป้าหมายคือให้พนักงานและลูกค้าใช้กันจริงๆ ไม่ใช่ตัวอย่างที่ดูดีแค่ตอนเดโมในห้องประชุม'
+  const heroDesc = isEN ? 'Haliviq is an AI development company. We build AI agents, RAG assistants that answer from your own documents, and LLM features inside your products. Each one starts from a task your team already does by hand, and we measure it against that task before it goes live. The goal is something your staff and customers actually use, not a demo that looks good once in a meeting.'  : 'Haliviq ทำงานพัฒนา AI ที่กรุงเทพฯ เราสร้างเอเจนต์ AI ผู้ช่วยแบบ RAG ที่ตอบจากเอกสารของคุณเอง และฟีเจอร์ LLM ที่ฝังอยู่ในผลิตภัณฑ์ของคุณ ทุกงานเริ่มจากงานที่ทีมคุณทำด้วยมืออยู่ตอนนี้ และเราวัดผลเทียบกับงานนั้นก่อนเปิดใช้งานจริง เป้าหมายคือให้พนักงานและลูกค้าใช้กันจริงๆ ไม่ใช่ตัวอย่างที่ดูดีแค่ตอนเดโมในห้องประชุม'
   const whyTitle = isEN ? 'Why more Thai businesses are putting AI to work now'    : 'ทำไมตอนนี้ธุรกิจถึงเริ่มใช้ AI กันจริงจัง'
   const whyDesc  = isEN ? 'Teams that started early are already answering customers faster, spending less on repetitive work, and tailoring offers to each person in a way no manual process can match. The tools have become cheap and good enough that the question is no longer whether AI works, but which of your tasks it should take on first. Picking that first task well is most of the job.'  : 'ธุรกิจที่เริ่มก่อนตอนนี้ตอบลูกค้าได้เร็วขึ้น เสียเงินกับงานซ้ำๆ น้อยลง และนำเสนอสินค้าให้ตรงกับลูกค้าแต่ละคนได้ในระดับที่ทำด้วยมือไม่ไหว เครื่องมือถูกลงและเก่งขึ้นจนคำถามไม่ใช่ว่า AI ใช้ได้ไหม แต่เป็นว่างานไหนของคุณควรให้ AI ลองก่อน และการเลือกงานแรกให้ถูกคือครึ่งหนึ่งของความสำเร็จ'
   const ctaTitle = isEN ? 'Ready to build with AI?'    : 'พร้อมสร้างด้วย AI หรือยัง?'

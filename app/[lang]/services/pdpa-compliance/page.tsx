@@ -13,10 +13,10 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
   const params = await props.params;
   const isEN = params.lang === 'en'
   const title = isEN
-    ? "PDPA Compliance Consulting in Bangkok | Haliviq"
+    ? "PDPA Compliance Consulting | Haliviq"
     : "ที่ปรึกษา PDPA และระบบ Consent กรุงเทพฯ | Haliviq"
   const description = isEN
-    ? "Haliviq, a founding partner of PDPA.org, handles PDPA audits, consent and cookie flows, DSAR workflows and data security for Thai companies in Bangkok."
+    ? "Haliviq, a founding partner of PDPA.org, handles PDPA audits, consent and cookie flows, DSAR workflows and data security for Thai companies."
     : "Haliviq ผู้ก่อตั้งร่วมของ PDPA.org ช่วยตรวจ PDPA ทำระบบ Consent และ Cookie ระบบรับคำขอ DSAR และวางความปลอดภัยของข้อมูล ให้บริษัทในไทยที่กรุงเทพฯ"
   const url = `https://www.haliviq.com/${params.lang}/services/pdpa-compliance`
   return {

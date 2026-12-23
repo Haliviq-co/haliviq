@@ -29,10 +29,10 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
   const params = await props.params;
   const isEN = params.lang === 'en'
   const title = isEN
-    ? "UX/UI Design Agency in Bangkok, Thailand | Haliviq"
+    ? "UX/UI Design Agency | Haliviq"
     : "รับออกแบบ UX/UI เว็บและแอป กรุงเทพฯ | Haliviq"
   const description = isEN
-    ? "Haliviq is a UX/UI design agency in Bangkok. We research users, design flows and screens in Figma, test with real people and hand over files developers can use."
+    ? "Haliviq is a UX/UI design agency. We research users, design flows and screens in Figma, test with real people and hand over files developers can use."
     : "Haliviq รับออกแบบ UX/UI เว็บและแอปที่กรุงเทพฯ วิจัยผู้ใช้ ออกแบบเส้นทางและหน้าจอใน Figma ทดสอบกับคนจริง แล้วส่งไฟล์ที่ทีมพัฒนาใช้ต่อได้ทันที"
   const url = `https://www.haliviq.com/${params.lang}/services/ux-ui-design`
   return {
@@ -52,7 +52,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
   const badge    = isEN ? 'Design / UX & UI Design'  : 'ดีไซน์ / UX & UI Design'
   const title    = isEN ? 'Beautiful Design'  : 'ดีไซน์ที่สวย'
   const subtitle = isEN ? 'That Actually Works'    : 'และใช้งานได้จริง'
-  const heroDesc = isEN ? 'A screen can look good and still lose customers at the third step. Haliviq designs web and mobile products in Bangkok starting from how people actually use them: we talk to your users, map the journey, sketch the flow, design the interface in Figma and test it before developers touch it. The result is a product that feels simple even when the subject is not, such as insurance, logistics or a hospital booking system, and a design file your engineers can build from without guessing.'  : 'หน้าจอสวยแต่ลูกค้าหลุดไปตั้งแต่ขั้นตอนที่สามก็มีให้เห็นบ่อย Haliviq ออกแบบเว็บและแอปที่กรุงเทพฯ โดยเริ่มจากวิธีที่คนใช้จริง เราคุยกับผู้ใช้ของคุณ วาดเส้นทาง ร่างลำดับการใช้งาน ออกแบบหน้าจอใน Figma และทดสอบก่อนที่นักพัฒนาจะเริ่มงาน ผลที่ได้คือผลิตภัณฑ์ที่ใช้ง่ายแม้เรื่องที่ทำจะซับซ้อน เช่น ประกัน โลจิสติกส์ หรือระบบจองคิวโรงพยาบาล และไฟล์ดีไซน์ที่วิศวกรสร้างต่อได้โดยไม่ต้องเดา'
+  const heroDesc = isEN ? 'A screen can look good and still lose customers at the third step. Haliviq designs web and mobile products starting from how people actually use them: we talk to your users, map the journey, sketch the flow, design the interface in Figma and test it before developers touch it. The result is a product that feels simple even when the subject is not, such as insurance, logistics or a hospital booking system, and a design file your engineers can build from without guessing.'  : 'หน้าจอสวยแต่ลูกค้าหลุดไปตั้งแต่ขั้นตอนที่สามก็มีให้เห็นบ่อย Haliviq ออกแบบเว็บและแอปที่กรุงเทพฯ โดยเริ่มจากวิธีที่คนใช้จริง เราคุยกับผู้ใช้ของคุณ วาดเส้นทาง ร่างลำดับการใช้งาน ออกแบบหน้าจอใน Figma และทดสอบก่อนที่นักพัฒนาจะเริ่มงาน ผลที่ได้คือผลิตภัณฑ์ที่ใช้ง่ายแม้เรื่องที่ทำจะซับซ้อน เช่น ประกัน โลจิสติกส์ หรือระบบจองคิวโรงพยาบาล และไฟล์ดีไซน์ที่วิศวกรสร้างต่อได้โดยไม่ต้องเดา'
   const whyTitle = isEN ? 'Why bad UX costs more than you think'    : 'ทำไม UX ที่ไม่ดีถึงมีต้นทุนสูงกว่าที่คิด'
   const whyDesc  = isEN ? 'Every point of friction in a product is a user who gave up on a task, a customer who did not buy and a support ticket that should never have been written. These losses are quiet: nobody reports them, they just show up as a weak conversion rate or a busy help desk. Fixing them in design is far cheaper than fixing them in code, and the improvement can be measured, in completed tasks, sign-ups and fewer calls to your team.'  : 'ทุกจุดติดขัดในผลิตภัณฑ์คือผู้ใช้ที่ทำงานไม่สำเร็จแล้วเลิกกลางทาง ลูกค้าที่ไม่ซื้อ และ ticket ขอความช่วยเหลือที่ไม่ควรมีใครต้องเขียน ความสูญเสียพวกนี้เงียบมาก ไม่มีใครมารายงาน เห็นแค่ conversion ต่ำหรือฝ่ายซัพพอร์ตที่ยุ่งตลอด การแก้ตั้งแต่ขั้นออกแบบถูกกว่าแก้ในโค้ดมาก และวัดผลได้ ทั้งจำนวนคนทำงานสำเร็จ จำนวนสมัครสมาชิก และสายที่โทรเข้าทีมคุณน้อยลง'
   const ctaTitle = isEN ? 'Ready to design something great?'    : 'พร้อมออกแบบสิ่งที่ดีจริงหรือยัง?'

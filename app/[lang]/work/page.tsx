@@ -7,10 +7,10 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
   const params = await props.params;
   const isEN = params.lang === 'en'
   const title = isEN
-    ? 'Website & App Portfolio, Bangkok | Haliviq'
+    ? 'Website & App Portfolio | Haliviq'
     : 'ผลงานเว็บไซต์และแอปมือถือ กรุงเทพฯ | Haliviq'
   const description = isEN
-    ? 'Portfolio of a Bangkok digital product studio: restaurant websites, government apps, real-estate CRM and e-commerce stores, grouped by industry with scope for each.'
+    ? 'Portfolio of a digital product studio: restaurant websites, government apps, real-estate CRM and e-commerce stores, grouped by industry with scope for each.'
     : 'ผลงานของ Haliviq สตูดิโอดิจิทัลในกรุงเทพฯ ทั้งเว็บไซต์ร้านอาหาร แอปหน่วยงานรัฐ CRM อสังหาฯ และร้านอีคอมเมิร์ซ แยกตามประเภทธุรกิจ พร้อมขอบเขตงาน'
   const siteUrl = `https://www.haliviq.com/${params.lang}/work`
   return {
