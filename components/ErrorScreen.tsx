@@ -4,8 +4,8 @@ import { useEffect, useState } from 'react'
 // Shown instead of Next's bare "Application error" black screen.
 // After a deploy the previous build's JS files are gone, so a tab that was
 // already open fails with ChunkLoadError on the next click. Reloading fetches
-// the new build. The timestamp stops a reload loop if the file is truly missing.
-const KEY = 'haliviq-chunk-reload'
+// the new build. The per-page timestamp stops a reload loop if the file is truly missing.
+const KEY = 'haliviq-chunk-reload:'
 
 const isChunkError = (e: Error) =>
   e?.name === 'ChunkLoadError' ||
@@ -18,9 +18,10 @@ export default function ErrorScreen({ error }: { error: Error }) {
     console.error(error)
     if (!isChunkError(error)) return
     try {
-      const last = Number(sessionStorage.getItem(KEY) || 0)
+      const key = KEY + window.location.pathname
+      const last = Number(sessionStorage.getItem(key) || 0)
       if (Date.now() - last > 30000) {
-        sessionStorage.setItem(KEY, String(Date.now()))
+        sessionStorage.setItem(key, String(Date.now()))
         window.location.reload()
         return
       }
