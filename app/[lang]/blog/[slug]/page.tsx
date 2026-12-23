@@ -154,7 +154,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang; slug: 
               <div className="w-11 h-11 rounded-full flex items-center justify-center text-white text-sm" style={{ background: 'var(--purple)' }}>H</div>
               <div>
                 <p className="text-sm text-[color:var(--ink)]">{isEN ? 'Haliviq Team' : 'ทีม Haliviq'}</p>
-                <p className="text-xs text-[color:var(--text-3)]">{isEN ? 'Digital product studio, Bangkok' : 'สตูดิโอผลิตภัณฑ์ดิจิทัล กรุงเทพฯ'}</p>
+                <p className="text-xs text-[color:var(--text-3)]">{isEN ? 'Digital product studio' : 'สตูดิโอผลิตภัณฑ์ดิจิทัล กรุงเทพฯ'}</p>
               </div>
             </div>
           </div>
