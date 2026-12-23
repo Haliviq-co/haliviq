@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { type Lang, type T } from '@/lib/i18n'
 
 type Props = { lang: Lang; tr: T }
-type Item = { tag: string; title: string; img: string }
+type Item = { tag: string; title: string; img: string; slug?: string }
 
 const gradients = [
   'linear-gradient(135deg, var(--purple) 0%, var(--purple-light) 100%)',
@@ -15,7 +15,7 @@ const gradients = [
 function GalleryCard({ it, prefix, height, index }: { it: Item; prefix: string; height: number; index: number }) {
   return (
     <Link
-      href={`${prefix}/work`}
+      href={it.slug ? `${prefix}/case-studies/${it.slug}` : `${prefix}/work`}
       className="group relative rounded-2xl overflow-hidden block"
       style={{ height, background: '#141329', border: '1px solid rgb(var(--fg) / 0.08)' }}
     >

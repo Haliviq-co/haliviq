@@ -95,7 +95,7 @@ export const t = {
       items: [
         {
           tag: 'อสังหาริมทรัพย์ · กลยุทธ์',
-          title: 'ADMiRE Digital Strategy',
+          title: 'ADMiRE Digital Strategy', slug: 'admire',
           desc: 'เราช่วยวางกลยุทธ์ดิจิทัลและ Roadmap การเติบโตให้ ADMiRE เริ่มจากวิจัยตลาดและกลุ่มลูกค้า ไปจนถึงแผนการตลาดดิจิทัลที่วัดผลได้ ช่วยให้ขายได้มากขึ้น และทำให้กลุ่มลูกค้าเป้าหมายรู้จักแบรนด์',
           img: '/images/work/project-1.jpg',
         },
@@ -107,19 +107,19 @@ export const t = {
         },
         {
           tag: 'AI · องค์กร',
-          title: 'ITAGC Platform',
+          title: 'ITAGC Platform', slug: 'itagc',
           desc: 'พัฒนาแพลตฟอร์ม AI สำหรับองค์กร โดยเชื่อม Agent อัตโนมัติเข้ากับขั้นตอนการทำงานที่ทีมใช้อยู่เดิม ไม่ต้องเปลี่ยนวิธีทำงานทั้งหมด ช่วยลดงานซ้ำซ้อน และช่วยให้ตัดสินใจแม่นยำขึ้น',
           img: '/images/work/ai-4.jpg',
         },
         {
           tag: 'PropTech · อสังหาริมทรัพย์',
-          title: 'Canapaya Residences',
+          title: 'Canapaya Residences', slug: 'canapaya-residences',
           desc: 'สร้างแพลตฟอร์ม PropTech ให้ Canapaya Residences ตั้งแต่เครื่องมือจัดการโครงการฝั่งทีมงาน ไปจนถึงประสบการณ์ออนไลน์ฝั่งลูกค้า ให้ลูกค้าใช้งานต่อเนื่องไม่สะดุด',
           img: '/images/work/ai-new-2.jpg',
         },
         {
           tag: 'ค้าปลีก · Enterprise',
-          title: 'MBK Retail Platform',
+          title: 'MBK Retail Platform', slug: 'mbk',
           desc: 'พัฒนาระบบ POS และแพลตฟอร์มค้าปลีกให้ MBK ใช้ได้หลายสาขาพร้อมกัน ทีมดูข้อมูลสต๊อกกับยอดขายแบบเรียลไทม์ได้จากทุกสาขาในที่เดียว',
           img: '/images/work/ent-2.jpg',
         },
@@ -130,12 +130,12 @@ export const t = {
       h2: 'ผลงานอื่นๆ ของเรา',
       viewAll: 'ดูผลงานทั้งหมด',
       items: [
-        { tag: 'อาหาร · ไทย', title: 'dsk Growth Roadmap', img: '/images/work/project-2.jpg' },
-        { tag: 'Brand · โรงแรม', title: 'Shanghai Mansion Brand', img: '/images/work/design-1.jpg' },
-        { tag: 'eService · ภาครัฐ', title: 'IMMIGRATION eServices', img: '/images/work/ai-2.jpg' },
-        { tag: 'ท่องเที่ยว · Travel', title: 'World Surprise Travel', img: '/images/work/ai-new-4.jpg' },
-        { tag: 'E-Commerce · Fashion', title: 'VERA E-Commerce', img: '/images/work/ent-4.jpg' },
-        { tag: 'Consulting · Fitness', title: 'BASE Training Platform', img: '/images/work/sup-2.jpg' },
+        { tag: 'อาหาร · ไทย', title: 'dsk Growth Roadmap', slug: 'dsk', img: '/images/work/project-2.jpg' },
+        { tag: 'Brand · โรงแรม', title: 'Shanghai Mansion Brand', slug: 'shanghai-mansion-bangkok', img: '/images/work/design-1.jpg' },
+        { tag: 'eService · ภาครัฐ', title: 'IMMIGRATION eServices', slug: 'immigration-bureau', img: '/images/work/ai-2.jpg' },
+        { tag: 'ท่องเที่ยว · Travel', title: 'World Surprise Travel', slug: 'world-surprise-travel', img: '/images/work/ai-new-4.jpg' },
+        { tag: 'E-Commerce · Fashion', title: 'VERA E-Commerce', slug: 'vera', img: '/images/work/ent-4.jpg' },
+        { tag: 'Consulting · Fitness', title: 'BASE Training Platform', slug: 'base', img: '/images/work/sup-2.jpg' },
       ],
     },
     // ── LATEST THINKING ──
@@ -431,7 +431,7 @@ export const t = {
       items: [
         {
           tag: 'Property · Strategy',
-          title: 'ADMiRE Digital Strategy',
+          title: 'ADMiRE Digital Strategy', slug: 'admire',
           desc: 'We built a digital strategy and growth roadmap for ADMiRE, starting with market and audience research and ending in a measurable digital marketing plan. It grew qualified leads and made the brand better known to the right buyers.',
           img: '/images/work/project-1.jpg',
         },
@@ -443,19 +443,19 @@ export const t = {
         },
         {
           tag: 'AI · Enterprise',
-          title: 'ITAGC Platform',
+          title: 'ITAGC Platform', slug: 'itagc',
           desc: 'An enterprise AI platform that plugs automated agents into the workflows teams already use, so nobody has to relearn their whole job. It cut repetitive work and helped people make more accurate decisions.',
           img: '/images/work/ai-4.jpg',
         },
         {
           tag: 'PropTech · Property',
-          title: 'Canapaya Residences',
+          title: 'Canapaya Residences', slug: 'canapaya-residences',
           desc: 'A PropTech platform for Canapaya Residences, from project management tools used by the sales team to the online experience customers see, built so customers can keep moving through it without hitting dead ends.',
           img: '/images/work/ai-new-2.jpg',
         },
         {
           tag: 'Retail · Enterprise',
-          title: 'MBK Retail Platform',
+          title: 'MBK Retail Platform', slug: 'mbk',
           desc: 'A POS and retail platform for MBK that runs across multiple branches at once. Teams can see inventory and sales for every location in real time, in one place.',
           img: '/images/work/ent-2.jpg',
         },
@@ -466,12 +466,12 @@ export const t = {
       h2: 'More From Our Work',
       viewAll: 'View All Work',
       items: [
-        { tag: 'F&B · Thailand', title: 'dsk Growth Roadmap', img: '/images/work/project-2.jpg' },
-        { tag: 'Brand · Hotel', title: 'Shanghai Mansion Brand', img: '/images/work/design-1.jpg' },
-        { tag: 'eService · Gov', title: 'IMMIGRATION eServices', img: '/images/work/ai-2.jpg' },
-        { tag: 'Travel · Tourism', title: 'World Surprise Travel', img: '/images/work/ai-new-4.jpg' },
-        { tag: 'E-Commerce · Fashion', title: 'VERA E-Commerce', img: '/images/work/ent-4.jpg' },
-        { tag: 'Consulting · Fitness', title: 'BASE Training Platform', img: '/images/work/sup-2.jpg' },
+        { tag: 'F&B · Thailand', title: 'dsk Growth Roadmap', slug: 'dsk', img: '/images/work/project-2.jpg' },
+        { tag: 'Brand · Hotel', title: 'Shanghai Mansion Brand', slug: 'shanghai-mansion-bangkok', img: '/images/work/design-1.jpg' },
+        { tag: 'eService · Gov', title: 'IMMIGRATION eServices', slug: 'immigration-bureau', img: '/images/work/ai-2.jpg' },
+        { tag: 'Travel · Tourism', title: 'World Surprise Travel', slug: 'world-surprise-travel', img: '/images/work/ai-new-4.jpg' },
+        { tag: 'E-Commerce · Fashion', title: 'VERA E-Commerce', slug: 'vera', img: '/images/work/ent-4.jpg' },
+        { tag: 'Consulting · Fitness', title: 'BASE Training Platform', slug: 'base', img: '/images/work/sup-2.jpg' },
       ],
     },
     // ── LATEST THINKING ──
