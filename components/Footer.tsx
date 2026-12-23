@@ -1,6 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
+import { switchLangPath } from '@/lib/switch-lang'
 import { type Lang, type T } from '@/lib/i18n'
 import SocialIcons from '@/components/SocialIcons'
 type Props = { lang: Lang; tr: T }
@@ -14,9 +15,7 @@ export default function Footer({ lang, tr }: Props) {
 
   const switchLang = (target: Lang) => {
     if (target === lang) return
-    const segments = pathname.split('/')
-    const rest = segments.slice(2).join('/')
-    router.push(`/${target}${rest ? '/' + rest : ''}`)
+    router.push(switchLangPath(pathname, target))
   }
 
   return (

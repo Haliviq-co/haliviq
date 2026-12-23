@@ -1,6 +1,7 @@
 'use client'
 import { usePathname, useRouter } from 'next/navigation'
 import { type Lang } from '@/lib/i18n'
+import { switchLangPath } from '@/lib/switch-lang'
 
 export default function LangSwitcher() {
   const pathname = usePathname()
@@ -10,8 +11,7 @@ export default function LangSwitcher() {
 
   const switchLang = (lang: Lang) => {
     if (lang === currentLang) return
-    const rest = segments.slice(2).join('/')
-    router.push(`/${lang}${rest ? '/' + rest : ''}`)
+    router.push(switchLangPath(pathname, lang))
   }
 
   return (
