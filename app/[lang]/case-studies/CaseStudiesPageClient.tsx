@@ -299,7 +299,7 @@ export default function CaseStudiesPageClient({ params }: { params: { lang: Lang
                 <h2 className="t-display text-[clamp(1.7rem,3vw,2.6rem)] leading-tight mb-5" style={{ color: 'var(--accent-2)' }}>{featured.title}</h2>
                 <p className="max-w-2xl mb-8" style={{ color: 'rgb(var(--fg) / 0.65)', fontWeight: 400, fontSize: '0.95rem', lineHeight: 1.6 }}>{featured.desc}</p>
                 <Link href={`/${lang}/work`} className="inline-flex items-center gap-2 text-base transition-all hover:gap-3" style={{ color: 'var(--accent-2)', fontWeight: 400 }}>
-                  {isEN ? 'View Case Study' : 'ดูรายละเอียด'} <i className="ti ti-arrow-right" style={{ fontSize: 15 }} aria-hidden="true" />
+                  {isEN ? 'View All Work' : 'ดูผลงานทั้งหมด'} <i className="ti ti-arrow-right" style={{ fontSize: 15 }} aria-hidden="true" />
                 </Link>
               </div>
             </div>

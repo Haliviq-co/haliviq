@@ -6,7 +6,7 @@ type Props = { lang: Lang; tr: T }
 
 export default function FeaturedWork({ lang, tr }: Props) {
   const fw = (tr as any).featuredWork
-  const items = fw.items as { tag: string; title: string; desc: string; img: string }[]
+  const items = fw.items as { tag: string; title: string; desc: string; img: string; slug?: string }[]
   const prefix = `/${lang}`
 
   return (
@@ -69,11 +69,11 @@ export default function FeaturedWork({ lang, tr }: Props) {
                   </p>
                   <div>
                     <Link
-                      href={`${prefix}/work`}
+                      href={it.slug ? `${prefix}/case-studies/${it.slug}` : `${prefix}/work`}
                       className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm"
                       style={{ background: 'rgb(var(--fg) / 0.08)', color: 'var(--ink)', fontWeight: 500 }}
                     >
-                      {fw.viewProject}
+                      {it.slug ? fw.viewProject : fw.viewAll}
                       <svg width="15" height="15" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2v6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
                     </Link>
                   </div>
