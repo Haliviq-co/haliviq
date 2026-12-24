@@ -12,9 +12,9 @@ export async function generateStaticParams() {
 export async function generateMetadata(props: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
   const params = await props.params;
   const isEN = params.lang === 'en'
-  const title = isEN ? 'Technology Partner Program | Haliviq Bangkok' : 'โปรแกรมพาร์ทเนอร์ | Haliviq กรุงเทพฯ'
+  const title = isEN ? 'Technology Partner Program | Haliviq' : 'โปรแกรมพาร์ทเนอร์ | Haliviq กรุงเทพฯ'
   const description = isEN
-    ? 'Partner with Haliviq, a Bangkok digital product studio. Cloud, platform, consulting and data/AI companies get a delivery team in Thailand and Southeast Asia.'
+    ? 'Partner with Haliviq, a digital product studio. Cloud, platform, consulting and data/AI companies get a delivery team in Thailand and Southeast Asia.'
     : 'ร่วมเป็นพาร์ทเนอร์กับ Haliviq สตูดิโอผลิตภัณฑ์ดิจิทัลในกรุงเทพฯ สำหรับบริษัท Cloud, Platform, ที่ปรึกษา และ Data/AI ที่ต้องการทีมส่งมอบงานในไทยและอาเซียน'
   const url = `https://www.haliviq.com/${params.lang}/partners`
   return {
@@ -83,7 +83,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
                 {isEN ? <>Grow Together<br /><span style={{ background:'linear-gradient(135deg,var(--purple) 0%,var(--purple-light) 50%,var(--lime) 100%)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text' }}>with Haliviq</span></> : <>เติบโตไปด้วยกัน<br /><span style={{ background:'linear-gradient(135deg,var(--purple) 0%,var(--purple-light) 50%,var(--lime) 100%)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text' }}>กับ Haliviq</span></>}
               </h1>
               <p className="t-body text-lg leading-relaxed max-w-2xl">
-                {isEN ? 'We partner with technology platforms, cloud providers, consulting firms and data or AI vendors who care about building products that actually help a business. Haliviq is a Bangkok studio, so we are a practical delivery partner for companies that want a team on the ground in Thailand and Southeast Asia.' : 'เราเป็นพาร์ทเนอร์กับ Technology Platform, Cloud Provider, บริษัทที่ปรึกษา และผู้ให้บริการด้าน Data หรือ AI ที่อยากสร้างผลิตภัณฑ์ที่ช่วยธุรกิจได้จริงเหมือนกัน Haliviq เป็นสตูดิโอในกรุงเทพฯ เราจึงเป็นพาร์ทเนอร์ส่งมอบงานที่ใช้งานได้จริงสำหรับบริษัทที่ต้องการทีมในพื้นที่ทั้งในไทยและเอเชียตะวันออกเฉียงใต้'}
+                {isEN ? 'We partner with technology platforms, cloud providers, consulting firms and data or AI vendors who care about building products that actually help a business. Haliviq designs and builds in one team, so we are a practical delivery partner for companies that want a team on the ground in Thailand and Southeast Asia.' : 'เราเป็นพาร์ทเนอร์กับ Technology Platform, Cloud Provider, บริษัทที่ปรึกษา และผู้ให้บริการด้าน Data หรือ AI ที่อยากสร้างผลิตภัณฑ์ที่ช่วยธุรกิจได้จริงเหมือนกัน Haliviq เป็นสตูดิโอในกรุงเทพฯ เราจึงเป็นพาร์ทเนอร์ส่งมอบงานที่ใช้งานได้จริงสำหรับบริษัทที่ต้องการทีมในพื้นที่ทั้งในไทยและเอเชียตะวันออกเฉียงใต้'}
               </p>
               <p className="t-body text-lg leading-relaxed max-w-2xl mt-5">
                 {isEN ? 'The idea is simple: you bring the technology or the client relationship, we bring product strategy, UX/UI design and engineering, and we agree up front who does what, how deals are tracked and how we talk to the client.' : 'หลักคิดของเราง่ายมาก คุณมีเทคโนโลยีหรือความสัมพันธ์กับลูกค้า ส่วนเราดูแลกลยุทธ์ผลิตภัณฑ์ การออกแบบ UX/UI และการพัฒนา แล้วเรามาตกลงกันตั้งแต่ต้นว่าใครทำอะไร ติดตามดีลอย่างไร และคุยกับลูกค้าอย่างไร'}

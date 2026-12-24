@@ -11,10 +11,10 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
   const params = await props.params;
   const isEN = params.lang === 'en'
   const title = isEN
-    ? 'Design System Agency in Bangkok | Haliviq'
+    ? 'Design System Agency | Haliviq'
     : 'รับทำ Design System กรุงเทพฯ | Haliviq'
   const description = isEN
-    ? 'Haliviq builds design systems in Bangkok: design tokens, Figma and React component libraries, docs, and accessibility, so every screen looks and works the same.'
+    ? 'Haliviq builds design systems: design tokens, Figma and React component libraries, docs, and accessibility, so every screen looks and works the same.'
     : 'Haliviq รับทำ Design System ในกรุงเทพฯ ตั้งแต่ Design Token และ Component Library ใน Figma กับโค้ด ไปจนถึงเอกสารและ Accessibility ให้ทุกหน้าจอใช้งานเหมือนกัน'
   const url = `https://www.haliviq.com/${params.lang}/services/design-systems`
   return {

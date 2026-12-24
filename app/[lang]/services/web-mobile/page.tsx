@@ -11,10 +11,10 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
   const params = await props.params;
   const isEN = params.lang === 'en'
   const title = isEN
-    ? 'Web & Mobile App Developer in Bangkok | Haliviq'
+    ? 'Web & Mobile App Developer | Haliviq'
     : 'รับทำเว็บและแอปมือถือ กรุงเทพฯ | Haliviq'
   const description = isEN
-    ? 'Haliviq builds websites and mobile apps in Bangkok with one team, 8+ years of experience and 120+ projects delivered, from first prototype to launch and support.'
+    ? 'Haliviq builds websites and mobile apps with one team, 8+ years of experience and 120+ projects delivered, from first prototype to launch and support.'
     : 'Haliviq รับทำเว็บไซต์และแอปมือถือที่กรุงเทพฯ ด้วยทีมเดียว ประสบการณ์กว่า 8 ปี ทำมาแล้วกว่า 120 โปรเจกต์ ตั้งแต่ต้นแบบแรกจนถึงเปิดตัวและดูแลต่อ'
   const url = `https://www.haliviq.com/${params.lang}/services/web-mobile`
   return {
@@ -36,7 +36,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       title={isEN ? 'Reliable Code' : 'โค้ดที่เชื่อถือได้'}
       subtitle={isEN ? 'Built to Scale with You' : 'สร้างให้โตไปพร้อมกับคุณ'}
       heroDesc={isEN
-        ? 'If you need a website and a mobile app that look and behave like one product, it helps to have one team build both. Haliviq designs and develops web and mobile products in Bangkok, backed by 8+ years of experience and 120+ projects delivered. We share design, APIs and logic between the two where it makes sense, test on real phones, and stay on after launch to fix and improve what we built.'
+        ? 'If you need a website and a mobile app that look and behave like one product, it helps to have one team build both. Haliviq designs and develops web and mobile products, backed by 8+ years of experience and 120+ projects delivered. We share design, APIs and logic between the two where it makes sense, test on real phones, and stay on after launch to fix and improve what we built.'
         : 'ถ้าคุณอยากได้เว็บไซต์กับแอปมือถือที่หน้าตาและการทำงานเหมือนเป็นผลิตภัณฑ์เดียวกัน การให้ทีมเดียวสร้างทั้งสองอย่างช่วยได้มาก Haliviq ออกแบบและพัฒนาเว็บกับแอปมือถือที่กรุงเทพฯ ด้วยประสบการณ์กว่า 8 ปี และทำมาแล้วกว่า 120 โปรเจกต์ เราใช้ดีไซน์ API และ logic ร่วมกันระหว่างสองฝั่งเท่าที่เหมาะสม ทดสอบบนมือถือจริง และอยู่ดูแลหลังเปิดตัวเพื่อแก้และปรับปรุงสิ่งที่เราสร้าง'}
       heroBullets={isEN ? [
         'Websites and web apps built with React, Next.js and TypeScript',

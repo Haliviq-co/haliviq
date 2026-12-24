@@ -11,10 +11,10 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
   const params = await props.params;
   const isEN = params.lang === 'en'
   const title = isEN
-    ? "Product Discovery Agency in Bangkok | Haliviq"
+    ? "Product Discovery Agency | Haliviq"
     : "รับทำ Product Discovery กรุงเทพฯ | Haliviq"
   const description = isEN
-    ? "Haliviq runs product discovery in Bangkok: problem framing, user interviews, concept tests, MVP scope and a business case, so you decide before you build."
+    ? "Haliviq runs product discovery: problem framing, user interviews, concept tests, MVP scope and a business case, so you decide before you build."
     : "Haliviq ช่วยทำ Product Discovery ที่กรุงเทพฯ ตั้งแต่กำหนดโจทย์ สัมภาษณ์ผู้ใช้ ทดสอบแนวคิด ไปจนถึงขอบเขต MVP และแผนธุรกิจ ให้คุณตัดสินใจก่อนลงทุนสร้าง"
   const url = `https://www.haliviq.com/${params.lang}/services/product-discovery`
   return {
@@ -32,7 +32,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
   const badge    = isEN ? 'Strategy / Product Discovery'  : 'กลยุทธ์ / Product Discovery'
   const title    = isEN ? 'Find the Right Answer'  : 'หาคำตอบที่ถูกต้อง'
   const subtitle = isEN ? 'Before You Invest in Building'    : 'ก่อนลงทุนสร้าง'
-  const heroDesc = isEN ? 'Most expensive product mistakes are made in the first month, when a team decides what to build without checking whether anyone needs it. Haliviq runs product discovery for Bangkok and Thai startups, SMEs and larger companies, so the decision to build rests on evidence. In two to six weeks we frame the problem, talk to real users, test rough concepts and hand you a clear MVP scope, a roadmap and a business case your team and your investors can read.'  : 'ความผิดพลาดที่แพงที่สุดของผลิตภัณฑ์มักเกิดตั้งแต่เดือนแรก ตอนที่ทีมตัดสินใจว่าจะสร้างอะไร โดยยังไม่ได้เช็กว่ามีคนต้องการจริงไหม Haliviq ทำ Product Discovery ให้สตาร์ทอัพ SME และบริษัทขนาดใหญ่ในไทย เพื่อให้การตัดสินใจสร้างมีข้อมูลรองรับ ภายใน 2-6 สัปดาห์ เราช่วยกำหนดโจทย์ให้ชัด คุยกับผู้ใช้จริง ทดสอบแนวคิดแบบหยาบๆ แล้วส่งมอบขอบเขต MVP โรดแมป และแผนธุรกิจที่ทั้งทีมและนักลงทุนอ่านเข้าใจ'
+  const heroDesc = isEN ? 'Most expensive product mistakes are made in the first month, when a team decides what to build without checking whether anyone needs it. Haliviq runs product discovery for startups, SMEs and larger companies, so the decision to build rests on evidence. In two to six weeks we frame the problem, talk to real users, test rough concepts and hand you a clear MVP scope, a roadmap and a business case your team and your investors can read.'  : 'ความผิดพลาดที่แพงที่สุดของผลิตภัณฑ์มักเกิดตั้งแต่เดือนแรก ตอนที่ทีมตัดสินใจว่าจะสร้างอะไร โดยยังไม่ได้เช็กว่ามีคนต้องการจริงไหม Haliviq ทำ Product Discovery ให้สตาร์ทอัพ SME และบริษัทขนาดใหญ่ในไทย เพื่อให้การตัดสินใจสร้างมีข้อมูลรองรับ ภายใน 2-6 สัปดาห์ เราช่วยกำหนดโจทย์ให้ชัด คุยกับผู้ใช้จริง ทดสอบแนวคิดแบบหยาบๆ แล้วส่งมอบขอบเขต MVP โรดแมป และแผนธุรกิจที่ทั้งทีมและนักลงทุนอ่านเข้าใจ'
   const whyTitle = isEN ? 'Why building without discovery is gambling'    : 'ทำไมสร้างก่อนทำ Discovery ถึงเหมือนเสี่ยงโชค'
   const whyDesc  = isEN ? 'The number-one reason products fail is not technical failure. It is building something nobody wants. Discovery is the short, cheap stage where you find out what people actually need, which parts of your idea are guesses, and what the smallest useful version looks like. The money and the engineering time only start after that. For a team in Thailand, it also means checking local habits early, such as how customers pay, which channels they already use, and how they expect to be served in Thai.'  : 'สาเหตุอันดับหนึ่งที่ผลิตภัณฑ์ล้มเหลวไม่ใช่เรื่องเทคนิค แต่คือการสร้างสิ่งที่ไม่มีใครต้องการ Discovery คือช่วงสั้นๆ ที่ใช้เงินน้อย ไว้หาว่าคนต้องการอะไรจริงๆ ส่วนไหนของไอเดียยังเป็นแค่การเดา และเวอร์ชันเล็กที่สุดที่ยังใช้ประโยชน์ได้หน้าตาเป็นอย่างไร ค่าใช้จ่ายก้อนใหญ่และเวลาของทีมพัฒนาค่อยเริ่มหลังจากนั้น ถ้าทำธุรกิจในไทย เรายังช่วยเช็กพฤติกรรมคนไทยตั้งแต่ต้นด้วย เช่น ลูกค้าจ่ายเงินอย่างไร ใช้ช่องทางไหนอยู่แล้ว และอยากให้ดูแลเป็นภาษาไทยแบบไหน'
   const ctaTitle = isEN ? 'Ready to discover before you build?'    : 'พร้อมทำ Discovery ก่อนสร้างหรือยัง?'

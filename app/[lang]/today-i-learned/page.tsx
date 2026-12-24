@@ -112,7 +112,7 @@ export default function Page(props: { params: Promise<{ lang: Lang }> }) {
               {isEN ? "We'd love to hear what you're building." : 'เราอยากฟังว่าคุณกำลังสร้างอะไรอยู่'}
             </h2>
             <p className="mb-10 max-w-xl mx-auto" style={{ color: 'rgb(var(--fg) / 0.75)', fontWeight: 400 }}>
-              {isEN ? 'These notes come from our daily design and engineering work in Bangkok. If you are planning a website, app or AI tool and want a team that pays attention to details like these, tell us about it.' : 'บันทึกเหล่านี้มาจากงานออกแบบและพัฒนาที่ทีมเราทำกันทุกวันในกรุงเทพฯ ถ้าคุณกำลังวางแผนทำ website แอป หรือระบบ AI และอยากได้ทีมที่ใส่ใจรายละเอียดแบบนี้ เล่าให้เราฟังได้เลย'}
+              {isEN ? 'These notes come from our daily design and engineering work. If you are planning a website, app or AI tool and want a team that pays attention to details like these, tell us about it.' : 'บันทึกเหล่านี้มาจากงานออกแบบและพัฒนาที่ทีมเราทำกันทุกวันในกรุงเทพฯ ถ้าคุณกำลังวางแผนทำ website แอป หรือระบบ AI และอยากได้ทีมที่ใส่ใจรายละเอียดแบบนี้ เล่าให้เราฟังได้เลย'}
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link href={`/${lang}/contact`} className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-sm transition-opacity hover:opacity-90" style={{ background: 'linear-gradient(135deg, var(--purple) 0%, var(--purple-dark) 100%)', color: '#fff', fontWeight: 500 }}>

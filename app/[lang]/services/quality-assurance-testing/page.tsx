@@ -33,10 +33,10 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
   const params = await props.params;
   const isEN = params.lang === 'en'
   const title = isEN
-    ? "QA Engineering & Test Automation, Bangkok | Haliviq"
+    ? "QA Engineering & Test Automation | Haliviq"
     : "รับทำ Test Automation และ QA ในทีมพัฒนา | Haliviq"
   const description = isEN
-    ? "QA engineers who work inside your sprints in Bangkok: CI-integrated test automation, release gates and performance checks that keep weekly releases stable."
+    ? "QA engineers who work inside your sprints: CI-integrated test automation, release gates and performance checks that keep weekly releases stable."
     : "Haliviq ส่ง QA Engineer เข้าไปทำงานในสปรินต์ของทีมคุณ วางระบบ Test Automation ที่เชื่อมกับ CI ด่านตรวจก่อนปล่อย และเช็กประสิทธิภาพ ให้ปล่อยเวอร์ชันได้ถี่แต่นิ่ง"
   const url = `https://www.haliviq.com/${params.lang}/services/quality-assurance-testing`
   return {
@@ -56,7 +56,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
   const badge    = isEN ? 'Engineering / Quality Assurance'  : 'วิศวกรรม / Quality Assurance'
   const title    = isEN ? 'Quality That Scales'  : 'คุณภาพที่โตได้'
   const subtitle = isEN ? 'With Your Release Speed'    : 'ตามจังหวะการปล่อยเวอร์ชัน'
-  const heroDesc = isEN ? 'Teams that ship every week cannot wait for a test phase at the end. Haliviq puts QA engineers inside your sprints, next to your developers, to write automated tests that run on every commit, set the release gates that decide whether a build goes out, and keep the suite healthy as the product grows. It suits product teams in Bangkok and across Thailand who release often and want to stop trading speed for stability. We work on a monthly retainer or as an embedded team for a defined period.'  : 'ทีมที่ปล่อยงานทุกสัปดาห์รอช่วงทดสอบตอนท้ายไม่ได้ Haliviq ส่ง QA Engineer เข้าไปทำงานในสปรินต์ของคุณ นั่งข้างทีมพัฒนา เขียนเทสต์อัตโนมัติที่รันทุก commit วางด่านตรวจที่ตัดสินว่าบิลด์ไหนปล่อยได้ และดูแลชุดทดสอบให้ยังใช้ได้ดีเมื่อผลิตภัณฑ์โตขึ้น เหมาะกับทีมผลิตภัณฑ์ในกรุงเทพฯ และทั่วไทยที่ปล่อยเวอร์ชันบ่อยและไม่อยากแลกความเร็วกับความนิ่ง เราทำงานแบบรายเดือน หรือเป็นทีมที่เข้าไปอยู่ร่วมช่วงเวลาที่กำหนด'
+  const heroDesc = isEN ? 'Teams that ship every week cannot wait for a test phase at the end. Haliviq puts QA engineers inside your sprints, next to your developers, to write automated tests that run on every commit, set the release gates that decide whether a build goes out, and keep the suite healthy as the product grows. It suits product teams across Thailand who release often and want to stop trading speed for stability. We work on a monthly retainer or as an embedded team for a defined period.'  : 'ทีมที่ปล่อยงานทุกสัปดาห์รอช่วงทดสอบตอนท้ายไม่ได้ Haliviq ส่ง QA Engineer เข้าไปทำงานในสปรินต์ของคุณ นั่งข้างทีมพัฒนา เขียนเทสต์อัตโนมัติที่รันทุก commit วางด่านตรวจที่ตัดสินว่าบิลด์ไหนปล่อยได้ และดูแลชุดทดสอบให้ยังใช้ได้ดีเมื่อผลิตภัณฑ์โตขึ้น เหมาะกับทีมผลิตภัณฑ์ในกรุงเทพฯ และทั่วไทยที่ปล่อยเวอร์ชันบ่อยและไม่อยากแลกความเร็วกับความนิ่ง เราทำงานแบบรายเดือน หรือเป็นทีมที่เข้าไปอยู่ร่วมช่วงเวลาที่กำหนด'
   const whyTitle = isEN ? 'Why testing bolted on at the end always costs more'    : 'ทำไมการทดสอบตอนท้ายถึงแพงกว่าเสมอ'
   const whyDesc  = isEN ? 'A bug caught in code review costs minutes. The same bug found in production costs an incident call, an apology to customers and a few engineer-days taken from the roadmap. Most teams know this, yet testing still gets squeezed into the last two days before a release. Building quality into the delivery pipeline moves that effort to where it is cheapest, and it lets releases get faster as the product grows instead of slower.'  : 'บั๊กที่พบตอนรีวิวโค้ดแก้ไม่กี่นาที แต่บั๊กเดียวกันที่ไปพบบนระบบจริงต้องแลกด้วยประชุมแก้เหตุด่วน คำขอโทษลูกค้า และเวลาวิศวกรหลายวันที่ควรเอาไปทำตามแผน หลายทีมรู้เรื่องนี้ดี แต่การทดสอบก็ยังถูกอัดไว้ช่วงสองวันสุดท้ายก่อนปล่อยอยู่ดี การฝังคุณภาพไว้ในสายการส่งมอบงานย้ายแรงไปทำในจุดที่ถูกที่สุด และทำให้ปล่อยเวอร์ชันได้เร็วขึ้นเมื่อผลิตภัณฑ์โต แทนที่จะช้าลง'
   const ctaTitle = isEN ? 'Ready for quality that keeps up?'    : 'พร้อมให้คุณภาพตามทันความเร็วหรือยัง?'

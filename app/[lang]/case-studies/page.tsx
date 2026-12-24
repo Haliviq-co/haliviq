@@ -10,7 +10,7 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
     ? 'Web & App Case Studies in Thailand | Haliviq'
     : 'Case Study เว็บไซต์และแอปมือถือ | Haliviq'
   const description = isEN
-    ? 'Case studies from Haliviq, a Bangkok digital studio: websites, mobile apps and CRM systems built for restaurants, government bodies, developers and retailers.'
+    ? 'Case studies from Haliviq, a digital studio: websites, mobile apps and CRM systems built for restaurants, government bodies, developers and retailers.'
     : 'รวม Case Study ของ Haliviq สตูดิโอดิจิทัลในกรุงเทพฯ ทั้งเว็บไซต์ แอปมือถือ และระบบ CRM ที่ทำให้ร้านอาหาร หน่วยงานรัฐ ผู้พัฒนาอสังหาฯ และธุรกิจค้าปลีก'
   const siteUrl = `https://www.haliviq.com/${params.lang}/case-studies`
   return {

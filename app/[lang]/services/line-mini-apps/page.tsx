@@ -30,7 +30,7 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
   const params = await props.params;
   const isEN = params.lang === 'en'
   const title = isEN
-    ? 'LINE Mini App Development in Bangkok | Haliviq'
+    ? 'LINE Mini App Development | Haliviq'
     : 'รับทำ LINE Mini App และ LINE OA กรุงเทพฯ | Haliviq'
   const description = isEN
     ? 'LINE Mini App and chat commerce development in Thailand: LIFF apps, Flex Message ordering, LINE Pay checkout and backend links to your POS and order system.'

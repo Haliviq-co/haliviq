@@ -34,7 +34,7 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
   const params = await props.params;
   const isEN = params.lang === 'en'
   const title = isEN
-    ? 'Mobile App Development Company in Bangkok | Haliviq'
+    ? 'Mobile App Development Company | Haliviq'
     : 'รับพัฒนาแอปมือถือ iOS Android กรุงเทพฯ | Haliviq'
   const description = isEN
     ? 'Mobile app development in Thailand: native iOS and Android, React Native and Flutter. MVP in 6-10 weeks, store launch, offline support and PDPA-aware data.'

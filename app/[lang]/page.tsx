@@ -44,7 +44,7 @@ export default async function HomePage(props: { params: Promise<{ lang: string }
         image: 'https://www.haliviq.com/og/haliviq-og.png',
         slogan: 'Human Ideas. Intelligent Future.',
         description: lang === 'en'
-          ? 'A design and AI studio in Bangkok building UX/UI, websites, mobile apps, LINE mini apps and AI tools.'
+          ? 'A design and AI studio building UX/UI, websites, mobile apps, LINE mini apps and AI tools.'
           : 'สตูดิโอดีไซน์และ AI ในกรุงเทพฯ ออกแบบและพัฒนา UX/UI, website, แอปมือถือ, LINE mini app และระบบ AI',
         telephone: '+66909189009',
         email: 'info@haliviq.com',

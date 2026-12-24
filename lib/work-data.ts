@@ -5200,7 +5200,7 @@ export const workProjects: WorkProject[] = [
     },
     "en": {
       "metaTitle": "Shopify Store Development for a Thai Wellness Brand | PAÑPURI",
-      "metaDescription": "UX/UI design and a custom Shopify e-commerce site for PAÑPURI, a Thai luxury wellness and skincare brand, designed and built by Haliviq in Bangkok.",
+      "metaDescription": "UX/UI design and a custom Shopify e-commerce site for PAÑPURI, a Thai luxury wellness and skincare brand, designed and built by Haliviq.",
       "h1": "PAÑPURI: UX/UI Design and Shopify E-commerce for a Wellness Brand",
       "client": "PAÑPURI",
       "badge": "Wellness",

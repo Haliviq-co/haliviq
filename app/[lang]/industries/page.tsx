@@ -244,7 +244,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
             </h1>
             <p className="text-lg leading-relaxed max-w-2xl mx-auto" style={{ color: 'rgb(var(--fg) / 0.7)', fontWeight: 400 }}>
               {isEN
-                ? 'A bank, a farm and a hospital do not share rules, users or risks, so they should not share the same software. Below are the 18 industries we build for from Bangkok, with the regulations, workflows and customer habits we plan around in each. Pick yours to see the problems we usually meet, what we build, and how a project typically starts.'
+                ? 'A bank, a farm and a hospital do not share rules, users or risks, so they should not share the same software. Below are the 18 industries we build for, with the regulations, workflows and customer habits we plan around in each. Pick yours to see the problems we usually meet, what we build, and how a project typically starts.'
                 : 'ธนาคาร ฟาร์ม และโรงพยาบาล มีกฎ ผู้ใช้ และความเสี่ยงไม่เหมือนกัน ซอฟต์แวร์ก็ไม่ควรเหมือนกันด้วย ด้านล่างคือ 18 อุตสาหกรรมที่เรารับทำจากกรุงเทพฯ พร้อมกฎระเบียบ ขั้นตอนงาน และพฤติกรรมลูกค้าที่เราต้องคำนึงถึงในแต่ละสาย กดเข้าไปดูปัญหาที่พบบ่อย สิ่งที่เราทำให้ได้ และโปรเจกต์มักเริ่มจากตรงไหน'}
             </p>
           </div>

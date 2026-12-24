@@ -34,7 +34,7 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
   const params = await props.params;
   const isEN = params.lang === 'en'
   const title = isEN
-    ? 'E-Commerce Development Company in Bangkok | Haliviq'
+    ? 'E-Commerce Development Company | Haliviq'
     : 'รับสร้างเว็บ E-Commerce กรุงเทพฯ แบบ Headless | Haliviq'
   const description = isEN
     ? 'Custom e-commerce development in Thailand on Medusa.js: a storefront built for your brand, PromptPay and Stripe checkout, shipping and ERP integrations.'

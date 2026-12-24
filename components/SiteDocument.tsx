@@ -9,7 +9,7 @@ import '@/app/globals.css'
 export const siteMetadata: Metadata = {
   metadataBase: new URL('https://www.haliviq.com'),
   title: 'Haliviq | Human Ideas. Intelligent Future.',
-  description: 'Haliviq is a design and AI studio in Bangkok. We turn human ideas into intelligent products: UX/UI design, websites, mobile apps, LINE mini apps and AI tools for Thai and Southeast Asian teams.',
+  description: 'Haliviq is a design and AI studio. We turn human ideas into intelligent products: UX/UI design, websites, mobile apps, LINE mini apps and AI tools for Thai and Southeast Asian teams.',
   icons: {
     icon: [
       { url: '/favicon.png', type: 'image/png' },
@@ -20,13 +20,13 @@ export const siteMetadata: Metadata = {
   },
   openGraph: {
     title: 'Haliviq | Human Ideas. Intelligent Future.',
-    description: 'Haliviq is a design and AI studio in Bangkok. We turn human ideas into intelligent products: UX/UI design, websites, mobile apps, LINE mini apps and AI tools for Thai and Southeast Asian teams.',
+    description: 'Haliviq is a design and AI studio. We turn human ideas into intelligent products: UX/UI design, websites, mobile apps, LINE mini apps and AI tools for Thai and Southeast Asian teams.',
     images: ['/og/haliviq-og.png'],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Haliviq | Human Ideas. Intelligent Future.',
-    description: 'Haliviq is a design and AI studio in Bangkok. We turn human ideas into intelligent products: UX/UI design, websites, mobile apps, LINE mini apps and AI tools for Thai and Southeast Asian teams.',
+    description: 'Haliviq is a design and AI studio. We turn human ideas into intelligent products: UX/UI design, websites, mobile apps, LINE mini apps and AI tools for Thai and Southeast Asian teams.',
     images: ['/og/haliviq-og.png'],
   },
 }

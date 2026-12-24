@@ -11,10 +11,10 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
   const params = await props.params;
   const isEN = params.lang === 'en'
   const title = isEN
-    ? "Website & App Support Team in Bangkok | Haliviq"
+    ? "Website & App Support Team | Haliviq"
     : "รับดูแลเว็บไซต์และแอป กรุงเทพฯ | Haliviq"
   const description = isEN
-    ? "Haliviq gives your website or app a named support team in Bangkok: agreed response times, routine updates and fixes, for systems we built or another team built."
+    ? "Haliviq gives your website or app a named support team: agreed response times, routine updates and fixes, for systems we built or another team built."
     : "Haliviq มีทีมวิศวกรดูแลเว็บไซต์และแอปให้คุณที่กรุงเทพฯ ตกลงเวลาตอบรับชัดเจน อัปเดตและแก้ปัญหาประจำ ทั้งระบบที่เราสร้างและที่ทีมอื่นสร้าง"
   const url = `https://www.haliviq.com/${params.lang}/services/support`
   return {
