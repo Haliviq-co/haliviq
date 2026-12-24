@@ -35,6 +35,7 @@ const svcLabel: Record<string, { en: string; th: string }> = {
   'brand-experience': { en: 'Brand Experience', th: 'ประสบการณ์แบรนด์' },
   'qa-testing': { en: 'QA & Software Testing', th: 'บริการทดสอบ QA' },
   'line-mini-apps': { en: 'LINE Mini Apps', th: 'LINE Mini App' },
+  'seo-aeo-geo': { en: 'SEO, AEO & GEO', th: 'ทำให้คนเจอบน Google' },
   'mobile-apps': { en: 'Mobile Apps', th: 'ทำแอปมือถือ' },
 }
 const svcFor: Record<string, string[]> = {
@@ -66,6 +67,9 @@ const svcFor: Record<string, string[]> = {
   'ai-for-small-shops': ['ai', 'automation'],
   'clinic-booking-no-missed-appointments': ['line-mini-apps', 'web-development'],
   'before-hiring-web-developer-checklist': ['web-development', 'qa-testing'],
+  'restaurant-orders-no-missed-tickets': ['web-development', 'line-mini-apps'],
+  'small-hotel-direct-bookings': ['web-development', 'line-mini-apps'],
+  'website-redesign-keep-google-rankings': ['web-development', 'seo-aeo-geo'],
   'choose-custom-web-app-development-company': ['web-development', 'ux-ui-design'],
 }
 
