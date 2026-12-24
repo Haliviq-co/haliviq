@@ -37,6 +37,7 @@ const svcLabel: Record<string, { en: string; th: string }> = {
   'line-mini-apps': { en: 'LINE Mini Apps', th: 'LINE Mini App' },
   'seo-aeo-geo': { en: 'SEO, AEO & GEO', th: 'ทำให้คนเจอบน Google' },
   'mobile-apps': { en: 'Mobile Apps', th: 'ทำแอปมือถือ' },
+  'finish-your-vibe-coded-app': { en: 'Finish Your AI-Built App', th: 'ช่วยจบแอปที่ทำด้วย AI' },
 }
 const svcFor: Record<string, string[]> = {
   'nextjs-perf': ['web-development'],
@@ -65,6 +66,8 @@ const svcFor: Record<string, string[]> = {
   'automate-repetitive-shop-work': ['erp-crm', 'line-mini-apps'],
   'shop-website-features': ['web-development', 'line-mini-apps'],
   'ai-for-small-shops': ['ai', 'automation'],
+  'fix-lovable-app': ['finish-your-vibe-coded-app', 'qa-testing'],
+  'lovable-app-security-checklist': ['finish-your-vibe-coded-app', 'cybersecurity'],
   'clinic-booking-no-missed-appointments': ['line-mini-apps', 'web-development'],
   'before-hiring-web-developer-checklist': ['web-development', 'qa-testing'],
   'restaurant-orders-no-missed-tickets': ['web-development', 'line-mini-apps'],

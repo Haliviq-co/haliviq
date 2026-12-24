@@ -9,16 +9,17 @@ import { qaArticles } from './blog/qa'
 import { soroArticles } from './blog/soro'
 import { shopArticles } from './blog/shop'
 import { guideArticles } from './blog/guides'
+import { fixLovableArticles } from './blog/fixlovable'
 
 export type { Article, BlogCat }
 
-export const articles: Article[] = [...techArticles, ...tech2Articles, ...aiBizArticles, ...designArticles, ...caseArticles, ...vibeArticles, ...qaArticles, ...soroArticles, ...shopArticles, ...guideArticles]
+export const articles: Article[] = [...techArticles, ...tech2Articles, ...aiBizArticles, ...designArticles, ...caseArticles, ...vibeArticles, ...qaArticles, ...soroArticles, ...shopArticles, ...guideArticles, ...fixLovableArticles]
   .sort((a, b) => (a.date < b.date ? 1 : -1))
 
 export const blogCategories: BlogCat[] = ['Technology', 'AI', 'Design', 'Business', 'Case Study']
 
 // Covers with the Thai headline baked in have an English copy (cover-en.jpg) for /en pages.
-const EN_COVERS = new Set<string>(['ai-for-small-shops', 'accessibility-wcag', 'ai-agent-guardrails', 'ai-product-2025', 'ai-regulation-world', 'before-hiring-web-developer-checklist', 'automate-repetitive-shop-work', 'build-vs-buy', 'check-shop-stock-on-phone', 'choose-custom-web-app-development-company', 'clinic-booking-no-missed-appointments', 'dx-mistakes', 'how-to-write-test-cases', 'legacy-modernization', 'lovable-app-security-checklist', 'mobile-payments-asean', 'nextjs-perf', 'passkeys-passwordless', 'rag-in-production', 'restaurant-orders-no-missed-tickets', 'shop-app-or-line-oa', 'shop-website-features', 'small-hotel-direct-bookings', 'thai-typography', 'thailand-pdpa-guide', 'ux-research', 'website-redesign-keep-google-rankings', 'why-design-system-matters'])
+const EN_COVERS = new Set<string>(['ai-for-small-shops', 'fix-lovable-app', 'accessibility-wcag', 'ai-agent-guardrails', 'ai-product-2025', 'ai-regulation-world', 'before-hiring-web-developer-checklist', 'automate-repetitive-shop-work', 'build-vs-buy', 'check-shop-stock-on-phone', 'choose-custom-web-app-development-company', 'clinic-booking-no-missed-appointments', 'dx-mistakes', 'how-to-write-test-cases', 'legacy-modernization', 'lovable-app-security-checklist', 'mobile-payments-asean', 'nextjs-perf', 'passkeys-passwordless', 'rag-in-production', 'restaurant-orders-no-missed-tickets', 'shop-app-or-line-oa', 'shop-website-features', 'small-hotel-direct-bookings', 'thai-typography', 'thailand-pdpa-guide', 'ux-research', 'website-redesign-keep-google-rankings', 'why-design-system-matters'])
 export const coverOf = (a: Article, lang: 'th' | 'en' = 'th') =>
   lang === 'en' && EN_COVERS.has(a.slug) ? `/images/blog/${a.slug}/cover-en.jpg` : `/images/blog/${a.slug}/cover.jpg`
 export const figureOf = (a: Article) => `/images/blog/${a.slug}/figure.jpg`
