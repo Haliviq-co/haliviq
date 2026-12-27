@@ -1,0 +1,4 @@
+﻿ID,Name,Preconditions,Test data,Steps,Expected result,Priority,Actual result,Pass/Fail,Notes
+LOGIN-001,Successful login,"Test account exists, logged out",test@example.com with the correct password,1. Enter email and password 2. Press Log in,Dashboard opens and shows the user name top right,High,,,
+LOGIN-002,Wrong password,"Test account exists, logged out",test@example.com with Wrong-1234,1. Enter email and password 2. Press Log in,"""Incorrect email or password"" appears and the page does not change",High,,,
+LOGIN-003,Empty fields,Logged out,Both fields empty,1. Press Log in,Both fields show an error message,Medium,,,
