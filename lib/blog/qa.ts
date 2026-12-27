@@ -5,14 +5,15 @@ export const qaArticles: Article[] = [
     slug: 'how-to-write-test-cases',
     cat: 'Technology',
     date: '2026-12-15',
+    updated: '2026-12-27',
     readMin: 8,
     tags: ['test case', 'software testing', 'QA', 'test case template', 'regression testing'],
     related: ['accessibility-wcag', 'nextjs-perf', 'build-vs-buy'],
     th: {
-      title: 'วิธีเขียน Test Case ให้ทีมใช้ได้จริง พร้อมตัวอย่างและเทมเพลต',
+      title: 'Test Case คืออะไร และวิธีเขียนให้ทีมใช้ได้จริง พร้อมเทมเพลต',
       excerpt: 'Test Case ที่ดีต้องให้คนอื่นหยิบไปรันได้โดยไม่ต้องถามคนเขียน บทความนี้สรุปช่องที่ต้องมี วิธีเลือกว่าจะเขียนกรณีไหน และตัวอย่างจากหน้าล็อกอินจริง',
-      metaTitle: 'วิธีเขียน Test Case ง่ายๆ พร้อมตัวอย่างและเทมเพลต',
-      metaDescription: 'สอนเขียน Test Case ทีละขั้น: ช่องที่ต้องมี วิธีเลือกกรณีปกติ กรณีขอบ และกรณีผิดพลาด ตัวอย่าง Test Case หน้าล็อกอิน และข้อผิดพลาดที่ทีมมักเจอ',
+      metaTitle: 'Test Case คืออะไร วิธีเขียน พร้อมตัวอย่างและเทมเพลตฟรี',
+      metaDescription: 'Test Case คือขั้นตอนตรวจระบบที่ใครหยิบไปรันก็ได้ผลเทียบกันได้ ดูวิธีเขียนทีละช่อง ตัวอย่างหน้าล็อกอิน และดาวน์โหลดเทมเพลตฟรี ใช้กับ Excel และ Google Sheets',
       intro: 'หลายทีมมี Test Case อยู่ในสเปรดชีต แต่พอถึงวันทดสอบจริง คนรันกลับต้องเดินไปถามคนเขียนว่าแต่ละข้อหมายถึงอะไร Test Case แบบนั้นเสียเวลามากกว่าช่วย บทความนี้รวบรวมวิธีที่ทีม QA ของเราใช้เขียน Test Case ให้คนอื่นรันต่อได้ทันที ตรวจผลได้ชัด และใช้ซ้ำได้ทุกครั้งที่ปล่อยเวอร์ชันใหม่',
       sections: [
         {
@@ -36,6 +37,22 @@ export const qaArticles: Article[] = [
             'ผลที่คาดหวัง: สิ่งที่ต้องเห็นหรือต้องเกิดขึ้น เขียนให้ตรวจได้ว่าผ่านหรือไม่ผ่าน',
             'ความสำคัญ: สูง กลาง ต่ำ ใช้เลือกว่าจะรันข้อไหนก่อนเมื่อเวลาน้อย',
           ],
+        },
+        {
+          h: 'เทมเพลต Test Case ดาวน์โหลดฟรี',
+          p: [
+            'ตารางนี้คือเทมเพลตที่มีช่องครบตามหัวข้อก่อนหน้า ไฟล์ที่ดาวน์โหลดมีช่องผลจริง ผ่าน/ไม่ผ่าน และหมายเหตุเพิ่มให้ด้วย เปิดได้ทั้ง Excel และ Google Sheets ลบตัวอย่างออกแล้วใส่ของทีมคุณได้เลย',
+          ],
+          table: {
+            head: ['รหัส', 'ชื่อ', 'เงื่อนไขก่อนเริ่ม', 'ข้อมูลทดสอบ', 'ขั้นตอน', 'ผลที่คาดหวัง', 'ความสำคัญ'],
+            rows: [
+              ['LOGIN-001', 'ล็อกอินสำเร็จ', 'มีบัญชีทดสอบ และยังไม่ได้ล็อกอิน', 'test@example.com กับรหัสที่ถูกต้อง', '1. กรอกอีเมลและรหัส 2. กดเข้าสู่ระบบ', 'ไปหน้าแดชบอร์ด และเห็นชื่อผู้ใช้มุมขวาบน', 'สูง'],
+              ['LOGIN-002', 'รหัสผ่านผิด', 'มีบัญชีทดสอบ และยังไม่ได้ล็อกอิน', 'test@example.com กับรหัส Wrong-1234', '1. กรอกอีเมลและรหัส 2. กดเข้าสู่ระบบ', 'เห็นข้อความ "อีเมลหรือรหัสผ่านไม่ถูกต้อง" และยังอยู่หน้าเดิม', 'สูง'],
+              ['LOGIN-003', 'ไม่กรอกอะไรเลย', 'ยังไม่ได้ล็อกอิน', 'เว้นว่างทั้งสองช่อง', '1. กดเข้าสู่ระบบ', 'เห็นข้อความเตือนใต้ช่องทั้งสอง', 'กลาง'],
+            ],
+          },
+          download: { label: 'ดาวน์โหลดเทมเพลต (CSV)', file: '/files/test-case-template-th.csv' },
+          cta: { text: 'ไม่มีเวลาเขียนเอง? ทีม QA ของเรารับเขียน Test Case และ Test Script เป็นภาษาไทยหรืออังกฤษ ส่งให้ทีมคุณใช้ต่อได้', label: 'ดูบริการรับเขียน Test Case', path: 'services/qa-testing' },
         },
         {
           h: 'เลือกให้ครบ: กรณีปกติ กรณีขอบ และกรณีผิดพลาด',
@@ -90,7 +107,7 @@ export const qaArticles: Article[] = [
     en: {
       title: 'How to Write Test Cases Your Team Can Actually Run, with Examples',
       excerpt: 'A good test case can be run by someone who never spoke to its author. Here are the fields every case needs, how to choose which cases to write, and a worked login example.',
-      metaTitle: 'How to Write Test Cases: Template and Examples',
+      metaTitle: 'How to Write Test Cases: Free Template and Examples',
       metaDescription: 'A step-by-step guide to writing test cases: the fields every case needs, covering happy, edge and negative paths, a login example and the most common mistakes.',
       intro: 'Many teams keep test cases in a spreadsheet, yet on test day the tester still has to ask the author what each line means. Test cases like that cost more time than they save. This is how our QA team writes cases that anyone can pick up and run, with results that are easy to check and that can be reused at every release.',
       sections: [
@@ -115,6 +132,22 @@ export const qaArticles: Article[] = [
             'Expected result: what must be visible or must happen, written so it clearly passes or fails',
             'Priority: high, medium or low, to decide what to run first when time is short',
           ],
+        },
+        {
+          h: 'Free test case template',
+          p: [
+            'This table is a template with every field from the section above. The download adds columns for actual result, pass or fail, and notes. It opens in Excel and Google Sheets: delete the examples and add your own cases.',
+          ],
+          table: {
+            head: ['ID', 'Name', 'Preconditions', 'Test data', 'Steps', 'Expected result', 'Priority'],
+            rows: [
+              ['LOGIN-001', 'Successful login', 'Test account exists, logged out', 'test@example.com with the correct password', '1. Enter email and password 2. Press Log in', 'Dashboard opens and shows the user name top right', 'High'],
+              ['LOGIN-002', 'Wrong password', 'Test account exists, logged out', 'test@example.com with Wrong-1234', '1. Enter email and password 2. Press Log in', '"Incorrect email or password" appears and the page does not change', 'High'],
+              ['LOGIN-003', 'Empty fields', 'Logged out', 'Both fields empty', '1. Press Log in', 'Both fields show an error message', 'Medium'],
+            ],
+          },
+          download: { label: 'Download the template (CSV)', file: '/files/test-case-template-en.csv' },
+          cta: { text: 'Short on time? Our QA team writes test cases and test scripts that your team can keep and reuse.', label: 'See our QA testing service', path: 'services/qa-testing' },
         },
         {
           h: 'Cover happy, edge and negative paths',

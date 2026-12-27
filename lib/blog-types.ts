@@ -5,6 +5,9 @@ export type BlogSection = {
   p: string[]          // paragraphs (2-3 each)
   list?: string[]      // optional bullet list shown after paragraphs
   quote?: string       // optional pull quote shown after the section
+  table?: { head: string[]; rows: string[][] }  // optional table shown after the list
+  download?: { label: string; file: string }    // optional file button (path under /public)
+  cta?: { text: string; label: string; path: string }  // optional service callout; path has no language prefix
 }
 
 export type BlogLang = {
@@ -23,6 +26,7 @@ export type Article = {
   slug: string
   cat: BlogCat
   date: string        // ISO yyyy-mm-dd
+  updated?: string    // ISO date of the last real content change
   readMin: number
   tags: string[]      // English keywords
   related: string[]   // 3 other slugs

@@ -7,7 +7,7 @@ export const vibeArticles: Article[] = [
     date: '2026-12-08',
     readMin: 8,
     tags: ['Lovable', 'Bolt', 'Vibe Coding', 'Supabase', 'Row Level Security', 'App Security', 'AI-built apps'],
-    related: ['ai-agent-guardrails', 'passkeys-passwordless', 'nextjs-perf'],
+    related: ['ai-agent-guardrails', 'passkeys-passwordless', 'fix-lovable-app'],
     th: {
       title: `เช็กลิสต์ความปลอดภัยก่อนเปิดแอปที่สร้างด้วย Lovable หรือ Bolt ให้คนใช้จริง`,
       excerpt: `แอปที่ AI สร้างใช้งานได้ตอนเดโม แต่ช่องโหว่มักซ่อนอยู่ในฐานข้อมูล คีย์ลับ และการตรวจสิทธิ์ เช็กลิสต์ 10 ข้อที่ควรตรวจก่อนเปิดให้ลูกค้าใช้`,
@@ -97,7 +97,7 @@ export const vibeArticles: Article[] = [
     en: {
       title: `Lovable App Security Checklist: 10 Things to Fix Before Real Users Arrive`,
       excerpt: `AI-built apps work in the demo, but the holes hide in the database, the secret keys and the permission checks. A 10-point checklist for Lovable, Bolt, Cursor and v0 apps.`,
-      metaTitle: `Lovable App Security Checklist Before You Launch`,
+      metaTitle: `Lovable Security Checklist: 10 Checks Before You Launch`,
       metaDescription: `10 checks before launching an app built with Lovable, Bolt, Cursor or v0: Supabase Row Level Security, secret keys in frontend code, server checks and webhooks.`,
       intro: `Tools like Lovable, Bolt, Cursor and v0 let people who do not write code ship a working app in days. The catch is that "it works" and "it is safe for strangers to use" are different things. The AI writes code that makes the screen do what you asked, but it does not always decide for you who should be allowed to see what. This checklist collects the problems we find most often when we review apps like these, ordered from the most dangerous first.`,
       sections: [

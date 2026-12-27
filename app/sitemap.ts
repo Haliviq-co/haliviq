@@ -95,7 +95,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const a of articles) {
       entries.push({
         url: `${BASE_URL}/${lang}/blog/${a.slug}`,
-        lastModified: new Date(a.date),
+        lastModified: new Date(a.updated ?? a.date),
         changeFrequency: 'monthly',
         priority: 0.6,
       })

@@ -123,7 +123,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang; slug: 
     description: l.metaDescription,
     image: `https://www.haliviq.com${coverOf(a, lang)}`,
     datePublished: a.date,
-    dateModified: a.date,
+    dateModified: a.updated ?? a.date,
     inLanguage: lang,
     author: { '@type': 'Organization', name: 'Haliviq' },
     publisher: { '@type': 'Organization', name: 'Haliviq', url: 'https://www.haliviq.com' },
@@ -190,6 +190,29 @@ export default async function Page(props: { params: Promise<{ lang: Lang; slug: 
                     </li>
                   ))}
                 </ul>
+              )}
+              {s.table && (
+                <div className="mb-6 overflow-x-auto rounded-2xl border border-[color:var(--line)]" tabIndex={0} role="region" aria-label={s.h}>
+                  <table className="w-full text-sm text-left text-[color:var(--text-2)]" style={{ minWidth: 640, lineHeight: 1.7 }}>
+                    <thead className="bg-[var(--bg-1)] text-[color:var(--ink)]">
+                      <tr>{s.table.head.map((c) => <th key={c} scope="col" className="px-4 py-3" style={{ fontWeight: 600 }}>{c}</th>)}</tr>
+                    </thead>
+                    <tbody>
+                      {s.table.rows.map((r) => (
+                        <tr key={r[0]} className="border-t border-[color:var(--line)] align-top">{r.map((c, k) => <td key={k} className={`px-4 py-3${k === 0 ? " whitespace-nowrap" : ""}`}>{c}</td>)}</tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+              {s.download && (
+                <p className="mb-6"><a href={s.download.file} download className="btn-outline">{s.download.label}</a></p>
+              )}
+              {s.cta && (
+                <aside className="my-8 p-6 rounded-2xl border border-[color:var(--line)] bg-[var(--bg-1)]">
+                  <p className="text-base text-[color:var(--ink)] mb-4" style={{ lineHeight: 1.8 }}>{s.cta.text}</p>
+                  <Link href={`/${lang}/${s.cta.path}`} className="btn-primary">{s.cta.label}</Link>
+                </aside>
               )}
               {s.quote && (
                 <blockquote className="my-8 pl-6 border-l-4 py-2" style={{ borderColor: 'var(--purple)' }}>
