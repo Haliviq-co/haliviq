@@ -10,7 +10,7 @@ import { t, type Lang } from '@/lib/i18n'
 const BASE = 'https://www.haliviq.com'
 const MEET = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0je6QG4mvfhRlih-PGXzRyFuCp-M3VyWFMwv8cbGiikwZ9Lo_17rWIR7q_ssEg92l9juim9xXE'
 
-export type Plan = { name: string; price: number; fit: string; from?: string; items: string[] }
+export type Plan = { name: string; price: number; note?: string; fit: string; from?: string; items: string[] }
 type Contact = { href: string; label: string; icon: string; bg?: string; external?: boolean }
 
 export type MonthlyPlanPageProps = {
@@ -144,6 +144,7 @@ export default function MonthlyPlanPage(p: MonthlyPlanPageProps) {
                     <span style={{ fontSize: '2.2rem', fontWeight: 700, lineHeight: 1.2 }}>{money(x.price, currency)}</span>
                     <span style={{ color: 'rgb(var(--fg) / 0.7)' }}>{en ? ' /month' : ' /เดือน'}</span>
                   </p>
+                  {x.note && <p className="mt-1 leading-relaxed" style={{ color: 'var(--ink)', fontWeight: 600 }}>{x.note}</p>}
                   <p className="t-body mt-3 leading-relaxed">{x.fit}</p>
                   <div className="mt-5 pt-5" style={{ borderTop: '1px solid var(--line)' }}>
                     {x.from && <p className="mb-3" style={{ color: 'var(--ink)', fontWeight: 600 }}>{x.from}</p>}
