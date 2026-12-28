@@ -1,3 +1,4 @@
+import LiveDemo from '@/components/service/demo/LiveDemo'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import FloatingCta from '@/components/FloatingCta'
@@ -276,6 +277,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
             </div>
           </div>
         </section>
+
+        <LiveDemo slug="industries" lang={isEN ? 'en' : 'th'} />
 
         {/* CTA */}
         <section className="relative overflow-hidden" style={{ background: 'var(--bg)' }}>

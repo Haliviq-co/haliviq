@@ -1,3 +1,4 @@
+import LiveDemo from '@/components/service/demo/LiveDemo'
 import type { Metadata } from 'next'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
@@ -205,6 +206,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
             ))}
           </div>
         </section>
+
+        <LiveDemo slug="services" lang={isEN ? 'en' : 'th'} />
 
         {/* Segments */}
         <section className="py-20" style={{ background: 'var(--bg-1)' }}>

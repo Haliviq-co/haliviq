@@ -1,6 +1,8 @@
 import React from 'react'
 
 const Y = '#FFD93D', P = '#7B6EF6', PL = '#B8A9FA', TL = '#53C3D7', G = '#34D399', R = '#F87171'
+// Yellow text is only readable on the dark theme; light mode swaps it for purple.
+const YT = 'var(--hero-num, #FFD93D)'
 const CARD = '#1B1A33'
 const fg = (a: number) => `rgb(var(--fg) / ${a})`
 const dl = (i: number, s = 0.8) => ({ ['--d' as any]: `${(i * s).toFixed(2)}s` })
@@ -78,12 +80,12 @@ function Meter({ i = 0, c = Y }: { i?: number; c?: string }) {
 function Ring({ n, o = 8, size = 84, c = Y, label }: { n: string; o?: number; size?: number; c?: string; label?: string }) {
   return (
     <div className="relative mx-auto" style={{ width: size, height: size }}>
-      <svg viewBox="0 0 40 40" width={size} height={size} style={{ transform: 'rotate(-90deg)' }}>
+      <svg viewBox="0 0 40 40" width={size} height={size} style={{ transform: 'rotate(-90deg)', overflow: 'visible' }}>
         <circle cx="20" cy="20" r="16" fill="none" stroke={fg(0.12)} strokeWidth="3.5" />
         <circle cx="20" cy="20" r="16" fill="none" stroke={c} strokeWidth="3.5" strokeLinecap="round" pathLength={100} className="hx-ring" style={{ ['--o' as any]: o }} />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span style={{ fontSize: size / 4.2, fontWeight: 700, color: '#fff' }}>{n}</span>
+        <span style={{ fontSize: size / 4.2, fontWeight: 700, color: fg(1) }}>{n}</span>
         {label && <span style={{ fontSize: 9, color: fg(0.6) }}>{label}</span>}
       </div>
     </div>
@@ -115,7 +117,7 @@ function Link({ i = 0 }: { i?: number }) {
 function Bubble({ me, i, children }: { me?: boolean; i: number; children: React.ReactNode }) {
   return (
     <div className={`hx-in flex ${me ? 'justify-end' : ''}`} style={dl(i, 1.1)}>
-      <span className="rounded-2xl px-3 py-2 max-w-[80%]" style={{ fontSize: 11, background: me ? P : CARD, color: '#fff', border: me ? 'none' : `1px solid ${fg(0.08)}` }}>{children}</span>
+      <span className="rounded-2xl px-3 py-2 max-w-[80%]" style={{ fontSize: 11, background: me ? P : CARD, color: me ? '#fff' : fg(1), border: me ? 'none' : `1px solid ${fg(0.08)}` }}>{children}</span>
     </div>
   )
 }
@@ -175,7 +177,7 @@ const SCENES: Record<string, (t: X) => React.ReactNode> = {
   ),
   'qa-testing': (t) => (
     <Wrap float={<Float label="Coverage"><Ring n="92%" o={8} size={64} /></Float>}>
-      <Win url="test-suite.run" right={<span className="text-[10px]" style={{ color: Y }}>42/45</span>}>
+      <Win url="test-suite.run" right={<span className="text-[10px]" style={{ color: YT }}>42/45</span>}>
         <div className="space-y-2.5">
           <Row i={0} ic="ti-login" t="Login flow" tag="✓" />
           <Row i={1} ic="ti-shopping-cart" t="Checkout" tag="✓" />
@@ -187,10 +189,10 @@ const SCENES: Record<string, (t: X) => React.ReactNode> = {
     </Wrap>
   ),
   'rapid-prototyping': (t) => (
-    <Wrap float={<Float label={t('เวลา', 'Timeline')}><div style={{ fontSize: 22, fontWeight: 700, color: Y }}>2 {t('สัปดาห์', 'weeks')}</div></Float>}>
+    <Wrap float={<Float label={t('เวลา', 'Timeline')}><div style={{ fontSize: 22, fontWeight: 700, color: YT }}>2 {t('สัปดาห์', 'weeks')}</div></Float>}>
       <div className="flex items-center justify-center gap-4 pt-2">
         <Phone w={150} head={t('ร่าง', 'Sketch')} color="#4B4690"><Skel w={80} /><div className="rounded-lg" style={{ height: 70, background: fg(0.08) }} /><Skel w={50} /></Phone>
-        <i className="ti ti-arrow-right hx-blink" style={{ color: Y, fontSize: 24 }} />
+        <i className="ti ti-arrow-right hx-blink" style={{ color: YT, fontSize: 24 }} />
         <div className="relative"><Phone w={150} head={t('ต้นแบบ', 'Prototype')}><Skel w={80} /><div className="rounded-lg" style={{ height: 70, background: `linear-gradient(135deg,${P},${TL})` }} /><div className="rounded-full text-center py-1" style={{ background: Y, color: '#15112A', fontSize: 10, fontWeight: 600 }}>{t('เริ่มเลย', 'Start')}</div></Phone>
           <span className="svc-ping-ring absolute rounded-full" style={{ width: 26, height: 26, right: 34, bottom: 62, border: `2px solid ${Y}` }} /></div>
       </div>
@@ -223,7 +225,7 @@ const SCENES: Record<string, (t: X) => React.ReactNode> = {
       <Win url="figma.com / your-app">
         <div className="relative rounded-xl" style={{ height: 270, background: `radial-gradient(circle,${fg(0.1)} 1px,transparent 1px) 0 0/16px 16px, ${CARD}` }}>
           {[[6, 8, 90, 120], [36, 8, 90, 160], [66, 8, 90, 100]].map(([l, tp, w, h], i) => <div key={i} className="hx-in absolute rounded-lg" style={{ ...dl(i), left: `${l}%`, top: tp, width: w, height: h, background: `linear-gradient(160deg,${P}88,${TL}55)`, border: `1.5px solid ${PL}` }} />)}
-          <i className="ti ti-pointer-filled hx-bob absolute" style={{ left: '55%', top: '55%', color: Y, fontSize: 22 }} />
+          <i className="ti ti-pointer-filled hx-bob absolute" style={{ left: '55%', top: '55%', color: YT, fontSize: 22 }} />
           <span className="hx-in absolute rounded px-1.5 py-0.5" style={{ ...dl(4), left: '58%', top: '66%', fontSize: 9, background: Y, color: '#15112A' }}>Nok</span>
         </div>
       </Win>
@@ -248,7 +250,7 @@ const SCENES: Record<string, (t: X) => React.ReactNode> = {
     </Wrap>
   ),
   'application-modernization': (t) => (
-    <Wrap float={<Float label="Services"><div style={{ fontSize: 22, fontWeight: 700, color: Y }}>1 → 6</div></Float>}>
+    <Wrap float={<Float label="Services"><div style={{ fontSize: 22, fontWeight: 700, color: YT }}>1 → 6</div></Float>}>
       <Win url="architecture.map">
         <div className="flex items-center gap-3 pt-6">
           <div className="hx-bob rounded-xl flex flex-col justify-center gap-2 px-4" style={{ width: 110, height: 170, background: CARD, border: `1px solid ${fg(0.15)}` }}><span style={{ fontSize: 10, color: fg(0.6) }}>MONOLITH</span><Skel w={90} /><Skel w={70} /><Skel w={80} /></div>
@@ -259,7 +261,7 @@ const SCENES: Record<string, (t: X) => React.ReactNode> = {
     </Wrap>
   ),
   'cloud-services-migration': (t) => (
-    <Wrap float={<Float label={t('ประหยัด', 'Saved')}><div style={{ fontSize: 22, fontWeight: 700, color: Y }}>-35%</div></Float>}>
+    <Wrap float={<Float label={t('ประหยัด', 'Saved')}><div style={{ fontSize: 22, fontWeight: 700, color: YT }}>-35%</div></Float>}>
       <Win url="migration.plan">
         <div className="flex items-center gap-1 pt-8">
           <Node ic="ti-server" t={t('เซิร์ฟเวอร์เดิม', 'On-prem')} c="#6B6B90" />
@@ -316,7 +318,7 @@ const SCENES: Record<string, (t: X) => React.ReactNode> = {
     </Wrap>
   ),
   'ai-voice-agents': (t) => (
-    <Wrap float={<Float label={t('สายที่รับ', 'Calls')}><div style={{ fontSize: 22, fontWeight: 700, color: Y }}>24/7</div></Float>}>
+    <Wrap float={<Float label={t('สายที่รับ', 'Calls')}><div style={{ fontSize: 22, fontWeight: 700, color: YT }}>24/7</div></Float>}>
       <Phone head={t('สายเข้า · ร้านของคุณ', 'Incoming · Your shop')} color="#2E7D5B">
         <div className="text-center pt-6"><span className="inline-flex w-16 h-16 rounded-full items-center justify-center" style={{ background: `${G}33`, border: `1px solid ${G}` }}><i className="ti ti-phone-call" style={{ fontSize: 28, color: G }} /></span><div style={{ fontSize: 11, color: fg(0.7), marginTop: 8 }}>00:42</div></div>
         <div className="flex items-center justify-center gap-1" style={{ height: 70 }}>{[0.4, 0.8, 0.5, 1, 0.6, 0.9, 0.45, 0.75, 0.55].map((h, i) => <span key={i} className="hx-wave w-1.5 rounded-full" style={{ ...dl(i, 0.12), height: `${h * 100}%`, background: Y }} />)}</div>
@@ -325,9 +327,9 @@ const SCENES: Record<string, (t: X) => React.ReactNode> = {
     </Wrap>
   ),
   'data-analytics': (t) => (
-    <Wrap float={<Float label="Revenue"><div style={{ fontSize: 22, fontWeight: 700, color: Y }}>+32%</div></Float>}>
+    <Wrap float={<Float label="Revenue"><div style={{ fontSize: 22, fontWeight: 700, color: YT }}>+32%</div></Float>}>
       <Win url="dashboard.yourco">
-        <div className="grid grid-cols-3 gap-3 mb-4">{[['฿1.2M', t('ยอดขาย', 'Sales')], ['4.8k', t('ลูกค้า', 'Users')], ['3.1%', 'Conv.']].map(([v, l], i) => <div key={i} className="hx-in rounded-lg p-2.5" style={{ ...dl(i, 0.5), background: CARD, border: `1px solid ${fg(0.08)}` }}><div style={{ fontSize: 15, fontWeight: 700, color: '#fff' }}>{v}</div><div style={{ fontSize: 9, color: fg(0.55) }}>{l}</div></div>)}</div>
+        <div className="grid grid-cols-3 gap-3 mb-4">{[['฿1.2M', t('ยอดขาย', 'Sales')], ['4.8k', t('ลูกค้า', 'Users')], ['3.1%', 'Conv.']].map(([v, l], i) => <div key={i} className="hx-in rounded-lg p-2.5" style={{ ...dl(i, 0.5), background: CARD, border: `1px solid ${fg(0.08)}` }}><div style={{ fontSize: 15, fontWeight: 700, color: fg(1) }}>{v}</div><div style={{ fontSize: 9, color: fg(0.55) }}>{l}</div></div>)}</div>
         <svg viewBox="0 0 300 110" className="w-full"><path d="M0 95 C40 85 60 70 100 72 S170 40 210 38 S270 14 300 8" fill="none" stroke={Y} strokeWidth="3" strokeLinecap="round" className="hx-draw" /><path d="M0 95 C40 85 60 70 100 72 S170 40 210 38 S270 14 300 8 V110 H0Z" fill={`${P}22`} /></svg>
       </Win>
     </Wrap>
@@ -336,7 +338,7 @@ const SCENES: Record<string, (t: X) => React.ReactNode> = {
     const nodes = [['ti-users', 'HR'], ['ti-database', 'ERP'], ['ti-credit-card', t('บัญชี', 'Finance')], ['ti-chart-bar', 'BI'], ['ti-cloud', 'Cloud'], ['ti-truck', t('คลัง', 'Stock')]]
     const R0 = 112, C = 150
     return (
-      <Wrap float={<Float label={t('ระบบที่เชื่อม', 'Systems linked')}><div className="flex items-end gap-2"><span style={{ fontSize: 26, fontWeight: 700, color: Y, lineHeight: 1 }}>12</span><span style={{ fontSize: 10, color: G }}>● {t('ออนไลน์', 'online')}</span></div></Float>}>
+      <Wrap float={<Float label={t('ระบบที่เชื่อม', 'Systems linked')}><div className="flex items-end gap-2"><span style={{ fontSize: 26, fontWeight: 700, color: YT, lineHeight: 1 }}>12</span><span style={{ fontSize: 10, color: G }}>● {t('ออนไลน์', 'online')}</span></div></Float>}>
         <Win url="enterprise.map" right={<span className="rounded-full px-2 py-0.5" style={{ fontSize: 9, background: `${G}26`, color: G }}>LIVE</span>}>
           <div className="relative mx-auto" style={{ width: 300, height: 300, maxWidth: '100%' }}>
             <svg viewBox="0 0 300 300" className="absolute inset-0 w-full h-full" aria-hidden="true">
@@ -368,7 +370,7 @@ const SCENES: Record<string, (t: X) => React.ReactNode> = {
     )
   },
   'ai-erp': (t) => (
-    <Wrap float={<Float label={t('คนอนุมัติ', 'Human approves')}><div className="flex items-center gap-2"><span className="w-7 h-7 rounded-full flex items-center justify-center" style={{ background: `${G}30` }}><i className="ti ti-check" style={{ color: G, fontSize: 16 }} /></span><span style={{ fontSize: 12, color: Y, fontWeight: 600 }}>SO-2041</span></div></Float>}>
+    <Wrap float={<Float label={t('คนอนุมัติ', 'Human approves')}><div className="flex items-center gap-2"><span className="w-7 h-7 rounded-full flex items-center justify-center" style={{ background: `${G}30` }}><i className="ti ti-check" style={{ color: G, fontSize: 16 }} /></span><span style={{ fontSize: 12, color: YT, fontWeight: 600 }}>SO-2041</span></div></Float>}>
       <Win url="ai-erp.flow" right={<span className="rounded-full px-2 py-0.5" style={{ fontSize: 9, background: `${P}33`, color: PL }}>AI</span>}>
         <div className="flex items-center justify-between gap-2 mb-4">
           <div className="hx-in rounded-xl p-2.5 text-center" style={{ ...dl(0), width: 74, background: CARD, border: `1px solid ${fg(0.1)}` }}><i className="ti ti-file-text" style={{ color: PL, fontSize: 22 }} /><div style={{ fontSize: 9, color: fg(0.7) }}>PO-1042</div></div>
@@ -416,7 +418,7 @@ const SCENES: Record<string, (t: X) => React.ReactNode> = {
     </Wrap>
   ),
   automation: (t) => (
-    <Wrap float={<Float label={t('ประหยัด', 'Saved')}><div style={{ fontSize: 20, fontWeight: 700, color: Y }}>20 {t('ชม.', 'hrs')}</div></Float>}>
+    <Wrap float={<Float label={t('ประหยัด', 'Saved')}><div style={{ fontSize: 20, fontWeight: 700, color: YT }}>20 {t('ชม.', 'hrs')}</div></Float>}>
       <Win url="workflow.builder">
         <div className="flex items-center gap-1 pt-6">
           <Node ic="ti-brand-line" t={t('ออเดอร์ใหม่', 'New order')} c={G} /><Link /><Node ic="ti-file-invoice" t={t('ออกบิล', 'Invoice')} /><Link i={1} /><Node ic="ti-mail" t={t('ส่งอีเมล', 'Email')} c={TL} /><Link i={2} /><Node ic="ti-check" t={t('เสร็จ', 'Done')} c={Y} />
@@ -444,7 +446,7 @@ const SCENES: Record<string, (t: X) => React.ReactNode> = {
     </Wrap>
   ),
   'erp-crm': (t) => (
-    <Wrap float={<Float label="Deals"><div style={{ fontSize: 22, fontWeight: 700, color: Y }}>฿2.4M</div></Float>}>
+    <Wrap float={<Float label="Deals"><div style={{ fontSize: 22, fontWeight: 700, color: YT }}>฿2.4M</div></Float>}>
       <Win url="crm.pipeline">
         <div className="grid grid-cols-3 gap-3">{[t('ลีด', 'Lead'), t('เสนอราคา', 'Quote'), t('ปิดการขาย', 'Won')].map((c, i) => (
           <div key={c} className="rounded-xl p-2 space-y-2" style={{ background: fg(0.04), minHeight: 190 }}><div style={{ fontSize: 10, color: fg(0.6) }}>{c}</div>
@@ -463,16 +465,16 @@ const SCENES: Record<string, (t: X) => React.ReactNode> = {
     </Wrap>
   ),
   'seo-aeo-geo': (t) => (
-    <Wrap float={<Float label="Rank"><div style={{ fontSize: 22, fontWeight: 700, color: Y }}>#1 ↑</div></Float>}>
+    <Wrap float={<Float label="Rank"><div style={{ fontSize: 22, fontWeight: 700, color: YT }}>#1 ↑</div></Float>}>
       <Win url="search.google.com">
         <div className="rounded-full px-4 py-2 mb-3" style={{ background: CARD, border: `1px solid ${fg(0.12)}`, fontSize: 11, color: fg(0.8) }}><i className="ti ti-search" /> {t('บริษัททำเว็บ กรุงเทพ', 'web design agency bangkok')}</div>
-        <div className="hx-in rounded-xl p-3 mb-2.5" style={{ ...dl(0), background: `${P}22`, border: `1px solid ${PL}66` }}><div style={{ fontSize: 10, color: Y }}>AI Overview</div><Skel w={90} a={0.35} /><div className="mt-1.5"><Skel w={70} a={0.25} /></div></div>
+        <div className="hx-in rounded-xl p-3 mb-2.5" style={{ ...dl(0), background: `${P}22`, border: `1px solid ${PL}66` }}><div style={{ fontSize: 10, color: YT }}>AI Overview</div><Skel w={90} a={0.35} /><div className="mt-1.5"><Skel w={70} a={0.25} /></div></div>
         <Row i={1} ic="ti-world" t="yourbrand.co.th" s={t('อันดับ 1', 'Rank 1')} tag="↑" /><div className="mt-2.5"><Row i={2} ic="ti-world" t="competitor.com" s={t('อันดับ 4', 'Rank 4')} tag="↓" tc={R} /></div>
       </Win>
     </Wrap>
   ),
   'web-mobile': (t) => (
-    <Wrap float={<Float label={t('โค้ดชุดเดียว', 'One codebase')}><div style={{ fontSize: 12, color: Y }}>Web + iOS + Android</div></Float>}>
+    <Wrap float={<Float label={t('โค้ดชุดเดียว', 'One codebase')}><div style={{ fontSize: 12, color: YT }}>Web + iOS + Android</div></Float>}>
       <div className="flex items-end justify-center gap-4 pt-2">
         <div className="theme-dark rounded-xl p-3" style={{ width: 230, height: 190, background: '#141329', border: '1px solid rgba(123,110,246,0.4)' }}><Skel w={50} a={0.6} /><div className="hx-in rounded-lg mt-3" style={{ ...dl(0), height: 80, background: `linear-gradient(135deg,${P},${TL})` }} /><div className="mt-3"><Skel w={80} /></div></div>
         <Phone w={120} head="App"><div className="hx-in rounded-lg" style={{ ...dl(1), height: 70, background: `linear-gradient(135deg,${P},${TL})` }} /><Skel w={80} /><Skel w={50} /></Phone>

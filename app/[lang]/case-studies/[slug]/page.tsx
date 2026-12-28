@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
-import SiteGallery from '@/components/SiteGallery'
+import SiteGallery, { RealScreens } from '@/components/SiteGallery'
+import { getSiteGallery } from '@/lib/site-gallery'
 import type React from 'react'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
@@ -259,7 +260,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang; slug: 
           </div>
         </section>
 
-        <SiteGallery slug={study.slug} lang={lang} client={c.client} />
+        <SiteGallery slug={study.slug} lang={lang} client={c.client} later={getCaseStack(study.slug)?.solutions?.length ?? 0} />
 
         {/* The Challenge + Our Solution */}
         <section className="pb-16 lg:pb-24">
@@ -390,7 +391,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang; slug: 
                         <p className="absolute left-0 bottom-0 text-xs" style={{ color: 'rgb(var(--fg) / 0.45)' }}>{en ? 'Illustration of the idea, not a screenshot' : 'ภาพจำลองเพื่ออธิบายแนวคิด ไม่ใช่หน้าจอจริง'}</p>
                       </div>
                     )}
-                    {(!u.images || !u.images.length) && !u.mock && u.screens && (
+                    {(!u.images || !u.images.length) && !u.mock && getSiteGallery(study.slug) && <RealScreens slug={study.slug} lang={lang} client={c.client} n={i + 1} flip={i % 2 === 1} />}
+                    {(!u.images || !u.images.length) && !u.mock && !getSiteGallery(study.slug) && u.screens && (
                       <>
                         <div className="lg:hidden mt-8 flex items-start justify-center gap-3">
                           {u.screens.device === 'phone'

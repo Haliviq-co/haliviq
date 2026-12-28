@@ -9,6 +9,11 @@ const shots = (slug: string, d: number, p: number) => ({
 })
 
 export const siteGalleries: Record<string, SiteGallery> = {
+  suda: { url: 'https://s-u-d-a.com', ...shots('suda', 4, 4) },
+  dsk: { url: 'https://dskclinic.com', ...shots('dsk', 4, 4) },
+  'meko-international-hospital': { url: 'https://mekoclinic.com', ...shots('meko-international-hospital', 4, 4) },
+  'awii-house': { url: 'https://awiihouse.com', ...shots('awii-house', 4, 4) },
+  'bbk-menu': { url: 'https://www.bkkmenu.com', ...shots('bbk-menu', 4, 4) },
   folium: { url: 'https://foliumjewels.com', ...shots('folium', 4, 4) },
   'outsider-artist': { url: 'https://www.outsiderartist.us', ...shots('outsider-artist', 4, 4) },
   tacori: { url: 'https://www.tacori.com', ...shots('tacori', 4, 4) },

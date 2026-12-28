@@ -2,13 +2,10 @@ import { getSiteGallery } from '@/lib/site-gallery'
 
 // "The live website" section: desktop screenshots in browser frames and phone screenshots
 // in device frames. Renders nothing for projects without screenshots in lib/site-gallery.ts.
-export default function SiteGallery({ slug, lang, client }: { slug: string; lang: 'th' | 'en'; client: string }) {
-  const g = getSiteGallery(slug)
-  if (!g) return null
-  const en = lang === 'en'
-  const host = g.url.replace(/^https?:\/\//, '').replace(/\/$/, '')
+type Shot = { src: string; i: number; host: string; client: string; en: boolean }
 
-  const Browser = ({ src, i }: { src: string; i: number }) => (
+function Browser({ src, i, host, client, en }: Shot) {
+  return (
     <figure className="rounded-2xl overflow-hidden" style={{ border: '1px solid rgb(var(--fg) / 0.12)', boxShadow: '0 30px 70px -30px rgb(0 0 0 / 0.55)', background: '#f4f2ef' }}>
       <div className="flex items-center gap-1.5 px-3 h-7" aria-hidden="true">
         <span className="w-2.5 h-2.5 rounded-full" style={{ background: '#ff5f57' }} />
@@ -20,6 +17,41 @@ export default function SiteGallery({ slug, lang, client }: { slug: string; lang
       <img src={src} alt={`${client} ${en ? 'website, desktop' : 'เว็บไซต์ หน้าจอเดสก์ท็อป'} ${i + 1}`} loading="lazy" width={1600} height={1000} className="w-full h-auto block" />
     </figure>
   )
+}
+
+function Phone({ src, i, client, en, style }: Shot & { style?: React.CSSProperties }) {
+  return (
+    <div className="rounded-[30px] p-[6px]" style={{ background: '#0b0a14', border: '1px solid rgb(var(--fg) / 0.18)', boxShadow: '0 30px 60px -25px rgb(0 0 0 / 0.6)', ...style }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt={`${client} ${en ? 'website, mobile' : 'เว็บไซต์ หน้าจอมือถือ'} ${i + 1}`} loading="lazy" width={720} height={1558} className="w-full h-auto block rounded-[24px]" />
+    </div>
+  )
+}
+
+const hostOf = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/, '')
+
+// One desktop and one phone screenshot of the live site, side by side, for a single block of the case study.
+export function RealScreens({ slug, lang, client, n, flip }: { slug: string; lang: 'th' | 'en'; client: string; n: number; flip?: boolean }) {
+  const g = getSiteGallery(slug)
+  const d = g?.desktop[n]
+  const p = g?.mobile[n]
+  if (!g || !d || !p) return null
+  const s = { host: hostOf(g.url), client, en: lang === 'en', i: n }
+  return (
+    <div className={`relative mt-10 grid gap-8 lg:gap-10 items-center ${flip ? 'lg:grid-cols-[210px_minmax(0,1fr)]' : 'lg:grid-cols-[minmax(0,1fr)_210px]'}`}>
+      <div className={flip ? 'lg:order-2' : ''}><Browser src={d} {...s} /></div>
+      <div className="w-[62%] max-w-[230px] lg:w-full mx-auto"><Phone src={p} {...s} /></div>
+      <p className="lg:col-span-2 lg:order-3 text-center lg:text-left text-xs" style={{ color: 'rgb(var(--fg) / 0.6)' }}>{lang === 'en' ? `Screens from the public website, ${s.host}` : `ภาพหน้าจอจากเว็บไซต์จริง ${s.host}`}</p>
+    </div>
+  )
+}
+
+export default function SiteGallery({ slug, lang, client, later = 0 }: { slug: string; lang: 'th' | 'en'; client: string; later?: number }) {
+  const g = getSiteGallery(slug)
+  if (!g) return null
+  const en = lang === 'en'
+  const host = hostOf(g.url)
+  const s = { host, client, en }
 
   return (
     <section className="pb-16 lg:pb-24">
@@ -33,21 +65,29 @@ export default function SiteGallery({ slug, lang, client }: { slug: string; lang
           <a href={g.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4" style={{ color: 'var(--accent)' }}>{host} ↗</a>
         </p>
 
-        <div className="grid gap-6 lg:gap-8 lg:grid-cols-2">
-          {g.desktop.map((src, i) => (
-            // First shot full width; the last one too when the rest would leave it alone on its row.
-            <div key={src} className={i === 0 || (i === g.desktop.length - 1 && g.desktop.length % 2 === 0) ? 'lg:col-span-2' : ''}><Browser src={src} i={i} /></div>
-          ))}
-        </div>
-
-        <div className="mt-12 lg:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-8 max-w-5xl mx-auto">
-          {g.mobile.map((src, i) => (
-            <div key={src} className="rounded-[30px] p-[6px]" style={{ background: '#0b0a14', border: '1px solid rgb(var(--fg) / 0.18)', boxShadow: '0 30px 60px -25px rgb(0 0 0 / 0.6)', marginTop: i % 2 ? 32 : 0 }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={src} alt={`${client} ${en ? 'website, mobile' : 'เว็บไซต์ หน้าจอมือถือ'} ${i + 1}`} loading="lazy" className="w-full h-auto block rounded-[24px]" />
+        {later > 0 ? (
+          // Screens 1 to `later` sit next to the solutions further down the page; the rest are shown here.
+          <div className="flex flex-col gap-10 lg:gap-14">
+            {g.desktop.map((d, i) => (i === 0 || i > later) && g.mobile[i] && (
+              <div key={d} className="grid gap-8 lg:gap-10 items-center lg:grid-cols-[minmax(0,1fr)_240px]">
+                <Browser src={d} i={i} {...s} />
+                <div className="w-[62%] max-w-[230px] lg:max-w-none lg:w-full mx-auto"><Phone src={g.mobile[i]} i={i} {...s} /></div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <>
+            <div className="grid gap-6 lg:gap-8 lg:grid-cols-2">
+              {g.desktop.map((src, i) => (
+                // First shot full width; the last one too when the rest would leave it alone on its row.
+                <div key={src} className={i === 0 || (i === g.desktop.length - 1 && g.desktop.length % 2 === 0) ? 'lg:col-span-2' : ''}><Browser src={src} i={i} {...s} /></div>
+              ))}
             </div>
-          ))}
-        </div>
+            <div className="mt-12 lg:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-8 max-w-5xl mx-auto">
+              {g.mobile.map((src, i) => <Phone key={src} src={src} i={i} {...s} style={{ marginTop: i % 2 ? 32 : 0 }} />)}
+            </div>
+          </>
+        )}
       </div>
     </section>
   )

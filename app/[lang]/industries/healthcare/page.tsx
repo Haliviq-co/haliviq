@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import TechGlyph from '@/components/TechGlyph'
 import IndustryHero from '@/components/industry/IndustryHero'
+import LiveDemo from '@/components/service/demo/LiveDemo'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { t, type Lang } from '@/lib/i18n'
@@ -147,6 +148,9 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
             </div>
           </div>
         </section>
+
+        {/* Live demo */}
+        <LiveDemo slug="industry/healthcare" lang={isEN ? 'en' : 'th'} />
 
         {/* Key Challenges */}
         <section className="relative overflow-hidden" style={{ background: 'var(--bg-deep)' }}>
