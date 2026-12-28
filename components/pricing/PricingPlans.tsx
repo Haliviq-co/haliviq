@@ -125,7 +125,7 @@ export default function PricingPlans({ lang, keys }: { lang: Lang; keys?: string
         ))}
       </div>}
 
-      {svc && <div key={svc.key + m} className={`mt-8 price-slider items-start md:mr-0 md:grid md:gap-5 md:overflow-visible md:p-0 ${tiers.length >= 4 ? 'md:grid-cols-2 xl:grid-cols-4' : tiers.length === 3 ? 'md:grid-cols-3' : 'md:mx-auto md:max-w-3xl md:grid-cols-2'}`}>
+      {svc && <div key={svc.key + m} className={`mt-8 price-slider items-start md:grid md:gap-5 md:overflow-visible md:p-0 ${tiers.length >= 4 ? 'md:mr-0 md:grid-cols-2 xl:grid-cols-4' : tiers.length === 3 ? 'md:mr-0 md:grid-cols-3' : 'md:mx-auto md:max-w-3xl md:grid-cols-2'}`}>
         {tiers.map((t, i) => <Card key={t.name} tier={t} m={m} lang={lang} i={i - popularShift} count={tiers.length} />)}
       </div>}
     </div>
