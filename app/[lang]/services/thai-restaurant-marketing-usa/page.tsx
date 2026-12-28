@@ -48,8 +48,8 @@ const th: MonthlyPlanPageProps = {
   plans: [
     {
       name: 'เว็บอย่างเดียว', price: 99,
-      fit: 'ร้านที่ยังไม่มีเว็บ หรือเว็บเก่าแก้เมนูเองไม่ได้',
-      items: ['เว็บภาษาอังกฤษจากแบบสำเร็จ ใส่ชื่อ รูป และเมนูของร้าน', 'ปุ่มโทรและปุ่มเส้นทางมาร้าน', 'แผนที่และเวลาเปิดร้าน', 'แก้เมนูและราคาเองได้'],
+      fit: 'ร้านที่ยังไม่มีเว็บ หรือเมนูบนเว็บเก่าไม่ตรงกับที่ขายอยู่',
+      items: ['เว็บภาษาอังกฤษจากแบบสำเร็จ ใส่ชื่อ รูป และเมนูของร้าน', 'ปุ่มโทรและปุ่มเส้นทางมาร้าน', 'แผนที่และเวลาเปิดร้าน', 'เมนูหรือราคาเปลี่ยน ส่งมา ทีมแก้ให้'],
     },
     {
       name: 'เว็บ + การตลาด', price: 299,
@@ -83,14 +83,14 @@ const th: MonthlyPlanPageProps = {
       { no: '01', title: 'ทักมาคุยเป็นภาษาไทย', desc: 'บอกชื่อร้าน เมือง และลิงก์ Google Maps ของร้านถ้ามี เราช่วยดูว่าควรเริ่มตรงไหนก่อน' },
       { no: '02', title: 'ส่งข้อมูลร้าน', desc: 'ส่งรูปเมนูที่ใช้อยู่ รูปอาหาร เวลาเปิด และเบอร์ร้านมาทาง WhatsApp หรือ LINE ได้เลย' },
       { no: '03', title: 'ดูตัวอย่างและแก้', desc: 'เราเขียนเนื้อหาภาษาอังกฤษแล้วส่งให้ดู พร้อมอธิบายเป็นภาษาไทยว่าแต่ละส่วนเขียนว่าอะไร' },
-      { no: '04', title: 'ขึ้นเว็บจริง', desc: 'ทีมตรวจปุ่มโทร แผนที่ และเมนูอีกรอบก่อนเปิดใช้ แล้วสอนวิธีแก้เมนูให้' },
+      { no: '04', title: 'ขึ้นเว็บจริง', desc: 'ทีมตรวจปุ่มโทร แผนที่ และเมนูอีกรอบก่อนเปิดใช้ หลังจากนั้นเมนูเปลี่ยนก็ส่งมาให้แก้ได้' },
     ],
     faqs: [
       { q: 'เวลาที่อเมริกากับไทยไม่ตรงกัน คุยกันยังไง?', a: 'ทัก WhatsApp หรือ LINE ทิ้งไว้ได้ หรือนัดวิดีโอคอลในเวลาที่ร้านสะดวก' },
       { q: 'ร้านอยู่รัฐไหนก็ได้ใช่ไหม?', a: 'ได้ทุกรัฐ งานทำออนไลน์ทั้งหมด' },
       { q: 'มีเว็บอยู่แล้ว ต้องทำใหม่ไหม?', a: 'ไม่จำเป็นเสมอไป ส่งลิงก์มาให้ดูก่อน ถ้าเว็บเดิมยังใช้ได้ดี เราจะบอกตรงๆ' },
       { q: 'ใช้ Toast, Clover หรือ DoorDash อยู่ ใช้ต่อได้ไหม?', a: 'ใช้ต่อได้ เราใส่ปุ่มไปหน้าสั่งอาหารที่ร้านใช้อยู่ให้ได้ ถ้าอยากให้ข้อมูลเชื่อมกันลึกกว่านั้น ต้องดูเป็นงานแยก' },
-      { q: 'รับประกันยอดขายหรืออันดับ Google ไหม?', a: 'ไม่รับประกัน เพราะขึ้นกับหลายอย่างที่เราคุมไม่ได้ แผนที่มีการตลาดจะมีรายงานทุกเดือน ให้ร้านเห็นว่าเราทำอะไรไปบ้าง' },
+      { q: 'รับประกันยอดขายหรืออันดับ Google ไหม?', a: 'ไม่รับประกัน เพราะขึ้นกับหลายอย่างที่เราคุมไม่ได้ แพ็กเกจแบบมีการตลาดจะมีรายงานทุกเดือน ให้ร้านเห็นว่าเราทำอะไรไปบ้าง' },
     ],
     related: [
       { label: 'ราคาบริการทั้งหมด', href: '/pricing' },
@@ -125,8 +125,8 @@ const en: MonthlyPlanPageProps = {
   plans: [
     {
       name: 'Website', price: 99,
-      fit: 'You have no website yet, or you cannot update the menu on the one you have.',
-      items: ['A template site with your name, photos and menu', 'Call and directions buttons', 'Map and opening hours', 'Edit the menu and prices yourself'],
+      fit: 'You have no website yet, or the menu on your current one is out of date.',
+      items: ['A template site with your name, photos and menu', 'Call and directions buttons', 'Map and opening hours', 'Menu or price changes: send them to us and we update the site'],
     },
     {
       name: 'Website + Marketing', price: 299,
@@ -160,7 +160,7 @@ const en: MonthlyPlanPageProps = {
       { no: '01', title: 'Tell us about your restaurant', desc: 'Send the name, city and your Google Maps link if you have one. We help you decide what to do first.' },
       { no: '02', title: 'Send your menu and photos', desc: 'A photo of your current menu, some food photos, your hours and your phone number are enough to start.' },
       { no: '03', title: 'Review the site', desc: 'We put your content into the template and send it to you. Tell us what is wrong or what you want changed.' },
-      { no: '04', title: 'Go live', desc: 'We check every button, the map and the menu before guests see the site, then show you how to edit the menu.' },
+      { no: '04', title: 'Go live', desc: 'We check every button, the map and the menu before guests see the site. When the menu changes, send it to us and we update it.' },
     ],
     faqs: [
       { q: 'Do you work with restaurants in every state?', a: 'Yes. All the work is done online, and we agree on call times that fit your restaurant hours.' },
