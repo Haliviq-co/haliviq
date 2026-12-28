@@ -2,6 +2,7 @@ import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import ServiceDetails from '@/components/service/ServiceDetails'
+import PlanCards, { type CompareGroup, type Plan } from '@/components/service/PlanCards'
 import { t, type Lang } from '@/lib/i18n'
 
 // Shared page for the monthly website packages (Thailand in THB, Thai restaurants in the US in USD).
@@ -10,7 +11,6 @@ import { t, type Lang } from '@/lib/i18n'
 const BASE = 'https://www.haliviq.com'
 const MEET = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0je6QG4mvfhRlih-PGXzRyFuCp-M3VyWFMwv8cbGiikwZ9Lo_17rWIR7q_ssEg92l9juim9xXE'
 
-export type Plan = { name: string; price: number; note?: string; fit: string; from?: string; items: string[] }
 type Contact = { href: string; label: string; icon: string; bg?: string; external?: boolean }
 
 export type MonthlyPlanPageProps = {
@@ -27,19 +27,25 @@ export type MonthlyPlanPageProps = {
   plansLead: string
   plans: Plan[]
   terms: string[]
+  tabs?: { label: string; href: string; on: boolean }[]
+  compareTitle: string
+  compare: CompareGroup[]
   proof: { title: string; desc: string; label: string; href: string }
   details: Omit<React.ComponentProps<typeof ServiceDetails>, 'lang' | 'color'>
   ctaTitle: string
   ctaDesc: string
 }
 
+// Tabs between the two Thai pages
+export const TABS = (at: 'th' | 'us') => [
+  { label: 'ร้านในไทย', href: '/th/services/monthly-website#plans', on: at === 'th' },
+  { label: 'ร้านไทยในอเมริกา', href: '/th/services/thai-restaurant-marketing-usa#plans', on: at === 'us' },
+]
 export const LINE: Contact = { href: 'https://lin.ee/zyTrkx4', label: 'คุยทาง LINE', icon: 'ti-brand-line', bg: '#067A3A', external: true }
 export const PHONE: Contact = { href: 'tel:+66909189009', label: 'โทร 090 918 9009', icon: 'ti-phone' }
 export const MEET_TH: Contact = { href: MEET, label: 'นัดวิดีโอคอลฟรี 30 นาที', icon: 'ti-video', external: true }
 export const MEET_EN: Contact = { href: MEET, label: 'Book a free 30-min call', icon: 'ti-video', external: true }
 export const WHATSAPP_US = (text: string): Contact => ({ href: `https://wa.me/12063793643?text=${encodeURIComponent(text)}`, label: 'Message us on WhatsApp', icon: 'ti-brand-whatsapp', bg: '#0B7A43', external: true })
-
-const money = (n: number, c: 'THB' | 'USD') => (c === 'USD' ? '$' : '฿') + n.toLocaleString('en-US')
 
 function Contacts({ items }: { items: Contact[] }) {
   return (
@@ -132,41 +138,7 @@ export default function MonthlyPlanPage(p: MonthlyPlanPageProps) {
           </div>
         </section>
 
-        <section id="plans" className="py-20 lg:py-24 scroll-mt-20" style={{ background: 'var(--bg-1)' }}>
-          <div className="max-w-6xl mx-auto px-4 lg:px-10">
-            <h2 className="t-display text-[clamp(1.9rem,4vw,3rem)]">{p.plansTitle}</h2>
-            <p className="t-body text-[1.1rem] leading-relaxed mt-4 mb-10" style={{ maxWidth: 640 }}>{p.plansLead}</p>
-            <div className="card-slider card-slider-3">
-              {p.plans.map((x) => (
-                <article key={x.name} className="flex flex-col rounded-[24px] p-7" style={{ background: 'var(--card)', border: '1px solid var(--line)' }}>
-                  <h3 style={{ color: 'var(--heading)', fontWeight: 700, fontSize: '1.35rem' }}>{x.name}</h3>
-                  <p className="mt-3" style={{ color: 'var(--ink)' }}>
-                    <span style={{ fontSize: '2.2rem', fontWeight: 700, lineHeight: 1.2 }}>{money(x.price, currency)}</span>
-                    <span style={{ color: 'rgb(var(--fg) / 0.7)' }}>{en ? ' /month' : ' /เดือน'}</span>
-                  </p>
-                  {x.note && <p className="mt-1 leading-relaxed" style={{ color: 'var(--ink)', fontWeight: 600 }}>{x.note}</p>}
-                  <p className="t-body mt-3 leading-relaxed">{x.fit}</p>
-                  <div className="mt-5 pt-5" style={{ borderTop: '1px solid var(--line)' }}>
-                    {x.from && <p className="mb-3" style={{ color: 'var(--ink)', fontWeight: 600 }}>{x.from}</p>}
-                    <ul className="space-y-2.5">
-                      {x.items.map((it) => (
-                        <li key={it} className="flex gap-2.5 leading-relaxed" style={{ color: 'rgb(var(--fg) / 0.88)' }}>
-                          <i className="ti ti-check shrink-0 mt-1" style={{ fontSize: 16, color: 'var(--accent-2)' }} aria-hidden="true" />{it}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </article>
-              ))}
-            </div>
-            <div className="mt-8 rounded-[20px] p-6" style={{ border: '1px solid var(--line)' }}>
-              <h3 style={{ color: 'var(--heading)', fontWeight: 600, fontSize: '1.2rem', lineHeight: 1.4 }}>{en ? 'Good to know before you choose' : 'เรื่องที่ควรรู้ก่อนเลือก'}</h3>
-              <ul className="mt-3 space-y-2 list-disc pl-5 leading-relaxed" style={{ color: 'rgb(var(--fg) / 0.85)' }}>
-                {p.terms.map((x) => <li key={x}>{x}</li>)}
-              </ul>
-            </div>
-          </div>
-        </section>
+        <PlanCards en={en} currency={currency} title={p.plansTitle} lead={p.plansLead} tabs={p.tabs} plans={p.plans} terms={p.terms} compareTitle={p.compareTitle} compare={p.compare} />
 
         <ServiceDetails lang={lang} color="var(--accent)" {...p.details} />
 

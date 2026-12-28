@@ -365,27 +365,19 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
               kicker={L('เปรียบเทียบ', 'Comparison')}
               title={L('เว็บโรงพยาบาลทั่วไป กับเว็บที่ Haliviq ทำ', 'A typical hospital site vs. what we build')}
             />
-            <div className="rounded-2xl overflow-x-auto" style={cardStyle}>
-              <table className="w-full min-w-[640px] text-left" style={{ borderCollapse: 'collapse' }}>
-                <thead>
-                  <tr style={{ borderBottom: '1px solid rgb(var(--fg) / 0.1)' }}>
-                    <th className="p-5" style={{ color: 'rgb(var(--fg) / 0.6)', fontWeight: 500, fontSize: '0.95rem' }}>{L('หัวข้อ', 'Topic')}</th>
-                    <th className="p-5" style={{ color: 'rgb(var(--fg) / 0.6)', fontWeight: 500, fontSize: '0.95rem' }}>{L('เว็บทั่วไป', 'Typical site')}</th>
-                    <th className="p-5" style={{ color: 'var(--accent)', fontWeight: 600, fontSize: '0.95rem' }}>Haliviq</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {compareRows.map(([topic, typical, ours]) => (
-                    <tr key={topic} style={{ borderBottom: '1px solid rgb(var(--fg) / 0.06)' }}>
-                      <td className="p-5 align-top" style={{ color: 'var(--ink)', fontWeight: 600 }}>{topic}</td>
-                      <td className="p-5 align-top" style={{ ...bodyText, color: 'rgb(var(--fg) / 0.65)' }}>{typical}</td>
-                      <td className="p-5 align-top" style={bodyText}>
-                        <i className="ti ti-check mr-2" style={{ color: 'var(--accent-2)' }} aria-hidden="true" />{ours}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <div className="rounded-[24px] overflow-hidden" role="table" style={{ background: 'var(--card)', border: '1px solid var(--line)' }}>
+              <div role="row" className="grid grid-cols-2 md:grid-cols-[1fr_1.3fr_1.3fr] gap-x-5 px-5 md:px-7 py-4" style={{ background: 'var(--bg-1)', fontWeight: 600 }}>
+                <span role="columnheader" className="sr-only md:not-sr-only" style={{ color: 'var(--heading)' }}>{L('หัวข้อ', 'Topic')}</span>
+                <span role="columnheader" style={{ color: 'rgb(var(--fg) / 0.75)' }}>{L('เว็บทั่วไป', 'Typical site')}</span>
+                <span role="columnheader" style={{ color: 'var(--accent)' }}>Haliviq</span>
+              </div>
+              {compareRows.map(([topic, typical, ours]) => (
+                <div key={topic} role="row" className="grid grid-cols-2 md:grid-cols-[1fr_1.3fr_1.3fr] gap-x-5 gap-y-2 px-5 md:px-7 py-5" style={{ borderTop: '1px solid var(--line)' }}>
+                  <span role="rowheader" className="col-span-2 md:col-span-1" style={{ color: 'var(--ink)', fontWeight: 600 }}>{topic}</span>
+                  <span role="cell" style={{ ...bodyText, color: 'rgb(var(--fg) / 0.75)' }}>{typical}</span>
+                  <span role="cell" className="flex gap-2.5" style={bodyText}><i className="ti ti-circle-check shrink-0 mt-0.5" style={{ fontSize: 20, color: 'var(--accent)' }} aria-hidden="true" /><span>{ours}</span></span>
+                </div>
+              ))}
             </div>
           </div>
 

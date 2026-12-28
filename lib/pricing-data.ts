@@ -289,7 +289,7 @@ export const PRICING: PricedService[] = [
         },
         "inc": {
           "th": "iOS และ Android พร้อมกัน, ออกแบบหน้าจอเฉพาะ, ระบบสมาชิกพื้นฐาน, แจ้งเตือน, ส่งขึ้น App Store และ Play Store",
-          "en": "IOS and Android together, custom screen design, basic membership, notifications, App Store and Play Store submission"
+          "en": "iOS and Android together, custom screen design, basic membership, notifications, App Store and Play Store submission"
         },
         "exc": {
           "th": "",
@@ -654,8 +654,8 @@ export const PRICING: PricedService[] = [
           "en": "Mid to large organizations, all departments, multiple branches, needing security and PDPA"
         },
         "inc": {
-          "th": "ทุกโมดูลที่จำเป็น แอปมือถือสำหรับทีมภาคสนาม เชื่อมระบบเดิมหลายตัว AI ขั้นสูง (พยากรณ์ แจ้งเตือนความผิดปกติ) ระบบหลังบ้านและสิทธิ์ครบ ประเมินหลัง Discovery เท่านั้น ส่งต่อหัวหน้าทีม",
-          "en": "Every module needed, mobile app for field teams, integration with several existing systems, advanced AI (forecasting, anomaly alerts), full back office and permissions. Estimate only after Discovery. Pass to the team lead"
+          "th": "ทุกโมดูลที่จำเป็น แอปมือถือสำหรับทีมภาคสนาม เชื่อมระบบเดิมหลายตัว AI ขั้นสูง (พยากรณ์ แจ้งเตือนความผิดปกติ) ระบบหลังบ้านและสิทธิ์ครบ ประเมินหลัง Discovery เท่านั้น",
+          "en": "Every module needed, mobile app for field teams, integration with several existing systems, advanced AI (forecasting, anomaly alerts), full back office and permissions. Estimate only after Discovery."
         },
         "exc": {
           "th": "",

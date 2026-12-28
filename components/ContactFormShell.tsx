@@ -15,10 +15,12 @@ export default function ContactFormShell({ lang, children }: { lang: 'en' | 'th'
     busy.current = true
     setState('sending')
     const fd = new FormData(e.currentTarget)
+    const picked = new URLSearchParams(window.location.search)
     const payload = {
       name: fd.get('name'), email: fd.get('email'), phone: fd.get('phone'), phoneCountry: fd.get('phoneCountry'),
       message: fd.get('message'), currency: fd.get('currency'), budget: fd.get('budget'), source: fd.get('source'), interests: fd.getAll('interest'),
       newsletter: fd.get('newsletter') === 'on', website: fd.get('website'), lang, page: window.location.pathname,
+      service: picked.get('service'), package: picked.get('package'),
     }
     // Show the thank-you screen right away so the form feels instant, and deliver in the background.
     // If delivery fails (after one automatic retry) we go back to the form with the text restored.

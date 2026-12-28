@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import MonthlyPlanPage, { LINE, PHONE } from '@/components/service/MonthlyPlanPage'
+import MonthlyPlanPage, { LINE, PHONE, TABS } from '@/components/service/MonthlyPlanPage'
 import { OG_IMAGES } from '@/lib/seo'
 import { type Lang } from '@/lib/i18n'
 
@@ -53,18 +53,21 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
         {
           name: 'เว็บอย่างเดียว', price: 990, note: 'จ่ายครั้งแรก 6 เดือน รวม 5,940 บาท',
           fit: 'ร้านที่ยังไม่มีเว็บ อยากมีที่ให้ลูกค้าดูเมนูและติดต่อร้าน',
+          cta: LINE.href,
           items: ['เว็บจากแบบสำเร็จ ใส่ชื่อ รูป และเมนูของร้าน', 'ปุ่ม LINE และปุ่มโทร', 'แผนที่ร้าน', 'เมนูหรือราคาเปลี่ยน ส่งมา ทีมแก้ให้เดือนละ 2 ครั้ง ครั้งละไม่เกิน 10 รายการ'],
         },
         {
           name: 'เว็บ + การตลาด', price: 5900,
           fit: 'ร้านที่อยากให้คนแถวนั้นหาเจอ แต่ไม่มีเวลาทำเอง',
           from: 'ได้ทุกอย่างในแผนเว็บอย่างเดียว และ',
+          cta: LINE.href,
           items: ['ดูแลหน้าร้านบน Google Maps', 'ทำโพสต์ให้ 4 ชิ้นต่อเดือน', 'รายงานสรุปทุกเดือน'],
         },
         {
           name: 'ขายดี', price: 12900,
           fit: 'ร้านที่มีลูกค้าทักเยอะ รับจองโต๊ะ และอยากลงโฆษณา',
           from: 'ได้ทุกอย่างในแผนเว็บ + การตลาด และ',
+          cta: LINE.href,
           items: ['ระบบจองโต๊ะบนเว็บ', 'แชต AI ช่วยตอบคำถามลูกค้า', 'ดูแลโฆษณาให้'],
         },
       ]}
@@ -74,6 +77,31 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
         'ราคายังไม่รวมเงินค่าโฆษณาที่จ่ายให้ Google หรือ Facebook ร้านเป็นคนกำหนดงบเอง',
         'ราคายังไม่รวมการถ่ายคลิปและถ่ายรูปที่ร้าน ใช้รูปที่ร้านมีอยู่ได้',
         'ราคายังไม่รวม VAT และค่าชื่อเว็บ (โดเมน)',
+      ]}
+      tabs={TABS('th')}
+      compareTitle="เทียบแผนแบบละเอียด"
+      compare={[
+        { icon: 'ti-device-mobile', title: 'เว็บไซต์', rows: [
+          { label: 'เว็บจากแบบสำเร็จ ใส่ชื่อ รูป และเมนูของร้าน', cells: [true, true, true] },
+          { label: 'ปุ่ม LINE ปุ่มโทร และแผนที่ร้าน', cells: [true, true, true] },
+          { label: 'แก้ตัวอย่างก่อนขึ้นเว็บ', cells: ['2 รอบ', '2 รอบ', '2 รอบ'] },
+          { label: 'ส่งเมนูหรือราคาใหม่ให้ทีมแก้', cells: ['เดือนละ 2 ครั้ง', 'เดือนละ 2 ครั้ง', 'เดือนละ 2 ครั้ง'] },
+          { label: 'จำนวนที่แก้ได้ต่อครั้ง', cells: ['10 รายการ', '10 รายการ', '10 รายการ'] },
+          { label: 'ระบบจองโต๊ะบนเว็บ', cells: [false, false, true] },
+          { label: 'แชต AI ช่วยตอบคำถามลูกค้า', cells: [false, false, true] },
+        ] },
+        { icon: 'ti-speakerphone', title: 'การตลาด', rows: [
+          { label: 'ดูแลหน้าร้านบน Google Maps', cells: [false, true, true] },
+          { label: 'ทำโพสต์ให้', cells: [false, 'เดือนละ 4 ชิ้น', 'เดือนละ 4 ชิ้น'] },
+          { label: 'ดูแลโฆษณา', cells: [false, false, true] },
+          { label: 'รายงานสรุป', cells: [false, 'ทุกเดือน', 'ทุกเดือน'] },
+        ] },
+        { icon: 'ti-receipt', title: 'การจ่ายเงิน และสิ่งที่ยังไม่รวม', rows: [
+          { label: 'จ่ายครั้งแรก', cells: ['5,940 บาท (6 เดือน)', 'ตกลงก่อนเริ่ม', 'ตกลงก่อนเริ่ม'] },
+          { label: 'เงินค่าโฆษณาที่จ่ายให้ Google หรือ Facebook', cells: ['ไม่รวม', 'ไม่รวม', 'ไม่รวม'] },
+          { label: 'ถ่ายคลิปและถ่ายรูปที่ร้าน', cells: ['ไม่รวม', 'ไม่รวม', 'ไม่รวม'] },
+          { label: 'VAT และค่าชื่อเว็บ (โดเมน)', cells: ['ไม่รวม', 'ไม่รวม', 'ไม่รวม'] },
+        ] },
       ]}
       details={{
         whyTitle: 'มีเพจแล้ว ทำไมต้องมีเว็บ',

@@ -7,6 +7,7 @@ import SocialIcons from '@/components/SocialIcons'
 import ContactFields from '@/components/ContactFields'
 import ContactFormShell from '@/components/ContactFormShell'
 import ChatPrefill from '@/components/ChatPrefill'
+import PlanPrefill from '@/components/PlanPrefill'
 import { alt, OG_IMAGES } from '@/lib/seo'
 
 export async function generateStaticParams() {
@@ -111,10 +112,11 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
                 ) : null })()}
               </div>
 
-              <div className="contact-card rounded-3xl p-[15px] sm:p-8 lg:p-10 lg:sticky lg:top-24 lg:col-start-2 lg:row-start-1 lg:row-span-3" style={{ border: '1px solid rgb(var(--fg) / 0.08)' }}>
+              <div id="quote" className="contact-card scroll-mt-20 rounded-3xl p-[15px] sm:p-8 lg:p-10 lg:sticky lg:top-24 lg:col-start-2 lg:row-start-1 lg:row-span-3" style={{ border: '1px solid rgb(var(--fg) / 0.08)' }}>
                 <h2 className="mb-8" style={{ fontWeight: 500, fontSize: '1.3rem', color: 'var(--heading)' }}>{isEN ? 'Tell us about your project' : 'ประเมินโปรเจกต์ของคุณ'}</h2>
+                <PlanPrefill lang={lang} />
                 <ContactFormShell lang={lang}>
-                  <div className="card-slider">
+                  <div className="grid gap-5 sm:grid-cols-2">
                     <div>
                       <label className="block text-xs mb-2" style={{ fontWeight: 400, color: 'rgb(var(--fg) / 0.5)' }}>
                         {isEN ? 'Name' : 'ชื่อ'} <span style={{ color: '#F87171' }}>*</span>

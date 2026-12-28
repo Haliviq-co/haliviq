@@ -36,7 +36,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
     <>
       <Navbar lang={lang} tr={tr} />
       <main>
-        <section className="relative overflow-hidden pt-[120px] pb-24" style={{ background: 'var(--bg)' }}>
+        <section className="relative pt-[120px] pb-24" style={{ background: 'var(--bg)' }}>
           <div className="mx-auto max-w-7xl px-6">
             <div className="mx-auto max-w-3xl text-center">
               <p style={{ color: 'var(--accent-2)', fontWeight: 600 }}>{isEN ? 'Pricing' : 'ราคา'}</p>
@@ -63,11 +63,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
               <PricingPlans lang={lang} />
             </div>
             {!isEN && <PriceListTH />}
-            <p className="mx-auto mt-10 max-w-3xl text-center text-sm" style={{ color: 'rgb(var(--fg) / 0.55)' }}>
-              {isEN
-                ? 'Prices are starting points and exclude sales tax where it applies. Domain, hosting and third-party services are billed separately. You own all code and accounts.'
-                : 'ราคาเป็นราคาเริ่มต้น ยังไม่รวม VAT ค่าโดเมน โฮสติ้ง และบริการภายนอกคิดแยก ลูกค้าเป็นเจ้าของโค้ดและบัญชีทั้งหมด'}
-            </p>
             {isEN && (
               <p className="mx-auto mt-3 max-w-3xl text-center text-sm" style={{ color: 'rgb(var(--fg) / 0.55)' }}>
                 Website design in your city:{' '}
