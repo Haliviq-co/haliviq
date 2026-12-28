@@ -67,6 +67,7 @@ const staticRoutes = [
   'services/rapid-prototyping',
   'services/support',
   'services/support-maintenance',
+  'services/thai-restaurant-marketing-usa',
   'services/user-research',
   'services/ux-ui-design',
   'services/web-development',
@@ -123,6 +124,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const c of WA_CITIES) {
     entries.push({ url: `${BASE_URL}/en/web-design/${c.slug}`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 })
   }
+
+  // Thai-only package page
+  entries.push({ url: `${BASE_URL}/th/services/monthly-website`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 })
 
   return entries
 }

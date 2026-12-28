@@ -37,6 +37,8 @@ const svcLabel: Record<string, { en: string; th: string }> = {
   'line-mini-apps': { en: 'LINE Mini Apps', th: 'LINE Mini App' },
   'seo-aeo-geo': { en: 'SEO, AEO & GEO', th: 'ทำให้คนเจอบน Google' },
   'mobile-apps': { en: 'Mobile Apps', th: 'ทำแอปมือถือ' },
+  'monthly-website': { en: 'Monthly Website', th: 'เว็บไซต์รายเดือน' },
+  'thai-restaurant-marketing-usa': { en: 'Thai Restaurant Websites (US)', th: 'ร้านอาหารไทยในอเมริกา' },
   'finish-your-vibe-coded-app': { en: 'Finish Your AI-Built App', th: 'ช่วยจบแอปที่ทำด้วย AI' },
 }
 const svcFor: Record<string, string[]> = {
@@ -56,7 +58,7 @@ const svcFor: Record<string, string[]> = {
   'dx-mistakes': ['digital-transformation'],
   'mobile-payments-asean': ['ecommerce'],
   'case-prima-marine': ['web-development', 'ux-ui-design'],
-  'case-baan-khanitha': ['ux-ui-design', 'web-development'],
+  'case-baan-khanitha': ['monthly-website', 'thai-restaurant-marketing-usa', 'ux-ui-design', 'web-development'],
   'case-dsk-aesthetics': ['ai', 'ux-ui-design'],
   'case-admire-homes': ['erp-crm', 'ux-ui-design'],
   'case-meko-hospital': ['brand-experience', 'ux-ui-design'],
@@ -64,14 +66,14 @@ const svcFor: Record<string, string[]> = {
   'shop-app-or-line-oa': ['line-mini-apps', 'mobile-apps'],
   'check-shop-stock-on-phone': ['erp-crm', 'line-mini-apps'],
   'automate-repetitive-shop-work': ['erp-crm', 'line-mini-apps'],
-  'shop-website-features': ['web-development', 'line-mini-apps'],
+  'shop-website-features': ['monthly-website', 'web-development', 'line-mini-apps'],
   'ai-for-small-shops': ['ai', 'automation'],
   'fix-lovable-app': ['finish-your-vibe-coded-app', 'qa-testing'],
   'lovable-app-security-checklist': ['finish-your-vibe-coded-app', 'cybersecurity'],
   'clinic-booking-no-missed-appointments': ['line-mini-apps', 'web-development'],
   'before-hiring-web-developer-checklist': ['web-development', 'qa-testing'],
-  'restaurant-orders-no-missed-tickets': ['web-development', 'line-mini-apps'],
-  'restaurant-website-cost': ['web-development', 'seo-aeo-geo'],
+  'restaurant-orders-no-missed-tickets': ['monthly-website', 'thai-restaurant-marketing-usa', 'web-development', 'line-mini-apps'],
+  'restaurant-website-cost': ['thai-restaurant-marketing-usa', 'monthly-website', 'web-development', 'seo-aeo-geo'],
   'small-hotel-direct-bookings': ['web-development', 'line-mini-apps'],
   'website-redesign-keep-google-rankings': ['web-development', 'seo-aeo-geo'],
   'choose-custom-web-app-development-company': ['web-development', 'ux-ui-design'],
@@ -260,7 +262,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang; slug: 
             <div className="mt-12">
               <p className="t-label mb-4" style={{ color: 'var(--purple)' }}>{isEN ? 'Related services' : 'บริการที่เกี่ยวข้อง'}</p>
               <div className="flex flex-wrap gap-3">
-                {(svcFor[a.slug] || []).map((sv) => (
+                {(svcFor[a.slug] || []).filter((sv) => !(isEN && sv === 'monthly-website')).map((sv) => (
                   <Link key={sv} href={`/${lang}/services/${sv}`} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm border border-[color:var(--line)] text-[color:var(--ink)] hover:border-[var(--purple)] hover:text-[var(--purple)] transition-colors">
                     {svcLabel[sv][lang]} <i className="ti ti-arrow-up-right" style={{ fontSize: 13 }} aria-hidden="true" />
                   </Link>
