@@ -721,7 +721,7 @@ AI เป็นจุดขายอันดับสองของเรา �
 - blue-bear|factory,web|Blue Bear (ชุดยูนิฟอร์มทางการแพทย์): เว็บไซต์แคตตาล็อกสำหรับผู้ซื้อโรงพยาบาลและคลินิก แล้วขอใบเสนอราคา
 - thai-metal-aluminium|factory,web|Thai Metal Aluminium (ชิ้นส่วนโลหะความแม่นยำ): เว็บไซต์บริษัทแสดงเครื่องจักร กระบวนการ และมาตรฐานคุณภาพให้ผู้ซื้อภาคอุตสาหกรรม
 - vera|retail,ecom,web|VERA (แบรนด์กระเป๋า): ร้านออนไลน์ของแบรนด์เอง ถ่ายภาพหลายมุม เช็กเอาต์หน้าเดียว ติดตามออเดอร์
-- panpuri|retail,ecom,web,ux|PAÑPURI (สกินแคร์และเวลเนส): ออกแบบ UX/UI แล้วทำร้านบน Shopify ดูพรีเมียม เช็กเอาต์ง่าย
+- panpuri|retail,ecom,web,ux|PAÑPURI (สกินแคร์และเวลเนส): ออกแบบ UX/UI แล้วทำร้านบน WooCommerce ดูพรีเมียม เช็กเอาต์ง่าย
 - mbk|retail,app|MBK Center (ห้างสรรพสินค้า): แอปรวมร้านค้า โปรโมชัน ไดเรกทอรี และแต้มสมาชิก
 - jampha-shopping-mall|retail,ecom,web,ai|Jampha Shopping Mall (ศูนย์การค้าชุมชน): เว็บอีคอมเมิร์ซและผู้ช่วย AI เปิดช่องทางออนไลน์และลดงานหลังบ้าน
 - nfi|gov,web|NFI สถาบันอาหาร: เว็บไซต์จัดหมวดหมู่บริการแล็บและงานวิจัย พร้อมการค้นหา
@@ -737,7 +737,7 @@ AI เป็นจุดขายอันดับสองของเรา �
 - admire|construction,realestate,web,ux,ai,crm|Admire (ผู้สร้างบ้าน): UX/UI เว็บไซต์ใหม่ และ CRM ช่วยด้วย AI ให้ทุกลีดถูกติดตาม
 - canapaya-residences|realestate,web,brand,crm|Canapaya Residences (โครงการริมน้ำ): Brand CI เว็บไซต์ และ CRM ขายอสังหา ตั้งแต่นัดชมจนโอนกรรมสิทธิ์
 - sena-development|realestate,crm,ai|Sena Development (นักพัฒนาอสังหา): CRM และ AI ให้ทีมขายและผู้บริหารเห็นข้อมูลลูกค้าและยอดขายชุดเดียวกัน
-- rfs|factory,web,ai,crm|RFS (โทรคมนาคมในสิงคโปร์): เว็บไซต์และ AI CRM สำหรับวงจรการขาย B2B ที่ยาว
+- rfs|factory,web,ai,crm|RFS (โทรคมนาคมระดับโลก): เว็บไซต์และ AI CRM สำหรับวงจรการขาย B2B ที่ยาว
 - prima-marine|factory,web|Prima Marine (โลจิสติกส์ทางทะเล): เว็บไซต์บริษัทจดทะเบียน แสดงกองเรือ บริการ และข้อมูลบริษัท
 - dsk|health,web,ux,ai,crm|DSK (คลินิกความงาม): ที่ปรึกษาธุรกิจ เว็บไซต์ UX/UI และ CRM ช่วยด้วย AI สร้างความน่าเชื่อถือ ไม่ให้ลีดเงียบหาย
 - meko-international-hospital|health,brand,web|MEKO International Hospital (โรงพยาบาลความงาม): Brand เว็บไซต์ และกราฟิก ให้ภาพลักษณ์เดียวทั้งเว็บ โซเชียล และสื่อพิมพ์

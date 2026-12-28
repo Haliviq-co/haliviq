@@ -711,7 +711,7 @@ Sales use real work as proof. Pick the case closest to the customer's business o
 - blue-bear|factory,web|Blue Bear (medical uniforms): catalogue website for hospital and clinic buyers who then request a quote
 - thai-metal-aluminium|factory,web|Thai Metal Aluminium (precision parts): corporate website showing machinery, process and quality standards to industrial buyers
 - vera|retail,ecom,web|VERA (bag brand): own-brand online store with multi-angle photos, one-page checkout and order tracking
-- panpuri|retail,ecom,web,ux|PAÑPURI (wellness and skincare): UX/UI design then a Shopify store with a premium look and simple checkout
+- panpuri|retail,ecom,web,ux|PAÑPURI (wellness and skincare): UX/UI design then a WooCommerce store with a premium look and simple checkout
 - mbk|retail,app|MBK Center (shopping mall): mobile app with stores, promotions, directory and member points
 - jampha-shopping-mall|retail,ecom,web,ai|Jampha Shopping Mall (community mall): e-commerce website and AI assistant opening an online channel and easing back-office work
 - nfi|gov,web|NFI (National Food Institute): website sorting lab services and research into clear categories with search
@@ -727,7 +727,7 @@ Sales use real work as proof. Pick the case closest to the customer's business o
 - admire|construction,realestate,web,ux,ai,crm|Admire (custom home builder): UX/UI, new website and an AI-assisted CRM so every enquiry is followed up
 - canapaya-residences|realestate,web,brand,crm|Canapaya Residences (riverside project): brand identity, website and property-sales CRM from first viewing to ownership transfer
 - sena-development|realestate,crm,ai|Sena Development (developer): CRM and AI giving sales and management one shared view of customers and sales
-- rfs|factory,web,ai,crm|RFS (telecom, Singapore): website and AI CRM built for long B2B buying cycles
+- rfs|factory,web,ai,crm|RFS (global telecom infrastructure): website and AI CRM built for long B2B buying cycles
 - prima-marine|factory,web|Prima Marine (marine logistics): corporate website for a listed company laying out fleet, services and company information
 - dsk|health,web,ux,ai,crm|DSK (aesthetic clinic): business consulting, website, UX/UI and an AI-assisted CRM to earn trust and keep leads warm
 - meko-international-hospital|health,brand,web|MEKO International Hospital (aesthetic hospital): brand, website and graphics giving one polished look across web, social and print

@@ -122,14 +122,14 @@ const flagshipIndustriesTh = [
 const workMenuTh = [
   { title: 'MBK Center', href: '/work/mbk', client: 'MBK Center', desc: 'แอปมือถือค้นหาร้านค้าและระบบสมาชิก สำหรับศูนย์การค้าชื่อดัง' },
   { title: 'DITP กรมส่งเสริมการค้าระหว่างประเทศ', href: '/work/ditp', client: 'DITP', desc: 'แอปมือถือบริการภาครัฐ พร้อมข้อมูลตลาดส่งออก' },
-  { title: 'PAÑPURI', href: '/work/panpuri', client: 'PAÑPURI', desc: 'ออกแบบ UX/UI และเว็บไซต์ Shopify สำหรับแบรนด์เวลเนส' },
+  { title: 'PAÑPURI', href: '/work/panpuri', client: 'PAÑPURI', desc: 'ออกแบบ UX/UI และเว็บไซต์ WooCommerce สำหรับแบรนด์เวลเนส' },
   { title: 'Sena Development', href: '/work/sena-development', client: 'Sena Development', desc: 'CRM อสังหาริมทรัพย์และงานพัฒนา AI สำหรับทีมขาย' },
 ]
 
 const workMenuEn = [
   { title: 'MBK Center', href: '/work/mbk', client: 'MBK Center', desc: 'A mobile app for store search and membership at a landmark shopping mall.' },
   { title: 'DITP', href: '/work/ditp', client: 'DITP', desc: 'A government service mobile app with export market information.' },
-  { title: 'PAÑPURI', href: '/work/panpuri', client: 'PAÑPURI', desc: 'UX/UI design and a Shopify website for a wellness brand.' },
+  { title: 'PAÑPURI', href: '/work/panpuri', client: 'PAÑPURI', desc: 'UX/UI design and a WooCommerce website for a wellness brand.' },
   { title: 'Sena Development', href: '/work/sena-development', client: 'Sena Development', desc: 'A real estate CRM and AI tools for the sales team.' },
 ]
 

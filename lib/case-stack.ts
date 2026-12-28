@@ -18,12 +18,11 @@ export const caseStacks: Record<string, CaseStack> = {
     "languages": [
       "HTML",
       "CSS",
-      "JavaScript"
+      "JavaScript",
+      "PHP"
     ],
     "frameworks": [
-      "React",
-      "Next.js",
-      "Headless CMS",
+      "WordPress",
       "AI / LLM"
     ],
     "infra": [
@@ -207,9 +206,7 @@ export const caseStacks: Record<string, CaseStack> = {
       "JavaScript"
     ],
     "frameworks": [
-      "React",
-      "Next.js",
-      "CMS",
+      "Wix",
       "CRM"
     ],
     "infra": [
@@ -221,11 +218,11 @@ export const caseStacks: Record<string, CaseStack> = {
     "languages": [
       "HTML",
       "CSS",
-      "JavaScript"
+      "JavaScript",
+      "PHP"
     ],
     "frameworks": [
-      "React",
-      "Next.js",
+      "Laravel",
       "CMS",
       "CRM",
       "AI / LLM"
@@ -340,10 +337,11 @@ export const caseStacks: Record<string, CaseStack> = {
       "HTML",
       "CSS",
       "JavaScript",
-      "Liquid"
+      "PHP"
     ],
     "frameworks": [
-      "Shopify"
+      "WordPress",
+      "WooCommerce"
     ],
     "infra": []
   },
@@ -351,12 +349,11 @@ export const caseStacks: Record<string, CaseStack> = {
     "languages": [
       "HTML",
       "CSS",
-      "JavaScript"
+      "JavaScript",
+      "PHP"
     ],
     "frameworks": [
-      "React",
-      "Next.js",
-      "CMS"
+      "WordPress"
     ],
     "infra": [
       "Cloud hosting",
@@ -383,12 +380,13 @@ export const caseStacks: Record<string, CaseStack> = {
     "languages": [
       "HTML",
       "CSS",
-      "JavaScript"
+      "JavaScript",
+      "PHP"
     ],
     "frameworks": [
-      "React",
-      "Next.js",
-      "Headless CMS"
+      "Laravel",
+      "Vue.js",
+      "CMS"
     ],
     "infra": [
       "Cloud hosting",
