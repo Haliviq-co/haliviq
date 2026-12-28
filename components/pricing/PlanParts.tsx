@@ -1,6 +1,6 @@
 import type React from 'react'
 import Link from 'next/link'
-import { BADGE_COLOR, featureIcon, rowIcons } from '@/lib/feature-icons'
+import { BADGE_COLOR, detailIcon, featureIcon, rowIcons } from '@/lib/feature-icons'
 
 // Building blocks for every price section: the package card and the comparison table.
 // Cells: true = included, false = not included, null = not stated, or a short text.
@@ -134,4 +134,71 @@ export function CompareTable({ en, heads, groups }: { en: boolean; heads: Head[]
 /** Small-print conditions under the package cards. */
 export function Conditions({ children }: { children: React.ReactNode }) {
   return <div className="mt-9 mx-auto space-y-4 text-center leading-relaxed [&_a]:underline [&_a]:underline-offset-4" style={{ maxWidth: 860, color: 'rgb(var(--fg) / 0.75)', fontSize: '0.95rem' }}>{children}</div>
+}
+
+export type DetailCopy = { title: string; intro: string; time: string; steps: string; prepare: string; excluded: string; factors: string; terms: string }
+type DetailPackage = { name: string; price: string; time: string; steps: string[]; prepare: string[]; excluded: string[] }
+
+function DetailList({ title, icon, items, mark }: { title: string; icon: string; items: string[]; mark: 'number' | 'icon' | 'out' }) {
+  const Tag = mark === 'number' ? 'ol' : 'ul'
+  return (
+    <div>
+      <p className="flex items-center gap-2.5" style={{ color: 'var(--heading)', fontWeight: 600, fontSize: '1.05rem' }}><ColorIcon icon={icon} color={mark === 'out' ? 'linear-gradient(135deg,#E06B12,#F7A93B)' : BADGE_COLOR} />{title}</p>
+      <Tag className="mt-4 space-y-3 list-none">
+        {items.map((it, i) => (
+          <li key={it} className="flex gap-3 leading-relaxed" style={{ color: 'var(--ink)' }}>
+            {mark === 'number'
+              ? <span className="shrink-0 text-right" style={{ minWidth: 18, color: 'var(--accent)', fontWeight: 700 }}>{i + 1}.</span>
+              : <ColorIcon {...detailIcon(it)} />}
+            <span>{it}</span>
+          </li>
+        ))}
+      </Tag>
+    </div>
+  )
+}
+
+/** One fold per package (steps, what to prepare, what is not included), then price factors and shared terms. */
+export function PackageDetails({ c, packages, factors, terms, open }: { c: DetailCopy; packages: DetailPackage[]; factors: string[]; terms: { icon: string; h: string; p: string }[]; open: number }) {
+  return (
+    <div className="text-left">
+      <div className="rounded-[24px] overflow-hidden" style={{ border: '1px solid var(--line)', background: 'var(--card)' }}>
+        {packages.map((x, i) => (
+          <details key={x.name} open={i === open} className="group" style={{ borderTop: i ? '1px solid var(--line)' : undefined }}>
+            <summary className="flex items-center gap-3 px-5 md:px-7 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden group-open:[background:var(--bg-1)]">
+              <span className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+                <span style={{ color: 'var(--accent)', fontWeight: 700, fontSize: '1.2rem' }}>{x.name}</span>
+                <span style={{ color: 'rgb(var(--fg) / 0.75)', fontSize: '0.95rem' }}>{x.price}{x.time ? ` · ${c.time} ${x.time}` : ''}</span>
+              </span>
+              <i className="ti ti-chevron-down ml-auto shrink-0 transition-transform group-open:rotate-180" style={{ fontSize: 20, color: 'rgb(var(--fg) / 0.7)' }} aria-hidden="true" />
+            </summary>
+            <div className="grid gap-9 px-5 md:px-7 py-7 md:grid-cols-[repeat(auto-fit,minmax(220px,1fr))]">
+              {x.steps.length > 0 && <DetailList title={c.steps} icon="list-numbers" items={x.steps} mark="number" />}
+              <DetailList title={c.prepare} icon="clipboard-check" items={x.prepare} mark="icon" />
+              <DetailList title={c.excluded} icon="circle-x-filled" items={x.excluded} mark="out" />
+            </div>
+          </details>
+        ))}
+      </div>
+      {factors.length > 0 && (
+        <div className="mt-12">
+          <h3 style={{ color: 'var(--heading)', fontWeight: 600, fontSize: '1.25rem' }}>{c.factors}</h3>
+          <ul className="mt-5 grid gap-x-8 gap-y-3 sm:grid-cols-2 list-none">
+            {factors.map((f) => <li key={f} className="flex gap-3 leading-relaxed" style={{ color: 'var(--ink)' }}><ColorIcon {...detailIcon(f)} />{f}</li>)}
+          </ul>
+        </div>
+      )}
+      <div className="mt-12">
+        <h3 style={{ color: 'var(--heading)', fontWeight: 600, fontSize: '1.25rem' }}>{c.terms}</h3>
+        <dl className="mt-5 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+          {terms.map((x) => (
+            <div key={x.h}>
+              <dt className="flex gap-2.5" style={{ color: 'var(--ink)', fontWeight: 600 }}><ColorIcon icon={x.icon} color={BADGE_COLOR} />{x.h}</dt>
+              <dd className="mt-1.5 leading-relaxed" style={{ color: 'rgb(var(--fg) / 0.8)' }}>{x.p}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  )
 }

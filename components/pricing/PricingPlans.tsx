@@ -3,22 +3,25 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { type Lang } from '@/lib/i18n'
 import { PRICING, DISCOUNT_PCT, type Market } from '@/lib/pricing-data'
-import { cardText, excluded, inherits, items, listPrice, rows, scoped, startPrice, type Cell } from '@/lib/pricing-lists'
-import { CompareTable, Conditions, PlanCard, PLAN_BTN, type CompareGroup } from './PlanParts'
+import { packageDetail, priceFactors, SHARED_TERMS } from '@/lib/package-details'
+import { cardText, inherits, items, listPrice, rows, scoped, startPrice, type Cell } from '@/lib/pricing-lists'
+import { CompareTable, Conditions, PackageDetails, PlanCard, PLAN_BTN, type CompareGroup } from './PlanParts'
 
 const COPY = {
   th: {
     per: 'ต่อเดือน', perShort: '/เดือน', from: 'เริ่มต้น', save: (p: number) => `ลด ${p}%`, time: 'ใช้เวลา', popular: 'ยอดนิยม',
     cta: 'ขอใบเสนอราคา', aria: (x: string) => `ขอใบเสนอราคาแพ็กเกจ ${x}`, inc: 'ในแพ็กเกจนี้มี', plus: (x: string) => `ได้ทุกอย่างใน ${x} และ`,
-    scoped: 'ราคาจริงประเมินหลังเข้าใจงาน', compare: 'เทียบแพ็กเกจแบบละเอียด', gInc: 'สิ่งที่ได้', gPay: 'ราคาและเวลา', gExc: 'สิ่งที่ยังไม่รวม',
-    now: 'ราคาเริ่มต้น', was: 'ราคาก่อนลด', timeline: 'ระยะเวลาทำ', ask: 'ประเมินตามงาน', excRow: 'ไม่รวมในราคา',
+    scoped: 'ราคาจริงประเมินหลังเข้าใจงาน', compare: 'เทียบแพ็กเกจแบบละเอียด', gInc: 'สิ่งที่ได้', gPay: 'ราคาและเวลา',
+    now: 'ราคาเริ่มต้น', was: 'ราคาก่อนลด', timeline: 'ระยะเวลาทำ', ask: 'ประเมินตามงาน',
+    detail: { title: 'รายละเอียดแต่ละแพ็กเกจ', intro: 'กดที่ชื่อแพ็กเกจ เพื่อดูว่าเราทำงานยังไง คุณต้องเตรียมอะไร และอะไรยังไม่รวม', time: 'ใช้เวลา', steps: 'ขั้นตอนการทำงาน', prepare: 'สิ่งที่คุณเตรียม', excluded: 'ยังไม่รวมในราคา', factors: 'อะไรทำให้ราคาเปลี่ยน', terms: 'เงื่อนไขที่ใช้กับทุกแพ็กเกจ' },
     noMarket: 'บริการนี้ยังไม่เปิดในตลาดนี้ ติดต่อทีมเพื่อสอบถามได้',
   },
   en: {
     per: 'per month', perShort: '/mo', from: 'From', save: (p: number) => `Save ${p}%`, time: 'Takes', popular: 'Most popular',
     cta: 'Get a quote', aria: (x: string) => `Get a quote for the ${x} package`, inc: 'Includes:', plus: (x: string) => `Everything in ${x}, plus`,
-    scoped: 'Final price set once we understand the work', compare: 'Compare packages in detail', gInc: 'What you get', gPay: 'Price and timing', gExc: 'Not included',
-    now: 'Starting price', was: 'Price before discount', timeline: 'Timeline', ask: 'Set per project', excRow: 'Not in the price',
+    scoped: 'Final price set once we understand the work', compare: 'Compare packages in detail', gInc: 'What you get', gPay: 'Price and timing',
+    now: 'Starting price', was: 'Price before discount', timeline: 'Timeline', ask: 'Set per project',
+    detail: { title: 'What to expect from each package', intro: 'Open a package to see how the work runs, what you prepare and what is not included.', time: 'takes', steps: 'How it works', prepare: 'What you prepare', excluded: 'Not in the price', factors: 'What changes the price', terms: 'Terms for every package' },
     noMarket: 'This service is not offered in this market yet. Contact the team to ask.',
   },
 }
@@ -48,8 +51,13 @@ export default function PricingPlans({ lang, keys }: { lang: Lang; keys?: string
       ...(DISCOUNT_PCT > 0 ? [{ label: c.was, cells: each((t) => listPrice(t, m) + (t.monthly ? c.perShort : '')) }] : []),
       ...(tiers.some((t) => t.monthly) ? [] : [{ label: c.timeline, cells: each((t) => t.time[lang] || c.ask) }]),
     ] },
-    ...(tiers.some((t) => excluded(t, lang)) ? [{ icon: 'ti-info-circle', title: c.gExc, rows: [{ label: c.excRow, cells: each((t) => excluded(t, lang) || null) }] }] : []),
   ]
+
+  // Keyed by the package's place in the full list, because some packages are not sold in every market.
+  const packages = tiers.flatMap((t) => {
+    const d = packageDetail(svc.key, svc.tiers.indexOf(t), lang)
+    return d ? [{ name: t.name, price: startPrice(t, m) + (t.monthly ? c.perShort : ''), time: t.monthly ? '' : t.time[lang], ...d }] : []
+  })
 
   return (
     <div>
@@ -73,7 +81,7 @@ export default function PricingPlans({ lang, keys }: { lang: Lang; keys?: string
             cta={{ href: `/${lang}/contact?service=${svc.key}&package=${encodeURIComponent(t.name)}#quote`, label: c.cta, aria: c.aria(t.name) }}
             from={i > 0 && inherits(t, lang) ? c.plus(tiers[i - 1].name) : c.inc}
             items={items(svc.key, t, lang).map(cardText)}
-            more={levels ? '#compare-packages' : undefined} />
+            more={levels ? '#compare-packages' : '#package-details'} />
         ))}
       </div>
 
@@ -81,12 +89,12 @@ export default function PricingPlans({ lang, keys }: { lang: Lang; keys?: string
         {en ? (
           <>
             <p>These are starting prices{DISCOUNT_PCT > 0 ? `, shown after the ${DISCOUNT_PCT}% discount` : ''}. We confirm the final price in a written quote after a free 30-minute call, and each quote is valid for 30 days. Work added later is quoted before we start it.</p>
-            <p>Prices exclude sales tax where it applies. Domain, hosting and third-party services are billed separately{levels ? <>, and each package has its own exclusions. <a href="#compare-packages">See what is not included</a></> : null}. Custom work becomes yours once it is fully paid. <Link href="/en/terms">Read the full terms</Link>.</p>
+            <p>Prices exclude sales tax where it applies. Domain, hosting and third-party services are billed separately{levels ? <>, and each package has its own exclusions. <a href="#package-details">See what is not included</a></> : null}. Custom work becomes yours once it is fully paid. <Link href="/en/terms">Read the full terms</Link>.</p>
           </>
         ) : (
           <>
             <p>ราคานี้เป็นราคาเริ่มต้น{DISCOUNT_PCT > 0 ? ` หลังลด ${DISCOUNT_PCT}% แล้ว` : ''} ราคาจริงสรุปเป็นใบเสนอราคาหลังคุยฟรี 30 นาที ใบเสนอราคาใช้ได้ 30 วัน งานที่ขอเพิ่มทีหลังเราบอกราคาก่อนทำ</p>
-            <p>ราคายังไม่รวม VAT ค่าโดเมน โฮสติ้ง และบริการภายนอก{levels ? <> แต่ละแพ็กเกจมีสิ่งที่ยังไม่รวมต่างกัน <a href="#compare-packages">ดูสิ่งที่ยังไม่รวม</a></> : null} งานที่ทำให้เป็นของลูกค้าเมื่อชำระครบ <Link href="/th/terms">อ่านเงื่อนไขทั้งหมด</Link></p>
+            <p>ราคายังไม่รวม VAT ค่าโดเมน โฮสติ้ง และบริการภายนอก{levels ? <> แต่ละแพ็กเกจมีสิ่งที่ยังไม่รวมต่างกัน <a href="#package-details">ดูสิ่งที่ยังไม่รวม</a></> : null} งานที่ทำให้เป็นของลูกค้าเมื่อชำระครบ <Link href="/th/terms">อ่านเงื่อนไขทั้งหมด</Link></p>
           </>
         )}
       </Conditions>
@@ -95,6 +103,14 @@ export default function PricingPlans({ lang, keys }: { lang: Lang; keys?: string
         <div id="compare-packages" className="mt-16 scroll-mt-24">
           <h2 className="mb-8 text-center" style={{ color: 'var(--heading)', fontWeight: 600, fontSize: 'clamp(1.6rem,3vw,2.3rem)', lineHeight: 1.35 }}>{c.compare}: {svc.label[lang]}</h2>
           <CompareTable en={en} heads={tiers.map((t) => ({ name: t.name, price: startPrice(t, m) + (t.monthly ? c.perShort : '') }))} groups={groups} />
+        </div>
+      )}
+
+      {packages.length > 0 && (
+        <div id="package-details" key={`${svc.key}-details`} className="mt-20 scroll-mt-24">
+          <h2 className="text-center" style={{ color: 'var(--heading)', fontWeight: 600, fontSize: 'clamp(1.6rem,3vw,2.3rem)', lineHeight: 1.35 }}>{c.detail.title}</h2>
+          <p className="mt-3 mb-8 mx-auto max-w-2xl text-center leading-relaxed" style={{ color: 'rgb(var(--fg) / 0.75)' }}>{c.detail.intro}</p>
+          <PackageDetails c={c.detail} packages={packages} factors={priceFactors(svc.key, lang)} terms={SHARED_TERMS[lang]} open={Math.max(popular, 0)} />
         </div>
       )}
     </div>
