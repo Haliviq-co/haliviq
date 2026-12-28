@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import LiveDemo from '@/components/service/demo/LiveDemo'
 import ServiceDetails from '@/components/service/ServiceDetails'
 import PlanCards, { type CompareGroup, type Plan } from '@/components/service/PlanCards'
 import { t, type Lang } from '@/lib/i18n'
@@ -22,7 +23,6 @@ export type MonthlyPlanPageProps = {
   h1: string
   lead: string
   contacts: Contact[]
-  mock: { name: string; tag: string; dishes: [string, string][]; buttons: [string, string][]; note: string }
   plansTitle: string
   plansLead: string
   plans: Plan[]
@@ -95,8 +95,8 @@ export default function MonthlyPlanPage(p: MonthlyPlanPageProps) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
         <section className="relative overflow-hidden pt-[120px] pb-20" style={{ background: 'var(--bg)' }}>
-          <div className="max-w-6xl mx-auto px-4 lg:px-10 grid lg:grid-cols-[1.15fr_1fr] gap-14 items-center">
-            <div>
+          <div className="max-w-6xl mx-auto px-4 lg:px-10">
+            <div className="max-w-3xl">
               <p style={{ color: 'var(--accent-2)', fontWeight: 600 }}>{p.eyebrow}</p>
               <h1 className="mt-3" style={{ color: 'var(--heading)', fontWeight: 700, fontSize: 'clamp(2.2rem,5vw,3.75rem)', lineHeight: 1.25, textWrap: 'balance' }}>
                 {/* Thai has no spaces between words, so keep each phrase together when the line breaks */}
@@ -108,33 +108,7 @@ export default function MonthlyPlanPage(p: MonthlyPlanPageProps) {
                 <a href="#plans" className="underline" style={{ color: 'var(--accent)', fontWeight: 600 }}>{en ? 'See monthly prices' : 'ดูราคารายเดือน'}</a>
               </p>
             </div>
-
-            <figure className="mx-auto w-full" style={{ maxWidth: 300 }}>
-              <div className="rounded-[36px] p-2.5" style={{ background: '#17152B', boxShadow: '0 30px 60px -24px rgba(26,27,46,.55)' }}>
-                <div className="rounded-[27px] overflow-hidden" style={{ background: '#FFFDF8', color: '#2B2118' }}>
-                  <div className="px-5 pt-8 pb-6" style={{ background: 'linear-gradient(150deg,#7A2E1D,#C4622D)', color: '#fff' }}>
-                    <i className="ti ti-soup" style={{ fontSize: 34 }} aria-hidden="true" />
-                    <p className="mt-3" style={{ fontWeight: 700, fontSize: '1.3rem', lineHeight: 1.3 }}>{p.mock.name}</p>
-                    <p className="text-sm mt-1">{p.mock.tag}</p>
-                  </div>
-                  <ul className="px-5 py-3">
-                    {p.mock.dishes.map(([d, pr]) => (
-                      <li key={d} className="flex justify-between gap-3 py-2.5 text-sm" style={{ borderBottom: '1px solid #EFE6D8' }}>
-                        <span>{d}</span><span style={{ fontWeight: 700 }}>{pr}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="grid grid-cols-3 gap-2 px-4 pb-6 pt-2">
-                    {p.mock.buttons.map(([icon, label]) => (
-                      <span key={label} className="flex flex-col items-center gap-1 rounded-xl py-3 text-xs" style={{ background: '#F6EBDD', color: '#7A2E1D', fontWeight: 600 }}>
-                        <i className={`ti ${icon}`} style={{ fontSize: 20 }} aria-hidden="true" />{label}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-              <figcaption className="text-center text-sm mt-4" style={{ color: 'rgb(var(--fg) / 0.7)' }}>{p.mock.note}</figcaption>
-            </figure>
+            <div className="mt-14"><LiveDemo bare slug={p.path.split('/').pop()!} lang={lang} /></div>
           </div>
         </section>
 

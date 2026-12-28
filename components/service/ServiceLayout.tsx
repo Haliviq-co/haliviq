@@ -4,6 +4,7 @@ import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import HeroScene from '@/components/service/HeroScene'
+import LiveDemo from '@/components/service/demo/LiveDemo'
 import ServiceDetails from '@/components/service/ServiceDetails'
 import ServiceGuideTH from '@/components/service/ServiceGuideTH'
 import { t, type Lang } from '@/lib/i18n'
@@ -28,6 +29,8 @@ type Props = {
   heroCtaLabel?: string
   heroShowSecondaryCta?: boolean
   postHeroSlot?: React.ReactNode
+  /** Service slug: shows the iPhone + iPad demo from components/service/demo under the hero. */
+  demo?: string
   /** Service keys from lib/pricing-data.ts; shows a package pricing section after the hero. */
   pricing?: string[]
   /** Key in lib/th-service-guides.ts; Thai pages show that guide after the prices. */
@@ -87,7 +90,7 @@ export default function ServiceLayout({
   badge, title, subtitle, heroDesc, heroBullets,
   color='var(--purple)', bg='var(--purple-bg)',
   heroImg, whyImg, whyImg2, featureImg, processImg,
-  heroSlot, heroDark=false, heroMotion=false, heroVisual, heroShowBullets=false, heroCtaLabel, heroShowSecondaryCta=true, postHeroSlot, pricing, guide,
+  heroSlot, heroDark=false, heroMotion=false, heroVisual, heroShowBullets=false, heroCtaLabel, heroShowSecondaryCta=true, postHeroSlot, demo, pricing, guide,
   whyTitle, whyDesc, whyPoints,
   features, steps, outcomes, caseStudies, faqs, related,
   ctaTitle='อยากเริ่มโปรเจกต์กับเราไหม?',
@@ -212,6 +215,7 @@ export default function ServiceLayout({
         )}
 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serviceLd(lang as Lang, title, heroDesc || subtitle, pricing).replace(/</g, '\\u003c') }} />
+        {demo && <LiveDemo slug={demo} lang={lang} />}
         {pricing && pricing.length > 0 && <ServicePricing lang={lang as Lang} keys={pricing} />}
         {guide && lang === 'th' && <ServiceGuideTH guide={guide} />}
         {postHeroSlot}

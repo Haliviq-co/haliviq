@@ -28,7 +28,6 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
 }
 
 const shared = { path: PATH, currency: 'USD', area: 'United States' } as const
-const dishes: [string, string][] = [['Pad Thai', '$15'], ['Green Curry', '$17'], ['Mango Sticky Rice', '$9']]
 
 const th: MonthlyPlanPageProps = {
   ...shared,
@@ -38,11 +37,6 @@ const th: MonthlyPlanPageProps = {
   lead: 'คุยกับเราเป็นภาษาไทยได้เลย เราทำเว็บภาษาอังกฤษให้ลูกค้าที่นั่นดูเมนู โทร และกดเส้นทางมาร้าน เริ่ม $99 ต่อเดือน',
   // Exception to "no WhatsApp on Thai pages": these owners live in the US, where LINE is less common.
   contacts: [{ ...WHATSAPP_US('สวัสดีครับ/ค่ะ สนใจทำเว็บรายเดือนให้ร้านอาหารไทยในอเมริกา'), label: 'คุยทาง WhatsApp' }, { ...LINE, bg: undefined }, MEET_TH],
-  mock: {
-    name: 'Sample Thai Kitchen', tag: 'Open daily, 11 am to 9 pm', dishes,
-    buttons: [['ti-phone', 'Call'], ['ti-map-pin', 'Directions'], ['ti-tools-kitchen-2', 'Menu']],
-    note: 'ภาพตัวอย่างหน้าเว็บบนมือถือ ไม่ใช่ร้านจริง',
-  },
   plansTitle: 'ราคารายเดือน เป็นดอลลาร์',
   plansLead: 'เริ่มจากมีเว็บก่อนก็ได้ พอร้านพร้อมค่อยให้เราช่วยดูแลการตลาดเพิ่ม',
   plans: [
@@ -143,11 +137,6 @@ const en: MonthlyPlanPageProps = {
   h1: 'A Thai restaurant website, paid by the month',
   lead: 'Send us your menu, photos and hours. We build a site where guests can read the menu, call you and get directions, from $99 a month. Talk to us in Thai or English.',
   contacts: [WHATSAPP_US("Hi Haliviq, I'm interested in a monthly website for my Thai restaurant."), MEET_EN],
-  mock: {
-    name: 'Sample Thai Kitchen', tag: 'Open daily, 11 am to 9 pm', dishes,
-    buttons: [['ti-phone', 'Call'], ['ti-map-pin', 'Directions'], ['ti-tools-kitchen-2', 'Menu']],
-    note: 'Example of the mobile site, not a real restaurant',
-  },
   plansTitle: 'Monthly prices',
   plansLead: 'Start with the website alone and add marketing when your restaurant is ready for it.',
   plans: [
