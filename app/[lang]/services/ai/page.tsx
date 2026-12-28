@@ -34,10 +34,10 @@ export async function generateStaticParams() {
 export async function generateMetadata(props: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
   const params = await props.params
   const isEN = params.lang === 'en'
-  const title = isEN ? 'AI Development Company | AI Agents & RAG | Haliviq' : 'บริษัทพัฒนา AI รับทำ AI Agent และ Chatbot องค์กร | Haliviq'
+  const title = isEN ? 'AI Development Company | AI Agents & RAG | Haliviq' : 'รับทำแชทบอทและ AI Agent สำหรับธุรกิจ | Haliviq'
   const description = isEN
     ? 'Haliviq is an AI development company. We build AI agents, RAG assistants that answer from your own documents, and LLM features inside your products.'
-    : 'รับพัฒนาระบบ AI สำหรับธุรกิจ: AI Agent, Chatbot ที่ตอบจากเอกสารของบริษัท (RAG) และฟีเจอร์ LLM ในผลิตภัณฑ์ เริ่มจากงานที่ทีมทำด้วยมือ และวัดผลได้จริง'
+    : 'รับทำแชทบอทและระบบ AI สำหรับธุรกิจ: AI Agent, Chatbot ที่ตอบจากเอกสารของบริษัท (RAG) และฟีเจอร์ LLM ในผลิตภัณฑ์ เริ่มจากงานที่ทีมทำด้วยมือ และวัดผลได้จริง'
   const url = `https://www.haliviq.com/${params.lang}/services/ai`
   return {
     title,

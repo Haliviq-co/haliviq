@@ -37,7 +37,7 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
     ? 'E-Commerce Development Company | Haliviq'
     : 'รับสร้างเว็บ E-Commerce กรุงเทพฯ แบบ Headless | Haliviq'
   const description = isEN
-    ? 'Custom e-commerce development in Thailand on Medusa.js: a storefront built for your brand, PromptPay and Stripe checkout, shipping and ERP integrations.'
+    ? 'Custom e-commerce development on Medusa.js: a storefront built for your brand, Stripe checkout, shipping and ERP integrations.'
     : 'Haliviq รับสร้างร้านออนไลน์บน Medusa.js หน้าร้านออกแบบเฉพาะแบรนด์ รองรับ PromptPay และ Stripe เชื่อมระบบขนส่งและ ERP โค้ดเป็นของคุณ ไม่มีค่าธรรมเนียมต่อธุรกรรม'
   const url = `https://www.haliviq.com/${params.lang}/services/ecommerce`
   return {

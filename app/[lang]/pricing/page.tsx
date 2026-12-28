@@ -12,7 +12,7 @@ export async function generateStaticParams() {
 export async function generateMetadata(props: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
   const params = await props.params
   const isEN = params.lang === 'en'
-  const title = isEN ? 'Pricing and Packages | Haliviq' : 'ราคาและแพ็กเกจ | Haliviq'
+  const title = isEN ? 'Pricing and Packages | Haliviq' : 'ราคาทำเว็บไซต์ แอป โลโก้ และระบบ AI | Haliviq'
   const description = isEN
     ? 'Starting prices in USD for websites, e-commerce, branding, mobile apps, AI assistants, CRM, ERP, SEO and support. Fixed quote after a free 30-minute call.'
     : 'ราคาเริ่มต้นรับทำเว็บไซต์ อีคอมเมิร์ซ แบรนดิ้ง แอปมือถือ AI Assistant CRM ERP SEO และดูแลระบบ เป็นเงินบาท สรุปราคาจริงหลังคุยฟรี 30 นาที'

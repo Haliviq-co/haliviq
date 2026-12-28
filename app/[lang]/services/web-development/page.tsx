@@ -47,10 +47,10 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
   const isEN = params.lang === 'en'
   const title = isEN
     ? "Web Development Company | Haliviq"
-    : "รับทำเว็บไซต์และเว็บแอป กรุงเทพฯ | Haliviq"
+    : "รับทำเว็บไซต์ ออกแบบเฉพาะธุรกิจ บอกราคาก่อน | Haliviq"
   const description = isEN
     ? "Haliviq is a web development company. We build fast Next.js websites, e-commerce and web apps with SEO, CMS and local hosting, then support them."
-    : "Haliviq รับทำเว็บไซต์ เว็บ E-Commerce และเว็บแอปที่กรุงเทพฯ ด้วย Next.js โหลดเร็ว ทำ SEO เชื่อม CMS พร้อมดูแลต่อหลังเปิดตัว"
+    : "รับทำเว็บไซต์ร้านค้า บริษัท และ E-Commerce ออกแบบเฉพาะธุรกิจ โหลดเร็ว ใช้บนมือถือได้ดี เลือกเพิ่มระบบแก้เนื้อหาเองได้ ดูราคาเริ่มต้นบนเว็บก่อนคุย และดูแลต่อหลังเปิดตัว"
   const url = `https://www.haliviq.com/${params.lang}/services/web-development`
   return {
     title,
@@ -67,7 +67,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
   const prefix = `/${params.lang}`
 
   const badge    = isEN ? 'Engineering / Web Development'  : 'Engineering / Web Development'
-  const title    = isEN ? 'Web Development'  : 'พัฒนาเว็บไซต์'
+  const title    = isEN ? 'Web Development'  : 'รับทำเว็บไซต์'
   const subtitle = ''
   const heroDesc = isEN ? 'We build websites and web apps for companies across Thailand, from a marketing site that has to rank on Google to a customer portal with logins, payments and dashboards. Each one is made with Next.js and TypeScript, tuned to load quickly on a mid-range phone, and connected to a CMS so your own team can edit content. You get clean code you own, a staging site to review before launch, and a team that stays around to fix and improve things afterwards.'  : 'เรารับทำเว็บไซต์และเว็บแอปให้บริษัทในกรุงเทพฯ และทั่วไทย ตั้งแต่เว็บการตลาดที่ต้องติดอันดับ Google ไปจนถึงพอร์ทัลลูกค้าที่มีระบบล็อกอิน ชำระเงิน และ dashboard ทุกงานสร้างด้วย Next.js และ TypeScript ปรับให้โหลดเร็วแม้บนมือถือระดับกลาง และต่อกับ CMS ให้ทีมของคุณแก้เนื้อหาเองได้ คุณจะได้โค้ดที่เป็นของคุณ เว็บ staging ให้ดูก่อนเปิดตัว และทีมที่อยู่ช่วยแก้และปรับปรุงต่อหลังจากนั้น'
   const whyTitle = isEN ? 'Why a slow website is a business liability'    : 'ทำไมเว็บที่ช้าถึงเป็นภาระของธุรกิจ'

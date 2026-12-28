@@ -11,10 +11,10 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
   const params = await props.params;
   const isEN = params.lang === 'en'
   const title = isEN
-    ? 'Growth Strategy Consulting for Thai Startups | Haliviq'
+    ? 'Growth Strategy Consulting for Startups | Haliviq'
     : 'ที่ปรึกษา Growth Strategy สำหรับธุรกิจดิจิทัล | Haliviq'
   const description = isEN
-    ? 'Growth strategy for SaaS, e-commerce and mobile apps in Thailand: funnel and cohort analysis, A/B testing, retention and channel strategy led by real data.'
+    ? 'Growth strategy for SaaS, e-commerce and mobile apps: funnel and cohort analysis, A/B testing, retention and channel strategy led by real data.'
     : 'Haliviq ช่วยวางกลยุทธ์การเติบโตให้ SaaS อีคอมเมิร์ซ และโมบายแอปในไทย ตั้งแต่ Funnel และ Cohort Analysis A/B Test ไปจนถึงรักษาลูกค้าและวางช่องทางด้วยข้อมูลจริง'
   const url = `https://www.haliviq.com/${params.lang}/services/growth-strategy`
   return {
