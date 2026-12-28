@@ -7,7 +7,7 @@ const OFFICE = ['layout-dashboard', 'file-text', 'package', 'users', 'chart-bar'
 const support = (app: boolean): Demo => ({
   caps: [['ลูกค้าแจ้งปัญหาพร้อมรูป', 'A user reports a problem with a photo'], ['ทีมรับเรื่องและแก้ทันที', 'The team picks it up and starts fixing'], ['แก้เสร็จ แจ้งกลับให้รู้', 'Fixed, and the user is told']],
   view: (s, t) => {
-    const c = app ? '#1F5FBF' : '#6B3FD4'
+    const c = app ? '#5A4BD6' : '#5A4BD6'
     const what = app ? t('หน้าจ่ายเงินโหลดช้า', 'Checkout loads slowly') : t('ใบเสร็จไม่ออก', 'Receipt not printing')
     const st = [t('รอรับเรื่อง', 'Waiting'), t('กำลังแก้', 'Fixing'), t('แก้แล้ว', 'Fixed')][s]
     const tone = (['wait', 'c', 'ok'] as const)[s]
@@ -36,7 +36,7 @@ export const TEAM_SCENES: Record<string, Demo> = {
         phone: <Ph c={c} title={t('ผู้ช่วย AI', 'AI Assistant')} sub={t('ใช้ข้อมูลของบริษัทคุณ', 'Uses your company documents')} ic="sparkles" cta={s === 0 ? t('ถามเลย', 'Ask') : s === 1 ? t('ร่างข้อความตอบลูกค้า', 'Draft a reply') : undefined} ctaIc="send" tap={s < 2}><Msg me i={0}>{q}</Msg>{s > 0 && <><Msg i={1}>{a}</Msg><It ic="file-text" t={t('นโยบายคืนสินค้า.pdf', 'Refund policy.pdf')} s={t('หน้า 2', 'Page 2')} i={8} /></>}{s === 2 && <><Msg me i={2}>{t('ร่างข้อความให้หน่อย', 'Draft the reply')}</Msg><It ic="check" t={t('หัวหน้าอนุมัติแล้ว', 'Approved by your lead')} s={t('ส่งให้ลูกค้าแล้ว', 'Sent to the customer')} isNew /></>}</Ph>,
         pad: <Pad c={c} title={s < 2 ? t('AI กำลังอ่านเอกสาร', 'AI reading your documents') : t('รอคนตรวจ', 'Waiting for review')} live={t('ทำงานอยู่', 'Working')} nav={['message-circle', 'file-text', 'users', 'settings']} at={s < 2 ? 1 : 0} cols="1fr 1.25fr">
           <Col h={t('เอกสารของบริษัท', 'Company documents')} ic="file-text"><It ic="file-text" t={t('นโยบายคืนสินค้า', 'Refund policy')} on={s > 0} tag={s ? t('เจอแล้ว', 'Found') : undefined} tone="ok" /><It ic="file-text" t={t('คู่มือพนักงาน', 'Staff handbook')} /><It ic="table" t={t('ราคาสินค้า', 'Price list')} /></Col>
-          <Col h={s === 2 ? t('ข้อความที่จะส่ง', 'Reply to send') : t('ข้อความในเอกสาร', 'In the document')} ic={s === 2 ? 'send' : 'search'}><Card><p>{s === 2 ? t('สวัสดีค่ะ คืนสินค้าได้ภายใน 7 วันนะคะ รบกวนส่งรูปสินค้าและเลขออเดอร์มาให้ร้านด้วยค่ะ', 'Hi! You can return it within 7 days. Please send a photo of the item and your order number.') : <>{t('ข้อ 4 การคืนสินค้า ', 'Section 4. Returns. ')}<mark style={{ background: s ? '#ffe89a' : 'none', color: 'inherit' }}>{t('ลูกค้าคืนได้ภายใน 7 วัน หากยังไม่ได้ใช้งาน', 'Customers may return unused items within 7 days')}</mark>{t(' พร้อมรูปและเลขออเดอร์', ' with a photo and order number.')}</>}</p></Card>{s === 2 ? <It ic="check" t={t('อนุมัติและส่ง', 'Approve and send')} tag={t('อนุมัติแล้ว', 'Approved')} tone="ok" isNew /> : <Prog v={s ? 100 : 45} />}</Col>
+          <Col h={s === 2 ? t('ข้อความที่จะส่ง', 'Reply to send') : t('ข้อความในเอกสาร', 'In the document')} ic={s === 2 ? 'send' : 'search'}><Card><p>{s === 2 ? t('สวัสดีค่ะ คืนสินค้าได้ภายใน 7 วันนะคะ รบกวนส่งรูปสินค้าและเลขออเดอร์มาให้ร้านด้วยค่ะ', 'Hi! You can return it within 7 days. Please send a photo of the item and your order number.') : <>{t('ข้อ 4 การคืนสินค้า ', 'Section 4. Returns. ')}<mark style={{ background: s ? '#d9d3fb' : 'none', color: 'inherit' }}>{t('ลูกค้าคืนได้ภายใน 7 วัน หากยังไม่ได้ใช้งาน', 'Customers may return unused items within 7 days')}</mark>{t(' พร้อมรูปและเลขออเดอร์', ' with a photo and order number.')}</>}</p></Card>{s === 2 ? <It ic="check" t={t('อนุมัติและส่ง', 'Approve and send')} tag={t('อนุมัติแล้ว', 'Approved')} tone="ok" isNew /> : <Prog v={s ? 100 : 45} />}</Col>
         </Pad>,
       }
     },
@@ -45,7 +45,7 @@ export const TEAM_SCENES: Record<string, Demo> = {
   'ai-erp': {
     caps: [['ถามสต็อกเหมือนคุยกับคน', 'Ask about stock in plain words'], ['AI ร่างใบสั่งซื้อให้', 'AI drafts the purchase order'], ['คุณกดอนุมัติ ระบบอัปเดตทุกฝ่าย', 'You approve and every team is updated']],
     view: (s, t) => {
-      const c = '#0F5FA8'
+      const c = '#5A4BD6'
       return {
         phone: s < 2
           ? <Ph c={c} title={t('ผู้ช่วยร้าน', 'Business Assistant')} ic="sparkles" cta={s ? t('อนุมัติใบสั่งซื้อ', 'Approve order') : t('ร่างใบสั่งซื้อ', 'Draft the order')} ctaIc={s ? 'check' : 'file-text'} tap><Msg me i={0}>{t('อะไรใกล้หมดบ้าง', 'What is running low?')}</Msg><Msg i={1}>{t('กระเป๋าหนังเหลือ 3 ใบ ปกติขายหมดในไม่กี่วัน', 'Leather totes: 3 left. They usually sell out in a few days')}</Msg>{s === 1 ? <Kv rows={[[t('สินค้า', 'Item'), t('กระเป๋าหนัง', 'Leather tote')], [t('จำนวน', 'Quantity'), '30'], [t('ยอดรวม', 'Total'), t('฿18,000', '$600')]]} /> : <It img="bag" t={t('กระเป๋าหนัง', 'Leather tote')} tag={t('เหลือ 3', '3 left')} tone="bad" i={7} />}</Ph>
@@ -61,7 +61,7 @@ export const TEAM_SCENES: Record<string, Demo> = {
   'erp-crm': {
     caps: [['บันทึกลูกค้าใหม่จากหน้างาน', 'Add a new customer on the spot'], ['ส่งใบเสนอราคาจากมือถือ', 'Send a quote from your phone'], ['ปิดงานได้ ทุกฝ่ายเห็นพร้อมกัน', 'Win the deal and every team sees it']],
     view: (s, t) => {
-      const c = '#B4431F', who = t('ร้านกาแฟตัวอย่าง', 'Sample Coffee'), v = t('฿45,000', '$1,500')
+      const c = '#5A4BD6', who = t('ร้านกาแฟตัวอย่าง', 'Sample Coffee'), v = t('฿45,000', '$1,500')
       const deal = <It ic="building-store" t={who} s={v} isNew />
       const cols: [string, React.ReactNode][] = [[t('ลูกค้าใหม่', 'New'), <It key="a" ic="user" t={t('ร้านดอกไม้', 'Flower shop')} s={t('โทรกลับ', 'Call back')} />], [t('เสนอราคา', 'Quoted'), <It key="b" ic="user" t={t('คลินิก', 'Clinic')} s={t('฿80,000', '$2,600')} />], [t('ปิดได้', 'Won'), <It key="c" ic="check" t={t('โรงแรม', 'Hotel')} s={t('฿120,000', '$4,000')} />]]
       return {
@@ -78,7 +78,7 @@ export const TEAM_SCENES: Record<string, Demo> = {
   automation: {
     caps: [['ถ่ายรูปใบเสร็จส่งเข้าระบบ', 'Take a photo of a receipt'], ['ระบบอ่านและกรอกให้เอง', 'The system reads it and fills the form'], ['ลงบัญชีและแจ้งคนเกี่ยวข้อง', 'It is filed and the right people are told']],
     view: (s, t) => {
-      const c = '#4B45C6', v = t('฿1,840', '$62.40')
+      const c = '#5A4BD6', v = t('฿1,840', '$62.40')
       const flow = [['camera', t('รับรูปใบเสร็จ', 'Receive the photo')], ['scan', t('อ่านร้าน วันที่ ยอด', 'Read shop, date, total')], ['table', t('ลงตารางบัญชี', 'Add to the accounts')], ['bell', t('แจ้งฝ่ายบัญชี', 'Tell the accountant')]]
       const n = [1, 2, 4][s]
       return {
@@ -98,7 +98,7 @@ export const TEAM_SCENES: Record<string, Demo> = {
   'data-analytics': {
     caps: [['เปิดดูยอดขายทุกสาขาจากมือถือ', 'See every branch from your phone'], ['กดดูสาขาที่ยอดตก', 'Open the branch that dropped'], ['รู้สาเหตุ แล้วสั่งงานต่อได้เลย', 'Find the cause and assign the fix']],
     view: (s, t) => {
-      const c = '#0B6E99', br = t('สาขาเมือง,สาขาหาด,สาขาสนามบิน', 'Downtown,Beach,Airport').split(',')
+      const c = '#5A4BD6', br = t('สาขาเมือง,สาขาหาด,สาขาสนามบิน', 'Downtown,Beach,Airport').split(',')
       return {
         phone: s === 0
           ? <Ph c={c} title={t('ยอดขายวันนี้', 'Sales today')} sub={t('ทุกสาขา', 'All branches')} ic="chart-bar"><Kpis o={[[t('฿84,200', '$8,420'), t('รวม', 'Total')], ['312', t('บิล', 'Orders')]]} /><Card><Bars v={[45, 60, 52, 75, 68, 88, 80]} /></Card><It ic="building-store" t={br[0]} r={t('฿38,100', '$3,810')} /><It ic="building-store" t={br[1]} r={t('฿14,600', '$1,460')} tag={t('ลดลง', 'Down')} tone="bad" tap /><It ic="building-store" t={br[2]} r={t('฿31,500', '$3,150')} /></Ph>
@@ -134,7 +134,7 @@ export const TEAM_SCENES: Record<string, Demo> = {
   'enterprise-solutions': {
     caps: [['คำขอจากฝ่ายหนึ่ง', 'One team sends a request'], ['ผ่านผู้อนุมัติตามลำดับ', 'It goes through the right approvers'], ['ทุกระบบอัปเดตตรงกัน', 'Every system stays in step']],
     view: (s, t) => {
-      const c = '#23407A', sys: [string, string][] = [['users', t('บุคคล', 'HR')], ['cash', t('บัญชี', 'Finance')], ['package', t('คลัง', 'Stock')], ['shield-check', t('สิทธิ์เข้าใช้', 'Access')]]
+      const c = '#5A4BD6', sys: [string, string][] = [['users', t('บุคคล', 'HR')], ['cash', t('บัญชี', 'Finance')], ['package', t('คลัง', 'Stock')], ['shield-check', t('สิทธิ์เข้าใช้', 'Access')]]
       return {
         phone: s === 0
           ? <Ph c={c} title={t('พนักงานใหม่', 'New employee')} sub={t('ฝ่ายบุคคล', 'HR')} ic="users" cta={t('ส่งอนุมัติ', 'Send for approval')} tap><Kv rows={[[t('ชื่อ', 'Name'), t('คุณมาย', 'Maya')], [t('ตำแหน่ง', 'Role'), t('ฝ่ายขาย', 'Sales')], [t('เริ่มงาน', 'Starts'), t('1 ก.พ.', 'Feb 1')]]} /><p className="ld-sec">{t('ต้องเตรียม', 'To prepare')}</p><Chips o={[t('โน้ตบุ๊ก', 'Laptop'), t('อีเมล', 'Email'), t('บัตรเข้าตึก', 'Badge')]} /></Ph>
@@ -152,7 +152,7 @@ export const TEAM_SCENES: Record<string, Demo> = {
   cybersecurity: {
     caps: [['ระบบเจอการล็อกอินที่ผิดปกติ', 'An unusual login is spotted'], ['คุณกดบล็อกได้จากมือถือ', 'You block it from your phone'], ['บัญชีปลอดภัย มีบันทึกครบ', 'The account is safe and logged']],
     view: (s, t) => {
-      const c = '#1C4E80'
+      const c = '#5A4BD6'
       return {
         phone: s === 0
           ? <Ph c={c} title={t('แจ้งเตือนความปลอดภัย', 'Security alert')} ic="shield" cta={t('ไม่ใช่ฉัน บล็อกเลย', 'Not me. Block it')} ctaIc="lock" tap><It ic="alert-triangle" t={t('มีคนล็อกอินจากที่ใหม่', 'Login from a new place')} s={t('เมื่อครู่นี้', 'Just now')} isNew /><Kv rows={[[t('บัญชี', 'Account'), 'admin'], [t('ที่ไหน', 'Where'), t('ต่างประเทศ', 'Another country')], [t('เครื่อง', 'Device'), t('ไม่เคยใช้', 'Never seen')]]} /><p>{t('ใช่คุณหรือเปล่า', 'Was this you?')}</p></Ph>
@@ -170,7 +170,7 @@ export const TEAM_SCENES: Record<string, Demo> = {
   'pdpa-compliance': {
     caps: [['ลูกค้าเลือกได้ว่าจะให้ข้อมูลอะไร', 'Customers choose what they share'], ['ขอดูหรือลบข้อมูลของตัวเองได้', 'They can ask to see or delete it'], ['ทีมทำตามคำขอและมีหลักฐาน', 'Your team acts and keeps a record']],
     view: (s, t) => {
-      const c = '#0F766E'
+      const c = '#5A4BD6'
       return {
         phone: s === 0
           ? <Ph c={c} title={t('ความเป็นส่วนตัว', 'Your privacy')} ic="lock" cta={t('บันทึกตัวเลือก', 'Save my choices')} tap><p>{t('เลือกได้เอง เปลี่ยนทีหลังได้', 'It is up to you. Change it any time.')}</p><It ic="settings" t={t('จำเป็นต่อการใช้งาน', 'Needed to work')} tag={t('เปิดเสมอ', 'Always on')} /><It ic="mail" t={t('รับข่าวสาร', 'News and offers')} tag={t('ยินยอม', 'Yes')} tone="ok" /><It ic="chart-bar" t={t('วิเคราะห์การใช้งาน', 'Analytics')} tag={t('ไม่ยินยอม', 'No')} /></Ph>
@@ -188,7 +188,7 @@ export const TEAM_SCENES: Record<string, Demo> = {
   'cloud-services-migration': {
     caps: [['ดูว่าระบบไหนย้ายก่อน', 'See what moves first'], ['ย้ายทีละส่วน ร้านยังขายได้', 'Move piece by piece while you stay open'], ['ย้ายครบ เข้าใช้ได้ทุกที่', 'All moved, reachable from anywhere']],
     view: (s, t) => {
-      const c = '#1769AA', sys: [string, string][] = [['shopping-cart', t('ระบบขาย', 'Sales')], ['package', t('คลังสินค้า', 'Stock')], ['receipt', t('บัญชี', 'Accounts')], ['photo', t('ไฟล์และรูป', 'Files')]]
+      const c = '#5A4BD6', sys: [string, string][] = [['shopping-cart', t('ระบบขาย', 'Sales')], ['package', t('คลังสินค้า', 'Stock')], ['receipt', t('บัญชี', 'Accounts')], ['photo', t('ไฟล์และรูป', 'Files')]]
       const n = [0, 2, 4][s]
       return {
         phone: s < 2
@@ -205,7 +205,7 @@ export const TEAM_SCENES: Record<string, Demo> = {
   'cloud-devops': {
     caps: [['ทีมส่งงานใหม่ ระบบทดสอบให้', 'New code is tested automatically'], ['กดปล่อยงานจากมือถือ', 'Approve the release from your phone'], ['ขึ้นจริงแล้ว ถ้ามีปัญหาย้อนกลับได้', 'It goes live, and can be rolled back']],
     view: (s, t) => {
-      const c = '#3D4DB7', st = [t('สร้างงาน', 'Build'), t('ทดสอบ', 'Test'), t('รออนุมัติ', 'Approval'), t('ขึ้นจริง', 'Live')]
+      const c = '#5A4BD6', st = [t('สร้างงาน', 'Build'), t('ทดสอบ', 'Test'), t('รออนุมัติ', 'Approval'), t('ขึ้นจริง', 'Live')]
       return {
         phone: s < 2
           ? <Ph c={c} title={t('เวอร์ชัน 2.4', 'Version 2.4')} sub={s ? t('พร้อมปล่อย', 'Ready to release') : t('กำลังทดสอบ', 'Testing')} ic="rocket" cta={s ? t('ปล่อยเลย', 'Release now') : undefined} ctaIc="rocket" tap={s === 1}><Time o={st} n={s + 1} /><It ic="checks" t={t('ทดสอบผ่าน', 'Tests passed')} r={s ? '48/48' : '31/48'} i={1} /><Prog v={s ? 100 : 64} /><It ic="history" t={t('ย้อนกลับได้', 'Can roll back')} s={t('เวอร์ชัน 2.3 เก็บไว้', 'Version 2.3 is kept')} i={2} /></Ph>
@@ -220,10 +220,10 @@ export const TEAM_SCENES: Record<string, Demo> = {
   'application-modernization': {
     caps: [['ระบบเก่าใช้ยาก เปิดได้แค่ในออฟฟิศ', 'The old system is slow and office-only'], ['ย้ายทีละหน้า งานไม่สะดุด', 'Replace it one screen at a time'], ['ระบบใหม่ใช้ได้บนมือถือ ข้อมูลเดิมครบ', 'The new one works on phones, data intact']],
     view: (s, t) => {
-      const c = s === 0 ? '#5c6470' : '#5A4BD6', mods = t('ลูกค้า,ออเดอร์,คลัง,รายงาน', 'Customers,Orders,Stock,Reports').split(','), n = [0, 2, 4][s]
+      const c = s === 0 ? '#5b5670' : '#5A4BD6', mods = t('ลูกค้า,ออเดอร์,คลัง,รายงาน', 'Customers,Orders,Stock,Reports').split(','), n = [0, 2, 4][s]
       return {
         phone: s === 0
-          ? <Ph c={c} title={t('ระบบเดิม', 'Old system')} web="192.168.1.20"><div style={{ border: '1px solid #999', background: '#d8d8d4', fontSize: 'calc(8*var(--u))', padding: '3%', lineHeight: 1.9 }}>{['CUST_ID 000412', 'ORD_NO  88213', 'QTY 1   AMT 1290.00', 'STATUS  P', 'WHS  01   BIN A-04'].map((x) => <div key={x} style={{ borderBottom: '1px solid #aaa', whiteSpace: 'pre' }}>{x}</div>)}</div><It ic="zoom-in" t={t('ตัวเล็ก กดยาก', 'Tiny and hard to tap')} /><It ic="wifi-off" t={t('นอกออฟฟิศเปิดไม่ได้', 'No access outside the office')} /></Ph>
+          ? <Ph c={c} title={t('ระบบเดิม', 'Old system')} web="192.168.1.20"><div style={{ border: '1px solid #999', background: '#dcdae6', fontSize: 'calc(8*var(--u))', padding: '3%', lineHeight: 1.9 }}>{['CUST_ID 000412', 'ORD_NO  88213', 'QTY 1   AMT 1290.00', 'STATUS  P', 'WHS  01   BIN A-04'].map((x) => <div key={x} style={{ borderBottom: '1px solid #aaa', whiteSpace: 'pre' }}>{x}</div>)}</div><It ic="zoom-in" t={t('ตัวเล็ก กดยาก', 'Tiny and hard to tap')} /><It ic="wifi-off" t={t('นอกออฟฟิศเปิดไม่ได้', 'No access outside the office')} /></Ph>
           : <Ph c={c} title={t('ออเดอร์ #88213', 'Order #88213')} sub={t('หน้าใหม่', 'New screen')} ic="package" cta={s === 1 ? t('อัปเดตสถานะ', 'Update status') : undefined} tap={s === 1}><It img="bag" t={t('กระเป๋าหนัง', 'Leather tote')} s={t('จำนวน 1', 'Qty 1')} r={t('฿1,290', '$49')} /><Kv rows={[[t('ลูกค้า', 'Customer'), t('คุณแนน', 'Anna')], [t('ที่เก็บ', 'Shelf'), 'A-04']]} /><Time o={[t('รับออเดอร์', 'Received'), t('แพ็กของ', 'Packed'), t('ส่งแล้ว', 'Shipped')]} n={s + 1} />{s === 2 && <It ic="check" t={t('บันทึกแล้ว', 'Saved')} isNew />}</Ph>,
         pad: <Pad c="#5A4BD6" title={t('ย้ายจากระบบเดิม', 'Moving off the old system')} live={`${n}/4`} nav={['layout-dashboard', 'package', 'database', 'settings']} cols="1.15fr 1fr">
           <Col h={t('แต่ละส่วน', 'Modules')} ic="layout-grid">{mods.map((m, i) => <It key={m} ic={['users', 'shopping-cart', 'package', 'chart-bar'][i]} t={m} tag={i < n ? t('ระบบใหม่', 'New') : t('ระบบเดิม', 'Old')} tone={i < n ? 'ok' : undefined} on={i === n - 1} i={i} />)}</Col>
