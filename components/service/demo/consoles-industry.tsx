@@ -1,0 +1,52 @@
+import type { Demo } from './LiveDemo'
+import { consoleDemo as c } from './console'
+import { INDUSTRY_CONSOLES_B } from './consoles-industry-b'
+
+export const INDUSTRY_CONSOLES: Record<string, Demo> = {
+  ...INDUSTRY_CONSOLES_B,
+  'industry/manufacturing': c({
+    ic: 'building-factory', app: ['ผังเครื่องจักร ไลน์ A', 'Machine floor, line A'], who: ['ทีมซ่อมบำรุง', 'Maintenance team'],
+    caps: [['ระบบเห็นเครื่องเริ่มผิดปกติก่อนเครื่องหยุด', 'The system spots a machine drifting before it stops'], ['ช่างเปิดดูสาเหตุและอะไหล่จากมือถือ', 'The technician checks the cause and the part on a phone'], ['ซ่อมเสร็จ ไลน์เดินต่อ ประวัติเก็บครบ', 'Fixed, running again, with the full record kept']],
+    kpi: [[['เครื่องที่เดินอยู่', 'Running'], ['11/12', '12/12']], [['ใช้เครื่องคุ้มแค่ไหน', 'OEE'], ['76%', '84%']], [['หยุดวันนี้', 'Downtime'], ['18 นาที~18 min', '22 นาที~22 min']], [['ใบงานค้าง', 'Open jobs'], ['5', '4']]],
+    big: [['แรงสั่นเครื่อง M-07', 'M-07 vibration'], ['7.8 mm/s', '2.1 mm/s']],
+    vt: ['อุณหภูมิเครื่องจักรตอนนี้', 'Machine temperature now'],
+    viz: { k: 'grid', cols: 4, cells: [['M-01', '62°C'], ['M-02', '58°C'], ['M-03', '64°C'], ['M-04', '61°C'], ['M-05', '60°C'], ['M-06', '66°C'], ['M-07', ['91°C', '63°C']], ['M-08', '59°C'], ['M-09', '63°C'], ['M-10', '57°C'], ['M-11', '65°C'], ['M-12', '62°C']], hot: 6 },
+    list: ['ใบงานซ่อม', 'Work orders'],
+    rows: [['tool', ['ปั๊มอัด M-07', 'Press M-07'], ['ลูกปืนเริ่มสึก', 'Bearing wear'], ['', '']], ['settings', ['สายพาน C-2', 'Belt C-2'], ['ตรวจตามรอบ', 'Planned check'], ['พรุ่งนี้', 'Tomorrow']], ['droplet', ['น้ำมัน M-03', 'Oil, M-03'], ['เปลี่ยนตามชั่วโมง', 'Hours reached'], ['ศุกร์', 'Friday']]],
+    hot: ['M-07 ร้อนและสั่นเกินเกณฑ์', 'M-07 is over its heat and vibration limit'], now: [['ด่วน', 'Urgent'], ['กำลังซ่อม', 'In repair'], ['เดินปกติ', 'Running']],
+    why: [[['ลูกปืนสึก', 'Worn bearing'], 78], [['น้ำมันหล่อลื่นต่ำ', 'Low oil'], 16], [['แกนไม่ตรง', 'Misalignment'], 6]],
+    ai: ['เปลี่ยนลูกปืน 6205 มีของในคลัง 4 ชิ้น ช่วงพัก 12:00', 'Replace bearing 6205 (4 in stock) during the 12:00 break'],
+    kv: [[['อะไหล่', 'Part'], ['ลูกปืน 6205', 'Bearing 6205']], [['ชั้นเก็บ', 'Shelf'], ['คลัง 1 · B-14', 'Store 1 · B-14']], [['ช่าง', 'Technician'], ['ช่างต้น', 'Tom']]],
+    cta: ['เปิดใบงานซ่อม', 'Open work order'], done: ['ซ่อมเสร็จแล้ว', 'Repair complete'], log: [['เซนเซอร์เตือน', 'Sensor alert'], ['ช่างรับงาน เบิกอะไหล่', 'Job taken, part issued'], ['ทดสอบเครื่องผ่าน', 'Test run passed']],
+  }),
+  'industry/healthcare': c({
+    ic: 'heart-rate-monitor', app: ['ติดตามคนไข้ หอผู้ป่วย 5', 'Ward 5 monitoring'], who: ['พยาบาลเวรบ่าย', 'Evening shift nurse'],
+    caps: [['สัญญาณชีพขึ้นจอพยาบาลตลอดเวลา', 'Vital signs reach the nurse station live'], ['ค่าผิดปกติ เปิดดูรายละเอียดจากมือถือ', 'Open the details of an unusual reading on a phone'], ['ส่งต่อให้แพทย์ และบันทึกลงประวัติ', 'Hand over to the doctor and save it to the record']],
+    kpi: [[['คนไข้ในหอ', 'Patients'], '24'], [['เตียงว่าง', 'Free beds'], '4'], [['ต้องดูด่วน', 'Urgent'], ['1', '0']], [['ยาที่ให้แล้ว', 'Doses given'], ['38/42', '39/42']]],
+    big: [['ออกซิเจน เตียง 12', 'Oxygen, bed 12'], ['91%', '97%']],
+    vt: ['สัญญาณชีพ เตียง 12', 'Vital signs, bed 12'],
+    viz: { k: 'wave', rows: [[['ชีพจร', 'Heart rate'], ['104', '82'], 'ecg'], [['ออกซิเจน', 'Oxygen'], ['91%', '97%'], 'sine'], [['หายใจ', 'Breaths'], ['24', '18'], 'sine']], hot: 1 },
+    list: ['คนไข้ที่ต้องดู', 'Watch list'],
+    rows: [['bed', ['เตียง 12', 'Bed 12'], ['ออกซิเจนลดลง', 'Oxygen falling'], ['', '']], ['bed', ['เตียง 07', 'Bed 07'], ['วัดไข้ 18:00', 'Temp check 6 pm'], ['ตามเวลา', 'On time']], ['bed', ['เตียง 15', 'Bed 15'], ['เตรียมกลับบ้าน', 'Going home'], ['พร้อม', 'Ready']]],
+    hot: ['เตียง 12 ออกซิเจนต่ำกว่าเกณฑ์', 'Bed 12 oxygen is below the limit'], now: [['ต้องดูด่วน', 'Urgent'], ['กำลังดูแล', 'In care'], ['คงที่', 'Stable']],
+    why: [[['ลดลงใน 20 นาที', 'Fell over 20 min'], 82], [['ชีพจรเร็วขึ้น', 'Pulse rising'], 64], [['ไข้', 'Fever'], 12]],
+    ai: ['แจ้งแพทย์เวร และวัดซ้ำใน 5 นาที', 'Call the doctor on duty and measure again in 5 minutes'],
+    kv: [[['คนไข้', 'Patient'], ['HN 004-218', 'HN 004-218']], [['แพ้ยา', 'Allergy'], ['เพนิซิลลิน', 'Penicillin']], [['แพทย์เวร', 'On duty'], ['พญ. ตัวอย่าง', 'Dr. Sample']]],
+    cta: ['แจ้งแพทย์เวร', 'Call the doctor'], done: ['แพทย์รับเคสแล้ว', 'Doctor has taken over'], log: [['ค่าต่ำกว่าเกณฑ์', 'Reading below limit'], ['พยาบาลตรวจและแจ้งแพทย์', 'Nurse checked and called'], ['อาการคงที่ บันทึกแล้ว', 'Stable and recorded']],
+  }),
+  'industry/logistics': c({
+    ic: 'truck', app: ['ศูนย์คุมรถขนส่ง', 'Fleet control'], who: ['ผู้จัดการขนส่ง', 'Fleet manager'],
+    caps: [['เห็นรถทุกคันบนแผนที่พร้อมเวลาถึง', 'Every truck on the map with its arrival time'], ['รถจะถึงช้า ระบบหาทางเลือกให้', 'A truck runs late and the system finds options'], ['เปลี่ยนเส้นทาง คนขับและลูกค้ารู้ทันที', 'Reroute, and the driver and customer both know']],
+    kpi: [[['รถวิ่งอยู่', 'On the road'], '42'], [['ส่งทันเวลา', 'On time'], ['93%', '96%']], [['ใกล้ถึง', 'Arriving'], ['7', '8']], [['ค่าน้ำมันต่อเที่ยว', 'Fuel per trip'], '฿1,840~$52']],
+    big: [['ช้ากว่านัด', 'Running late'], ['48 นาที~48 min', '6 นาที~6 min']],
+    vt: ['รถที่กำลังวิ่ง', 'Trucks on the road'],
+    viz: { k: 'map', pins: [[45, 48, ['คลังกลาง', 'Main hub']], [16, 20, ['เชียงใหม่', 'Chiang Mai']], [78, 22, ['ขอนแก่น', 'Khon Kaen']], [74, 70, ['ระยอง', 'Rayong']], [20, 76, ['สุราษฎร์', 'Surat Thani']]], hot: 3 },
+    list: ['เที่ยวรถ', 'Trips'],
+    rows: [['truck', ['รถ 70-2184', 'Truck 70-2184'], ['ไประยอง 18 พาเลท', 'Rayong, 18 pallets'], ['', '']], ['truck', ['รถ 71-0932', 'Truck 71-0932'], ['ไปขอนแก่น', 'Khon Kaen'], ['ตามเวลา', 'On time']], ['truck', ['รถ 70-5521', 'Truck 70-5521'], ['ไปสุราษฎร์', 'Surat Thani'], ['ตามเวลา', 'On time']]],
+    hot: ['รถ 70-2184 จะถึงช้า 48 นาที', 'Truck 70-2184 will be 48 min late'], now: [['จะช้า', 'Late'], ['หาเส้นทาง', 'Rerouting'], ['ทันนัด', 'Back on time']],
+    why: [[['รถติดหน้านิคม', 'Traffic at the estate'], 71], [['ออกจากคลังช้า', 'Left the hub late'], 22], [['ฝนตก', 'Rain'], 7]],
+    ai: ['เลี่ยงไปทางหลวง 36 ถึงเร็วขึ้น 42 นาที', 'Take Highway 36 and arrive 42 minutes sooner'],
+    kv: [[['ลูกค้า', 'Customer'], ['โรงงานตัวอย่าง', 'Sample Factory']], [['นัดส่ง', 'Due'], ['14:00 น.', '2:00 pm']], [['คนขับ', 'Driver'], ['คุณบอย', 'Ben']]],
+    cta: ['เปลี่ยนเส้นทาง', 'Send new route'], done: ['ส่งเส้นทางใหม่แล้ว', 'New route sent'], log: [['ระบบคาดว่าจะช้า', 'Delay predicted'], ['เลือกเส้นทางใหม่', 'New route chosen'], ['แจ้งคนขับและลูกค้า', 'Driver and customer told']],
+  }),
+}

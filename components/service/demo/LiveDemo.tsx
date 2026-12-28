@@ -1,13 +1,13 @@
 import './live-demo.css'
 import DemoPlayer from './DemoPlayer'
-import { SHOP_SCENES } from './scenes-shop'
-import { TEAM_SCENES } from './scenes-team'
-import { BUILD_SCENES } from './scenes-build'
+import { MORE_CONSOLES } from './consoles-more'
+import { SERVICE_CONSOLES } from './consoles-service'
+import { INDUSTRY_CONSOLES } from './consoles-industry'
 
 export type T = (th: string, en: string) => string
 export type Demo = { caps: [string, string][]; view: (step: number, t: T) => { phone: React.ReactNode; pad: React.ReactNode } }
 
-const DEMOS: Record<string, Demo> = { ...SHOP_SCENES, ...TEAM_SCENES, ...BUILD_SCENES }
+const DEMOS: Record<string, Demo> = { ...MORE_CONSOLES, ...SERVICE_CONSOLES, ...INDUSTRY_CONSOLES }
 
 /** iPhone + iPad showing one service in use, step by step. */
 export default function LiveDemo({ slug, lang, bare }: { slug: string; lang: 'th' | 'en'; bare?: boolean }) {

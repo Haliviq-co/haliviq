@@ -1,11 +1,12 @@
 // Moves a demo from one step to the next: whatever is the same stays still, cards slide to
 // their new place, numbers count and new things arrive. Works on any screen built from parts.tsx.
 const EASE = 'cubic-bezier(.22,.9,.3,1)'
-const SEL = '.ld-body>*,.ld-cols>*:not(.ld-col),.ld-col>*,.ld-foot>*,.ld-it'
+const SEL = '.ld-main>.ld-kpis,.ld-body>*,.ld-cols>*:not(.ld-col),.ld-col>*,.ld-foot>*,.ld-it'
 
 const units = (f: Element) => [...f.querySelectorAll<HTMLElement>(SEL)].filter((e) => e.matches('.ld-it') || !e.querySelector('.ld-it'))
 const name = (e: Element) => (e.matches('.ld-it') ? e.querySelector('.ld-tx b')?.textContent ?? '' : '')
-const same = (a: Element, b: Element) => a.className === b.className && a.innerHTML === b.innerHTML
+const cls = (e: Element) => e.getAttribute('class')
+const same = (a: Element, b: Element) => cls(a) === cls(b) && a.innerHTML === b.innerHTML
 const kind = (e: Element) => e.classList[0] ?? e.tagName
 
 /** Animations started here, so the next step can end them cleanly. */
@@ -42,7 +43,7 @@ export function playStep(stage: HTMLElement, from: number | null, to: number): R
         go(e, [{ transform: `scaleX(${parseFloat(o.style.width) / Math.max(1, parseFloat(e.style.width))})` }, { transform: 'none' }], 1000, at)
       } else if (!e.children.length && e.textContent !== o.textContent) {
         if (!count(e, o.textContent, at)) pop(e, at)
-      } else if (e.className !== o.className) pop(e, at)
+      } else if (!(e instanceof SVGElement) && cls(e) !== cls(o) && !e.matches('.ld-it,.lx-grid *,.lx-gantt *,.lx-canvas *,.lx-map *')) pop(e, at)
     })
     return true
   }

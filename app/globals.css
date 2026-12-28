@@ -95,6 +95,7 @@ html[data-theme="light"] {
   --shadow-c:  26 27 46;
   --purple-bg: #EEEDFB;
   --lime-bg:   #E9F7F9;
+  --hero-num:  #4636BD;
 }
 .theme-dark { color: var(--ink); }
 body, header, section, footer { transition: background-color .25s ease, border-color .25s ease; }

@@ -1,3 +1,4 @@
+import LiveDemo from '@/components/service/demo/LiveDemo'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -103,6 +104,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
             </div>
           </div>
         </section>
+
+        <LiveDemo slug="web-design" lang="en" />
 
         <section className="py-16" style={{ background: 'var(--bg-1)' }}>
           <div className="mx-auto max-w-5xl px-6">
