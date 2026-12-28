@@ -1,5 +1,6 @@
 import type React from 'react'
 import Link from 'next/link'
+import Fold from './Fold'
 import { BADGE_COLOR, detailIcon, featureIcon, rowIcons } from '@/lib/feature-icons'
 
 // Building blocks for every price section: the package card and the comparison table.
@@ -103,12 +104,14 @@ export function CompareTable({ en, heads, groups }: { en: boolean; heads: Head[]
           ))}
         </div>
         {groups.map((g, k) => (
-          <details key={g.title} open className="group">
-            <summary className={`flex items-center gap-3 px-5 md:px-7 py-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden ${k === groups.length - 1 ? 'rounded-b-[24px] group-open:rounded-none' : ''}`} style={{ background: 'var(--bg-1)', borderBottom: '1px solid var(--line)' }}>
+          <Fold key={g.title} open
+            summaryClass={`flex items-center gap-3 px-5 md:px-7 py-4 ${k === groups.length - 1 ? 'rounded-b-[24px] group-open:rounded-none' : ''}`}
+            summaryStyle={{ background: 'var(--bg-1)', borderBottom: '1px solid var(--line)' }}
+            summary={<>
               <i className={`ti ${g.icon}`} style={{ fontSize: 21, color: 'var(--accent)' }} aria-hidden="true" />
               <span style={{ color: 'var(--heading)', fontWeight: 600, fontSize: '1.1rem' }}>{g.title}</span>
-              <i className="ti ti-chevron-down ml-auto transition-transform group-open:rotate-180" style={{ fontSize: 19, color: 'rgb(var(--fg) / 0.7)' }} aria-hidden="true" />
-            </summary>
+              <i className="ti ti-chevron-down ml-auto transition-transform duration-300 group-open:rotate-180 group-data-[closing]:!rotate-0" style={{ fontSize: 19, color: 'rgb(var(--fg) / 0.7)' }} aria-hidden="true" />
+            </>}>
             <div role="table" aria-label={g.title}>
               <div role="row" className="sr-only">
                 <span role="columnheader">{en ? 'Detail' : 'รายละเอียด'}</span>
@@ -123,7 +126,7 @@ export function CompareTable({ en, heads, groups }: { en: boolean; heads: Head[]
                 </div>
               ))}
             </div>
-          </details>
+          </Fold>
         ))}
       </div>
       {unknown && <p className="mt-4 text-center" style={{ color: 'rgb(var(--fg) / 0.75)', fontSize: '0.95rem' }}>{en ? '– means this package does not state it. Ask us and we will confirm.' : 'เครื่องหมาย – คือแพ็กเกจนั้นไม่ได้ระบุไว้ ถามทีมได้เลย'}</p>}
@@ -164,20 +167,21 @@ export function PackageDetails({ c, packages, factors, terms, open }: { c: Detai
     <div className="text-left">
       <div className="rounded-[24px] overflow-hidden" style={{ border: '1px solid var(--line)', background: 'var(--card)' }}>
         {packages.map((x, i) => (
-          <details key={x.name} open={i === open} className="group" style={{ borderTop: i ? '1px solid var(--line)' : undefined }}>
-            <summary className="flex items-center gap-3 px-5 md:px-7 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden group-open:[background:var(--bg-1)]">
+          <Fold key={x.name} open={i === open} style={{ borderTop: i ? '1px solid var(--line)' : undefined }}
+            summaryClass="flex items-center gap-3 px-5 md:px-7 py-5 transition-colors duration-300 group-open:[background:var(--bg-1)]"
+            summary={<>
               <span className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
                 <span style={{ color: 'var(--accent)', fontWeight: 700, fontSize: '1.2rem' }}>{x.name}</span>
                 <span style={{ color: 'rgb(var(--fg) / 0.75)', fontSize: '0.95rem' }}>{x.price}{x.time ? ` · ${c.time} ${x.time}` : ''}</span>
               </span>
-              <i className="ti ti-chevron-down ml-auto shrink-0 transition-transform group-open:rotate-180" style={{ fontSize: 20, color: 'rgb(var(--fg) / 0.7)' }} aria-hidden="true" />
-            </summary>
+              <i className="ti ti-chevron-down ml-auto shrink-0 transition-transform duration-300 group-open:rotate-180 group-data-[closing]:!rotate-0" style={{ fontSize: 20, color: 'rgb(var(--fg) / 0.7)' }} aria-hidden="true" />
+            </>}>
             <div className="grid gap-9 px-5 md:px-7 py-7 md:grid-cols-[repeat(auto-fit,minmax(220px,1fr))]">
               {x.steps.length > 0 && <DetailList title={c.steps} icon="list-numbers" items={x.steps} mark="number" />}
               <DetailList title={c.prepare} icon="clipboard-check" items={x.prepare} mark="icon" />
               <DetailList title={c.excluded} icon="circle-x-filled" items={x.excluded} mark="out" />
             </div>
-          </details>
+          </Fold>
         ))}
       </div>
       {factors.length > 0 && (
