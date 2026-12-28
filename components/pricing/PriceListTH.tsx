@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import { PRICING, DISCOUNT_PCT } from '@/lib/pricing-data'
 import { cardText, items } from '@/lib/pricing-lists'
+import { featureIcon } from '@/lib/feature-icons'
+import { ColorIcon } from './PlanParts'
 
 // Plain list of starting prices so every service is readable without switching tabs.
 const PAGE: Record<string, string> = {
@@ -38,7 +40,7 @@ export default function PriceListTH() {
             <p style={{ color: 'rgb(var(--fg) / 0.8)' }}>{r.monthly ? 'ทำต่อเนื่องทุกเดือน' : r.time || 'ประเมินตามงาน'}</p>
             <ul className="space-y-1.5">
               {r.inc.map((x) => (
-                <li key={x} className="flex gap-2.5 leading-snug" style={{ color: 'rgb(var(--fg) / 0.88)' }}><i className="ti ti-check shrink-0" style={{ fontSize: 18, color: 'var(--accent-2)' }} aria-hidden="true" />{x}</li>
+                <li key={x} className="flex gap-2.5 leading-snug" style={{ color: 'rgb(var(--fg) / 0.88)' }}><ColorIcon {...featureIcon(x)} />{x}</li>
               ))}
             </ul>
           </div>

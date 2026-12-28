@@ -10,6 +10,17 @@ const PINK = 'linear-gradient(135deg,#C93A86,#F07CB4)'
 const LINE = 'linear-gradient(135deg,#06B34C,#06C755)'
 
 const RULES: [RegExp, string, string][] = [
+  [/^(ราคาเริ่มต้น|ราคาก่อนลด|จ่ายครั้งแรก|starting price|price before)/i, 'credit-card-filled', GREEN],
+  [/^(ระยะเวลา|timeline|minimum term)/i, 'clock-filled', TEAL],
+  [/^(ไม่รวมในราคา|not in the price)/i, 'info-circle-filled', ORANGE],
+  [/ถ่ายคลิป|video shoots/i, 'camera-filled', PINK],
+  [/\bVAT\b|ภาษี|sales tax/i, 'receipt', TEAL],
+  [/HIS/, 'database', TEAL],
+  [/แพทย์|doctor/i, 'user-filled', TEAL],
+  [/^(แพ็กเกจ|packages)$/i, 'discount', PINK],
+  [/ความเร็ว|^speed/i, 'bolt', ORANGE],
+  [/เจ้าของ|ownership/i, 'shield-check-filled', GREEN],
+  [/^ad spend/i, 'speakerphone', PINK],
   [/เว็บจากแบบ|เว็บภาษาอังกฤษ|template site/i, 'device-mobile-filled', PURPLE],
   [/ปุ่ม LINE/i, 'brand-line', LINE],
   [/ไฟล์ครบ|complete files/i, 'file-text', BLUE],
@@ -42,6 +53,11 @@ const RULES: [RegExp, string, string][] = [
   [/ลูกค้า|customer|สมาชิก|member|ผู้ใช้|user|ทีม|team|เวิร์กช็อป|workshop|สัมภาษณ์|interview|อบรม|training|ส่งต่อคน|person|ที่ปรึกษา|advisor|คุยสรุป|briefing/i, 'user-filled', TEAL],
   [/ข้อมูล|data|โมดูล|module|หลังบ้าน|back office/i, 'database', TEAL],
   [/เชื่อม|integrat|อัตโนมัติ|automat|CI\/CD|ขยาย|scaling|scal/i, 'bolt', ORANGE],
+  [/สาขา|ภูมิภาค|branches|region/i, 'map-pin-filled', RED],
+  [/ลิงก์|link/i, 'link', BLUE],
+  [/กลยุทธ์|strategy|คำแนะนำ|guidance|ปัญหาและโอกาส|problems and/i, 'bulb-filled', ORANGE],
+  [/ทดสอบ|testing|health check|test and/i, 'circle-check-filled', GREEN],
+  [/ผู้ช่วย|assistant|ซัพพอร์ต|support/i, 'user-filled', TEAL],
   [/แก้|fix|เครื่องมือ|tool|ปรับ|optimi|tuning/i, 'settings-filled', PURPLE],
 ]
 
@@ -50,3 +66,7 @@ export function featureIcon(text: string): { icon: string; color: string } {
   return hit ? { icon: hit[1], color: hit[2] } : { icon: 'star-filled', color: PURPLE }
 }
 export const BADGE_COLOR = BLUE
+
+/** Icons for a comparison row. Rows about both phone systems show both logos. */
+export const rowIcons = (label: string) =>
+  /iOS.*Android/i.test(label) ? [{ icon: 'brand-apple-filled', color: PURPLE }, { icon: 'brand-android', color: GREEN }] : [featureIcon(label)]

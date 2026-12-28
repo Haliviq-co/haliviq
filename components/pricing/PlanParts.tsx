@@ -1,6 +1,6 @@
 import type React from 'react'
 import Link from 'next/link'
-import { BADGE_COLOR, featureIcon } from '@/lib/feature-icons'
+import { BADGE_COLOR, featureIcon, rowIcons } from '@/lib/feature-icons'
 
 // Building blocks for every price section: the package card and the comparison table.
 // Cells: true = included, false = not included, null = not stated, or a short text.
@@ -26,7 +26,7 @@ type CardProps = {
   more?: string
 }
 
-function ColorIcon({ icon, color }: { icon: string; color: string }) {
+export function ColorIcon({ icon, color }: { icon: string; color: string }) {
   return <i className={`ti ti-${icon} shrink-0 self-start`} style={{ fontSize: 22, lineHeight: 1.05, backgroundImage: color, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }} aria-hidden="true" />
 }
 
@@ -116,7 +116,9 @@ export function CompareTable({ en, heads, groups }: { en: boolean; heads: Head[]
               </div>
               {g.rows.map((r, n) => (
                 <div key={r.label} role="row" className={`${row} py-4 gap-y-3`} style={{ borderBottom: k === groups.length - 1 && n === g.rows.length - 1 ? undefined : '1px solid var(--line)' }}>
-                  <span role="rowheader" className="col-span-full md:col-span-1 px-5 md:px-7 leading-snug" style={{ color: 'var(--ink)', fontWeight: 500 }}>{r.label}</span>
+                  <span role="rowheader" className="col-span-full md:col-span-1 flex gap-2.5 px-5 md:px-7 leading-snug" style={{ color: 'var(--ink)', fontWeight: 500 }}>
+                    <span className="flex shrink-0 gap-1" aria-hidden="true">{rowIcons(r.label).map((x) => <ColorIcon key={x.icon} {...x} />)}</span>{r.label}
+                  </span>
                   {r.cells.map((v, i) => <span key={i} role="cell" className="px-2 text-center"><Value v={v} en={en} /></span>)}
                 </div>
               ))}

@@ -1,3 +1,5 @@
+import { featureIcon } from '@/lib/feature-icons'
+import { ColorIcon } from '@/components/pricing/PlanParts'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import FAQ from '@/components/FAQ'
@@ -373,7 +375,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
               </div>
               {compareRows.map(([topic, typical, ours]) => (
                 <div key={topic} role="row" className="grid grid-cols-2 md:grid-cols-[1fr_1.3fr_1.3fr] gap-x-5 gap-y-2 px-5 md:px-7 py-5" style={{ borderTop: '1px solid var(--line)' }}>
-                  <span role="rowheader" className="col-span-2 md:col-span-1" style={{ color: 'var(--ink)', fontWeight: 600 }}>{topic}</span>
+                  <span role="rowheader" className="col-span-2 md:col-span-1 flex gap-2.5" style={{ color: 'var(--ink)', fontWeight: 600 }}><ColorIcon {...featureIcon(topic)} />{topic}</span>
                   <span role="cell" style={{ ...bodyText, color: 'rgb(var(--fg) / 0.75)' }}>{typical}</span>
                   <span role="cell" className="flex gap-2.5" style={bodyText}><i className="ti ti-circle-check shrink-0 mt-0.5" style={{ fontSize: 20, color: 'var(--accent)' }} aria-hidden="true" /><span>{ours}</span></span>
                 </div>
