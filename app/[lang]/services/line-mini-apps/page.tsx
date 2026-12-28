@@ -51,8 +51,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
   const prefix = `/${params.lang}`
 
   const badge    = isEN ? 'Commerce / LINE Mini Apps'  : 'Commerce / LINE Mini Apps'
-  const title    = isEN ? 'Meet Customers'  : 'พบลูกค้าตรงที่'
-  const subtitle = isEN ? 'Where They Already Are: LINE'    : 'พวกเขาอยู่แล้ว: LINE'
+  const title    = isEN ? 'Meet Customers'  : 'รับทำ LINE OA'
+  const subtitle = isEN ? 'Where They Already Are: LINE'    : 'และ LINE Mini App'
   const heroDesc = isEN ? 'We build LINE Mini Apps, chat-based ordering, and Official Account setups so Thai customers can browse, ask a question, and pay without leaving the app that is already open on their phone. Behind the chat window we connect your catalog, stock, and order system, so what customers see matches what you can really deliver. It suits retailers, restaurants, clinics, and service brands whose customers already talk to them on LINE.'  : 'เราสร้าง LINE Mini App ระบบสั่งซื้อผ่านแชท และตั้งค่า Official Account ให้ลูกค้าคนไทยเลือกดูสินค้า ถามข้อมูล และจ่ายเงินได้โดยไม่ต้องออกจากแอปที่เปิดอยู่บนมือถืออยู่แล้ว หลังหน้าต่างแชท เราเชื่อมแคตตาล็อก สต็อก และระบบออเดอร์ของคุณ สิ่งที่ลูกค้าเห็นจึงตรงกับที่คุณส่งมอบได้จริง เหมาะกับร้านค้า ร้านอาหาร คลินิก และแบรนด์บริการที่ลูกค้าคุยกับเราทาง LINE อยู่แล้ว'
   const whyTitle = isEN ? 'Why LINE is the platform, not just a channel'    : 'ทำไม LINE ถึงเป็นแพลตฟอร์ม ไม่ใช่แค่ช่องทาง'
   const whyDesc  = isEN ? 'In Thailand people ask a shop a question, send a photo, and pay a friend all in the same chat app. When you treat LINE as just another place to post promotions, customers still have to leave it to open your website or install your app, and many never come back. A Mini App keeps the whole visit, from first look to payment, inside the conversation they already started.'  : 'ในไทย คนถามร้านค้า ส่งรูป และโอนเงินให้เพื่อน ทั้งหมดอยู่ในแอปแชทตัวเดียวกัน ถ้าคุณมอง LINE เป็นแค่ที่ลงโปรโมชัน ลูกค้ายังต้องออกจากแชทไปเปิดเว็บหรือติดตั้งแอปของคุณ และหลายคนไม่กลับมาอีก Mini App ทำให้ทั้งการมาเยี่ยมชม ตั้งแต่เห็นสินค้าครั้งแรกจนถึงจ่ายเงิน จบอยู่ในบทสนทนาที่เขาเริ่มไว้แล้ว'
@@ -442,7 +442,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
   )
 
   return (
-    <ServiceLayout pricing={["line"]}
+    <ServiceLayout guide="line-mini-apps" pricing={["line"]}
       lang={params.lang as Lang}
       badge={badge} title={title} subtitle={subtitle}
       heroDesc={heroDesc} heroBullets={heroBullets}
