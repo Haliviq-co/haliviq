@@ -54,7 +54,7 @@ export const caseStudies: CaseStudy[] = [
     slug: 'savelberg',
     industryTag: 'F&B',
     result: 'เว็บไซต์ใหม่',
-    year: '2025',
+    year: '2021',
     th: {
       ...hTH,
       badge: 'F&B',
@@ -746,7 +746,7 @@ export const caseStudies: CaseStudy[] = [
     slug: 'canapaya-residences',
     industryTag: 'Real Estate',
     result: 'เว็บไซต์ใหม่',
-    year: '2025',
+    year: '2019',
     th: {
       ...hTH,
       badge: 'Real Estate',
@@ -1394,7 +1394,7 @@ export const caseStudies: CaseStudy[] = [
     slug: 'prima-marine',
     industryTag: 'Logistics & Marine',
     result: 'เว็บไซต์ใหม่',
-    year: '2025',
+    year: '2021',
     th: {
       ...hTH,
       badge: 'ขนส่งและโลจิสติกส์ทางทะเล',
