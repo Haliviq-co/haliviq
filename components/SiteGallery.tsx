@@ -21,7 +21,7 @@ function Browser({ src, i, host, client, en }: Shot) {
 
 function Phone({ src, i, client, en, style }: Shot & { style?: React.CSSProperties }) {
   return (
-    <div className="rounded-[30px] p-[6px]" style={{ background: '#0b0a14', border: '1px solid rgb(var(--fg) / 0.18)', boxShadow: '0 30px 60px -25px rgb(0 0 0 / 0.6)', ...style }}>
+    <div className="rounded-[30px] p-[6px]" style={{ background: 'linear-gradient(160deg, #7B6EF6, #5A4ED4)', border: '1px solid rgb(255 255 255 / 0.28)', boxShadow: '0 30px 60px -25px rgb(0 0 0 / 0.6)', ...style }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={src} alt={`${client} ${en ? 'website, mobile' : 'เว็บไซต์ หน้าจอมือถือ'} ${i + 1}`} loading="lazy" width={720} height={1558} className="w-full h-auto block rounded-[24px]" />
     </div>

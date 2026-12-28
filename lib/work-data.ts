@@ -124,8 +124,8 @@ export const workProjects: WorkProject[] = [
       ],
       "techHeading": "เทคโนโลยีและเครื่องมือ",
       "tech": [
-        "Next.js front-end ทำให้หน้าเว็บโหลดเร็ว และ URL อ่านง่ายสำหรับเสิร์ชเอนจิน",
-        "Headless CMS แก้เมนูและคอนเทนต์ผ่านตัวแก้ไขง่ายๆ ไม่ต้องแตะโค้ด",
+        "WordPress ทำให้หน้าเว็บโหลดเร็ว และ URL อ่านง่ายสำหรับเสิร์ชเอนจิน",
+        "หลังบ้าน WordPress แก้เมนูและคอนเทนต์ผ่านตัวแก้ไขง่ายๆ ไม่ต้องแตะโค้ด",
         "Cloud hosting และ CDN ส่งภาพอาหารขนาดใหญ่จากจุดที่ใกล้ผู้เข้าชม",
         "ระบบจองโต๊ะออนไลน์ ต่อจากหน้าแรกและหน้าสำคัญ",
         "โครงสร้างคอนเทนต์สองภาษา ให้เวอร์ชันไทยกับอังกฤษของแต่ละหน้าตรงกันเสมอ",
@@ -148,7 +148,7 @@ export const workProjects: WorkProject[] = [
         },
         {
           "question": "ใช้เทคโนโลยีอะไรบ้าง",
-          "answer": "หน้าเว็บทำด้วย Next.js ใช้ Headless CMS จัดการคอนเทนต์ วางบน Cloud hosting ที่มี CDN ให้ภาพโหลดเร็ว และมีระบบจองโต๊ะโดยเฉพาะ พร้อมแชทบอท AI ไว้ตอบคำถามลูกค้า"
+          "answer": "หน้าเว็บทำด้วย WordPress ที่จัดการคอนเทนต์ได้ในตัว วางบน Cloud hosting ที่มี CDN ให้ภาพโหลดเร็ว และมีระบบจองโต๊ะโดยเฉพาะ พร้อมแชทบอท AI ไว้ตอบคำถามลูกค้า"
         },
         {
           "question": "ทางร้านอัปเดตเมนูเองได้ไหม ต้องมีนักพัฒนาไหม",
@@ -247,8 +247,8 @@ export const workProjects: WorkProject[] = [
       ],
       "techHeading": "Technology & Tools",
       "tech": [
-        "Next.js front end, for fast page loads and clean URLs that search engines can read",
-        "Headless CMS, so menu and content edits are made in a simple editor rather than in code",
+        "WordPress, for fast page loads and clean URLs that search engines can read",
+        "WordPress editor, so menu and content edits are made in a simple editor rather than in code",
         "Cloud hosting with a CDN, which serves the heavy food photography from a location near the visitor",
         "Online table reservation integration, connected from the homepage and key pages",
         "Bilingual content architecture, with Thai and English versions of each page kept in sync",
@@ -271,7 +271,7 @@ export const workProjects: WorkProject[] = [
         },
         {
           "question": "What technologies were used?",
-          "answer": "The site is built with Next.js on the front end and a headless CMS for content. It runs on cloud hosting with a CDN so the photos load quickly, and it has a dedicated table reservation integration plus an AI chatbot for guest questions."
+          "answer": "The site is built on WordPress, which also manages the content. It runs on cloud hosting with a CDN so the photos load quickly, and it has a dedicated table reservation integration plus an AI chatbot for guest questions."
         },
         {
           "question": "Can the restaurant update menus without a developer?",
@@ -2999,7 +2999,7 @@ export const workProjects: WorkProject[] = [
       ],
       "techHeading": "เทคโนโลยีและเครื่องมือ",
       "tech": [
-        "Next.js front-end ให้หน้าโครงการและแกลเลอรีโหลดเร็ว",
+        "Wix ให้หน้าโครงการและแกลเลอรีโหลดเร็ว",
         "พัฒนา CRM อสังหาริมทรัพย์ มีขั้นตอนที่สะท้อนกระบวนการขาย",
         "เชื่อมฟอร์มเก็บข้อมูลลูกค้า ส่งทุกคำสอบถามเข้า CRM โดยตรง",
         "Cloud hosting และ CDN ส่งภาพโครงการได้ไว",
@@ -3022,7 +3022,7 @@ export const workProjects: WorkProject[] = [
         },
         {
           "question": "ใช้เทคโนโลยีอะไรบ้าง",
-          "answer": "ใช้เว็บการตลาด Next.js เชื่อมตรงกับ CRM อสังหาริมทรัพย์โดยเฉพาะ วางบน Cloud hosting พร้อม CDN"
+          "answer": "ใช้เว็บการตลาดบน Wix เชื่อมตรงกับ CRM อสังหาริมทรัพย์โดยเฉพาะ วางบน Cloud hosting พร้อม CDN"
         },
         {
           "question": "CI แบรนด์ครอบคลุมอะไรบ้าง",
@@ -3116,7 +3116,7 @@ export const workProjects: WorkProject[] = [
       ],
       "techHeading": "Technology & Tools",
       "tech": [
-        "Next.js front end, for fast project and gallery pages",
+        "Wix, for fast project and gallery pages",
         "Real estate CRM development, with stages that mirror the sales process",
         "Lead-capture form integration, passing each enquiry directly to the CRM",
         "Cloud hosting and CDN for responsive delivery of project imagery",
@@ -3139,7 +3139,7 @@ export const workProjects: WorkProject[] = [
         },
         {
           "question": "What technologies were used?",
-          "answer": "A Next.js marketing website connected directly to a dedicated real estate CRM, deployed on cloud hosting with CDN delivery."
+          "answer": "A marketing website on Wix connected directly to a dedicated real estate CRM, deployed on cloud hosting with CDN delivery."
         },
         {
           "question": "What does the brand CI cover?",
@@ -3238,7 +3238,7 @@ export const workProjects: WorkProject[] = [
       ],
       "techHeading": "เทคโนโลยีและเครื่องมือ",
       "tech": [
-        "Next.js front-end ให้หน้าโซลูชันเร็วและเป็นระเบียบ",
+        "Laravel ให้หน้าโซลูชันเร็วและเป็นระเบียบ",
         "แพลตฟอร์ม CRM ที่มี AI ช่วย สำหรับจัดการ pipeline องค์กร",
         "เชื่อมฟอร์มเก็บข้อมูล ส่งคำสอบถามเข้า CRM",
         "Cloud hosting และ CDN ส่งเนื้อหาได้เสถียร",
@@ -3261,7 +3261,7 @@ export const workProjects: WorkProject[] = [
         },
         {
           "question": "ใช้เทคโนโลยีอะไรบ้าง",
-          "answer": "ใช้เว็บไซต์ Next.js เชื่อมกับแพลตฟอร์ม CRM ที่มี AI ช่วย วางบน Cloud hosting พร้อม CDN"
+          "answer": "ใช้เว็บไซต์ที่พัฒนาด้วย Laravel เชื่อมกับแพลตฟอร์ม CRM ที่มี AI ช่วย วางบน Cloud hosting พร้อม CDN"
         },
         {
           "question": "ทำไมจัดโซลูชันตามการใช้งานและประเภทผู้ซื้อ",
@@ -3355,7 +3355,7 @@ export const workProjects: WorkProject[] = [
       ],
       "techHeading": "Technology & Tools",
       "tech": [
-        "Next.js front end, for fast and structured solution pages",
+        "Laravel, for fast and structured solution pages",
         "AI-assisted CRM platform for enterprise pipeline management",
         "Lead-capture form integration, sending enquiries into the CRM",
         "Cloud hosting and CDN for reliable delivery",
@@ -3378,7 +3378,7 @@ export const workProjects: WorkProject[] = [
         },
         {
           "question": "What technologies were used?",
-          "answer": "A Next.js website connected to an AI-assisted CRM platform, deployed on cloud hosting with CDN delivery."
+          "answer": "A Laravel website connected to an AI-assisted CRM platform, deployed on cloud hosting with CDN delivery."
         },
         {
           "question": "Why organize solutions by use case and buyer type?",
@@ -5084,16 +5084,16 @@ export const workProjects: WorkProject[] = [
     "industryTag": "Wellness",
     "year": "2025",
     "th": {
-      "metaTitle": "ทำเว็บไซต์ Shopify แบรนด์เวลเนสไทย | PAÑPURI",
-      "metaDescription": "งานออกแบบ UX/UI และเว็บไซต์ Shopify ที่ปรับแต่งเอง สำหรับ PAÑPURI แบรนด์เวลเนสและสกินแคร์ไทยระดับลักซ์ชัวรี ฝีมือ Haliviq กรุงเทพฯ",
-      "h1": "PAÑPURI: ออกแบบ UX/UI และทำเว็บไซต์ Shopify สำหรับแบรนด์เวลเนส",
+      "metaTitle": "ทำเว็บไซต์ WooCommerce แบรนด์เวลเนสไทย | PAÑPURI",
+      "metaDescription": "งานออกแบบ UX/UI และเว็บไซต์ WooCommerce ที่ปรับแต่งเอง สำหรับ PAÑPURI แบรนด์เวลเนสและสกินแคร์ไทยระดับลักซ์ชัวรี ฝีมือ Haliviq กรุงเทพฯ",
+      "h1": "PAÑPURI: ออกแบบ UX/UI และทำเว็บไซต์ WooCommerce สำหรับแบรนด์เวลเนส",
       "client": "PAÑPURI",
       "badge": "เวลเนส",
       "servicesProvided": [
         "ออกแบบ UX/UI",
-        "พัฒนาเว็บไซต์อีคอมเมิร์ซบน Shopify"
+        "พัฒนาเว็บไซต์อีคอมเมิร์ซบน WooCommerce"
       ],
-      "intro": "แบรนด์เวลเนสและสกินแคร์ระดับลักซ์ชัวรีขายความรู้สึกก่อนขายสินค้า เว็บไซต์จึงต้องบอกคุณภาพของแบรนด์ได้ในแวบเดียว แล้วพาลูกค้าไปชำระเงินอย่างนุ่มนวล Haliviq ทำทั้งการออกแบบ UX/UI และการพัฒนา Shopify ให้ PAÑPURI โดยออกแบบประสบการณ์ก่อน แล้วสร้างตามดีไซน์ที่อนุมัติ ผลคือร้านที่หน้าตาเหมือนแบรนด์ และทีมแบรนด์ดูแลเองได้ แบรนด์ที่กำลังเทียบตัวเลือกสำหรับการพัฒนาเว็บ Shopify ในประเทศไทย ดูงานที่ส่งมอบและเทคโนโลยีที่เลือกได้ด้านล่าง",
+      "intro": "แบรนด์เวลเนสและสกินแคร์ระดับลักซ์ชัวรีขายความรู้สึกก่อนขายสินค้า เว็บไซต์จึงต้องบอกคุณภาพของแบรนด์ได้ในแวบเดียว แล้วพาลูกค้าไปชำระเงินอย่างนุ่มนวล Haliviq ทำทั้งการออกแบบ UX/UI และการพัฒนา WooCommerce ให้ PAÑPURI โดยออกแบบประสบการณ์ก่อน แล้วสร้างตามดีไซน์ที่อนุมัติ ผลคือร้านที่หน้าตาเหมือนแบรนด์ และทีมแบรนด์ดูแลเองได้ แบรนด์ที่กำลังเทียบตัวเลือกสำหรับการพัฒนาเว็บ WooCommerce ในประเทศไทย ดูงานที่ส่งมอบและเทคโนโลยีที่เลือกได้ด้านล่าง",
       "snapshot": [
         {
           "label": "อุตสาหกรรม",
@@ -5101,7 +5101,7 @@ export const workProjects: WorkProject[] = [
         },
         {
           "label": "แพลตฟอร์ม",
-          "value": "เว็บไซต์อีคอมเมิร์ซ (Shopify)"
+          "value": "เว็บไซต์อีคอมเมิร์ซ (WooCommerce)"
         },
         {
           "label": "ปี",
@@ -5117,14 +5117,14 @@ export const workProjects: WorkProject[] = [
         "ถ่ายทอดตำแหน่งลักซ์ชัวรีของแบรนด์ ผ่านโครงสร้างและเลย์เอาต์ของเว็บ",
         "ออกแบบเส้นทางจากการเลือกดูไปถึงชำระเงินให้ลื่น ทั้งบนมือถือและบนจอคอม",
         "จัดสินค้าและคอลเลกชันให้ลูกค้าหาสิ่งที่ต้องการพบได้ง่าย",
-        "ให้ทีมแบรนด์จัดการสินค้า คอนเทนต์ และโปรโมชันบน Shopify ได้เอง",
+        "ให้ทีมแบรนด์จัดการสินค้า คอนเทนต์ และโปรโมชันบน WooCommerce ได้เอง",
         "คุมความเร็วของหน้าเว็บ เพราะภาพหนักๆ ทำให้ร้านลักซ์ชัวรีช้าได้",
         "เผื่อพื้นที่สำหรับสินค้าและคอลเลกชันใหม่เมื่อสายสินค้าโตขึ้น"
       ],
       "deliverablesHeading": "สิ่งที่เราส่งมอบ",
       "deliverables": [
         "ระบบออกแบบ UX/UI สำหรับเว็บไซต์อีคอมเมิร์ซของแบรนด์",
-        "เว็บไซต์อีคอมเมิร์ซบน Shopify ที่แสดงผลได้ดีทุกขนาดหน้าจอ",
+        "เว็บไซต์อีคอมเมิร์ซบน WooCommerce ที่แสดงผลได้ดีทุกขนาดหน้าจอ",
         "หน้าสินค้า คอลเลกชัน และขั้นตอนชำระเงินเฉพาะของแบรนด์",
         "โครงสร้างสินค้าและการจัดหมวดหมู่",
         "ธีมและ component แบบเฉพาะ ปรับให้โหลดเร็ว",
@@ -5142,7 +5142,7 @@ export const workProjects: WorkProject[] = [
           "desc": "เราจัดหมวดหมู่ คอลเลกชัน และคุณสมบัติของสินค้า ให้ค้นหาและเปรียบเทียบง่าย ลูกค้าควรรู้ว่าสินค้าอยู่หมวดไหนก่อนจะเปิดดู"
         },
         {
-          "title": "พัฒนาบน Shopify",
+          "title": "พัฒนาบน WooCommerce",
           "desc": "เราสร้างธีมและ component ตามดีไซน์ที่อนุมัติ ปรับให้เข้ากับแบรนด์ โดยคำนึงถึงความเร็วหน้าเว็บ ภาพถูกจัดการอย่างระวังให้ร้านยังเร็ว"
         },
         {
@@ -5152,8 +5152,8 @@ export const workProjects: WorkProject[] = [
       ],
       "techHeading": "เทคโนโลยีและเครื่องมือ",
       "tech": [
-        "Shopify เป็นแพลตฟอร์มร้านค้า สำหรับสินค้า การชำระเงิน และสต็อก",
-        "ธีมและ component แบบเฉพาะด้วย Liquid",
+        "WooCommerce เป็นแพลตฟอร์มร้านค้า สำหรับสินค้า การชำระเงิน และสต็อก",
+        "ธีมและ component แบบเฉพาะด้วย PHP",
         "ระบบออกแบบ UX/UI ที่ใช้ต่อลงในธีม",
         "ออกแบบจากมือถือเป็นหลัก",
         "ความเร็วหน้าเว็บและการปรับภาพ",
@@ -5163,26 +5163,26 @@ export const workProjects: WorkProject[] = [
       "results": [
         "เปิดตัวเว็บอีคอมเมิร์ซที่ถ่ายทอดตำแหน่งลักซ์ชัวรีของแบรนด์",
         "เส้นทางการซื้อออกแบบให้ลื่นทั้งบนมือถือและจอคอม",
-        "ทีมแบรนด์จัดการสินค้าและคอนเทนต์ผ่าน Shopify ได้เอง",
+        "ทีมแบรนด์จัดการสินค้าและคอนเทนต์ผ่าน WooCommerce ได้เอง",
         "โครงสร้างพร้อมรองรับสินค้าและคอลเลกชันใหม่",
         "คำนึงถึงความเร็วหน้าเว็บและการจัดการภาพตั้งแต่เริ่มสร้าง"
       ],
       "faqHeading": "คำถามที่พบบ่อย",
       "faq": [
         {
-          "question": "ทำไมต้องออกแบบ UX/UI ก่อนสร้างบน Shopify",
+          "question": "ทำไมต้องออกแบบ UX/UI ก่อนสร้างบน WooCommerce",
           "answer": "การออกแบบก่อนทำให้ทุกหน้าสะท้อนแบรนด์และเส้นทางซื้อชัดตั้งแต่ต้น ลดการแก้งานซ้ำระหว่างพัฒนา"
         },
         {
-          "question": "Shopify เหมาะกับแบรนด์สกินแคร์และเวลเนสไหม",
-          "answer": "เหมาะ Shopify รองรับแคตตาล็อกหลากหลาย การชำระเงิน และสต็อก และปรับให้เข้ากับอัตลักษณ์เฉพาะของแบรนด์ได้"
+          "question": "WooCommerce เหมาะกับแบรนด์สกินแคร์และเวลเนสไหม",
+          "answer": "เหมาะ WooCommerce รองรับแคตตาล็อกหลากหลาย การชำระเงิน และสต็อก และปรับให้เข้ากับอัตลักษณ์เฉพาะของแบรนด์ได้"
         },
         {
           "question": "ทีมแบรนด์จัดการเว็บเองได้ไหม",
           "answer": "ได้ เราตั้งค่าหลังบ้านและอบรมทีมให้เพิ่มสินค้า แก้คอนเทนต์ และจัดโปรโมชันเองได้"
         },
         {
-          "question": "ธีม Shopify แบบเฉพาะได้อะไรเพิ่ม",
+          "question": "ธีม WooCommerce แบบเฉพาะได้อะไรเพิ่ม",
           "answer": "ธีมเฉพาะทำให้เลย์เอาต์เดินตามดีไซน์ของแบรนด์ ไม่ใช่เทมเพลต และเราคุมได้ว่าแต่ละหน้าโหลดอะไร ซึ่งช่วยเรื่องความเร็ว"
         },
         {
@@ -5191,7 +5191,7 @@ export const workProjects: WorkProject[] = [
         },
         {
           "question": "ใช้แนวทางนี้กับแบรนด์อื่นได้ไหม",
-          "answer": "ได้ การออกแบบก่อนแล้วสร้างบน Shopify เหมาะกับแบรนด์ที่อยากได้ร้านเอกลักษณ์ที่ทีมดูแลเองได้ เราปรับธีมและโครงสร้างให้เข้ากับแต่ละแบรนด์"
+          "answer": "ได้ การออกแบบก่อนแล้วสร้างบน WooCommerce เหมาะกับแบรนด์ที่อยากได้ร้านเอกลักษณ์ที่ทีมดูแลเองได้ เราปรับธีมและโครงสร้างให้เข้ากับแต่ละแบรนด์"
         }
       ],
       "backLabel": "กลับไปหน้า Work",
@@ -5199,16 +5199,16 @@ export const workProjects: WorkProject[] = [
       "ogImage": "/images/case-studies/panpuri/cover.jpg"
     },
     "en": {
-      "metaTitle": "Shopify Store Development for a Thai Wellness Brand | PAÑPURI",
-      "metaDescription": "UX/UI design and a custom Shopify e-commerce site for PAÑPURI, a Thai luxury wellness and skincare brand, designed and built by Haliviq.",
-      "h1": "PAÑPURI: UX/UI Design and Shopify E-commerce for a Wellness Brand",
+      "metaTitle": "WooCommerce Store Development for a Thai Wellness Brand | PAÑPURI",
+      "metaDescription": "UX/UI design and a custom WooCommerce e-commerce site for PAÑPURI, a Thai luxury wellness and skincare brand, designed and built by Haliviq.",
+      "h1": "PAÑPURI: UX/UI Design and WooCommerce E-commerce for a Wellness Brand",
       "client": "PAÑPURI",
       "badge": "Wellness",
       "servicesProvided": [
         "UX/UI Design",
-        "Shopify E-commerce Website Development"
+        "WooCommerce E-commerce Website Development"
       ],
-      "intro": "A luxury wellness and skincare brand sells a feeling before it sells a product, so its website has to show quality at a glance and then lead shoppers calmly to checkout. Haliviq handled both the UX/UI design and the Shopify development for PAÑPURI, designing the experience first and building to the approved design. The result is a store that looks like the brand and that the brand team can run on its own. Brands comparing options for Shopify e-commerce development in Thailand will find the deliverables and technical choices below.",
+      "intro": "A luxury wellness and skincare brand sells a feeling before it sells a product, so its website has to show quality at a glance and then lead shoppers calmly to checkout. Haliviq handled both the UX/UI design and the WooCommerce development for PAÑPURI, designing the experience first and building to the approved design. The result is a store that looks like the brand and that the brand team can run on its own. Brands comparing options for WooCommerce e-commerce development in Thailand will find the deliverables and technical choices below.",
       "snapshot": [
         {
           "label": "Industry",
@@ -5216,7 +5216,7 @@ export const workProjects: WorkProject[] = [
         },
         {
           "label": "Platform",
-          "value": "E-commerce Website (Shopify)"
+          "value": "E-commerce Website (WooCommerce)"
         },
         {
           "label": "Year",
@@ -5232,14 +5232,14 @@ export const workProjects: WorkProject[] = [
         "Express the brand's luxury positioning through the structure and layout of the site.",
         "Design a smooth path from browsing to checkout on both mobile and desktop.",
         "Organize products and collections so shoppers find what they need without effort.",
-        "Let the brand team manage products, content and promotions on Shopify independently.",
+        "Let the brand team manage products, content and promotions on WooCommerce independently.",
         "Keep pages fast, since heavy imagery can slow a luxury store down.",
         "Leave room for new products and collections as the range grows."
       ],
       "deliverablesHeading": "What We Delivered",
       "deliverables": [
         "A UX/UI design system for the brand's e-commerce site",
-        "A responsive Shopify e-commerce website",
+        "A responsive WooCommerce e-commerce website",
         "Brand-specific product, collection and checkout flow pages",
         "Product structure and categorization",
         "A custom theme and components tuned for page speed",
@@ -5257,7 +5257,7 @@ export const workProjects: WorkProject[] = [
           "desc": "We organized categories, collections and product attributes so searching and comparing is easy. A shopper should know where a product belongs before looking."
         },
         {
-          "title": "Shopify development",
+          "title": "WooCommerce development",
           "desc": "We built the theme and components to the approved design, tailored to the brand, with page speed in mind. Images are handled carefully so the store stays quick."
         },
         {
@@ -5267,8 +5267,8 @@ export const workProjects: WorkProject[] = [
       ],
       "techHeading": "Technology & Tools",
       "tech": [
-        "Shopify, as the store platform for products, payments and inventory",
-        "Custom theme and components in Liquid",
+        "WooCommerce, as the store platform for products, payments and inventory",
+        "Custom theme and components in PHP",
         "UX/UI design system carried through to the theme",
         "Mobile-first design",
         "Page speed and image optimization",
@@ -5278,26 +5278,26 @@ export const workProjects: WorkProject[] = [
       "results": [
         "An e-commerce site launched that conveys the brand's luxury positioning.",
         "The purchase path is designed to feel smooth on mobile and desktop.",
-        "The brand team manages products and content independently through Shopify.",
+        "The brand team manages products and content independently through WooCommerce.",
         "The structure is ready to take new products and collections.",
         "Page speed and image handling were considered from the start of the build."
       ],
       "faqHeading": "FAQ",
       "faq": [
         {
-          "question": "Why design UX/UI before building on Shopify?",
+          "question": "Why design UX/UI before building on WooCommerce?",
           "answer": "Designing first makes every page reflect the brand and the purchase path clear from the start, which reduces rework during development."
         },
         {
-          "question": "Is Shopify a good fit for skincare and wellness brands?",
-          "answer": "Yes. Shopify supports varied catalogs, payments and inventory, and it can be customized to a distinctive brand identity."
+          "question": "Is WooCommerce a good fit for skincare and wellness brands?",
+          "answer": "Yes. WooCommerce supports varied catalogs, payments and inventory, and it can be customized to a distinctive brand identity."
         },
         {
           "question": "Can the brand team manage the site themselves?",
           "answer": "Yes. We set up the back office and train the team to add products, edit content and run promotions independently."
         },
         {
-          "question": "What does a custom Shopify theme add?",
+          "question": "What does a custom WooCommerce theme add?",
           "answer": "A custom theme lets the layout follow the brand's design rather than a template. It also lets us control what loads on each page, which helps speed."
         },
         {
@@ -5306,7 +5306,7 @@ export const workProjects: WorkProject[] = [
         },
         {
           "question": "Can this be adapted for other brands?",
-          "answer": "Yes. The design-first approach and Shopify build suit other brands that need a distinctive store the team can run itself. We tailor the theme and structure to each brand."
+          "answer": "Yes. The design-first approach and WooCommerce build suit other brands that need a distinctive store the team can run itself. We tailor the theme and structure to each brand."
         }
       ],
       "backLabel": "Back to Work",
@@ -5387,7 +5387,7 @@ export const workProjects: WorkProject[] = [
       ],
       "techHeading": "เทคโนโลยีและเครื่องมือ",
       "tech": [
-        "Next.js front-end ให้หน้าห้องและหน้าจองโหลดเร็ว",
+        "WordPress ให้หน้าห้องและหน้าจองโหลดเร็ว",
         "ระบบจองห้องออนไลน์ ครอบคลุมวันที่ ประเภทห้อง และข้อมูลผู้เข้าพัก",
         "ระบบจัดการเนื้อหาห้องพัก พนักงานแก้ข้อมูลห้องเองได้",
         "อีเมลแจ้งเตือนการจองไปยังทีมโรงแรม",
@@ -5502,7 +5502,7 @@ export const workProjects: WorkProject[] = [
       ],
       "techHeading": "Technology & Tools",
       "tech": [
-        "Next.js front end, for fast room and booking pages",
+        "WordPress, for fast room and booking pages",
         "Online room booking engine, covering dates, room types and guest details",
         "Room content management, so staff can edit room information",
         "Booking email notifications to the hotel team",
@@ -5863,8 +5863,8 @@ export const workProjects: WorkProject[] = [
       ],
       "techHeading": "เทคโนโลยีและเครื่องมือ",
       "tech": [
-        "Next.js front-end ให้หน้าเว็บเร็วและเป็นระเบียบ",
-        "Headless CMS สำหรับอัปเดตเนื้อหา โดยไม่ต้องแตะโค้ด",
+        "Laravel และ Vue.js ให้หน้าเว็บเร็วและเป็นระเบียบ",
+        "CMS สำหรับอัปเดตเนื้อหา โดยไม่ต้องแตะโค้ด",
         "Cloud hosting และ CDN ส่งเนื้อหาได้เสถียร",
         "พื้นฐาน SEO และประสิทธิภาพ",
         "ระบบดีไซน์ที่ responsive ให้ทุกหน้าทำงานสม่ำเสมอบนมือถือและจอคอม"
@@ -5977,8 +5977,8 @@ export const workProjects: WorkProject[] = [
       ],
       "techHeading": "Technology & Tools",
       "tech": [
-        "Next.js front end, for fast and structured pages",
-        "Headless CMS for content updates, edited without touching code",
+        "Laravel and Vue.js, for fast and structured pages",
+        "CMS for content updates, edited without touching code",
         "Cloud hosting and CDN for dependable delivery",
         "SEO and performance foundations",
         "Responsive design system, so every page behaves consistently on phones and desktops"

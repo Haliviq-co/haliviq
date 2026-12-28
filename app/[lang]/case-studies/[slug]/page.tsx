@@ -51,12 +51,12 @@ function Mock({ kind, en, width, style, className }: { kind: 'scan' | 'result' |
   return (
     <div className={`relative ${width ? '' : 'w-[31%] min-w-[118px]'} ${className || ''}`} style={{ width, ...style }}>
       {/* side buttons: action button, volume up/down (left), power (right), as on iPhone 17 Pro */}
-      <span aria-hidden="true" className="absolute rounded-sm" style={{ left: -2.5, top: '15%', width: 3, height: '4%', background: '#3b4666' }} />
-      <span aria-hidden="true" className="absolute rounded-sm" style={{ left: -2.5, top: '22%', width: 3, height: '7%', background: '#3b4666' }} />
-      <span aria-hidden="true" className="absolute rounded-sm" style={{ left: -2.5, top: '31%', width: 3, height: '7%', background: '#3b4666' }} />
-      <span aria-hidden="true" className="absolute rounded-sm" style={{ right: -2.5, top: '26%', width: 3, height: '11%', background: '#3b4666' }} />
-      <div className="rounded-[15%/7%] p-[5px]" style={{ background: 'linear-gradient(145deg, #4a5a86 0%, #232b45 45%, #3d4a74 100%)', boxShadow: '0 30px 60px -25px rgb(0 0 0 / 0.65), inset 0 0 0 1px rgb(255 255 255 / 0.18)' }}>
-        <div className="rounded-[14%/6.6%] p-[3px]" style={{ background: '#05050a' }}>
+      <span aria-hidden="true" className="absolute rounded-sm" style={{ left: -2.5, top: '15%', width: 3, height: '4%', background: '#4A3FC0' }} />
+      <span aria-hidden="true" className="absolute rounded-sm" style={{ left: -2.5, top: '22%', width: 3, height: '7%', background: '#4A3FC0' }} />
+      <span aria-hidden="true" className="absolute rounded-sm" style={{ left: -2.5, top: '31%', width: 3, height: '7%', background: '#4A3FC0' }} />
+      <span aria-hidden="true" className="absolute rounded-sm" style={{ right: -2.5, top: '26%', width: 3, height: '11%', background: '#4A3FC0' }} />
+      <div className="rounded-[15%/7%] p-[5px]" style={{ background: 'linear-gradient(160deg, #7B6EF6, #5A4ED4)', boxShadow: '0 30px 60px -25px rgb(0 0 0 / 0.65), inset 0 0 0 1px rgb(255 255 255 / 0.18)' }}>
+        <div className="rounded-[14%/6.6%] p-[3px]" style={{ background: '#5A4ED4' }}>
       <div className="rounded-[13%/6.2%] overflow-hidden flex flex-col" style={{ background: 'linear-gradient(180deg,#EEF1FB,#F8F9FD)', aspectRatio: '1206 / 2622', color: '#1c2347' }}>
         <div className="relative flex justify-between items-center px-4 pt-2 text-[8px]" style={{ opacity: 0.85 }}><span>9:41</span><span aria-hidden="true" className="absolute left-1/2 -translate-x-1/2 top-[6px] w-[32%] h-[11px] rounded-full" style={{ background: '#0b0a14' }} /><span>●●●</span></div>
         <div className="text-center text-[10px] py-2" style={{ fontWeight: 600 }}>
@@ -372,7 +372,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang; slug: 
 {u.images && u.images.length > 0 && (
                         <div className="relative flex items-start justify-center gap-4">
                           {u.images.slice(0, 3).map((src, k) => (
-                            <div key={src} className="rounded-[34px] p-[7px] w-[30%] min-w-[110px]" style={{ background: '#0b0a14', border: '1px solid rgb(var(--fg) / 0.18)', boxShadow: '0 30px 60px -25px rgb(0 0 0 / 0.6)', marginTop: k % 2 ? 56 : 0 }}>
+                            <div key={src} className="rounded-[34px] p-[7px] w-[30%] min-w-[110px]" style={{ background: 'linear-gradient(160deg, #7B6EF6, #5A4ED4)', border: '1px solid rgb(255 255 255 / 0.28)', boxShadow: '0 30px 60px -25px rgb(0 0 0 / 0.6)', marginTop: k % 2 ? 56 : 0 }}>
                               {/* eslint-disable-next-line @next/next/no-img-element */}
                               <img src={src} alt="" loading="lazy" className="w-full h-auto block rounded-[28px]" />
                             </div>
