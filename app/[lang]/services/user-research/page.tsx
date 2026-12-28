@@ -14,7 +14,7 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
     ? "User Research Agency | Haliviq"
     : "รับทำ User Research กรุงเทพฯ | Haliviq"
   const description = isEN
-    ? "Haliviq runs user research across Thailand: interviews, usability tests and surveys in Thai or English, with findings your team can act on."
+    ? "Haliviq runs user research: interviews, usability tests and surveys in English or Thai, with findings your team can act on."
     : "Haliviq รับทำ User Research ทั้งสัมภาษณ์ผู้ใช้ ทดสอบการใช้งาน และแบบสอบถาม เป็นภาษาไทยหรืออังกฤษ สรุปผลให้ทีมของคุณเอาไปตัดสินใจต่อได้ทันที"
   const url = `https://www.haliviq.com/${params.lang}/services/user-research`
   return {

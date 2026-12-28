@@ -11,8 +11,8 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
   const params = await props.params;
   const isEN = params.lang === 'en'
   const title = isEN
-    ? 'SEO, AEO and GEO Services in Thailand | Haliviq'
-    : 'บริการ SEO AEO GEO ให้เว็บถูกพบทั้งใน Google และ AI | Haliviq'
+    ? 'SEO, AEO and GEO Services | Haliviq'
+    : 'รับทำ SEO รายเดือน ให้เจอทั้งใน Google และ AI | Haliviq'
   const description = isEN
     ? 'Be found in Google and quoted by AI assistants. Haliviq builds SEO, AEO and GEO into your website: technical fixes, structured content, schema and measurement, by the team that builds the site.'
     : 'ทำให้เว็บถูกพบใน Google และถูกอ้างถึงโดยผู้ช่วย AI Haliviq วางงาน SEO, AEO และ GEO ลงในตัวเว็บ ทั้งแก้เทคนิค จัดโครงสร้างเนื้อหา Schema และวัดผล โดยทีมที่สร้างเว็บเอง'

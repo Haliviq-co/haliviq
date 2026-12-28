@@ -7,7 +7,7 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
   const params = await props.params;
   const isEN = params.lang === 'en'
   const title = isEN
-    ? 'Web & App Case Studies in Thailand | Haliviq'
+    ? 'Web & App Case Studies | Haliviq'
     : 'Case Study เว็บไซต์และแอปมือถือ | Haliviq'
   const description = isEN
     ? 'Case studies from Haliviq, a digital studio: websites, mobile apps and CRM systems built for restaurants, government bodies, developers and retailers.'

@@ -13,9 +13,9 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
   const isEN = params.lang === 'en'
   const title = isEN
     ? 'ERP & CRM Implementation Company | Haliviq'
-    : 'บริษัทรับติดตั้ง ERP และ CRM ที่ปรึกษาระบบ ERP | Haliviq'
+    : 'รับทำระบบ ERP และ CRM พร้อมติดตั้งและอบรม | Haliviq'
   const description = isEN
-    ? 'ERP and CRM implementation in Thailand: platform selection, Odoo, SAP, Salesforce or HubSpot setup, data migration, workflow automation, and staff training.'
+    ? 'ERP and CRM implementation: platform selection, Odoo, SAP, Salesforce or HubSpot setup, data migration, workflow automation, and staff training.'
     : 'Haliviq รับติดตั้งและปรับแต่ง ERP กับ CRM ในไทย ช่วยเลือกแพลตฟอร์ม ตั้งค่า Odoo SAP Salesforce HubSpot ย้ายข้อมูลเก่า ทำ Workflow อนุมัติ และอบรมทีม'
   const url = `https://www.haliviq.com/${params.lang}/services/erp-crm`
   return {
