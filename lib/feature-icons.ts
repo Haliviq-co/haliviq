@@ -70,3 +70,48 @@ export const BADGE_COLOR = BLUE
 /** Icons for a comparison row. Rows about both phone systems show both logos. */
 export const rowIcons = (label: string) =>
   /iOS.*Android/i.test(label) ? [{ icon: 'brand-apple-filled', color: PURPLE }, { icon: 'brand-android', color: GREEN }] : [featureIcon(label)]
+
+// Lines about preparation, exclusions and price factors read differently from features, so they get their own rules first.
+const DETAIL: [RegExp, string, string][] = [
+  [/^(คน(ที่|ตัดสินใจ|ดูแล|รับ)|ผู้(บริหาร|ประสานงาน|ติดต่อ|รับผิดชอบ|ดูแลระบบ)|ทีม|หัวหน้า|one person|someone|a (decision maker|contact|main contact|team)|executives|department leaders|developers who|people)/i, 'users', TEAL],
+  [/การเขียนโค้ด|เขียนโค้ดมาก|^coding|heavy coding|สิทธิ์เข้าโค้ด|source code|access to code|ชุดทดสอบ|automated tests|fixing the code/i, 'code', PURPLE],
+  [/นาทีโทรศัพท์|phone minutes|โทรมา|by phone|เบอร์ที่|number to use|สายต่อวัน|calls per day|โทรศัพท์เดิม|phone system|รับสาย|สรุปสาย|call summary|transferred calls|โทรออก|outbound/i, 'phone-filled', GREEN],
+  [/ใช้งาน AI|AI usage|AI ตามจริง|\bAI\b/, 'sparkles', AI],
+  [/สิทธิ์เข้า|สิทธิ์ดู|สิทธิ์แก้|สิทธิ์เชื่อม|สิทธิ์ผู้ดูแล|access to|editing rights|admin rights|system access/i, 'key', ORANGE],
+  [/ค่าโฆษณา|ad spend|โฆษณา|advertising|ประชาสัมพันธ์|outside PR|launch campaigns/i, 'speakerphone', PINK],
+  [/ค่าผลิต|ค่าพิมพ์|printing|production such|packaging production/i, 'printer', ORANGE],
+  [/ทนาย|lawyer|เครื่องหมายการค้า|trademark|ลิขสิทธิ์|licenses|หนังสืออนุญาต|written permission/i, 'gavel', PURPLE],
+  [/รับรอง|certificat|มาตรฐาน|standard/i, 'certificate', TEAL],
+  [/24 ชั่วโมง|24-hour|นอกเวลา|out-of-hours|เร่งด่วน|urgency|หยุดได้|downtime|ช่วงเวลา|quiet time|a time when|busiest|ช่วงที่ยุ่ง|peak|ใช้เยอะ|เวลาตอบ|response time|ชั่วโมงพัฒนา|development hours|ความเร่ง/i, 'clock-filled', TEAL],
+  [/วันเปิดตัว|launch date|กฎการจอง|booking rules|จองและนัด|booking and app|เตือนนัด/i, 'calendar-filled', ORANGE],
+  [/ค่าธรรมเนียม|ชำระเงิน|payment|งบประมาณ|การงบ|budget|ค่าบัญชี|developer fee|ค่าบริการภายนอก|outside service|ค่าจ้าง|recruiting|ค่าอบรม|บิล|bills|ยอดขาย|sales and|sales data|related sales/i, 'credit-card-filled', GREEN],
+  [/คลาวด์|cloud|โฮสติ้ง|hosting|โดเมน|domain/i, 'cloud-filled', BLUE],
+  [/เซิร์ฟเวอร์|server|ค่าเครื่อง(?!มือ)|hardware|อุปกรณ์เก็บ|devices/i, 'server', BLUE],
+  [/รับประกัน|guarantee|\bSLA\b|ความปลอดภัย|security|PDPA|privacy|ช่องโหว่|weakness|vulnerab|เจาะระบบ|penetration|ความเสี่ยง|risk|DPO/i, 'shield-check-filled', GREEN],
+  [/ภาษา|language|แปล|translation/i, 'language', TEAL],
+  [/สาขา|branch|คลัง(ที่|สินค้า)|หลายคลัง|warehouse|หลายประเทศ|countries/i, 'building-store', ORANGE],
+  [/ขนส่ง|carriers|shipping/i, 'truck', ORANGE],
+  [/อบรม|training/i, 'school', PURPLE],
+  [/เชื่อม|integrat|connect|links? to|\bPOS\b|\bERP\b|automation|อัตโนมัติ|automated|auto scaling/i, 'plug-connected', ORANGE],
+  [/คำถาม|questions|แชต|chat|บทสนทนา|ส่งต่อให้คน|go to a person|ข้อความ(แจ้ง|ต่อ|ของ| LINE)|notice wording|messages per|message costs|ค่าข้อความ/i, 'messages', BLUE],
+  [/คำค้น|keyword|อันดับ|ranking|การสร้างลิงก์|link building/i, 'chart-pie-filled', BLUE],
+  [/รอบแก้|revision|รอบทดสอบ|test and/i, 'refresh', TEAL],
+  [/โลโก้|logo|สีของ|ดีไซน์|design|แบบป้าย|sign or merch|บรรจุภัณฑ์|ของใช้|merchandise|สื่อ|หน้าจอ|screens?\b|ต้นแบบ|prototype|กลยุทธ์|items/i, 'palette', PINK],
+  [/รูป(?!แบบ)|photo|image|video/i, 'photo-filled', PINK],
+  [/แอป|\bapps?\b|iOS/i, 'device-mobile-filled', PURPLE],
+  [/ฟีเจอร์|feature|งานที่อยาก|task list|รายการระบบ|list of (running )?systems|บริการที่อยาก|services you want/i, 'list-check', PURPLE],
+  [/คน(ที่|ตัดสิน|ดูแล|รับ)|ผู้(บริหาร|ประสาน|ติดต่อ|รับผิด|ดูแล|ใช้|นำ)|ทีม|หัวหน้า|ลูกค้า|คู่แข่ง|กลุ่มเป้า|เจ้าหน้าที่|แผนก|กลุ่มผู้ใช้|รีวิว|person|people|someone|decision maker|contact|executive|sponsor|team|leaders|owner|customer|competitor|users?\b|audience|departments|developers|reviews/i, 'users', TEAL],
+  [/เป้าหมาย|goal|target|metric|main goal|ตัวเลข|numbers|KPI|แดชบอร์ด|dashboard|วิเคราะห์|analytics/i, 'target', RED],
+  [/ข้อมูล|data\b|เอกสาร|document|โมเดล|model/i, 'database', TEAL],
+  [/แต้ม|points|คูปอง|coupon|แคมเปญ|campaign/i, 'discount', PINK],
+  [/นอกขอบเขต|outside the|ปรับแต่ง|customiz|แก้ระบบ|การปรับ|changes to|fixes to|กฎ|rules|แก้เว็บ|ลงมือ|ปัญหา|problem|เครื่องมือ|tool|ดูแล|care\b|support|maintenance/i, 'tool', PURPLE],
+  [/เว็บ|site|หน้า|pages|CMS/i, 'world', BLUE],
+  [/บทความ|article|เนื้อหา|content|ชื่อธุรกิจ|business name|ขายอะไร|what you sell|writing/i, 'pencil', PURPLE],
+]
+
+export function detailIcon(text: string) {
+  const r = DETAIL.find(([re]) => re.test(text))
+  if (r) return { icon: r[1], color: r[2] }
+  const f = featureIcon(text)
+  return f.icon.startsWith('star') ? { icon: 'file-text', color: PURPLE } : f
+}
