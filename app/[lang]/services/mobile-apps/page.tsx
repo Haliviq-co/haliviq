@@ -55,8 +55,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
   const prefix = `/${params.lang}`
 
   const badge    = isEN ? 'Engineering / Mobile Apps'  : 'Engineering / Mobile Apps'
-  const title    = isEN ? 'Apps Users'  : 'แอปที่ผู้ใช้'
-  const subtitle = isEN ? 'Love and Use Every Day'    : 'รักและเปิดใช้ทุกวัน'
+  const title    = isEN ? 'Apps Users'  : 'รับทำแอปมือถือ'
+  const subtitle = isEN ? 'Love and Use Every Day'    : 'ที่คนเปิดใช้ทุกวัน'
   const heroDesc = isEN ? 'We design and build iOS and Android apps, in Swift and Kotlin or in React Native and Flutter, and pick the approach that suits your product rather than our habits. We start from who will use the app and what they need in the first minute, then build something quick to open, easy to learn, and structured so your team can keep adding to it. From a first MVP to an app with a custom backend and payments, we stay with you through the store release.'  : 'เราออกแบบและสร้างแอป iOS และ Android ด้วย Swift กับ Kotlin หรือ React Native กับ Flutter และเลือกแนวทางที่เหมาะกับผลิตภัณฑ์ของคุณ ไม่ใช่ตามความเคยชินของเรา เราเริ่มจากว่าใครจะใช้แอป และเขาต้องการอะไรในนาทีแรก แล้วสร้างแอปที่เปิดเร็ว เรียนรู้ง่าย และวางโครงสร้างไว้ให้ทีมคุณเพิ่มของต่อได้ ตั้งแต่ MVP ตัวแรกไปจนถึงแอปที่มี Backend เฉพาะและระบบชำระเงิน เราอยู่กับคุณจนถึงตอนปล่อยขึ้น Store'
   const whyTitle = isEN ? 'Why most apps fail within 90 days'    : 'ทำไมแอปส่วนใหญ่ล้มเหลวใน 90 วันแรก'
   const whyDesc  = isEN ? 'The average app loses 77% of users within 3 days. The reasons repeat: a sign-up that asks for too much before showing any value, screens that take seconds to load on an ordinary phone, and features built because someone in a meeting suggested them. Fixing these early costs a fraction of what it takes to win back users who already deleted the app.'  : 'แอปทั่วไปสูญเสียผู้ใช้ 77% ภายใน 3 วันแรก สาเหตุซ้ำๆ เดิมๆ คือขั้นตอนสมัครที่ขอข้อมูลมากก่อนให้เห็นประโยชน์ หน้าจอที่โหลดหลายวินาทีบนมือถือธรรมดา และฟีเจอร์ที่สร้างขึ้นเพราะมีใครสักคนในที่ประชุมเสนอ การแก้ตั้งแต่เนิ่นๆ ใช้ต้นทุนแค่เศษเสี้ยวของการเรียกผู้ใช้ที่ลบแอปไปแล้วกลับมา'
@@ -444,7 +444,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
   )
 
   return (
-    <ServiceLayout pricing={["app"]}
+    <ServiceLayout guide="mobile-apps" pricing={["app"]}
       lang={params.lang as Lang}
       badge={badge} title={title} subtitle={subtitle}
       heroDesc={heroDesc} heroBullets={heroBullets}

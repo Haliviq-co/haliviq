@@ -5,6 +5,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import HeroScene from '@/components/service/HeroScene'
 import ServiceDetails from '@/components/service/ServiceDetails'
+import ServiceGuideTH from '@/components/service/ServiceGuideTH'
 import { t, type Lang } from '@/lib/i18n'
 
 type Feature  = { icon: string; title: string; desc: string; detail?: string }
@@ -29,6 +30,8 @@ type Props = {
   postHeroSlot?: React.ReactNode
   /** Service keys from lib/pricing-data.ts; shows a package pricing section after the hero. */
   pricing?: string[]
+  /** Key in lib/th-service-guides.ts; Thai pages show that guide after the prices. */
+  guide?: string
   whyTitle?: string; whyDesc?: string; whyPoints?: string[]
   features?: Feature[]; steps?: Step[]; outcomes?: Outcome[]
   caseStudies?: CaseStudy[]; faqs?: FAQ[]; related?: Related[]
@@ -84,7 +87,7 @@ export default function ServiceLayout({
   badge, title, subtitle, heroDesc, heroBullets,
   color='var(--purple)', bg='var(--purple-bg)',
   heroImg, whyImg, whyImg2, featureImg, processImg,
-  heroSlot, heroDark=false, heroMotion=false, heroVisual, heroShowBullets=false, heroCtaLabel, heroShowSecondaryCta=true, postHeroSlot, pricing,
+  heroSlot, heroDark=false, heroMotion=false, heroVisual, heroShowBullets=false, heroCtaLabel, heroShowSecondaryCta=true, postHeroSlot, pricing, guide,
   whyTitle, whyDesc, whyPoints,
   features, steps, outcomes, caseStudies, faqs, related,
   ctaTitle='อยากเริ่มโปรเจกต์กับเราไหม?',
@@ -210,6 +213,7 @@ export default function ServiceLayout({
 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serviceLd(lang as Lang, title, heroDesc || subtitle, pricing).replace(/</g, '\\u003c') }} />
         {pricing && pricing.length > 0 && <ServicePricing lang={lang as Lang} keys={pricing} />}
+        {guide && lang === 'th' && <ServiceGuideTH guide={guide} />}
         {postHeroSlot}
         {!postHeroSlot && (
           <ServiceDetails lang={lang as Lang} color={color ?? 'var(--accent)'} whyTitle={whyTitle} whyDesc={whyDesc} whyPoints={whyPoints} features={features} steps={steps} faqs={faqs} related={related} />

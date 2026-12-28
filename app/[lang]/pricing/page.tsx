@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import PricingPlans from '@/components/pricing/PricingPlans'
+import PriceListTH from '@/components/pricing/PriceListTH'
 import { t, type Lang } from '@/lib/i18n'
 import { alt, OG_IMAGES } from '@/lib/seo'
 
@@ -40,7 +41,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
             <div className="mx-auto max-w-3xl text-center">
               <p style={{ color: 'var(--accent-2)', fontWeight: 600 }}>{isEN ? 'Pricing' : 'ราคา'}</p>
               <h1 className="mt-3 font-semibold" style={{ color: 'var(--heading)', fontSize: 'clamp(2.2rem,5vw,3.75rem)', lineHeight: 1.1 }}>
-                {isEN ? 'Choose the package that fits your business' : 'เลือกแพ็กเกจที่เหมาะกับธุรกิจของคุณ'}
+                {isEN ? 'Choose the package that fits your business' : 'ราคาทำเว็บไซต์ แอป โลโก้ และระบบ AI'}
               </h1>
               <p className="mx-auto mt-5" style={{ color: 'rgb(var(--fg) / 0.8)', fontSize: '1.1rem', maxWidth: 640 }}>
                 {isEN
@@ -56,6 +57,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
             <div className="mt-12">
               <PricingPlans lang={lang} />
             </div>
+            {!isEN && <PriceListTH />}
             <p className="mx-auto mt-10 max-w-3xl text-center text-sm" style={{ color: 'rgb(var(--fg) / 0.55)' }}>
               {isEN
                 ? 'Prices are starting points and exclude sales tax where it applies. Domain, hosting and third-party services are billed separately. You own all code and accounts.'

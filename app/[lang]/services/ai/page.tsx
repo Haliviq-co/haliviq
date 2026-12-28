@@ -54,8 +54,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
   const prefix = `/${params.lang}`
 
   const badge    = isEN ? 'AI & Innovation / AI Development'  : 'AI & นวัตกรรม / พัฒนา AI'
-  const title    = isEN ? 'Smarter Products'  : 'ผลิตภัณฑ์ที่ฉลาดขึ้น'
-  const subtitle = isEN ? 'Powered by AI'    : 'ด้วยพลัง AI'
+  const title    = isEN ? 'Smarter Products'  : 'รับทำแชทบอท'
+  const subtitle = isEN ? 'Powered by AI'    : 'และระบบ AI สำหรับธุรกิจ'
   const heroDesc = isEN ? 'Haliviq is an AI development company. We build AI agents, RAG assistants that answer from your own documents, and LLM features inside your products. Each one starts from a task your team already does by hand, and we measure it against that task before it goes live. The goal is something your staff and customers actually use, not a demo that looks good once in a meeting.'  : 'Haliviq ทำงานพัฒนา AI ที่กรุงเทพฯ เราสร้างเอเจนต์ AI ผู้ช่วยแบบ RAG ที่ตอบจากเอกสารของคุณเอง และฟีเจอร์ LLM ที่ฝังอยู่ในผลิตภัณฑ์ของคุณ ทุกงานเริ่มจากงานที่ทีมคุณทำด้วยมืออยู่ตอนนี้ และเราวัดผลเทียบกับงานนั้นก่อนเปิดใช้งานจริง เป้าหมายคือให้พนักงานและลูกค้าใช้กันจริงๆ ไม่ใช่ตัวอย่างที่ดูดีแค่ตอนเดโมในห้องประชุม'
   const whyTitle = isEN ? 'Why more Thai businesses are putting AI to work now'    : 'ทำไมตอนนี้ธุรกิจถึงเริ่มใช้ AI กันจริงจัง'
   const whyDesc  = isEN ? 'Teams that started early are already answering customers faster, spending less on repetitive work, and tailoring offers to each person in a way no manual process can match. The tools have become cheap and good enough that the question is no longer whether AI works, but which of your tasks it should take on first. Picking that first task well is most of the job.'  : 'ธุรกิจที่เริ่มก่อนตอนนี้ตอบลูกค้าได้เร็วขึ้น เสียเงินกับงานซ้ำๆ น้อยลง และนำเสนอสินค้าให้ตรงกับลูกค้าแต่ละคนได้ในระดับที่ทำด้วยมือไม่ไหว เครื่องมือถูกลงและเก่งขึ้นจนคำถามไม่ใช่ว่า AI ใช้ได้ไหม แต่เป็นว่างานไหนของคุณควรให้ AI ลองก่อน และการเลือกงานแรกให้ถูกคือครึ่งหนึ่งของความสำเร็จ'
@@ -437,7 +437,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
   )
 
   return (
-    <ServiceLayout pricing={["ai"]}
+    <ServiceLayout guide="ai" pricing={["ai"]}
       lang={params.lang as Lang}
       badge={badge} title={title} subtitle={subtitle}
       heroDesc={heroDesc} heroBullets={heroBullets}

@@ -30,8 +30,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
   const params = await props.params;
   const isEN = params.lang === 'en'
   const badge    = isEN ? 'Strategy / SEO · AEO · GEO' : 'กลยุทธ์ / SEO · AEO · GEO'
-  const title    = isEN ? 'Be Found in Google' : 'ให้คนพบคุณใน Google'
-  const subtitle = isEN ? 'And Quoted by AI' : 'และถูกอ้างถึงโดย AI'
+  const title    = isEN ? 'Be Found in Google' : 'รับทำ SEO รายเดือน'
+  const subtitle = isEN ? 'And Quoted by AI' : 'ให้เจอใน Google และ AI'
   const heroDesc = isEN
     ? 'People now ask Google, ChatGPT, Gemini and Perplexity before they ever visit a website. SEO helps your pages rank, AEO helps them become the direct answer, and GEO helps AI assistants understand and mention your brand. We build all three into the website itself, so the technical work, the content and the measurement come from one team.'
     : 'ตอนนี้คนถาม Google, ChatGPT, Gemini และ Perplexity ก่อนจะเข้าเว็บไซต์ใดๆ SEO ช่วยให้หน้าเว็บติดอันดับ AEO ช่วยให้เนื้อหากลายเป็นคำตอบโดยตรง และ GEO ช่วยให้ผู้ช่วย AI เข้าใจและพูดถึงแบรนด์ของคุณ เราวางทั้งสามอย่างลงในตัวเว็บ งานเทคนิค เนื้อหา และการวัดผลจึงมาจากทีมเดียว'
@@ -128,7 +128,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       {label: 'AI Solutions', href: '/services/ai'}
     ]
   return (
-    <ServiceLayout pricing={["seo"]}
+    <ServiceLayout guide="seo-aeo-geo" pricing={["seo"]}
       lang={params.lang as Lang}
       badge={badge} title={title} subtitle={subtitle}
       heroDesc={heroDesc} heroBullets={heroBullets}
