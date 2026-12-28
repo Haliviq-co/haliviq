@@ -53,6 +53,11 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
                 {isEN ? 'Need several services? Add them up with the cost calculator →' : 'อยากทำหลายอย่าง? รวมราคาด้วยเครื่องคิดราคา →'}
               </a>
             </p>
+            <p className="mt-3 text-center">
+              <a href={isEN ? '/en/services/thai-restaurant-marketing-usa' : '/th/services/monthly-website'} className="underline" style={{ color: 'var(--accent)', fontWeight: 600 }}>
+                {isEN ? 'Run a Thai restaurant? See monthly website plans from $99 →' : 'ร้านอาหารหรือร้านเล็ก? ดูเว็บรายเดือน เริ่ม 990 บาท →'}
+              </a>
+            </p>
             <div className="mt-12">
               <PricingPlans lang={lang} />
             </div>

@@ -86,6 +86,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       key: 'industry',
       label: isEN ? 'Industry Solutions' : 'โซลูชันเฉพาะธุรกิจ',
       items: [
+        ...(isEN ? [] : [{ icon: 'ti-calendar-dollar', title: 'เว็บไซต์รายเดือน', href: '/services/monthly-website', desc: 'เว็บสำหรับร้านอาหารและ SME เริ่ม 990 บาทต่อเดือน มีเมนู ปุ่ม LINE ปุ่มโทร และแผนที่ แก้เมนูเองได้' }]),
+        { icon: 'ti-tools-kitchen-2', title: isEN ? 'Thai Restaurants in the US' : 'ร้านอาหารไทยในอเมริกา', href: '/services/thai-restaurant-marketing-usa', desc: isEN ? 'A monthly website, Google Maps care, posts and ads for Thai restaurants, from a team that speaks Thai and English.' : 'เว็บ Google Maps โพสต์ และโฆษณาสำหรับร้านอาหารไทยในอเมริกา คุยกับเราเป็นภาษาไทยได้เลย' },
         { icon: 'ti-building-hospital', title: isEN ? 'Hospital & Clinic Websites' : 'เว็บไซต์โรงพยาบาลและคลินิก', href: '/services/hospital-website', desc: isEN ? 'Booking, doctor finder, health packages, telemedicine and LINE OA, connected to your HIS and built for PDPA health data.' : 'นัดหมาย ค้นหาแพทย์ แพ็กเกจตรวจสุขภาพ Telemedicine และ LINE OA เชื่อมกับ HIS และดูแลข้อมูลสุขภาพตาม PDPA' },
       ],
     },
