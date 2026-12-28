@@ -5,7 +5,7 @@ const SHOP = ['layout-dashboard', 'shopping-cart', 'package', 'users', 'chart-ba
 
 // A restaurant site with a menu, call, LINE and map buttons only: that is what the monthly plan includes.
 const restaurant = (us: boolean): Demo => {
-  const c = '#8A3A1E'
+  const c = '#5A4BD6'
   return {
     caps: us
       ? [['ลูกค้าเปิดเว็บร้านจากมือถือ', 'A customer opens your site on their phone'], ['ดูเมนูและราคาได้ทันที', 'They see the menu and prices right away'], ['กดโทรหรือเปิดแผนที่มาที่ร้าน', 'One tap to call or get directions']]
@@ -64,7 +64,7 @@ export const SHOP_SCENES: Record<string, Demo> = {
   'line-mini-apps': {
     caps: [['ลูกค้าทักร้านใน LINE แล้วกดเปิดเมนู', 'A customer opens your menu inside LINE'], ['สั่งของได้เลย ไม่ต้องโหลดแอป', 'They order there, with no app to install'], ['ร้านเห็นออเดอร์ ลูกค้าได้แต้ม', 'You see the order and they earn points']],
     view: (s, t) => {
-      const c = '#067A3A'
+      const c = '#5A4BD6'
       return {
         phone: s === 0
           ? <Ph c={c} title={t('ร้านกาแฟตัวอย่าง', 'Sample Coffee')} sub="LINE Official Account" ic="coffee" back cta={t('เปิดเมนู', 'Open menu')} ctaIc="tools-kitchen-2" tap><Msg me i={0}>{t('วันนี้มีอะไรบ้างคะ', 'What do you have today?')}</Msg><Msg i={1}>{t('กดดูเมนูด้านล่างได้เลยค่ะ', 'Tap the menu below to see everything')}</Msg><Prods o={[['thaitea', t('ชาไทยเย็น', 'Thai iced tea'), t('฿55', '$5')], ['coffee', t('เมล็ดกาแฟ', 'Coffee beans'), t('฿320', '$16')]]} /></Ph>
@@ -82,7 +82,7 @@ export const SHOP_SCENES: Record<string, Demo> = {
   'mobile-apps': {
     caps: [['เปิดแอป เห็นของที่สั่งประจำ', 'Open the app and see your usual order'], ['สั่งซ้ำได้ในไม่กี่แตะ', 'Reorder in a few taps'], ['ร้านรับออเดอร์ แอปแจ้งสถานะให้', 'The shop gets it and the app tracks it']],
     view: (s, t) => {
-      const c = '#0F6B6B', p = t('฿165', '$14')
+      const c = '#5A4BD6', p = t('฿165', '$14')
       return {
         phone: s === 0
           ? <Ph c={c} title={t('สวัสดี คุณแนน', 'Hi, Anna')} sub={t('รับที่สาขาใกล้คุณ', 'Pick up near you')} ic="user"><Hero img="padthai" t={t('สั่งซ้ำแบบเดิม', 'Your usual')} s={t('ผัดไทยกุ้ง + ชาไทย', 'Pad Thai + Thai tea')} h={180} /><Prods o={[['greencurry', t('แกงเขียวหวาน', 'Green curry'), t('฿130', '$13')], ['mango', t('ข้าวเหนียวมะม่วง', 'Mango rice'), t('฿90', '$8')]]} tap={0} /></Ph>
@@ -100,7 +100,7 @@ export const SHOP_SCENES: Record<string, Demo> = {
   'web-development': {
     caps: [['หน้าเว็บเปิดเร็วและพอดีทุกจอ', 'The site loads fast and fits every screen'], ['ลูกค้าเลือกวันที่ต้องการ', 'A guest picks their dates'], ['คำขอเข้าถึงทีมคุณทันที', 'The request reaches your team at once']],
     view: (s, t) => {
-      const c = '#1E5A7A', url = 'samplehotel.example'
+      const c = '#5A4BD6', url = 'samplehotel.example'
       const name = t('โรงแรมตัวอย่าง', 'Sample Hotel')
       return {
         phone: s === 0
@@ -118,7 +118,7 @@ export const SHOP_SCENES: Record<string, Demo> = {
   'hospital-website': {
     caps: [['คนไข้หาหมอที่ต้องการ', 'A patient finds the right doctor'], ['เลือกวันและเวลาเอง', 'They choose a day and time'], ['นัดเข้าตารางหมอทันที', "The visit goes into the doctor's schedule"]],
     view: (s, t) => {
-      const c = '#0E7490', days = t('จ.,อ.,พ.,พฤ.,ศ.', 'Mon,Tue,Wed,Thu,Fri').split(',')
+      const c = '#5A4BD6', days = t('จ.,อ.,พ.,พฤ.,ศ.', 'Mon,Tue,Wed,Thu,Fri').split(',')
       return {
         phone: s === 0
           ? <Ph c={c} title={t('โรงพยาบาลตัวอย่าง', 'Sample Hospital')} sub={t('หาหมอและนัดหมาย', 'Find a doctor')} ic="stethoscope" cta={t('ดูเวลาว่าง', 'See open times')} tap><Hero img="doctor" t={t('พญ. ตัวอย่าง ใจดี', 'Dr. Sample Hart')} s={t('อายุรแพทย์โรคหัวใจ', 'Cardiologist')} h={270} /><Chips o={[t('ไทย', 'English'), t('อังกฤษ', 'Thai'), t('ศูนย์หัวใจ', 'Heart Center')]} /></Ph>
@@ -136,7 +136,7 @@ export const SHOP_SCENES: Record<string, Demo> = {
   'ai-voice-agents': {
     caps: [['ลูกค้าโทรมา AI รับสายให้', 'A customer calls and AI answers'], ['คุยและจดรายละเอียดให้ครบ', 'It talks and writes down the details'], ['นัดเข้าปฏิทิน ทีมเห็นทันที', 'The booking lands in your calendar']],
     view: (s, t) => {
-      const c = '#0B6B4A', days = booking(t('จ.,อ.,พ.,พฤ.,ศ.', 'Mon,Tue,Wed,Thu,Fri').split(','))
+      const c = '#5A4BD6', days = booking(t('จ.,อ.,พ.,พฤ.,ศ.', 'Mon,Tue,Wed,Thu,Fri').split(','))
       const l = [t('สวัสดีค่ะ ร้านตัวอย่าง มีอะไรให้ช่วยคะ', 'Hi, Sample Restaurant. How can I help?'), t('จองโต๊ะ 4 คน วันศุกร์ หนึ่งทุ่ม', 'A table for 4 on Friday at 7 pm'), t('ได้ค่ะ ขอชื่อผู้จองด้วยนะคะ', 'Sure. What name is it under?')]
       return {
         phone: s < 2
@@ -153,13 +153,13 @@ export const SHOP_SCENES: Record<string, Demo> = {
   'seo-aeo-geo': {
     caps: [['ลูกค้าค้นหาสิ่งที่คุณขาย', 'A customer searches for what you sell'], ['AI และ Google อ่านเว็บคุณเข้าใจ', 'Google and AI can read and quote your site'], ['ลูกค้ากดเข้ามา คุณเห็นผลในรายงาน', 'They click through and you see it in a report']],
     view: (s, t) => {
-      const c = '#3B5BDB', q = t('ร้านอาหารใต้ ใกล้ฉัน', 'southern thai food near me'), name = t('ครัวตัวอย่าง', 'Sample Thai Kitchen')
+      const c = '#5A4BD6', q = t('ร้านอาหารใต้ ใกล้ฉัน', 'southern thai food near me'), name = t('ครัวตัวอย่าง', 'Sample Thai Kitchen')
       return {
         phone: s === 0
           ? <Ph c={c} title="" web={q} cta={t('ค้นหา', 'Search')} ctaIc="search" tap><p className="ld-sec">{t('คนมักค้นหา', 'People also search')}</p>{[q, t('แกงส้มปลากะพง ร้านไหนดี', 'best sour curry near me'), t('ร้านอาหารใต้ เปิดวันนี้', 'southern thai open today'), t('ร้านอาหารใต้ มีที่จอดรถ', 'thai restaurant with parking')].map((x, i) => <It key={x} ic="search" t={x} flat i={i} />)}</Ph>
           : s === 1
             ? <Ph c={c} title="" web={q}><Card i={0}><p className="ld-sec"><i className="ti ti-sparkles" />{t('คำตอบจาก AI', 'AI answer')}</p><p>{t('ครัวตัวอย่างมีแกงส้มปลากะพงและคั่วกลิ้ง เปิด 10.00–21.00 น.', 'Sample Thai Kitchen serves sour curry and khua kling, open 10 am to 9 pm.')}</p><p><span className="ld-tag c">kruatuayang.example</span></p></Card><It img="gaengsom" t={name} s={t('เมนู · ราคา · แผนที่', 'Menu · Prices · Map')} on tap i={2} /><It ic="world" t={t('เว็บอื่น', 'Another site')} s={t('อ่านต่อ', 'Read more')} i={3} /></Ph>
-            : <Ph c="#8A3A1E" title={name} web="kruatuayang.example" cta={t('ดูเมนู', 'See the menu')}><Hero img="gaengsom" t={name} s={t('อาหารใต้ เปิดทุกวัน', 'Southern Thai food, open daily')} h={240} /><Prods o={[['khuakling', t('คั่วกลิ้งหมู', 'Khua kling pork'), t('฿120', '$14')], ['liang', t('ใบเหลียงผัดไข่', 'Liang leaves'), t('฿100', '$12')]]} /></Ph>,
+            : <Ph c="#5A4BD6" title={name} web="kruatuayang.example" cta={t('ดูเมนู', 'See the menu')}><Hero img="gaengsom" t={name} s={t('อาหารใต้ เปิดทุกวัน', 'Southern Thai food, open daily')} h={240} /><Prods o={[['khuakling', t('คั่วกลิ้งหมู', 'Khua kling pork'), t('฿120', '$14')], ['liang', t('ใบเหลียงผัดไข่', 'Liang leaves'), t('฿100', '$12')]]} /></Ph>,
         pad: <Pad c={c} title={t('คนหาคุณเจอแค่ไหน', 'How people find you')} live={t('ข้อมูลตัวอย่าง', 'Sample data')} nav={['chart-bar', 'search', 'file-text', 'settings']} at={s === 2 ? 0 : 1} cols="1.2fr 1fr">
           <Col h={t('คำที่ลูกค้าค้น', 'What people search')} ic="search">{[q, t('แกงส้มปลากะพง', 'sour curry sea bass'), t('คั่วกลิ้ง ใกล้ฉัน', 'khua kling near me')].map((x, i) => <It key={x} ic="search" t={x} on={i === 0} tag={i === 0 && s === 2 ? t('มีคนเข้าเว็บ', 'Visited') : t('ติดตามอยู่', 'Tracking')} tone={i === 0 && s === 2 ? 'ok' : undefined} i={i} />)}<Card><p className="ld-sec">{t('คนเข้าเว็บจากการค้นหา', 'Visits from search')}</p><Bars v={[30, 34, 42, 40, 52, 60, s === 2 ? 74 : 62]} h={44} /></Card></Col>
           <Col h={t('เว็บพร้อมให้ AI อ่าน', 'Ready for AI')} ic="robot"><It ic="tools-kitchen-2" t={t('เมนูและราคา', 'Menu and prices')} tag={t('อ่านได้', 'OK')} tone="ok" /><It ic="map-pin" t={t('ที่อยู่ เวลาเปิด', 'Address, hours')} tag={t('อ่านได้', 'OK')} tone="ok" /><It ic="help" t={t('คำถามที่พบบ่อย', 'FAQ')} tag={s ? t('อ่านได้', 'OK') : t('กำลังเพิ่ม', 'Adding')} tone={s ? 'ok' : 'wait'} /><It ic="world" t={t('ลิงก์จากคำตอบ AI', 'Linked in AI answers')} on={s === 1} /></Col>
@@ -171,7 +171,7 @@ export const SHOP_SCENES: Record<string, Demo> = {
   'growth-strategy': {
     caps: [['ลองหน้าร้าน 2 แบบ', 'Try two versions of the page'], ['ลูกค้าจริงกดแบบไหนมากกว่า', 'See which one real customers prefer'], ['ใช้แบบที่ได้ผล แล้วทำต่อ', 'Keep the winner and move on']],
     view: (s, t) => {
-      const c = '#7A3FF2'
+      const c = '#5A4BD6'
       return {
         phone: <Ph c={c} title={t('ร้านตัวอย่าง', 'Sample Store')} sub={s === 0 ? t('แบบ A', 'Version A') : t('แบบ B', 'Version B')} ic="building-store" cta={s === 0 ? t('ดูสินค้า', 'View products') : s === 1 ? t('ซื้อเลย ส่งฟรี', 'Buy now, free shipping') : t('ไปที่ตะกร้า', 'Go to bag')} grey={s === 0} tap={s < 2}>{s < 2 ? <><Hero img={s ? 'bag' : 'shirt'} t={s ? t('กระเป๋าหนัง', 'Leather tote') : t('สินค้าใหม่', 'New arrivals')} s={s ? t('฿1,290 · ส่งฟรี', '$49 · Free shipping') : undefined} h={270} /><p>{s ? t('หนังแท้ ใส่โน้ตบุ๊กได้', 'Real leather, fits a laptop') : t('ดูสินค้าทั้งหมดของเรา', 'Browse everything we make')}</p></> : <><Done t={t('หยิบใส่ตะกร้าแล้ว', 'Added to bag')} /><It img="bag" t={t('กระเป๋าหนัง', 'Leather tote')} r={t('฿1,290', '$49')} /></>}</Ph>,
         pad: <Pad c={c} title={t('ผลการทดลอง', 'Test results')} live={t('ข้อมูลตัวอย่าง', 'Sample data')} nav={['chart-bar', 'users', 'bulb', 'settings']} cols="1fr 1fr">
