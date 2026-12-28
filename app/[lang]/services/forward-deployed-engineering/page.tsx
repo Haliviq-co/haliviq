@@ -35,7 +35,7 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
   const params = await props.params;
   const isEN = params.lang === 'en'
   const title = isEN
-    ? 'Forward-Deployed Engineers for Hire in Thailand | Haliviq'
+    ? 'Forward-Deployed Engineers for Hire | Haliviq'
     : 'จ้างวิศวกรเข้าไปทำงานในองค์กร (Forward-Deployed) | Haliviq'
   const description = isEN
     ? 'Embed senior engineers in your team to ship AI to production, connect legacy systems, and work inside your security perimeter. Weekly releases, full handover.'

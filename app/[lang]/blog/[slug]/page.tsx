@@ -73,6 +73,7 @@ const svcFor: Record<string, string[]> = {
   'clinic-booking-no-missed-appointments': ['line-mini-apps', 'web-development'],
   'before-hiring-web-developer-checklist': ['web-development', 'qa-testing'],
   'restaurant-orders-no-missed-tickets': ['monthly-website', 'thai-restaurant-marketing-usa', 'web-development', 'line-mini-apps'],
+  'restaurant-website-cost': ['thai-restaurant-marketing-usa', 'monthly-website', 'web-development', 'seo-aeo-geo'],
   'small-hotel-direct-bookings': ['web-development', 'line-mini-apps'],
   'website-redesign-keep-google-rankings': ['web-development', 'seo-aeo-geo'],
   'choose-custom-web-app-development-company': ['web-development', 'ux-ui-design'],

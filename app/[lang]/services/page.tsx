@@ -17,7 +17,7 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
     ? 'Web, App, UX/UI & AI Services | Haliviq'
     : 'บริการทำเว็บ แอป UX/UI และ AI กรุงเทพฯ | Haliviq'
   const description = isEN
-    ? 'Haliviq is a digital product studio. One team for product strategy, UX/UI design, web and mobile development, AI, data, security and PDPA compliance.'
+    ? 'Haliviq is a digital product studio. One team for product strategy, UX/UI design, web and mobile development, AI, data and security.'
     : 'Haliviq สตูดิโอผลิตภัณฑ์ดิจิทัลที่กรุงเทพฯ ทีมเดียวดูแลทั้งกลยุทธ์ผลิตภัณฑ์ ออกแบบ UX/UI พัฒนาเว็บและแอป AI ข้อมูล ความปลอดภัย และ PDPA'
   const url = `https://www.haliviq.com/${params.lang}/services`
   return {

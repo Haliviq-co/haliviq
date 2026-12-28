@@ -29,10 +29,10 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
   const params = await props.params;
   const isEN = params.lang === 'en'
   const title = isEN
-    ? 'ERP, CRM & POS Implementation in Thailand | Haliviq'
+    ? 'ERP, CRM & POS Implementation | Haliviq'
     : 'รับติดตั้ง ERP CRM POS สำหรับองค์กรไทย | Haliviq'
   const description = isEN
-    ? 'Haliviq implements and customizes ERP, CRM and POS systems in Thailand, connects them to your store, warehouse and finance, and trains your team to use them.'
+    ? 'Haliviq implements and customizes ERP, CRM and POS systems, connects them to your store, warehouse and finance, and trains your team to use them.'
     : 'Haliviq รับติดตั้งและปรับแต่ง ERP, CRM และ POS ให้เข้ากับวิธีทำงานจริง เชื่อมกับร้านออนไลน์ คลังสินค้า และระบบบัญชี พร้อมอบรมทีมให้ใช้งานได้คล่อง'
   const url = `https://www.haliviq.com/${params.lang}/services/enterprise-solutions`
   return {

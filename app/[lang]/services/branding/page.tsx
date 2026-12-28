@@ -14,10 +14,10 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
   const isEN = params.lang === 'en'
   const title = isEN
     ? 'Branding & Rebranding Agency | Haliviq'
-    : 'บริการสร้างแบรนด์ กลยุทธ์และอัตลักษณ์ กรุงเทพฯ | Haliviq'
+    : 'รับออกแบบโลโก้และสร้างแบรนด์ กรุงเทพฯ | Haliviq'
   const description = isEN
     ? 'Branding agency for new and established businesses: research, positioning, rebranding, logo, identity, guidelines and a website that carries the brand.'
-    : 'Haliviq สร้างแบรนด์ตั้งแต่การวิจัย วางตำแหน่ง ออกแบบโลโก้และอัตลักษณ์ คู่มือแบรนด์ ไปจนถึงเว็บไซต์ที่สื่อแบรนด์ เลือกเป็นบริการเดี่ยวหรือแพ็กเกจรวมได้'
+    : 'รับออกแบบโลโก้ ชุดสี ฟอนต์ และคู่มือแบรนด์ พร้อมไฟล์ครบ ตั้งแต่ร้านเปิดใหม่จนถึงธุรกิจที่อยากปรับภาพลักษณ์ ทำต่อเป็นเว็บไซต์ได้ เลือกเป็นงานเดี่ยวหรือแพ็กเกจ'
   const url = `https://www.haliviq.com/${params.lang}/services/branding`
   return {
     title,
