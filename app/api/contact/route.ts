@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server'
 import { brevoUpsert } from '@/lib/brevo'
+import { PRICING } from '@/lib/pricing-data'
+import { startPrice } from '@/lib/pricing-lists'
 
 export const runtime = 'nodejs'
 
@@ -22,6 +24,15 @@ function limited(ip: string) {
 
 const clean = (v: unknown, max = 2000) => (typeof v === 'string' ? v.trim().slice(0, max) : '')
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] as string))
+
+/** Package picked on a price card. Looked up in our own price list, so the email never repeats text sent by the browser. */
+function pickedPackage(service: string, name: string, lang: string) {
+  const svc = PRICING.find((s) => s.key === service)
+  const tier = svc?.tiers.find((t) => t.name === name)
+  if (!svc || !tier) return { name: '', price: '' }
+  const price = startPrice(tier, lang === 'en' ? 'us' : 'th')
+  return { name: `${svc.label.en} · ${tier.name}`, price: price && price + (tier.monthly ? '/month' : '') }
+}
 
 export async function POST(req: Request) {
   let body: Record<string, unknown>
@@ -51,7 +62,10 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: 'invalid' }, { status: 400 })
   }
 
+  const pkg = pickedPackage(clean(body.service, 40), clean(body.package, 60), data.lang)
+
   const lines = [
+    ['Package', pkg.name], ['Starting price', pkg.price],
     ['Name', data.name], ['Email', data.email], ['Phone', data.phone ? `${data.phoneCountry} ${data.phone}` : ''],
     ['Interested in', data.interests.join(', ')], ['Budget', data.budget ? `${data.budget} (${data.currency})` : ''], ['Heard about us', data.source],
     ['Newsletter', data.newsletter ? 'yes' : 'no'], ['Language', data.lang], ['Page', data.page],
@@ -66,7 +80,7 @@ export async function POST(req: Request) {
     const hook = process.env.CONTACT_WEBHOOK_URL
     if (key && to) {
       const row = ([k, v]: (string)[]) => `<tr><td style="padding:10px 0;border-bottom:1px solid #E6E4F4;width:132px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#6B6890;vertical-align:top">${k}</td><td style="padding:10px 0;border-bottom:1px solid #E6E4F4;font-size:15px;color:#0A0A0F;vertical-align:top">${k === 'Email' ? `<a href="mailto:${esc(v)}" style="color:#0A0A0F;font-weight:600">${esc(v)}</a>` : esc(v)}</td></tr>`
-      const html = `<!doctype html><html><head><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light only"></head><body style="margin:0;padding:0;background:#F1F0FA"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F1F0FA;padding:28px 12px"><tr><td align="center"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#FFFFFF;border-radius:16px;overflow:hidden;font-family:-apple-system,'Segoe UI',Helvetica,Arial,'Noto Sans Thai',sans-serif"><tr><td style="height:5px;line-height:5px;font-size:0;background:#5A4ED4;background-image:linear-gradient(90deg,#5A4ED4,#53C3D7)">&nbsp;</td></tr><tr><td style="background:#08070F;padding:26px 32px"><img src="https://www.haliviq.com/haliviq-logo-email.png" width="130" height="27" alt="Haliviq" style="display:block;border:0;height:27px;width:auto"><div style="font-size:22px;font-weight:700;color:#FFFFFF;margin-top:14px">มีคนติดต่อเข้ามาใหม่ · New enquiry</div></td></tr><tr><td style="padding:26px 32px 8px"><div style="font-size:20px;font-weight:700;color:#0A0A0F">${esc(data.name)}</div><div style="font-size:14px;color:#6B6890;margin-top:2px">${esc(data.email)}${data.phone ? ' · ' + esc(`${data.phoneCountry} ${data.phone}`) : ''}</div></td></tr><tr><td style="padding:8px 32px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${lines.map((l) => row(l as string[])).join('')}</table></td></tr><tr><td style="padding:22px 32px 6px"><div style="font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#6B6890;margin-bottom:8px">Message</div><div style="background:#F1F0FA;border-left:4px solid #5A4ED4;border-radius:8px;padding:16px 18px;font-size:15px;line-height:1.65;color:#0A0A0F">${esc(data.message).replace(/\n/g, '<br>')}</div></td></tr><tr><td style="padding:22px 32px 30px"><a href="mailto:${esc(data.email)}?subject=${encodeURIComponent('Re: Haliviq enquiry')}" style="display:inline-block;background:#5A4ED4;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:14px;padding:12px 24px;border-radius:999px">ตอบกลับ · Reply</a></td></tr></table><div style="font-size:12px;color:#6B6890;margin-top:14px">ส่งจากแบบฟอร์ม haliviq.com${data.page ? ' · ' + esc(data.page) : ''}</div></td></tr></table></body></html>`
+      const html = `<!doctype html><html><head><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light only"></head><body style="margin:0;padding:0;background:#F1F0FA"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F1F0FA;padding:28px 12px"><tr><td align="center"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#FFFFFF;border-radius:16px;overflow:hidden;font-family:-apple-system,'Segoe UI',Helvetica,Arial,'Noto Sans Thai',sans-serif"><tr><td style="height:5px;line-height:5px;font-size:0;background:#5A4ED4;background-image:linear-gradient(90deg,#5A4ED4,#53C3D7)">&nbsp;</td></tr><tr><td style="background:#08070F;padding:26px 32px"><img src="https://www.haliviq.com/haliviq-logo-email.png" width="130" height="27" alt="Haliviq" style="display:block;border:0;height:27px;width:auto"><div style="font-size:22px;font-weight:700;color:#FFFFFF;margin-top:14px">${pkg.name ? `ขอใบเสนอราคา · ${esc(pkg.name)}` : 'มีคนติดต่อเข้ามาใหม่ · New enquiry'}</div></td></tr><tr><td style="padding:26px 32px 8px"><div style="font-size:20px;font-weight:700;color:#0A0A0F">${esc(data.name)}</div><div style="font-size:14px;color:#6B6890;margin-top:2px">${esc(data.email)}${data.phone ? ' · ' + esc(`${data.phoneCountry} ${data.phone}`) : ''}</div></td></tr><tr><td style="padding:8px 32px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${lines.map((l) => row(l as string[])).join('')}</table></td></tr><tr><td style="padding:22px 32px 6px"><div style="font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#6B6890;margin-bottom:8px">Message</div><div style="background:#F1F0FA;border-left:4px solid #5A4ED4;border-radius:8px;padding:16px 18px;font-size:15px;line-height:1.65;color:#0A0A0F">${esc(data.message).replace(/\n/g, '<br>')}</div></td></tr><tr><td style="padding:22px 32px 30px"><a href="mailto:${esc(data.email)}?subject=${encodeURIComponent(pkg.name ? `Haliviq quote: ${pkg.name}` : 'Re: Haliviq enquiry')}" style="display:inline-block;background:#5A4ED4;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:14px;padding:12px 24px;border-radius:999px">ตอบกลับ · Reply</a></td></tr></table><div style="font-size:12px;color:#6B6890;margin-top:14px">ส่งจากแบบฟอร์ม haliviq.com${data.page ? ' · ' + esc(data.page) : ''}</div></td></tr></table></body></html>`
       const r = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
@@ -74,7 +88,7 @@ export async function POST(req: Request) {
           from: process.env.CONTACT_FROM || 'Haliviq Website <onboarding@resend.dev>',
           to: to.split(',').map((s) => s.trim()),
           reply_to: data.email,
-          subject: `New enquiry from ${data.name}`,
+          subject: pkg.name ? `Quote request: ${pkg.name} from ${data.name}` : `New enquiry from ${data.name}`,
           html,
         }),
       })

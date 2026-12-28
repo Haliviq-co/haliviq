@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import MonthlyPlanPage, { LINE, MEET_EN, MEET_TH, WHATSAPP_US, type MonthlyPlanPageProps } from '@/components/service/MonthlyPlanPage'
+import MonthlyPlanPage, { LINE, MEET_EN, MEET_TH, TABS, WHATSAPP_US, type MonthlyPlanPageProps } from '@/components/service/MonthlyPlanPage'
 import { alt, OG_IMAGES } from '@/lib/seo'
 import { type Lang } from '@/lib/i18n'
 
@@ -49,18 +49,21 @@ const th: MonthlyPlanPageProps = {
     {
       name: 'เว็บอย่างเดียว', price: 99,
       fit: 'ร้านที่ยังไม่มีเว็บ หรือเมนูบนเว็บเก่าไม่ตรงกับที่ขายอยู่',
+      cta: WHATSAPP_US('สวัสดีครับ/ค่ะ สนใจแผนเว็บอย่างเดียว สำหรับร้านอาหารไทยในอเมริกา').href,
       items: ['เว็บภาษาอังกฤษจากแบบสำเร็จ ใส่ชื่อ รูป และเมนูของร้าน', 'ปุ่มโทรและปุ่มเส้นทางมาร้าน', 'แผนที่และเวลาเปิดร้าน', 'เมนูหรือราคาเปลี่ยน ส่งมา ทีมแก้ให้'],
     },
     {
       name: 'เว็บ + การตลาด', price: 299,
       fit: 'ร้านที่อยากให้คนแถวนั้นหาเจอ แต่ไม่มีเวลาทำเอง',
       from: 'ได้ทุกอย่างในแผนเว็บอย่างเดียว และ',
+      cta: WHATSAPP_US('สวัสดีครับ/ค่ะ สนใจแผนเว็บ + การตลาด สำหรับร้านอาหารไทยในอเมริกา').href,
       items: ['ดูแล Google Maps และช่วยตอบรีวิวเป็นภาษาอังกฤษ', 'ทำโพสต์ให้ 4 ชิ้นต่อเดือน', 'รายงานสรุปทุกเดือน เป็นภาษาไทย'],
     },
     {
       name: 'ขายดี', price: 599,
       fit: 'ร้านที่รับจองโต๊ะ มีคนถามเยอะ และอยากลงโฆษณา',
       from: 'ได้ทุกอย่างในแผนเว็บ + การตลาด และ',
+      cta: WHATSAPP_US('สวัสดีครับ/ค่ะ สนใจแผนขายดี สำหรับร้านอาหารไทยในอเมริกา').href,
       items: ['ระบบจองโต๊ะบนเว็บ', 'แชต AI ช่วยตอบคำถามลูกค้าเป็นภาษาอังกฤษ', 'ดูแลโฆษณาให้'],
     },
   ],
@@ -69,6 +72,31 @@ const th: MonthlyPlanPageProps = {
     'ราคายังไม่รวมเงินค่าโฆษณาที่จ่ายให้ Google หรือ Facebook ร้านเป็นคนกำหนดงบเอง',
     'ราคายังไม่รวมการถ่ายคลิปและถ่ายรูปที่ร้าน ใช้รูปที่ร้านมีอยู่ได้',
     'ราคายังไม่รวมภาษีและค่าชื่อเว็บ (โดเมน)',
+  ],
+  tabs: TABS('us'),
+  compareTitle: 'เทียบแผนแบบละเอียด',
+  compare: [
+    { icon: 'ti-device-mobile', title: 'เว็บไซต์', rows: [
+      { label: 'เว็บภาษาอังกฤษจากแบบสำเร็จ', cells: [true, true, true] },
+      { label: 'ปุ่มโทรและปุ่มเส้นทางมาร้าน', cells: [true, true, true] },
+      { label: 'แผนที่และเวลาเปิดร้าน', cells: [true, true, true] },
+      { label: 'ส่งเมนูหรือราคาใหม่ให้ทีมแก้', cells: [true, true, true] },
+      { label: 'ระบบจองโต๊ะบนเว็บ', cells: [false, false, true] },
+      { label: 'แชต AI ตอบลูกค้าเป็นภาษาอังกฤษ', cells: [false, false, true] },
+    ] },
+    { icon: 'ti-speakerphone', title: 'การตลาด', rows: [
+      { label: 'ดูแล Google Maps', cells: [false, true, true] },
+      { label: 'ช่วยตอบรีวิวเป็นภาษาอังกฤษ', cells: [false, true, true] },
+      { label: 'ทำโพสต์ให้', cells: [false, 'เดือนละ 4 ชิ้น', 'เดือนละ 4 ชิ้น'] },
+      { label: 'ดูแลโฆษณา', cells: [false, false, true] },
+      { label: 'รายงานสรุปเป็นภาษาไทย', cells: [false, 'ทุกเดือน', 'ทุกเดือน'] },
+    ] },
+    { icon: 'ti-receipt', title: 'การจ่ายเงิน และสิ่งที่ยังไม่รวม', rows: [
+      { label: 'ระยะเวลาขั้นต่ำ', cells: ['6 เดือน', 'ตกลงก่อนเริ่ม', 'ตกลงก่อนเริ่ม'] },
+      { label: 'เงินค่าโฆษณาที่จ่ายให้ Google หรือ Facebook', cells: ['ไม่รวม', 'ไม่รวม', 'ไม่รวม'] },
+      { label: 'ถ่ายคลิปและถ่ายรูปที่ร้าน', cells: ['ไม่รวม', 'ไม่รวม', 'ไม่รวม'] },
+      { label: 'ภาษีและค่าชื่อเว็บ (โดเมน)', cells: ['ไม่รวม', 'ไม่รวม', 'ไม่รวม'] },
+    ] },
   ],
   details: {
     whyTitle: 'คุยไทย แต่ลูกค้าอ่านอังกฤษ',
@@ -126,18 +154,21 @@ const en: MonthlyPlanPageProps = {
     {
       name: 'Website', price: 99,
       fit: 'You have no website yet, or the menu on your current one is out of date.',
+      cta: WHATSAPP_US("Hi Haliviq, I'm interested in the Website plan for my Thai restaurant.").href,
       items: ['A template site with your name, photos and menu', 'Call and directions buttons', 'Map and opening hours', 'Menu or price changes: send them to us and we update the site'],
     },
     {
       name: 'Website + Marketing', price: 299,
       fit: 'You want people nearby to find you and have no time to do it yourself.',
       from: 'Everything in Website, plus',
+      cta: WHATSAPP_US("Hi Haliviq, I'm interested in the Website + Marketing plan for my Thai restaurant.").href,
       items: ['Google Maps profile care and help with review replies', '4 posts made for you each month', 'A monthly report'],
     },
     {
       name: 'Growth', price: 599,
       fit: 'You take reservations, get many questions and want to run ads.',
       from: 'Everything in Website + Marketing, plus',
+      cta: WHATSAPP_US("Hi Haliviq, I'm interested in the Growth plan for my Thai restaurant.").href,
       items: ['Table booking on your site', 'AI chat that answers guest questions', 'Ads management'],
     },
   ],
@@ -146,6 +177,30 @@ const en: MonthlyPlanPageProps = {
     'Ad spend paid to Google or Facebook is not included. You set that budget.',
     'Photo and video shoots at your restaurant are not included. You can use the photos you have.',
     'Sales tax, where it applies, and the domain name are not included.',
+  ],
+  compareTitle: 'Compare plans in detail',
+  compare: [
+    { icon: 'ti-device-mobile', title: 'Website', rows: [
+      { label: 'Template site with your name, photos and menu', cells: [true, true, true] },
+      { label: 'Call and directions buttons', cells: [true, true, true] },
+      { label: 'Map and opening hours', cells: [true, true, true] },
+      { label: 'Menu and price updates by our team', cells: [true, true, true] },
+      { label: 'Table booking', cells: [false, false, true] },
+      { label: 'AI chat for guest questions', cells: [false, false, true] },
+    ] },
+    { icon: 'ti-speakerphone', title: 'Marketing', rows: [
+      { label: 'Google Maps profile care', cells: [false, true, true] },
+      { label: 'Help with review replies', cells: [false, true, true] },
+      { label: 'Posts made for you', cells: [false, '4 a month', '4 a month'] },
+      { label: 'Ads management', cells: [false, false, true] },
+      { label: 'Report', cells: [false, 'Monthly', 'Monthly'] },
+    ] },
+    { icon: 'ti-receipt', title: 'Payment and what is not included', rows: [
+      { label: 'Minimum term', cells: ['6 months', 'Agreed before we start', 'Agreed before we start'] },
+      { label: 'Ad spend paid to Google or Facebook', cells: ['Not included', 'Not included', 'Not included'] },
+      { label: 'Photo and video shoots', cells: ['Not included', 'Not included', 'Not included'] },
+      { label: 'Sales tax and domain name', cells: ['Not included', 'Not included', 'Not included'] },
+    ] },
   ],
   details: {
     whyTitle: 'We know the food, so you explain less',

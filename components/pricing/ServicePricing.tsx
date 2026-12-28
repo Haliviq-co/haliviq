@@ -26,8 +26,7 @@ export default function ServicePricing({ lang, keys }: { lang: Lang; keys: strin
         <div className="mt-10">
           <PricingPlans lang={lang} keys={keys} />
         </div>
-        <p className="mt-8 text-center text-sm" style={{ color: 'rgb(var(--fg) / 0.55)' }}>
-          {isEN ? 'Prices exclude sales tax where it applies. ' : 'ราคายังไม่รวม VAT '}
+        <p className="mt-8 text-center">
           <Link href={`/${lang}/pricing`} className="underline" style={{ color: 'var(--accent)' }}>{isEN ? 'See all services and prices' : 'ดูราคาทุกบริการ'}</Link>
         </p>
       </div>

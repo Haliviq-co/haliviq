@@ -2,132 +2,101 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { type Lang } from '@/lib/i18n'
-import { PRICING, DISCOUNT_PCT, type Market, type Tier } from '@/lib/pricing-data'
+import { PRICING, DISCOUNT_PCT, type Market } from '@/lib/pricing-data'
+import { cardText, excluded, inherits, items, listPrice, rows, scoped, startPrice, type Cell } from '@/lib/pricing-lists'
+import { CompareTable, Conditions, PlanCard, PLAN_BTN, type CompareGroup } from './PlanParts'
 
 const COPY = {
   th: {
-    market: 'ราคาสำหรับ', th: 'ประเทศไทย (บาท)', us: 'สหรัฐอเมริกา (USD)',
-    from: 'เริ่มต้น', perMonth: '/เดือน', save: (p: number) => `ลด ${p}%`, time: 'ระยะเวลา',
-    more: 'ดูรายละเอียดแพ็กเกจ', less: 'ซ่อนรายละเอียด', fit: 'เหมาะกับ', inc: 'ได้อะไรบ้าง', exc: 'ไม่รวม',
-    cta: 'ขอใบเสนอราคา', popular: 'ยอดนิยม', custom: 'ประเมินราคาตามงาน',
+    per: 'ต่อเดือน', perShort: '/เดือน', from: 'เริ่มต้น', save: (p: number) => `ลด ${p}%`, time: 'ใช้เวลา', popular: 'ยอดนิยม',
+    cta: 'ขอใบเสนอราคา', aria: (x: string) => `ขอใบเสนอราคาแพ็กเกจ ${x}`, inc: 'ในแพ็กเกจนี้มี', plus: (x: string) => `ได้ทุกอย่างใน ${x} และ`,
+    scoped: 'ราคาจริงประเมินหลังเข้าใจงาน', compare: 'เทียบแพ็กเกจแบบละเอียด', gInc: 'สิ่งที่ได้', gPay: 'ราคาและเวลา', gExc: 'สิ่งที่ยังไม่รวม',
+    now: 'ราคาเริ่มต้น', was: 'ราคาก่อนลด', timeline: 'ระยะเวลาทำ', ask: 'ประเมินตามงาน', excRow: 'ไม่รวมในราคา',
     noMarket: 'บริการนี้ยังไม่เปิดในตลาดนี้ ติดต่อทีมเพื่อสอบถามได้',
   },
   en: {
-    market: 'Prices for', th: 'Thailand (THB)', us: 'United States (USD)',
-    from: 'From', perMonth: '/mo', save: (p: number) => `Save ${p}%`, time: 'Timeline',
-    more: 'View package details', less: 'Hide details', fit: 'Best for', inc: "What's included", exc: 'Not included',
-    cta: 'Get a quote', popular: 'Most popular', custom: 'Priced to scope',
+    per: 'per month', perShort: '/mo', from: 'From', save: (p: number) => `Save ${p}%`, time: 'Takes', popular: 'Most popular',
+    cta: 'Get a quote', aria: (x: string) => `Get a quote for the ${x} package`, inc: 'Includes:', plus: (x: string) => `Everything in ${x}, plus`,
+    scoped: 'Final price set once we understand the work', compare: 'Compare packages in detail', gInc: 'What you get', gPay: 'Price and timing', gExc: 'Not included',
+    now: 'Starting price', was: 'Price before discount', timeline: 'Timeline', ask: 'Set per project', excRow: 'Not in the price',
     noMarket: 'This service is not offered in this market yet. Contact the team to ask.',
   },
 }
 
-const nice = (n: number, m: Market) => {
-  const step = m === 'th' ? (n >= 100000 ? 1000 : 500) : n >= 10000 ? 100 : n >= 1000 ? 50 : 10
-  return Math.round(n / step) * step
-}
-const money = (n: number, m: Market) => (m === 'th' ? '฿' : '$') + n.toLocaleString('en-US')
-
-function Card({ tier, m, lang, i, count }: { tier: Tier; m: Market; lang: Lang; i: number; count: number }) {
-  const c = COPY[lang]
-  const [open, setOpen] = useState(false)
-  const base = m === 'th' ? tier.th : tier.us
-  if (base == null) return null
-  const sale = DISCOUNT_PCT > 0 ? nice(base * (1 - DISCOUNT_PCT / 100), m) : base
-  const popular = count >= 3 && i === 1
-  const inc = tier.inc[lang]
-  const list = inc.includes(', ') ? inc.split(', ') : null
-  return (
-    <div
-      className="relative flex flex-col rounded-[28px] p-7 text-center"
-      style={{
-        background: 'rgb(var(--fg) / 0.03)',
-        border: popular ? '1.5px solid var(--accent)' : '1px solid rgb(var(--fg) / 0.12)',
-        boxShadow: popular ? '0 0 0 4px rgb(169 156 248 / 0.12)' : undefined,
-      }}
-    >
-      <div className="mx-auto mb-4 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: popular ? 'var(--accent)' : 'rgb(var(--fg) / 0.9)', color: popular ? 'var(--on-accent)' : 'var(--bg)' }}>
-        {popular ? c.popular : tier.time[lang] ? `${c.time} ${tier.time[lang]}` : c.custom}
-      </div>
-      <h3 className="text-2xl font-semibold" style={{ color: 'var(--accent)' }}>{tier.name}</h3>
-
-      <div className="mt-4 flex items-center justify-center gap-2">
-        {DISCOUNT_PCT > 0 && <span className="text-sm line-through" style={{ color: 'rgb(var(--fg) / 0.5)' }}>{money(base, m)}</span>}
-        {DISCOUNT_PCT > 0 && <span className="rounded-md px-2 py-0.5 text-xs font-bold" style={{ background: 'rgb(83 195 215 / 0.15)', color: 'var(--accent-2)' }}>{c.save(DISCOUNT_PCT)}</span>}
-      </div>
-      <div className="mt-1 font-semibold" style={{ color: 'var(--ink)' }}>
-        <span className="text-sm" style={{ color: 'rgb(var(--fg) / 0.7)' }}>{c.from} </span>
-        <span className="text-3xl">{money(sale, m)}</span>
-        {tier.monthly && <span className="text-sm" style={{ color: 'rgb(var(--fg) / 0.7)' }}>{c.perMonth}</span>}
-      </div>
-      {popular && tier.time[lang] && <div className="mt-1 text-sm" style={{ color: 'rgb(var(--fg) / 0.6)' }}>{c.time} {tier.time[lang]}</div>}
-
-      {tier.fit[lang] && <p className="mt-5 text-[15px] leading-relaxed" style={{ color: 'rgb(var(--fg) / 0.85)' }}>{tier.fit[lang]}</p>}
-
-      <div className="mt-auto pt-6">
-        <Link href={`/${lang}/contact`} className="inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold" style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}>
-          {c.cta} <span aria-hidden>→</span>
-        </Link>
-      </div>
-
-      <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="mt-5 inline-flex items-center justify-center gap-2 text-sm font-medium" style={{ color: 'var(--ink)' }}>
-        {open ? c.less : c.more}
-        <span className="grid h-5 w-5 place-items-center rounded-full text-xs" style={{ background: 'rgb(var(--fg) / 0.9)', color: 'var(--bg)' }}>{open ? '−' : '+'}</span>
-      </button>
-
-      {open && (
-        <div className="mt-5 border-t pt-5 text-left text-sm leading-relaxed" style={{ borderColor: 'rgb(var(--fg) / 0.12)', color: 'rgb(var(--fg) / 0.85)' }}>
-          {inc && (
-            <>
-              <div className="mb-2 font-semibold" style={{ color: 'var(--ink)' }}>{c.inc}</div>
-              {list ? (
-                <ul className="space-y-1.5">
-                  {list.map((x, k) => (
-                    <li key={k} className="flex gap-2"><span style={{ color: 'var(--accent-2)' }}>✓</span><span>{x}</span></li>
-                  ))}
-                </ul>
-              ) : <p>{inc}</p>}
-            </>
-          )}
-          {tier.exc[lang] && (
-            <>
-              <div className="mb-1 mt-4 font-semibold" style={{ color: 'var(--ink)' }}>{c.exc}</div>
-              <p style={{ color: 'rgb(var(--fg) / 0.65)' }}>{tier.exc[lang]}</p>
-            </>
-          )}
-        </div>
-      )}
-    </div>
-  )
-}
-
 export default function PricingPlans({ lang, keys }: { lang: Lang; keys?: string[] }) {
   const c = COPY[lang]
+  const en = lang === 'en'
   // Thai pages show Thailand prices (THB); English pages show US prices (USD). No market switch.
-  const m: Market = lang === 'en' ? 'us' : 'th'
+  const m: Market = en ? 'us' : 'th'
   const pool = keys ? keys.map((k) => PRICING.find((s) => s.key === k)!).filter(Boolean) : PRICING
-  const services = pool.filter((s) => s.tiers.some((t) => (m === 'th' ? t.th : t.us) != null))
+  const services = pool.filter((s) => s.tiers.some((t) => t[m] != null))
   const [key, setKey] = useState(pool[0].key)
   const svc = services.find((s) => s.key === key) || services[0]
-  const tiers = svc ? svc.tiers.filter((t) => (m === 'th' ? t.th : t.us) != null) : []
+  if (!svc) return <p className="mt-10 text-center" style={{ color: 'rgb(var(--fg) / 0.7)' }}>{c.noMarket}</p>
 
+  const tiers = svc.tiers.filter((t) => t[m] != null)
   // A Mini tier sits below Starter; keep the "most popular" badge on Standard.
-  const popularShift = tiers[0]?.name === 'Mini' ? 1 : 0
+  const popular = tiers.length >= 3 ? (tiers[0].name === 'Mini' ? 2 : 1) : -1
+  const list = rows(svc, tiers, lang)
+  // "fix" is a set of separate jobs, not levels, so a table would say nothing the cards do not.
+  const levels = svc.key !== 'fix'
+  const each = (f: (t: (typeof tiers)[number]) => Cell) => tiers.map(f)
+  const groups: CompareGroup[] = [
+    { icon: 'ti-list-check', title: c.gInc, rows: list },
+    { icon: 'ti-receipt', title: c.gPay, rows: [
+      { label: c.now, cells: each((t) => startPrice(t, m) + (t.monthly ? c.perShort : '')) },
+      ...(DISCOUNT_PCT > 0 ? [{ label: c.was, cells: each((t) => listPrice(t, m) + (t.monthly ? c.perShort : '')) }] : []),
+      ...(tiers.some((t) => t.monthly) ? [] : [{ label: c.timeline, cells: each((t) => t.time[lang] || c.ask) }]),
+    ] },
+    ...(tiers.some((t) => excluded(t, lang)) ? [{ icon: 'ti-info-circle', title: c.gExc, rows: [{ label: c.excRow, cells: each((t) => excluded(t, lang) || null) }] }] : []),
+  ]
 
   return (
     <div>
-      {!svc && <p className="mt-10 text-center" style={{ color: 'rgb(var(--fg) / 0.7)' }}>{c.noMarket}</p>}
-      {services.length > 1 && <div className="flex gap-2 overflow-x-auto pb-2" style={{ scrollbarWidth: 'thin' }}>
-        {services.map((s) => (
-          <button key={s.key} type="button" onClick={() => setKey(s.key)} className="shrink-0 rounded-full px-4 py-2 text-sm font-medium"
-            style={{ border: '1px solid rgb(var(--fg) / 0.15)', background: s.key === svc.key ? 'var(--accent)' : 'transparent', color: s.key === svc.key ? 'var(--on-accent)' : 'var(--ink)' }}>
-            {s.label[lang]}
-          </button>
-        ))}
-      </div>}
+      {services.length > 1 && (
+        <div className="flex gap-1 overflow-x-auto lg:flex-wrap lg:justify-center rounded-[28px] p-1.5 mx-auto w-fit max-w-full" style={{ scrollbarWidth: 'thin', background: 'var(--card)', border: '1px solid var(--line)' }}>
+          {services.map((s) => (
+            <button key={s.key} type="button" onClick={() => setKey(s.key)} aria-pressed={s.key === svc.key} className="shrink-0 rounded-full px-5 py-2.5 text-[0.95rem]"
+              style={s.key === svc.key ? { background: PLAN_BTN, color: '#fff', fontWeight: 600 } : { color: 'rgb(var(--fg) / 0.75)', fontWeight: 500 }}>
+              {s.label[lang]}
+            </button>
+          ))}
+        </div>
+      )}
 
-      {svc && <div key={svc.key + m} className={`mt-8 price-slider items-start md:grid md:gap-5 md:overflow-visible md:p-0 ${tiers.length >= 4 ? 'md:mr-0 md:grid-cols-2 xl:grid-cols-4' : tiers.length === 3 ? 'md:mr-0 md:grid-cols-3' : 'md:mx-auto md:max-w-3xl md:grid-cols-2'}`}>
-        {tiers.map((t, i) => <Card key={t.name} tier={t} m={m} lang={lang} i={i - popularShift} count={tiers.length} />)}
-      </div>}
+      <div key={svc.key} className={`mt-9 text-left card-slider ${tiers.length >= 4 ? 'card-slider-4' : tiers.length === 3 ? 'card-slider-3' : 'lg:mx-auto lg:max-w-4xl'}`}>
+        {tiers.map((t, i) => (
+          <PlanCard key={t.name} en={en} name={t.name} fit={t.fit[lang]} popular={i === popular ? c.popular : undefined}
+            price={startPrice(t, m)} per={t.monthly ? c.per : undefined}
+            was={DISCOUNT_PCT > 0 ? `${c.from} ${listPrice(t, m)}` : undefined} badge={c.save(DISCOUNT_PCT)}
+            note={scoped(t, lang) ? c.scoped : !t.monthly && t.time[lang] ? `${c.time} ${t.time[lang]}` : undefined}
+            cta={{ href: `/${lang}/contact?service=${svc.key}&package=${encodeURIComponent(t.name)}#quote`, label: c.cta, aria: c.aria(t.name) }}
+            from={i > 0 && inherits(t, lang) ? c.plus(tiers[i - 1].name) : c.inc}
+            items={items(svc.key, t, lang).map(cardText)}
+            more={levels ? '#compare-packages' : undefined} />
+        ))}
+      </div>
+
+      <Conditions>
+        {en ? (
+          <>
+            <p>These are starting prices{DISCOUNT_PCT > 0 ? `, shown after the ${DISCOUNT_PCT}% discount` : ''}. We confirm the final price in a written quote after a free 30-minute call, and each quote is valid for 30 days. Work added later is quoted before we start it.</p>
+            <p>Prices exclude sales tax where it applies. Domain, hosting and third-party services are billed separately{levels ? <>, and each package has its own exclusions. <a href="#compare-packages">See what is not included</a></> : null}. Custom work becomes yours once it is fully paid. <Link href="/en/terms">Read the full terms</Link>.</p>
+          </>
+        ) : (
+          <>
+            <p>ราคานี้เป็นราคาเริ่มต้น{DISCOUNT_PCT > 0 ? ` หลังลด ${DISCOUNT_PCT}% แล้ว` : ''} ราคาจริงสรุปเป็นใบเสนอราคาหลังคุยฟรี 30 นาที ใบเสนอราคาใช้ได้ 30 วัน งานที่ขอเพิ่มทีหลังเราบอกราคาก่อนทำ</p>
+            <p>ราคายังไม่รวม VAT ค่าโดเมน โฮสติ้ง และบริการภายนอก{levels ? <> แต่ละแพ็กเกจมีสิ่งที่ยังไม่รวมต่างกัน <a href="#compare-packages">ดูสิ่งที่ยังไม่รวม</a></> : null} งานที่ทำให้เป็นของลูกค้าเมื่อชำระครบ <Link href="/th/terms">อ่านเงื่อนไขทั้งหมด</Link></p>
+          </>
+        )}
+      </Conditions>
+
+      {levels && (
+        <div id="compare-packages" className="mt-16 scroll-mt-24">
+          <h2 className="mb-8 text-center" style={{ color: 'var(--heading)', fontWeight: 600, fontSize: 'clamp(1.6rem,3vw,2.3rem)', lineHeight: 1.35 }}>{c.compare}: {svc.label[lang]}</h2>
+          <CompareTable en={en} heads={tiers.map((t) => ({ name: t.name, price: startPrice(t, m) + (t.monthly ? c.perShort : '') }))} groups={groups} />
+        </div>
+      )}
     </div>
   )
 }
