@@ -634,7 +634,7 @@ export const t = {
           {l:'Strategy & Consulting',h:'/services/digital-transformation'},
           {l:'Branding',h:'/services/branding'},
           {l:'UX / UI Design',h:'/services/ux-ui-design'},
-          {l:'Web Development',h:'/services/web-development'},
+          {l:'Small Business Websites',h:'/web-design'},{l:'Web Development',h:'/services/web-development'},
           {l:'Mobile Apps',h:'/services/mobile-apps'},
           {l:'AI Solutions',h:'/services/ai'},
         ],
