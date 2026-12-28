@@ -42,12 +42,16 @@ export default function DemoPlayer({ pads, phones, caps, en }: { pads: React.Rea
   const next = () => setStep((s) => (s + 1) % caps.length)
   const frames = (list: React.ReactNode[]) => list.map((f, i) => <div key={i} className={`ld-f${seen && i === step ? ' on' : ''}`} style={!seen && i === step ? { visibility: 'visible' } : undefined}>{f}</div>)
 
+  // Our mark stays put on both devices while the screens change behind it.
+  // eslint-disable-next-line @next/next/no-img-element
+  const mark = <img className="ld-mark" src="/haliviq-logo.svg" alt="" width={220} height={45} loading="lazy" decoding="async" />
+
   return (
     <div ref={box} className={on ? 'ld-play' : 'ld-stop'} style={{ ['--dur' as string]: `${DUR}ms` }}>
       {/* The steps below say the same thing in words, so the screens are hidden from screen readers. */}
       <div ref={stage} className="ld-stage" aria-hidden="true" data-nosnippet="" onClick={next}>
-        <div className="ld-pad"><div className="ld-scr">{frames(pads)}<span className="ld-home" /></div></div>
-        <div className="ld-phone"><div className="ld-scr"><span className="ld-isl" />{frames(phones)}<span className="ld-home" /></div></div>
+        <div className="ld-pad"><div className="ld-scr">{frames(pads)}{mark}<span className="ld-home" /></div></div>
+        <div className="ld-phone"><div className="ld-scr"><span className="ld-isl" />{frames(phones)}{mark}<span className="ld-home" /></div></div>
         <i className="ld-beam" />
       </div>
       <div className="mt-10 ld-steps">
