@@ -47,7 +47,7 @@ export const workProjects: WorkProject[] = [
   {
     "slug": "savelberg",
     "industryTag": "F&B",
-    "year": "2025",
+    "year": "2021",
     "th": {
       "metaTitle": "ทำเว็บไซต์ร้านอาหารไฟน์ไดนิ่ง กรุงเทพฯ | Savelberg",
       "metaDescription": "ดูงานเว็บไซต์สองภาษาของ Savelberg Restaurant ที่ Haliviq ทำ มีระบบจองโต๊ะออนไลน์ หน้าเมนูชิม กำกับภาพถ่าย และแชทบอท AI ตอบลูกค้า",
@@ -73,7 +73,7 @@ export const workProjects: WorkProject[] = [
         },
         {
           "label": "ปี",
-          "value": "2025"
+          "value": "2021"
         },
         {
           "label": "บริการ",
@@ -196,7 +196,7 @@ export const workProjects: WorkProject[] = [
         },
         {
           "label": "Year",
-          "value": "2025"
+          "value": "2021"
         },
         {
           "label": "Services",
@@ -2927,7 +2927,7 @@ export const workProjects: WorkProject[] = [
   {
     "slug": "canapaya-residences",
     "industryTag": "Real Estate",
-    "year": "2025",
+    "year": "2019",
     "th": {
       "metaTitle": "ทำเว็บไซต์ แบรนด์ และ CRM โครงการอสังหาฯ | Canapaya",
       "metaDescription": "ดูงานออกแบบแบรนด์ CI เว็บไซต์โครงการ และ CRM อสังหาริมทรัพย์ของ Canapaya Residences ที่ Haliviq ทำ เชื่อมทุกคำสอบถามบนเว็บเข้า pipeline การขาย",
@@ -2952,7 +2952,7 @@ export const workProjects: WorkProject[] = [
         },
         {
           "label": "ปี",
-          "value": "2025"
+          "value": "2019"
         },
         {
           "label": "บริการ",
@@ -3069,7 +3069,7 @@ export const workProjects: WorkProject[] = [
         },
         {
           "label": "Year",
-          "value": "2025"
+          "value": "2019"
         },
         {
           "label": "Services",
@@ -5793,7 +5793,7 @@ export const workProjects: WorkProject[] = [
   {
     "slug": "prima-marine",
     "industryTag": "Logistics & Marine",
-    "year": "2025",
+    "year": "2021",
     "th": {
       "metaTitle": "ทำเว็บไซต์องค์กรบริษัทจดทะเบียน โลจิสติกส์ | Prima Marine",
       "metaDescription": "ดูงานเว็บไซต์องค์กรของ Prima Marine ที่ Haliviq ทำ จัดบริการและการดำเนินงานให้ชัดสำหรับลูกค้า พันธมิตร และนักลงทุน ทีมแก้ไขเนื้อหาเองได้",
@@ -5816,7 +5816,7 @@ export const workProjects: WorkProject[] = [
         },
         {
           "label": "ปี",
-          "value": "2025"
+          "value": "2021"
         },
         {
           "label": "บริการ",
@@ -5930,7 +5930,7 @@ export const workProjects: WorkProject[] = [
         },
         {
           "label": "Year",
-          "value": "2025"
+          "value": "2021"
         },
         {
           "label": "Services",

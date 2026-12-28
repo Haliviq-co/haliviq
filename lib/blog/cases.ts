@@ -15,7 +15,7 @@ export const caseArticles: Article[] = [
       excerpt: `เล่าเบื้องหลังการทำเว็บไซต์องค์กรให้ Prima Marine ที่ต้องตอบทั้งลูกค้า พันธมิตร และนักลงทุน โดยไม่รก พร้อมบทเรียนที่ธุรกิจโลจิสติกส์นำไปใช้ต่อได้`,
       metaTitle: `กรณีศึกษา Prima Marine เว็บไซต์องค์กรขนส่งทางทะเล`,
       metaDescription: `เรื่องจริงของโปรเจกต์ออกแบบ UX/UI และพัฒนาเว็บไซต์องค์กรให้ Prima Marine บริษัทมหาชนขนส่งทางทะเล พร้อมบทเรียนสำหรับธุรกิจโลจิสติกส์ที่อยากทำเว็บองค์กร`,
-      intro: `Prima Marine เป็นบริษัทมหาชนด้านขนส่งทางทะเล และเป็นหนึ่งในโปรเจกต์เว็บไซต์องค์กรของ Haliviq ในปี 2025 บทความนี้เล่าเป็นเรื่องราวว่าเราพบอะไร ตัดสินใจอะไร และส่งมอบอะไรไปบ้าง ส่วนท้ายเป็นบทเรียนทั่วไปที่ธุรกิจในอุตสาหกรรมเดียวกันนำไปใช้ได้ โดยแยกออกจากข้อเท็จจริงของโปรเจกต์ให้ชัดเจน`,
+      intro: `Prima Marine เป็นบริษัทมหาชนด้านขนส่งทางทะเล และเป็นหนึ่งในโปรเจกต์เว็บไซต์องค์กรของ Haliviq ในปี 2021 บทความนี้เล่าเป็นเรื่องราวว่าเราพบอะไร ตัดสินใจอะไร และส่งมอบอะไรไปบ้าง ส่วนท้ายเป็นบทเรียนทั่วไปที่ธุรกิจในอุตสาหกรรมเดียวกันนำไปใช้ได้ โดยแยกออกจากข้อเท็จจริงของโปรเจกต์ให้ชัดเจน`,
       sections: [
         {
           h: `สถานการณ์ตอนเริ่มต้น`,
@@ -101,7 +101,7 @@ export const caseArticles: Article[] = [
       excerpt: `How we built a corporate website for Prima Marine that serves customers, partners and investors without clutter, plus lessons other logistics businesses can reuse.`,
       metaTitle: `Case study: Prima Marine corporate website`,
       metaDescription: `A story-style case study of the UX/UI design and corporate website we built for Prima Marine, a listed marine firm, plus lessons for logistics teams.`,
-      intro: `Prima Marine is a publicly listed marine logistics company, and its corporate website was one of our 2025 projects. This article tells it as a story: what we found, what we decided and what we delivered. The last section holds general lessons for businesses in the same industry, kept apart from the project facts.`,
+      intro: `Prima Marine is a publicly listed marine logistics company, and its corporate website was one of our 2021 projects. This article tells it as a story: what we found, what we decided and what we delivered. The last section holds general lessons for businesses in the same industry, kept apart from the project facts.`,
       sections: [
         {
           h: `The situation`,
