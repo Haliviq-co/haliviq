@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { CompareTable, Conditions, PlanCard, PLAN_BTN, type CompareGroup } from '@/components/pricing/PlanParts'
+import { Conditions, PlanCard, PLAN_BTN, type CompareGroup } from '@/components/pricing/PlanParts'
 import { PlanRow } from '@/components/pricing/PlanMore'
 import PlanSlider from './PlanSlider'
 
@@ -13,7 +13,6 @@ export type PlanCardsProps = {
   tabs?: { label: string; href: string; on: boolean }[]
   plans: Plan[]
   terms: string[]
-  compareTitle: string
   compare: CompareGroup[]
 }
 
@@ -21,12 +20,11 @@ const money = (n: number, c: 'THB' | 'USD') => (c === 'USD' ? '$' : '฿') + n.t
 
 export default function PlanCards(p: PlanCardsProps) {
   const { en, currency } = p
-  // The card's full details come from the lower plans and the comparison table, so the two never disagree.
+  // The card's full details come from the page's `compare` rows; the last group holds payment and exclusions.
   const out = en ? 'Not included' : 'ไม่รวม'
   const pay = p.compare[p.compare.length - 1].rows
   const more = (i: number) => [
-    { kind: 'has' as const, title: en ? 'Carried over from earlier plans' : 'ที่ได้จากแผนก่อนหน้า', items: p.plans.slice(0, i).flatMap((x) => x.items) },
-    { kind: 'prepare' as const, title: en ? 'Good to know' : 'ควรรู้ก่อนเริ่ม', items: [...p.compare[0].rows, ...pay].flatMap((r) => (typeof r.cells[i] === 'string' && r.cells[i] !== out ? [`${r.label}: ${r.cells[i]}`] : [])) },
+    { kind: 'prepare' as const, title: en ? 'Good to know' : 'ควรรู้ก่อนเริ่ม', items: pay.flatMap((r) => (typeof r.cells[i] === 'string' && r.cells[i] !== out ? [`${r.label}: ${r.cells[i]}`] : [])) },
     { kind: 'out' as const, title: en ? 'Not in the price' : 'ยังไม่รวมในราคา', items: pay.filter((r) => r.cells[i] === out).map((r) => r.label) },
   ]
   return (
@@ -52,7 +50,7 @@ export default function PlanCards(p: PlanCardsProps) {
             {p.plans.map((x, i) => (
               <PlanCard key={x.name} en={en} name={x.name} fit={x.fit} price={money(x.price, currency)} per={en ? 'per month' : 'ต่อเดือน'} note={x.note}
                 cta={{ href: x.cta, external: true, label: en ? 'Get started' : 'เริ่มแผนนี้', aria: en ? `Get started with ${x.name}` : `เริ่มแผน${x.name}` }}
-                from={x.from ?? (en ? 'Includes:' : 'ในแผนนี้มี')} items={x.items} more={more(i)} />
+                from={x.from ?? (en ? 'Includes:' : 'ในแผนนี้มี')} items={x.items} more={more(i)} checks={p.compare.slice(0, -1).flatMap((g) => g.rows).map((r) => ({ label: r.label, cell: r.cells[i] }))} />
             ))}
           </PlanRow>
           <Conditions>
@@ -63,13 +61,6 @@ export default function PlanCards(p: PlanCardsProps) {
       </section>
 
       <PlanSlider en={en} currency={currency} plans={p.plans} />
-
-      <section id="compare" className="py-16 lg:py-24 scroll-mt-10" style={{ background: 'var(--bg)' }}>
-        <div className="max-w-6xl mx-auto px-4 lg:px-10">
-          <h2 className="t-display text-center text-[clamp(1.8rem,3.6vw,2.7rem)] mb-9">{p.compareTitle}</h2>
-          <CompareTable en={en} heads={p.plans.map((x) => ({ name: x.name, price: money(x.price, currency) + (en ? '/mo' : '/เดือน') }))} groups={p.compare} />
-        </div>
-      </section>
     </>
   )
 }

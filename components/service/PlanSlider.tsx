@@ -26,7 +26,7 @@ const COPY = {
     inc: 'แผนนี้มี:', not: 'แผนนี้ไม่มี จึงไม่นับ', see: (x: string) => `ดูแผน ${x}`, reset: 'เริ่มใหม่ทั้งหมด', mo: '/เดือน',
     zero: 'ราคาแผนนี้', zeroNote: 'รูดตัวเลขที่ร้านจ่ายอยู่ แล้วดูว่าต่างกันเท่าไหร่', save: 'จ่ายน้อยลงประมาณ', more: 'จ่ายเพิ่มจากเดิมประมาณ', same: 'จ่ายเท่าเดิม',
     saveNote: (y: string) => `คิดเป็นปีละประมาณ ${y}`, moreNote: 'แต่ได้ทุกอย่างในแผนนี้ ลองดูรายการด้านล่าง', sum: 'สรุปค่าใช้จ่ายต่อเดือน', now: 'ที่ร้านจ่ายอยู่ เฉพาะสิ่งที่แผนนี้มี', plan: (x: string) => `แผน ${x}`, diff: 'ส่วนต่าง',
-    all: 'ดูทุกอย่างในแผนนี้', start: 'เริ่มแผนนี้', startLine: 'ทัก LINE เริ่มแผนนี้', send: 'ส่งตัวเลขให้ทีมดู', sendNote: 'กดส่งตัวเลข แล้วกรอกชื่อกับอีเมล ทีมตอบกลับภายใน 24 ชั่วโมง', compare: 'เทียบทุกแผน',
+    all: 'ดูทุกอย่างในแผนนี้', start: 'เริ่มแผนนี้', startLine: 'ทัก LINE เริ่มแผนนี้', send: 'ส่งตัวเลขให้ทีมดู', sendNote: 'กดส่งตัวเลข แล้วกรอกชื่อกับอีเมล ทีมตอบกลับภายใน 24 ชั่วโมง',
     note: 'ตัวเลขนี้คิดจากที่คุณรูดเอง ใช้ดูคร่าวๆ เท่านั้น ราคาแผนยังไม่รวมเงินค่าโฆษณา ภาษี และค่าชื่อเว็บ (โดเมน)',
   },
   en: {
@@ -34,7 +34,7 @@ const COPY = {
     inc: 'In this plan:', not: 'Not in this plan, so not counted', see: (x: string) => `See ${x}`, reset: 'Reset all to $0', mo: '/mo',
     zero: 'This plan costs', zeroNote: 'Slide in what you pay today to see the difference.', save: 'You would pay less by about', more: 'You would pay more by about', same: 'You would pay the same',
     saveNote: (y: string) => `About ${y} over a year`, moreNote: 'You also get everything listed in this plan below.', sum: 'Monthly summary', now: 'What you pay now for items in this plan', plan: (x: string) => `${x} plan`, diff: 'Difference',
-    all: 'See everything in this plan', start: 'Get started', startLine: 'Get started', send: 'Send us my numbers', sendNote: 'Sending opens a short form. Add your name and email and we reply within 24 hours.', compare: 'Compare plans',
+    all: 'See everything in this plan', start: 'Get started', startLine: 'Get started', send: 'Send us my numbers', sendNote: 'Sending opens a short form. Add your name and email and we reply within 24 hours.',
     note: 'This estimate uses only the numbers you enter. Plan prices do not include ad spend, sales tax where it applies, or the domain name.',
   },
 }
@@ -141,7 +141,6 @@ export default function PlanSlider({ en, currency, plans }: { en: boolean; curre
               <Link href={`/${en ? 'en' : 'th'}/contact?plan=slider#quote`} onClick={() => saveSliderNote(note)} className="flex items-center justify-center rounded-full px-5 py-3.5 text-center" style={{ border: '1.5px solid var(--accent)', color: 'var(--accent)', fontWeight: 600 }}>{c.send}</Link>
             </div>
             <p className="mt-4 text-center text-[0.95rem] leading-relaxed" style={{ color: 'var(--ink)' }}>{c.sendNote}</p>
-            <p className="mt-2 text-center"><a href="#compare" className="underline underline-offset-4" style={{ color: 'var(--accent)', fontWeight: 600 }}>{c.compare}</a></p>
             <p className="mt-6 text-center text-[0.95rem] leading-relaxed" style={soft}>{c.note}</p>
           </div>
         </div>

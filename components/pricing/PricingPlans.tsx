@@ -4,27 +4,23 @@ import Link from 'next/link'
 import { type Lang } from '@/lib/i18n'
 import { PRICING, DISCOUNT_PCT, type Market } from '@/lib/pricing-data'
 import { packageDetail, priceFactors, SHARED_TERMS } from '@/lib/package-details'
-import { cardText, inherits, items, listPrice, rows, scoped, startPrice, type Cell } from '@/lib/pricing-lists'
+import { cardText, inherits, items, listPrice, rows, scoped, startPrice } from '@/lib/pricing-lists'
 import BudgetSlider from './BudgetSlider'
 import { PlanRow } from './PlanMore'
-import { CompareTable, Conditions, PackageDetails, PlanCard, PLAN_BTN, type CompareGroup } from './PlanParts'
+import { Conditions, PackageDetails, PlanCard, PLAN_BTN } from './PlanParts'
 
 const COPY = {
   th: {
     per: 'ต่อเดือน', perShort: '/เดือน', from: 'เริ่มต้น', save: (p: number) => `ลด ${p}%`, time: 'ใช้เวลา', popular: 'ยอดนิยม',
     cta: 'ขอใบเสนอราคา', aria: (x: string) => `ขอใบเสนอราคาแพ็กเกจ ${x}`, inc: 'ในแพ็กเกจนี้มี', plus: (x: string) => `ได้ทุกอย่างใน ${x} และ`,
-    also: 'ที่ได้จากแพ็กเกจก่อนหน้า',
-    scoped: 'ราคาจริงประเมินหลังเข้าใจงาน', compare: 'เทียบแพ็กเกจแบบละเอียด', gInc: 'สิ่งที่ได้', gPay: 'ราคาและเวลา',
-    now: 'ราคาเริ่มต้น', was: 'ราคาก่อนลด', timeline: 'ระยะเวลาทำ', ask: 'ประเมินตามงาน',
+    scoped: 'ราคาจริงประเมินหลังเข้าใจงาน',
     detail: { title: 'รายละเอียดแต่ละแพ็กเกจ', intro: 'กดที่ชื่อแพ็กเกจ เพื่อดูว่าเราทำงานยังไง คุณต้องเตรียมอะไร และอะไรยังไม่รวม', time: 'ใช้เวลา', steps: 'ขั้นตอนการทำงาน', prepare: 'สิ่งที่คุณเตรียม', excluded: 'ยังไม่รวมในราคา', factors: 'อะไรทำให้ราคาเปลี่ยน', terms: 'เงื่อนไขที่ใช้กับทุกแพ็กเกจ' },
     noMarket: 'บริการนี้ยังไม่เปิดในตลาดนี้ ติดต่อทีมเพื่อสอบถามได้',
   },
   en: {
     per: 'per month', perShort: '/mo', from: 'From', save: (p: number) => `Save ${p}%`, time: 'Takes', popular: 'Most popular',
     cta: 'Get a quote', aria: (x: string) => `Get a quote for the ${x} package`, inc: 'Includes:', plus: (x: string) => `Everything in ${x}, plus`,
-    also: 'Carried over from earlier packages',
-    scoped: 'Final price set once we understand the work', compare: 'Compare packages in detail', gInc: 'What you get', gPay: 'Price and timing',
-    now: 'Starting price', was: 'Price before discount', timeline: 'Timeline', ask: 'Set per project',
+    scoped: 'Final price set once we understand the work',
     detail: { title: 'What to expect from each package', intro: 'Open a package to see how the work runs, what you prepare and what is not included.', time: 'takes', steps: 'How it works', prepare: 'What you prepare', excluded: 'Not in the price', factors: 'What changes the price', terms: 'Terms for every package' },
     noMarket: 'This service is not offered in this market yet. Contact the team to ask.',
   },
@@ -45,18 +41,8 @@ export default function PricingPlans({ lang, keys }: { lang: Lang; keys?: string
   // A Mini tier sits below Starter; keep the "most popular" badge on Standard.
   const popular = tiers.length >= 3 ? (tiers[0].name === 'Mini' ? 2 : 1) : -1
   const list = rows(svc, tiers, lang)
-  // "fix" is a set of separate jobs, not levels, so a table would say nothing the cards do not.
+  // "fix" is a set of separate jobs, not levels, so ticks and crosses would say nothing the cards do not.
   const levels = svc.key !== 'fix'
-  const each = (f: (t: (typeof tiers)[number]) => Cell) => tiers.map(f)
-  const groups: CompareGroup[] = [
-    { icon: 'ti-list-check', title: c.gInc, rows: list },
-    { icon: 'ti-receipt', title: c.gPay, rows: [
-      { label: c.now, cells: each((t) => startPrice(t, m) + (t.monthly ? c.perShort : '')) },
-      ...(DISCOUNT_PCT > 0 ? [{ label: c.was, cells: each((t) => listPrice(t, m) + (t.monthly ? c.perShort : '')) }] : []),
-      ...(tiers.some((t) => t.monthly) ? [] : [{ label: c.timeline, cells: each((t) => t.time[lang] || c.ask) }]),
-    ] },
-  ]
-
   const time = (t: (typeof tiers)[number]) => t.time[lang].replace(/^About/, 'about')
   // Keyed by the package's place in the full list, because some packages are not sold in every market.
   const packages = tiers.flatMap((t) => {
@@ -64,12 +50,9 @@ export default function PricingPlans({ lang, keys }: { lang: Lang; keys?: string
     return d ? [{ name: t.name, price: startPrice(t, m) + (t.monthly ? c.perShort : ''), time: t.monthly ? '' : time(t), ...d }] : []
   })
 
-  // Everything a package takes over from the ones below it, in their final form (for example "2 languages", not "1 language").
-  const more = (t: (typeof tiers)[number], i: number) => {
-    const own = items(svc.key, t, lang).map((x) => x.split('::')[0])
+  const more = (t: (typeof tiers)[number]) => {
     const d = packageDetail(svc.key, svc.tiers.indexOf(t), lang)
     return [
-      { kind: 'has' as const, title: c.also, items: i === 0 ? [] : list.flatMap((r) => (r.cells[i] && !own.includes(r.label) ? [cardText(typeof r.cells[i] === 'string' ? `${r.label}::${r.cells[i]}` : r.label)] : [])) },
       { kind: 'prepare' as const, title: c.detail.prepare, items: d?.prepare ?? [] },
       { kind: 'out' as const, title: c.detail.excluded, items: d?.excluded ?? [] },
     ]
@@ -103,7 +86,7 @@ export default function PricingPlans({ lang, keys }: { lang: Lang; keys?: string
             cta={{ href: quote(t.name), label: c.cta, aria: c.aria(t.name) }}
             from={from(i)}
             items={items(svc.key, t, lang).map(cardText)}
-            more={more(t, i)} />
+            more={more(t)} checks={levels ? list.map((r) => ({ label: r.label, cell: r.cells[i] })) : []} />
         ))}
       </PlanRow>
 
@@ -122,13 +105,6 @@ export default function PricingPlans({ lang, keys }: { lang: Lang; keys?: string
       </Conditions>
 
       {tiers.length > 1 && <BudgetSlider key={`${svc.key}-budget`} en={en} currency={en ? '$' : '฿'} monthly={tiers.every((t) => t.monthly)} levels={levels} start={Math.max(popular, 0)} packages={budget} />}
-
-      {levels && (
-        <div id="compare-packages" className="mt-16 scroll-mt-24">
-          <h2 className="mb-8 text-center" style={{ color: 'var(--heading)', fontWeight: 600, fontSize: 'clamp(1.6rem,3vw,2.3rem)', lineHeight: 1.35 }}>{c.compare}: {svc.label[lang]}</h2>
-          <CompareTable en={en} heads={tiers.map((t) => ({ name: t.name, price: startPrice(t, m) + (t.monthly ? c.perShort : '') }))} groups={groups} />
-        </div>
-      )}
 
       {packages.length > 0 && (
         <div id="package-details" key={`${svc.key}-details`} className="mt-20 scroll-mt-24">

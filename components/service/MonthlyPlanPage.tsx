@@ -28,7 +28,6 @@ export type MonthlyPlanPageProps = {
   plans: Plan[]
   terms: string[]
   tabs?: { label: string; href: string; on: boolean }[]
-  compareTitle: string
   compare: CompareGroup[]
   proof: { title: string; desc: string; label: string; href: string }
   details: Omit<React.ComponentProps<typeof ServiceDetails>, 'lang' | 'color'>
@@ -112,7 +111,7 @@ export default function MonthlyPlanPage(p: MonthlyPlanPageProps) {
           </div>
         </section>
 
-        <PlanCards en={en} currency={currency} title={p.plansTitle} lead={p.plansLead} tabs={p.tabs} plans={p.plans} terms={p.terms} compareTitle={p.compareTitle} compare={p.compare} />
+        <PlanCards en={en} currency={currency} title={p.plansTitle} lead={p.plansLead} tabs={p.tabs} plans={p.plans} terms={p.terms} compare={p.compare} />
 
         <ServiceDetails lang={lang} color="var(--accent)" {...p.details} />
 

@@ -72,7 +72,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
         'ราคายังไม่รวม VAT และค่าชื่อเว็บ (โดเมน)',
       ]}
       tabs={TABS('th')}
-      compareTitle="เทียบแผนแบบละเอียด"
       compare={[
         { icon: 'ti-device-mobile', title: 'เว็บไซต์', rows: [
           { label: 'เว็บจากแบบสำเร็จ ใส่ชื่อ รูป และเมนูของร้าน', cells: [true, true, true] },

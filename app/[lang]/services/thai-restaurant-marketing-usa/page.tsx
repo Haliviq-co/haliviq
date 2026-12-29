@@ -68,7 +68,6 @@ const th: MonthlyPlanPageProps = {
     'ราคายังไม่รวมภาษีและค่าชื่อเว็บ (โดเมน)',
   ],
   tabs: TABS('us'),
-  compareTitle: 'เทียบแผนแบบละเอียด',
   compare: [
     { icon: 'ti-device-mobile', title: 'เว็บไซต์', rows: [
       { label: 'เว็บภาษาอังกฤษจากแบบสำเร็จ', cells: [true, true, true] },
@@ -167,7 +166,6 @@ const en: MonthlyPlanPageProps = {
     'Photo and video shoots at your restaurant are not included. You can use the photos you have.',
     'Sales tax, where it applies, and the domain name are not included.',
   ],
-  compareTitle: 'Compare plans in detail',
   compare: [
     { icon: 'ti-device-mobile', title: 'Website', rows: [
       { label: 'Template site with your name, photos and menu', cells: [true, true, true] },
