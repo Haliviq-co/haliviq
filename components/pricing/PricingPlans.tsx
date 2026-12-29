@@ -5,6 +5,7 @@ import { type Lang } from '@/lib/i18n'
 import { PRICING, DISCOUNT_PCT, type Market } from '@/lib/pricing-data'
 import { packageDetail, priceFactors, SHARED_TERMS } from '@/lib/package-details'
 import { cardText, inherits, items, listPrice, rows, scoped, startPrice, type Cell } from '@/lib/pricing-lists'
+import BudgetSlider from './BudgetSlider'
 import { CompareTable, Conditions, PackageDetails, PlanCard, PLAN_BTN, type CompareGroup } from './PlanParts'
 
 const COPY = {
@@ -59,6 +60,13 @@ export default function PricingPlans({ lang, keys }: { lang: Lang; keys?: string
     return d ? [{ name: t.name, price: startPrice(t, m) + (t.monthly ? c.perShort : ''), time: t.monthly ? '' : t.time[lang], ...d }] : []
   })
 
+  const quote = (name: string) => `/${lang}/contact?service=${svc.key}&package=${encodeURIComponent(name)}#quote`
+  const from = (i: number) => (i > 0 && inherits(tiers[i], lang) ? c.plus(tiers[i - 1].name) : c.inc)
+  const budget = tiers.map((t, i) => ({
+    name: t.name, price: Number(startPrice(t, m).replace(/\D/g, '')), time: t.monthly ? '' : t.time[lang], fit: t.fit[lang],
+    from: from(i), items: items(svc.key, t, lang).map(cardText), href: quote(t.name),
+  }))
+
   return (
     <div>
       {services.length > 1 && (
@@ -78,8 +86,8 @@ export default function PricingPlans({ lang, keys }: { lang: Lang; keys?: string
             price={startPrice(t, m)} per={t.monthly ? c.per : undefined}
             was={DISCOUNT_PCT > 0 ? `${c.from} ${listPrice(t, m)}` : undefined} badge={c.save(DISCOUNT_PCT)}
             note={scoped(t, lang) ? c.scoped : !t.monthly && t.time[lang] ? `${c.time} ${t.time[lang]}` : undefined}
-            cta={{ href: `/${lang}/contact?service=${svc.key}&package=${encodeURIComponent(t.name)}#quote`, label: c.cta, aria: c.aria(t.name) }}
-            from={i > 0 && inherits(t, lang) ? c.plus(tiers[i - 1].name) : c.inc}
+            cta={{ href: quote(t.name), label: c.cta, aria: c.aria(t.name) }}
+            from={from(i)}
             items={items(svc.key, t, lang).map(cardText)}
             more={levels ? '#compare-packages' : '#package-details'} />
         ))}
@@ -98,6 +106,8 @@ export default function PricingPlans({ lang, keys }: { lang: Lang; keys?: string
           </>
         )}
       </Conditions>
+
+      {tiers.length > 1 && <BudgetSlider key={`${svc.key}-budget`} en={en} currency={en ? '$' : '฿'} monthly={tiers.every((t) => t.monthly)} levels={levels} start={Math.max(popular, 0)} packages={budget} />}
 
       {levels && (
         <div id="compare-packages" className="mt-16 scroll-mt-24">
