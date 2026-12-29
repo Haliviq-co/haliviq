@@ -2,23 +2,24 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { ColorIcon, PLAN_BTN } from './PlanParts'
+import { saveSliderNote } from '@/lib/slider-note'
 import { BADGE_COLOR, featureIcon } from '@/lib/feature-icons'
 
 // Visitors slide their budget and see the package whose starting price fits it.
 // Each package gets an equal stretch of the slider, so a wide price range stays easy to set.
-export type BudgetPackage = { name: string; price: number; time: string; fit: string; from: string; items: string[]; href: string }
+export type BudgetPackage = { id: string; name: string; price: number; time: string; fit: string; from: string; items: string[]; href: string }
 
 const COPY = {
   th: {
     title: ['ลองรูดงบดู', 'ได้แพ็กเกจไหน'], label: 'งบของคุณ', labelM: 'งบต่อเดือน', hint: 'รูดไปที่งบที่มี หรือกดชื่อแพ็กเกจ', mo: '/เดือน',
     got: 'งบนี้เริ่มทำได้', starts: 'ราคาเริ่มต้น', left: 'เหลือจากงบ', next: (n: string) => `เพิ่มอีกเพื่อเริ่ม ${n}`, top: 'นี่คือแพ็กเกจใหญ่สุดของบริการนี้', time: 'ใช้เวลา',
-    also: 'งานอื่นที่อยู่ในงบนี้', cta: 'ขอใบเสนอราคา', aria: (n: string) => `ขอใบเสนอราคาแพ็กเกจ ${n}`, compare: 'เทียบทุกแพ็กเกจ', detail: 'ดูรายละเอียด',
+    also: 'งานอื่นที่อยู่ในงบนี้', cta: 'ขอใบเสนอราคา', aria: (n: string) => `ขอใบเสนอราคาแพ็กเกจ ${n}`, send: 'กดแล้วไปหน้าฟอร์ม งบที่รูดไว้จะใส่ให้เอง', compare: 'เทียบทุกแพ็กเกจ', detail: 'ดูรายละเอียด',
     note: 'เทียบจากราคาเริ่มต้น ราคาจริงสรุปในใบเสนอราคาหลังคุยฟรี 30 นาที',
   },
   en: {
     title: ['Slide your budget', 'to find a package'], label: 'Your budget', labelM: 'Your monthly budget', hint: 'Slide to your budget, or tap a package name.', mo: '/mo',
     got: 'You can start with', starts: 'Starting price', left: 'Left in your budget', next: (n: string) => `More needed to start ${n}`, top: 'This is the largest package for this service', time: 'Takes',
-    also: 'Other jobs within this budget', cta: 'Get a quote', aria: (n: string) => `Get a quote for the ${n} package`, compare: 'Compare packages', detail: 'See details',
+    also: 'Other jobs within this budget', cta: 'Get a quote', aria: (n: string) => `Get a quote for the ${n} package`, send: 'Opens a short form with your budget already filled in.', compare: 'Compare packages', detail: 'See details',
     note: 'Based on starting prices. We confirm the final price in a written quote after a free 30-minute call.',
   },
 }
@@ -89,10 +90,10 @@ export default function BudgetSlider({ en, currency, monthly, levels, start, pac
           </ul>
           {!levels && i > 0 && <p className="mt-5 leading-relaxed" style={soft}>{c.also}: {packages.slice(0, i).map((p) => p.name).join(', ')}</p>}
           <div className="mt-auto pt-8 grid gap-3 sm:grid-cols-2">
-            <Link href={x.href} aria-label={c.aria(x.name)} className="flex items-center justify-center rounded-full px-5 py-3.5 text-center" style={{ background: PLAN_BTN, color: '#fff', fontWeight: 600 }}>{c.cta}</Link>
+            <Link href={x.href} onClick={() => saveSliderNote({ id: x.id, title: '', price: '', lines: [`${en ? (monthly ? 'My monthly budget' : 'My budget') : 'งบที่มี'}: ${shown}`] })} aria-label={c.aria(x.name)} className="flex items-center justify-center rounded-full px-5 py-3.5 text-center" style={{ background: PLAN_BTN, color: '#fff', fontWeight: 600 }}>{c.cta}</Link>
             <a href={levels ? '#compare-packages' : '#package-details'} className="flex items-center justify-center rounded-full px-5 py-3.5 text-center" style={{ border: '1.5px solid var(--accent)', color: 'var(--accent)', fontWeight: 600 }}>{levels ? c.compare : c.detail}</a>
           </div>
-          <p className="mt-5 text-center text-[0.95rem] leading-relaxed" style={soft}>{c.note}</p>
+          <p className="mt-5 text-center text-[0.95rem] leading-relaxed" style={soft}><span className="block" style={{ color: 'var(--ink)' }}>{c.send}</span>{c.note}</p>
         </div>
       </div>
     </div>
