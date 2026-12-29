@@ -63,7 +63,7 @@ export default function PricingPlans({ lang, keys }: { lang: Lang; keys?: string
   const quote = (name: string) => `/${lang}/contact?service=${svc.key}&package=${encodeURIComponent(name)}#quote`
   const from = (i: number) => (i > 0 && inherits(tiers[i], lang) ? c.plus(tiers[i - 1].name) : c.inc)
   const budget = tiers.map((t, i) => ({
-    name: t.name, price: Number(startPrice(t, m).replace(/\D/g, '')), time: t.monthly ? '' : t.time[lang], fit: t.fit[lang],
+    id: `${svc.key}/${t.name}`, name: t.name, price: Number(startPrice(t, m).replace(/\D/g, '')), time: t.monthly ? '' : t.time[lang], fit: t.fit[lang],
     from: from(i), items: items(svc.key, t, lang).map(cardText), href: quote(t.name),
   }))
 

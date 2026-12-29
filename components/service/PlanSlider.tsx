@@ -1,8 +1,10 @@
 'use client'
 import { useState } from 'react'
+import Link from 'next/link'
 import Fold from '@/components/pricing/Fold'
 import { ColorIcon, PLAN_BTN } from '@/components/pricing/PlanParts'
 import { featureIcon } from '@/lib/feature-icons'
+import { saveSliderNote } from '@/lib/slider-note'
 import type { Plan } from './PlanCards'
 
 // Visitors slide what they pay today and see it next to a monthly plan.
@@ -24,7 +26,7 @@ const COPY = {
     inc: 'แผนนี้มี:', not: 'แผนนี้ไม่มี จึงไม่นับ', see: (x: string) => `ดูแผน ${x}`, reset: 'เริ่มใหม่ทั้งหมด', mo: '/เดือน',
     zero: 'ราคาแผนนี้', zeroNote: 'รูดตัวเลขที่ร้านจ่ายอยู่ แล้วดูว่าต่างกันเท่าไหร่', save: 'จ่ายน้อยลงประมาณ', more: 'จ่ายเพิ่มจากเดิมประมาณ', same: 'จ่ายเท่าเดิม',
     saveNote: (y: string) => `คิดเป็นปีละประมาณ ${y}`, moreNote: 'แต่ได้ทุกอย่างในแผนนี้ ลองดูรายการด้านล่าง', sum: 'สรุปค่าใช้จ่ายต่อเดือน', now: 'ที่ร้านจ่ายอยู่ เฉพาะสิ่งที่แผนนี้มี', plan: (x: string) => `แผน ${x}`, diff: 'ส่วนต่าง',
-    all: 'ดูทุกอย่างในแผนนี้', start: 'เริ่มแผนนี้', compare: 'เทียบทุกแผน',
+    all: 'ดูทุกอย่างในแผนนี้', start: 'เริ่มแผนนี้', startLine: 'ทัก LINE เริ่มแผนนี้', send: 'ส่งตัวเลขให้ทีมดู', sendNote: 'กดส่งตัวเลข แล้วกรอกชื่อกับอีเมล ทีมตอบกลับภายใน 24 ชั่วโมง', compare: 'เทียบทุกแผน',
     note: 'ตัวเลขนี้คิดจากที่คุณรูดเอง ใช้ดูคร่าวๆ เท่านั้น ราคาแผนยังไม่รวมเงินค่าโฆษณา ภาษี และค่าชื่อเว็บ (โดเมน)',
   },
   en: {
@@ -32,7 +34,7 @@ const COPY = {
     inc: 'In this plan:', not: 'Not in this plan, so not counted', see: (x: string) => `See ${x}`, reset: 'Reset all to $0', mo: '/mo',
     zero: 'This plan costs', zeroNote: 'Slide in what you pay today to see the difference.', save: 'You would pay less by about', more: 'You would pay more by about', same: 'You would pay the same',
     saveNote: (y: string) => `About ${y} over a year`, moreNote: 'You also get everything listed in this plan below.', sum: 'Monthly summary', now: 'What you pay now for items in this plan', plan: (x: string) => `${x} plan`, diff: 'Difference',
-    all: 'See everything in this plan', start: 'Get started', compare: 'Compare plans',
+    all: 'See everything in this plan', start: 'Get started', startLine: 'Get started', send: 'Send us my numbers', sendNote: 'Sending opens a short form. Add your name and email and we reply within 24 hours.', compare: 'Compare plans',
     note: 'This estimate uses only the numbers you enter. Plan prices do not include ad spend, sales tax where it applies, or the domain name.',
   },
 }
@@ -51,6 +53,12 @@ export default function PlanSlider({ en, currency, plans }: { en: boolean; curre
   const included = plans.slice(0, at + 1).flatMap((p) => p.items)
   const soft = { color: 'rgb(var(--fg) / 0.75)' }
   const line = '1px solid var(--line)'
+  // What the visitor set, written out for the form and for WhatsApp.
+  const spend = ROWS.flatMap((r, i) => (v[i] > 0 ? [`${(en ? r.en : r.th)[0]}: ${money(v[i])}${c.mo}${r.from <= at ? '' : ` (${en ? 'not in this plan' : 'แผนนี้ไม่มี'})`}`] : []))
+  const note = { id: `plan/${en ? 'en' : 'th'}`, title: c.plan(plan.name), price: money(plan.price) + c.mo, lines: spend.length ? [en ? 'What I pay today:' : 'ตอนนี้จ่ายอยู่:', ...spend.map((s) => `- ${s}`)] : [] }
+  // Only WhatsApp links can carry text. LINE opens the chat as usual.
+  const wa = plan.cta.startsWith('https://wa.me/')
+  const cta = wa && spend.length ? plan.cta + encodeURIComponent('\n\n' + note.lines.join('\n')) : plan.cta
 
   return (
     <section id="slider" className="py-16 lg:py-24 scroll-mt-10" style={{ background: 'var(--bg)' }}>
@@ -129,9 +137,11 @@ export default function PlanSlider({ en, currency, plans }: { en: boolean; curre
               </ul>
             </Fold>
             <div className="mt-7 grid gap-3 sm:grid-cols-2">
-              <a href={plan.cta} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center rounded-full px-5 py-3.5 text-center" style={{ background: PLAN_BTN, color: '#fff', fontWeight: 600 }}>{c.start}</a>
-              <a href="#compare" className="flex items-center justify-center rounded-full px-5 py-3.5 text-center" style={{ border: '1.5px solid var(--accent)', color: 'var(--accent)', fontWeight: 600 }}>{c.compare}</a>
+              <a href={cta} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center rounded-full px-5 py-3.5 text-center" style={{ background: PLAN_BTN, color: '#fff', fontWeight: 600 }}>{plan.cta.includes('lin.ee') ? c.startLine : c.start}</a>
+              <Link href={`/${en ? 'en' : 'th'}/contact?plan=slider#quote`} onClick={() => saveSliderNote(note)} className="flex items-center justify-center rounded-full px-5 py-3.5 text-center" style={{ border: '1.5px solid var(--accent)', color: 'var(--accent)', fontWeight: 600 }}>{c.send}</Link>
             </div>
+            <p className="mt-4 text-center text-[0.95rem] leading-relaxed" style={{ color: 'var(--ink)' }}>{c.sendNote}</p>
+            <p className="mt-2 text-center"><a href="#compare" className="underline underline-offset-4" style={{ color: 'var(--accent)', fontWeight: 600 }}>{c.compare}</a></p>
             <p className="mt-6 text-center text-[0.95rem] leading-relaxed" style={soft}>{c.note}</p>
           </div>
         </div>
