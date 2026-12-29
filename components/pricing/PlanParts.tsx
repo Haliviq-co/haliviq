@@ -1,6 +1,8 @@
 import type React from 'react'
 import Link from 'next/link'
 import Fold from './Fold'
+import ColorIcon from './ColorIcon'
+import { PlanMore, type MoreList } from './PlanMore'
 import { BADGE_COLOR, detailIcon, featureIcon, rowIcons } from '@/lib/feature-icons'
 
 // Building blocks for every price section: the package card and the comparison table.
@@ -24,17 +26,16 @@ type CardProps = {
   cta: { href: string; label: string; aria: string; external?: boolean }
   from: string
   items: string[]
-  more?: string
+  /** Shown inside the card when the visitor opens "See full details". Wrap the cards in PlanRow. */
+  more: MoreList[]
 }
 
-export function ColorIcon({ icon, color }: { icon: string; color: string }) {
-  return <i className={`ti ti-${icon} shrink-0 self-start`} style={{ fontSize: 22, lineHeight: 1.05, backgroundImage: color, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }} aria-hidden="true" />
-}
+export { ColorIcon }
 
 export function PlanCard(x: CardProps) {
   const btn = { className: 'mt-4 flex items-center justify-center self-start w-full rounded-full px-4 py-3.5 text-center', style: { background: PLAN_BTN, color: '#fff', fontWeight: 600 }, 'aria-label': x.cta.aria }
   return (
-    <article className="flex flex-col rounded-[24px] p-7 lg:grid lg:row-span-6 lg:grid-rows-subgrid lg:gap-y-0" style={{ background: 'var(--card)', border: '1px solid var(--line)' }}>
+    <article className="flex flex-col rounded-[24px] p-7 border border-[color:var(--line)] group-data-[open]/row:border-[color:var(--accent)] transition-colors duration-300 max-lg:group-data-[open]/row:self-start lg:grid lg:row-span-7 lg:grid-rows-subgrid lg:gap-y-0" style={{ background: 'var(--card)' }}>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <h3 style={{ color: 'var(--heading)', fontWeight: 600, fontSize: '1.6rem', lineHeight: 1.3 }}>{x.name}</h3>
         {x.popular && <span className="rounded-full px-3 py-1 text-sm" style={{ background: 'rgb(123 110 246 / 0.14)', color: 'var(--accent)', fontWeight: 600 }}>{x.popular}</span>}
@@ -66,13 +67,7 @@ export function PlanCard(x: CardProps) {
           </li>
         ))}
       </ul>
-      <div className="mt-auto pt-7">
-        {x.more && (
-          <a href={x.more} className="flex items-center justify-center gap-1.5 pt-5" style={{ borderTop: '1px solid var(--line)', color: 'var(--accent)', fontWeight: 600 }}>
-            {x.en ? 'See full details' : 'ดูรายละเอียดทั้งหมด'} <i className="ti ti-arrow-down" style={{ fontSize: 17 }} aria-hidden="true" />
-          </a>
-        )}
-      </div>
+      <PlanMore en={x.en} name={x.name} lists={x.more} />
     </article>
   )
 }

@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { CompareTable, Conditions, PlanCard, PLAN_BTN, type CompareGroup } from '@/components/pricing/PlanParts'
+import { PlanRow } from '@/components/pricing/PlanMore'
 import PlanSlider from './PlanSlider'
 
 export type { CompareGroup }
@@ -20,6 +21,14 @@ const money = (n: number, c: 'THB' | 'USD') => (c === 'USD' ? '$' : '฿') + n.t
 
 export default function PlanCards(p: PlanCardsProps) {
   const { en, currency } = p
+  // The card's full details come from the lower plans and the comparison table, so the two never disagree.
+  const out = en ? 'Not included' : 'ไม่รวม'
+  const pay = p.compare[p.compare.length - 1].rows
+  const more = (i: number) => [
+    { kind: 'has' as const, title: en ? 'Carried over from earlier plans' : 'ที่ได้จากแผนก่อนหน้า', items: p.plans.slice(0, i).flatMap((x) => x.items) },
+    { kind: 'prepare' as const, title: en ? 'Good to know' : 'ควรรู้ก่อนเริ่ม', items: [...p.compare[0].rows, ...pay].flatMap((r) => (typeof r.cells[i] === 'string' && r.cells[i] !== out ? [`${r.label}: ${r.cells[i]}`] : [])) },
+    { kind: 'out' as const, title: en ? 'Not in the price' : 'ยังไม่รวมในราคา', items: pay.filter((r) => r.cells[i] === out).map((r) => r.label) },
+  ]
   return (
     <>
       <section id="plans" className="py-16 lg:py-20 scroll-mt-14" style={{ background: 'var(--bg-1)' }}>
@@ -39,13 +48,13 @@ export default function PlanCards(p: PlanCardsProps) {
               </nav>
             )}
           </div>
-          <div className="card-slider card-slider-3 mt-9">
-            {p.plans.map((x) => (
+          <PlanRow className="card-slider card-slider-3 mt-9">
+            {p.plans.map((x, i) => (
               <PlanCard key={x.name} en={en} name={x.name} fit={x.fit} price={money(x.price, currency)} per={en ? 'per month' : 'ต่อเดือน'} note={x.note}
                 cta={{ href: x.cta, external: true, label: en ? 'Get started' : 'เริ่มแผนนี้', aria: en ? `Get started with ${x.name}` : `เริ่มแผน${x.name}` }}
-                from={x.from ?? (en ? 'Includes:' : 'ในแผนนี้มี')} items={x.items} more="#compare" />
+                from={x.from ?? (en ? 'Includes:' : 'ในแผนนี้มี')} items={x.items} more={more(i)} />
             ))}
-          </div>
+          </PlanRow>
           <Conditions>
             <ul className="space-y-2">{p.terms.map((x) => <li key={x}>{x}</li>)}</ul>
             <p><Link href={en ? '/en/terms' : '/th/terms'}>{en ? 'Read the full terms' : 'อ่านเงื่อนไขทั้งหมด'}</Link></p>

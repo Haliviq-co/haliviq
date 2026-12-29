@@ -6,12 +6,14 @@ import { PRICING, DISCOUNT_PCT, type Market } from '@/lib/pricing-data'
 import { packageDetail, priceFactors, SHARED_TERMS } from '@/lib/package-details'
 import { cardText, inherits, items, listPrice, rows, scoped, startPrice, type Cell } from '@/lib/pricing-lists'
 import BudgetSlider from './BudgetSlider'
+import { PlanRow } from './PlanMore'
 import { CompareTable, Conditions, PackageDetails, PlanCard, PLAN_BTN, type CompareGroup } from './PlanParts'
 
 const COPY = {
   th: {
     per: 'ต่อเดือน', perShort: '/เดือน', from: 'เริ่มต้น', save: (p: number) => `ลด ${p}%`, time: 'ใช้เวลา', popular: 'ยอดนิยม',
     cta: 'ขอใบเสนอราคา', aria: (x: string) => `ขอใบเสนอราคาแพ็กเกจ ${x}`, inc: 'ในแพ็กเกจนี้มี', plus: (x: string) => `ได้ทุกอย่างใน ${x} และ`,
+    also: 'ที่ได้จากแพ็กเกจก่อนหน้า',
     scoped: 'ราคาจริงประเมินหลังเข้าใจงาน', compare: 'เทียบแพ็กเกจแบบละเอียด', gInc: 'สิ่งที่ได้', gPay: 'ราคาและเวลา',
     now: 'ราคาเริ่มต้น', was: 'ราคาก่อนลด', timeline: 'ระยะเวลาทำ', ask: 'ประเมินตามงาน',
     detail: { title: 'รายละเอียดแต่ละแพ็กเกจ', intro: 'กดที่ชื่อแพ็กเกจ เพื่อดูว่าเราทำงานยังไง คุณต้องเตรียมอะไร และอะไรยังไม่รวม', time: 'ใช้เวลา', steps: 'ขั้นตอนการทำงาน', prepare: 'สิ่งที่คุณเตรียม', excluded: 'ยังไม่รวมในราคา', factors: 'อะไรทำให้ราคาเปลี่ยน', terms: 'เงื่อนไขที่ใช้กับทุกแพ็กเกจ' },
@@ -20,6 +22,7 @@ const COPY = {
   en: {
     per: 'per month', perShort: '/mo', from: 'From', save: (p: number) => `Save ${p}%`, time: 'Takes', popular: 'Most popular',
     cta: 'Get a quote', aria: (x: string) => `Get a quote for the ${x} package`, inc: 'Includes:', plus: (x: string) => `Everything in ${x}, plus`,
+    also: 'Carried over from earlier packages',
     scoped: 'Final price set once we understand the work', compare: 'Compare packages in detail', gInc: 'What you get', gPay: 'Price and timing',
     now: 'Starting price', was: 'Price before discount', timeline: 'Timeline', ask: 'Set per project',
     detail: { title: 'What to expect from each package', intro: 'Open a package to see how the work runs, what you prepare and what is not included.', time: 'takes', steps: 'How it works', prepare: 'What you prepare', excluded: 'Not in the price', factors: 'What changes the price', terms: 'Terms for every package' },
@@ -54,16 +57,27 @@ export default function PricingPlans({ lang, keys }: { lang: Lang; keys?: string
     ] },
   ]
 
+  const time = (t: (typeof tiers)[number]) => t.time[lang].replace(/^About/, 'about')
   // Keyed by the package's place in the full list, because some packages are not sold in every market.
   const packages = tiers.flatMap((t) => {
     const d = packageDetail(svc.key, svc.tiers.indexOf(t), lang)
-    return d ? [{ name: t.name, price: startPrice(t, m) + (t.monthly ? c.perShort : ''), time: t.monthly ? '' : t.time[lang], ...d }] : []
+    return d ? [{ name: t.name, price: startPrice(t, m) + (t.monthly ? c.perShort : ''), time: t.monthly ? '' : time(t), ...d }] : []
   })
 
+  // Everything a package takes over from the ones below it, in their final form (for example "2 languages", not "1 language").
+  const more = (t: (typeof tiers)[number], i: number) => {
+    const own = items(svc.key, t, lang).map((x) => x.split('::')[0])
+    const d = packageDetail(svc.key, svc.tiers.indexOf(t), lang)
+    return [
+      { kind: 'has' as const, title: c.also, items: i === 0 ? [] : list.flatMap((r) => (r.cells[i] && !own.includes(r.label) ? [cardText(typeof r.cells[i] === 'string' ? `${r.label}::${r.cells[i]}` : r.label)] : [])) },
+      { kind: 'prepare' as const, title: c.detail.prepare, items: d?.prepare ?? [] },
+      { kind: 'out' as const, title: c.detail.excluded, items: d?.excluded ?? [] },
+    ]
+  }
   const quote = (name: string) => `/${lang}/contact?service=${svc.key}&package=${encodeURIComponent(name)}#quote`
   const from = (i: number) => (i > 0 && inherits(tiers[i], lang) ? c.plus(tiers[i - 1].name) : c.inc)
   const budget = tiers.map((t, i) => ({
-    id: `${svc.key}/${t.name}`, name: t.name, price: Number(startPrice(t, m).replace(/\D/g, '')), time: t.monthly ? '' : t.time[lang], fit: t.fit[lang],
+    id: `${svc.key}/${t.name}`, name: t.name, price: Number(startPrice(t, m).replace(/\D/g, '')), time: t.monthly ? '' : time(t), fit: t.fit[lang],
     from: from(i), items: items(svc.key, t, lang).map(cardText), href: quote(t.name),
   }))
 
@@ -80,18 +94,18 @@ export default function PricingPlans({ lang, keys }: { lang: Lang; keys?: string
         </div>
       )}
 
-      <div key={svc.key} className={`mt-9 text-left card-slider ${tiers.length >= 4 ? 'card-slider-4' : tiers.length === 3 ? 'card-slider-3' : 'lg:mx-auto lg:max-w-4xl'}`}>
+      <PlanRow key={svc.key} className={`mt-9 text-left card-slider ${tiers.length >= 4 ? 'card-slider-4' : tiers.length === 3 ? 'card-slider-3' : 'lg:mx-auto lg:max-w-4xl'}`}>
         {tiers.map((t, i) => (
           <PlanCard key={t.name} en={en} name={t.name} fit={t.fit[lang]} popular={i === popular ? c.popular : undefined}
             price={startPrice(t, m)} per={t.monthly ? c.per : undefined}
             was={DISCOUNT_PCT > 0 ? `${c.from} ${listPrice(t, m)}` : undefined} badge={c.save(DISCOUNT_PCT)}
-            note={scoped(t, lang) ? c.scoped : !t.monthly && t.time[lang] ? `${c.time} ${t.time[lang]}` : undefined}
+            note={scoped(t, lang) ? c.scoped : !t.monthly && t.time[lang] ? `${c.time} ${time(t)}` : undefined}
             cta={{ href: quote(t.name), label: c.cta, aria: c.aria(t.name) }}
             from={from(i)}
             items={items(svc.key, t, lang).map(cardText)}
-            more={levels ? '#compare-packages' : '#package-details'} />
+            more={more(t, i)} />
         ))}
-      </div>
+      </PlanRow>
 
       <Conditions>
         {en ? (
