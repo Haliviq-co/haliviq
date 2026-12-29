@@ -2,14 +2,13 @@ import type React from 'react'
 import Link from 'next/link'
 import Fold from './Fold'
 import ColorIcon from './ColorIcon'
-import { PlanMore, type MoreList } from './PlanMore'
-import { BADGE_COLOR, detailIcon, featureIcon, rowIcons } from '@/lib/feature-icons'
+import { PlanBrief, PlanMore, type CheckRow, type MoreList } from './PlanMore'
+import { BADGE_COLOR, detailIcon, featureIcon } from '@/lib/feature-icons'
 
-// Building blocks for every price section: the package card and the comparison table.
+// Building blocks for every price section: the package card (with its comparison rows) and the package details.
 // Cells: true = included, false = not included, null = not stated, or a short text.
 export type Cell = boolean | string | null
 export type CompareGroup = { icon: string; title: string; rows: { label: string; cells: Cell[] }[] }
-export type Head = { name: string; price: string }
 
 export const PLAN_BTN = 'linear-gradient(100deg,#5A4ED4 0%,#6B5EE6 55%,#7467EE 100%)'
 
@@ -28,6 +27,8 @@ type CardProps = {
   items: string[]
   /** Shown inside the card when the visitor opens "See full details". Wrap the cards in PlanRow. */
   more: MoreList[]
+  /** Every feature of the service with a tick or a cross. Same rows, same order in every card. */
+  checks: CheckRow[]
 }
 
 export { ColorIcon }
@@ -57,7 +58,7 @@ export function PlanCard(x: CardProps) {
       {x.cta.external
         ? <a href={x.cta.href} target="_blank" rel="noopener noreferrer" {...btn}>{x.cta.label}</a>
         : <Link href={x.cta.href} {...btn}>{x.cta.label}</Link>}
-      <ul className="mt-7 space-y-3.5">
+      <PlanBrief swap={x.checks.length > 0}><ul className="pt-7 space-y-3.5">
         <li className="flex gap-3 leading-snug" style={{ color: 'var(--ink)', fontWeight: 600 }}>
           <ColorIcon icon="discount-check" color={BADGE_COLOR} />{x.from}
         </li>
@@ -66,66 +67,9 @@ export function PlanCard(x: CardProps) {
             <ColorIcon {...featureIcon(it)} />{it}
           </li>
         ))}
-      </ul>
-      <PlanMore en={x.en} name={x.name} lists={x.more} />
+      </ul></PlanBrief>
+      <PlanMore en={x.en} name={x.name} checks={x.checks} lists={x.more} />
     </article>
-  )
-}
-
-function Value({ v, en }: { v: Cell; en: boolean }) {
-  if (typeof v === 'string') return <span className="block leading-snug" style={{ color: 'var(--ink)', fontSize: '0.95rem' }}>{v}</span>
-  if (v === null) return <><span style={{ color: 'rgb(var(--fg) / 0.6)' }} aria-hidden="true">–</span><span className="sr-only">{en ? 'Not stated, ask us' : 'ไม่ได้ระบุ ถามทีมได้'}</span></>
-  return (
-    <>
-      <i className={`ti ${v ? 'ti-circle-check' : 'ti-x'}`} style={{ fontSize: v ? 22 : 17, color: v ? 'var(--accent)' : 'rgb(var(--fg) / 0.5)' }} aria-hidden="true" />
-      <span className="sr-only">{v ? (en ? 'Included' : 'มี') : (en ? 'Not included' : 'ไม่มี')}</span>
-    </>
-  )
-}
-
-export function CompareTable({ en, heads, groups }: { en: boolean; heads: Head[]; groups: CompareGroup[] }) {
-  const row = 'grid grid-cols-[repeat(var(--n),minmax(0,1fr))] md:grid-cols-[1.4fr_repeat(var(--n),minmax(0,1fr))] items-center'
-  const unknown = groups.some((g) => g.rows.some((r) => r.cells.includes(null)))
-  return (
-    <>
-      <div className="rounded-[24px] text-left" style={{ border: '1px solid var(--line)', background: 'var(--card)', '--n': heads.length } as React.CSSProperties}>
-        <div className={`${row} sticky top-[55px] lg:top-[63px] z-10 rounded-t-[24px] text-center py-4`} style={{ background: 'var(--card)', borderBottom: '1px solid var(--line)' }} aria-hidden="true">
-          <span className="hidden md:block" />
-          {heads.map((x) => (
-            <span key={x.name} className="px-1">
-              <span className={`block leading-snug ${heads.length > 3 ? 'text-[0.82rem] md:text-base' : ''}`} style={{ color: 'var(--accent)', fontWeight: 700 }}>{x.name}</span>
-              <span className="block mt-0.5" style={{ color: 'rgb(var(--fg) / 0.75)', fontSize: '0.9rem' }}>{x.price}</span>
-            </span>
-          ))}
-        </div>
-        {groups.map((g, k) => (
-          <Fold key={g.title} open
-            summaryClass={`flex items-center gap-3 px-5 md:px-7 py-4 ${k === groups.length - 1 ? 'rounded-b-[24px] group-open:rounded-none' : ''}`}
-            summaryStyle={{ background: 'var(--bg-1)', borderBottom: '1px solid var(--line)' }}
-            summary={<>
-              <i className={`ti ${g.icon}`} style={{ fontSize: 21, color: 'var(--accent)' }} aria-hidden="true" />
-              <span style={{ color: 'var(--heading)', fontWeight: 600, fontSize: '1.1rem' }}>{g.title}</span>
-              <i className="ti ti-chevron-down ml-auto transition-transform duration-300 group-open:rotate-180 group-data-[closing]:!rotate-0" style={{ fontSize: 19, color: 'rgb(var(--fg) / 0.7)' }} aria-hidden="true" />
-            </>}>
-            <div role="table" aria-label={g.title}>
-              <div role="row" className="sr-only">
-                <span role="columnheader">{en ? 'Detail' : 'รายละเอียด'}</span>
-                {heads.map((x) => <span key={x.name} role="columnheader">{x.name}</span>)}
-              </div>
-              {g.rows.map((r, n) => (
-                <div key={r.label} role="row" className={`${row} py-4 gap-y-3`} style={{ borderBottom: k === groups.length - 1 && n === g.rows.length - 1 ? undefined : '1px solid var(--line)' }}>
-                  <span role="rowheader" className="col-span-full md:col-span-1 flex gap-2.5 px-5 md:px-7 leading-snug" style={{ color: 'var(--ink)', fontWeight: 500 }}>
-                    <span className="flex shrink-0 gap-1" aria-hidden="true">{rowIcons(r.label).map((x) => <ColorIcon key={x.icon} {...x} />)}</span>{r.label}
-                  </span>
-                  {r.cells.map((v, i) => <span key={i} role="cell" className="px-2 text-center"><Value v={v} en={en} /></span>)}
-                </div>
-              ))}
-            </div>
-          </Fold>
-        ))}
-      </div>
-      {unknown && <p className="mt-4 text-center" style={{ color: 'rgb(var(--fg) / 0.75)', fontSize: '0.95rem' }}>{en ? '– means this package does not state it. Ask us and we will confirm.' : 'เครื่องหมาย – คือแพ็กเกจนั้นไม่ได้ระบุไว้ ถามทีมได้เลย'}</p>}
-    </>
   )
 }
 

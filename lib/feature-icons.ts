@@ -67,10 +67,6 @@ export function featureIcon(text: string): { icon: string; color: string } {
 }
 export const BADGE_COLOR = BLUE
 
-/** Icons for a comparison row. Rows about both phone systems show both logos. */
-export const rowIcons = (label: string) =>
-  /iOS.*Android/i.test(label) ? [{ icon: 'brand-apple-filled', color: PURPLE }, { icon: 'brand-android', color: GREEN }] : [featureIcon(label)]
-
 // Lines about preparation, exclusions and price factors read differently from features, so they get their own rules first.
 const DETAIL: [RegExp, string, string][] = [
   [/^(คน(ที่|ตัดสินใจ|ดูแล|รับ)|ผู้(บริหาร|ประสานงาน|ติดต่อ|รับผิดชอบ|ดูแลระบบ)|ทีม|หัวหน้า|one person|someone|a (decision maker|contact|main contact|team)|executives|department leaders|developers who|people)/i, 'users', TEAL],
