@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { CompareTable, Conditions, PlanCard, PLAN_BTN, type CompareGroup } from '@/components/pricing/PlanParts'
+import PlanSlider from './PlanSlider'
 
 export type { CompareGroup }
 export type Plan = { name: string; price: number; note?: string; fit: string; from?: string; items: string[]; cta: string }
@@ -26,6 +27,7 @@ export default function PlanCards(p: PlanCardsProps) {
           <div className="text-center">
             <h2 className="t-display text-[clamp(1.9rem,4vw,3rem)]">{p.title}</h2>
             <p className="t-body text-[1.1rem] leading-relaxed mt-3 mx-auto" style={{ maxWidth: 620 }}>{p.lead}</p>
+            <p className="mt-3"><a href="#slider" className="underline underline-offset-4" style={{ color: 'var(--accent)', fontWeight: 600 }}>{en ? 'Not sure? Slide in what you pay today' : 'ไม่แน่ใจ? ลองรูดดูว่าแผนไหนคุ้ม'}</a></p>
             {p.tabs && (
               <nav className="inline-flex rounded-full p-1 mt-7" style={{ background: 'var(--card)', border: '1px solid var(--line)' }} aria-label="เลือกประเทศ">
                 {p.tabs.map((x) => (
@@ -50,6 +52,8 @@ export default function PlanCards(p: PlanCardsProps) {
           </Conditions>
         </div>
       </section>
+
+      <PlanSlider en={en} currency={currency} plans={p.plans} />
 
       <section id="compare" className="py-16 lg:py-24 scroll-mt-10" style={{ background: 'var(--bg)' }}>
         <div className="max-w-6xl mx-auto px-4 lg:px-10">
