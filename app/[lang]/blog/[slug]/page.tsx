@@ -64,9 +64,6 @@ const svcFor: Record<string, string[]> = {
   'case-meko-hospital': ['brand-experience', 'ux-ui-design'],
   'how-to-write-test-cases': ['qa-testing'],
   'shop-app-or-line-oa': ['line-mini-apps', 'mobile-apps'],
-  'check-shop-stock-on-phone': ['erp-crm', 'line-mini-apps'],
-  'automate-repetitive-shop-work': ['erp-crm', 'line-mini-apps'],
-  'shop-website-features': ['monthly-website', 'web-development', 'line-mini-apps'],
   'ai-for-small-shops': ['ai', 'automation'],
   'fix-lovable-app': ['finish-your-vibe-coded-app', 'qa-testing'],
   'lovable-app-security-checklist': ['finish-your-vibe-coded-app', 'cybersecurity'],
@@ -76,7 +73,6 @@ const svcFor: Record<string, string[]> = {
   'restaurant-website-cost': ['thai-restaurant-marketing-usa', 'monthly-website', 'web-development', 'seo-aeo-geo'],
   'small-hotel-direct-bookings': ['web-development', 'line-mini-apps'],
   'website-redesign-keep-google-rankings': ['web-development', 'seo-aeo-geo'],
-  'choose-custom-web-app-development-company': ['web-development', 'ux-ui-design'],
 }
 
 // Slugs not in generateStaticParams get the site 404 (app/not-found.tsx).
