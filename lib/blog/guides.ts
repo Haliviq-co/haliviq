@@ -8,7 +8,7 @@ export const guideArticles: Article[] = [
     date: '2026-12-23',
     readMin: 6,
     tags: ['restaurant ordering', 'QR menu', 'online ordering', 'small restaurant', 'kitchen display'],
-    related: ['shop-app-or-line-oa', 'check-shop-stock-on-phone', 'mobile-payments-asean'],
+    related: ['shop-app-or-line-oa', 'restaurant-website-cost', 'mobile-payments-asean'],
     th: {
       title: 'ร้านอาหารรับออเดอร์หลายทาง ทำยังไงไม่ให้ตกหล่น',
       excerpt: 'ลูกค้าหน้าร้านก็มี โทรมาก็มี ทักแชตก็มี ช่วงคนแน่นเลยจดพลาดกันบ่อย บทความนี้บอกวิธีรวมออเดอร์ให้ครัวเห็นที่เดียว เริ่มจากแบบไม่เสียเงินก่อน',
@@ -177,7 +177,7 @@ export const guideArticles: Article[] = [
     date: '2026-12-23',
     readMin: 6,
     tags: ['small hotel website', 'direct booking', 'homestay', 'resort', 'booking system'],
-    related: ['shop-website-that-brings-customers', 'clinic-booking-no-missed-appointments', 'before-hiring-web-developer-checklist'],
+    related: ['website-redesign-keep-google-rankings', 'clinic-booking-no-missed-appointments', 'before-hiring-web-developer-checklist'],
     th: {
       title: 'รีสอร์ตและโฮมสเตย์เล็กๆ รับจองตรงเอง เริ่มยังไง',
       excerpt: 'แอปจองที่พักช่วยหาลูกค้าใหม่ได้ แต่ต้องเสียค่าคอมมิชชัน บทความนี้บอกวิธีให้แขกจองตรงกับที่พัก ไม่ให้ห้องชนกัน และไม่ต้องเลิกใช้แอป',
@@ -337,7 +337,7 @@ export const guideArticles: Article[] = [
     date: '2026-12-23',
     readMin: 7,
     tags: ['website redesign', 'SEO migration', '301 redirects', 'Google Search Console', 'small business website'],
-    related: ['nextjs-perf', 'shop-website-that-brings-customers', 'legacy-modernization'],
+    related: ['nextjs-perf', 'before-hiring-web-developer-checklist', 'legacy-modernization'],
     th: {
       title: 'เปลี่ยนเว็บใหม่ ทำยังไงไม่ให้หายจาก Google',
       excerpt: 'หลายร้านทำเว็บใหม่สวยกว่าเดิม แต่คนที่เคยเจอจาก Google กลับหายไป ส่วนใหญ่กันได้ถ้าเตรียมก่อนเปลี่ยน บทความนี้มีรายการให้เช็กทีละข้อ',

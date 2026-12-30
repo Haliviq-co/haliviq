@@ -1,5 +1,15 @@
 const mergedWork = require('./lib/merged-work.json')
 
+// Blog posts removed on 30 Dec 2026 -> our closest remaining post.
+const removedPosts = {
+  'check-shop-stock-on-phone': 'shop-app-or-line-oa',
+  'automate-repetitive-shop-work': 'ai-for-small-shops',
+  'shop-website-features': 'before-hiring-web-developer-checklist',
+  'choose-custom-web-app-development-company': 'before-hiring-web-developer-checklist',
+  'shop-website-that-brings-customers': 'website-redesign-keep-google-rankings',
+  'business-app-where-to-start': 'shop-app-or-line-oa',
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
@@ -15,6 +25,7 @@ const nextConfig = {
       { source: '/', destination: '/en', permanent: true },
       // /work pages that duplicated their case study (see lib/work-links.ts)
       ...mergedWork.map((slug) => ({ source: `/:lang(en|th)/work/${slug}`, destination: `/:lang/case-studies/${slug}`, permanent: true })),
+      ...Object.entries(removedPosts).map(([from, to]) => ({ source: `/:lang(en|th)/blog/${from}`, destination: `/:lang/blog/${to}`, permanent: true })),
     ]
   },
 }
