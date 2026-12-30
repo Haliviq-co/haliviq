@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import SiteGallery, { RealScreens } from '@/components/SiteGallery'
+import SiteGallery, { AppScreens, RealScreens } from '@/components/SiteGallery'
 import { getSiteGallery } from '@/lib/site-gallery'
 import type React from 'react'
 import Link from 'next/link'
@@ -336,13 +336,15 @@ export default async function Page(props: { params: Promise<{ lang: Lang; slug: 
           const st = getCaseStack(study.slug)
           if (!st || !st.solutions || !st.solutions.length) return null
           const en = lang === 'en'
+          const g = getSiteGallery(study.slug, lang)
+          const appDesign = g?.design === 'app'
           return (
             <section className="pb-16 lg:pb-24">
               <div className="max-w-5xl mx-auto px-6 lg:px-10 flex flex-col gap-20">
                 {st.solutions.map((u, i) => (
                   <div key={i} className="relative">
                     <span aria-hidden="true" className="absolute pointer-events-none" style={{ top: -60, right: i % 2 ? 'auto' : -80, left: i % 2 ? -80 : 'auto', width: 420, height: 420, borderRadius: '50%', background: 'radial-gradient(circle, rgb(123 110 246 / 0.16), transparent 65%)' }} />
-                    <div className={`relative grid gap-10 items-start ${(u.images && u.images.length) ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]' : ''}`}>
+                    <div className={`relative grid gap-10 items-start ${((u.images && u.images.length) || appDesign) ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]' : ''}`}>
                       <div>
                         <h2 className="t-display leading-relaxed text-[clamp(1.6rem,3vw,2.3rem)] mb-6" style={{ color: 'var(--heading)' }}>
                           <span aria-hidden="true" className="inline-block w-4 h-4 rounded-full mr-4 align-middle" style={{ background: 'var(--accent)', boxShadow: '0 0 22px 4px rgb(123 110 246 / 0.55)' }} />{en ? 'UI Solution' : 'โซลูชัน UI'} {String(i + 1).padStart(2, '0')}
@@ -359,7 +361,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang; slug: 
                         )}
                         {(en ? u.solution.en : u.solution.th) && <p className="max-w-xl" style={{ color: 'rgb(var(--fg) / 0.62)', fontSize: '1rem', lineHeight: 1.75 }}>{en ? u.solution.en : u.solution.th}</p>}
                       </div>
-                      {(!u.images || !u.images.length) && u.mock && u.mock.length > 0 && (
+                      {(!u.images || !u.images.length) && appDesign && <AppScreens slug={study.slug} lang={lang} client={c.client} n={i} />}
+                      {(!u.images || !u.images.length) && !g && u.mock && u.mock.length > 0 && (
                         <div className="relative">
                           <div className="lg:hidden flex items-start justify-center gap-3">
                             {u.mock.slice(0, 3).map((k, ki) => (
@@ -380,7 +383,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang; slug: 
                         </div>
                       )}
                     </div>
-                    {(!u.images || !u.images.length) && u.mock && u.mock.length > 0 && (
+                    {(!u.images || !u.images.length) && !g && u.mock && u.mock.length > 0 && (
                       <div className="hidden lg:block relative mt-2" style={{ height: 660 }}>
                         <div aria-hidden="true" className="absolute" style={{ left: '44%', top: -150, opacity: 0.35, filter: 'blur(3px)', transform: 'scale(1.35)', transformOrigin: 'top center' }}>
                           <Mock kind={u.mock[0]} en={en} width={200} />
@@ -391,8 +394,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang; slug: 
                         <p className="absolute left-0 bottom-0 text-xs" style={{ color: 'rgb(var(--fg) / 0.45)' }}>{en ? 'Illustration of the idea, not a screenshot' : 'ภาพจำลองเพื่ออธิบายแนวคิด ไม่ใช่หน้าจอจริง'}</p>
                       </div>
                     )}
-                    {(!u.images || !u.images.length) && !u.mock && getSiteGallery(study.slug) && <RealScreens slug={study.slug} lang={lang} client={c.client} n={i + 1} flip={i % 2 === 1} />}
-                    {(!u.images || !u.images.length) && !u.mock && !getSiteGallery(study.slug) && u.screens && (
+                    {(!u.images || !u.images.length) && g && !appDesign && <RealScreens slug={study.slug} lang={lang} client={c.client} n={i + 1} flip={i % 2 === 1} />}
+                    {(!u.images || !u.images.length) && !u.mock && !g && u.screens && (
                       <>
                         <div className="lg:hidden mt-8 flex items-start justify-center gap-3">
                           {u.screens.device === 'phone'
