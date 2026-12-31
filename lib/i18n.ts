@@ -307,6 +307,10 @@ export const t = {
           {l:'พัฒนาเว็บไซต์',h:'/services/web-development'},
           {l:'แอปมือถือ',h:'/services/mobile-apps'},
           {l:'ระบบ AI',h:'/services/ai'},
+          {l:'AI รับสายโทรศัพท์',h:'/services/ai-voice-agents'},
+          {l:'ระบบอัตโนมัติ',h:'/services/automation'},
+          {l:'ทำ SEO ให้คนเจอบน Google',h:'/services/seo-aeo-geo'},
+          {l:'ดูบริการทั้งหมด',h:'/services'},
         ],
         'บริษัท': [
           {l:'เกี่ยวกับเรา',h:'/about'},
@@ -637,6 +641,10 @@ export const t = {
           {l:'Small Business Websites',h:'/web-design'},{l:'Web Development',h:'/services/web-development'},
           {l:'Mobile Apps',h:'/services/mobile-apps'},
           {l:'AI Solutions',h:'/services/ai'},
+          {l:'AI Receptionist & Voice Agents',h:'/services/ai-voice-agents'},
+          {l:'Workflow Automation',h:'/services/automation'},
+          {l:'SEO, AEO & GEO',h:'/services/seo-aeo-geo'},
+          {l:'All Services',h:'/services'},
         ],
         'Company': [
           {l:'About Us',h:'/about'},
