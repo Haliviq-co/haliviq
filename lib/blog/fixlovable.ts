@@ -1,6 +1,6 @@
 import type { Article } from '@/lib/blog-types'
 
-// Written from scratch by Haliviq (no Soro draft used). Lovable facts checked against docs.lovable.dev on 2026-12-24.
+// Written from scratch by Haliviq (no Soro draft used). Lovable facts checked against docs.lovable.dev on 2026-12-24; English sections on restoring, Supabase, sign-in and payments on 2027-01-01.
 export const fixLovableArticles: Article[] = [
   {
     slug: 'fix-lovable-app',
@@ -112,7 +112,7 @@ export const fixLovableArticles: Article[] = [
         {
           h: 'Before you change anything, protect your data',
           p: [
-            'Lovable keeps a version of your project every time it makes a change, so you can go back to one that worked. Open History, find the last good version, and bookmark it. The catch that surprises people is that reverting restores your code, not your data. If a bad change deleted or overwrote customer records, an older version will not bring them back.',
+            'Lovable keeps a version of your project every time it makes a change, so you can go back to one that worked. Click History in the top bar, find the last good version, and bookmark it. To restore it, click Revert on that version and confirm. The catch that surprises people is that reverting restores your code, not your data. If a bad change deleted or overwrote customer records, an older version will not bring them back.',
             'If your project uses Lovable\'s built-in backend, you have the two safety nets below. Neither includes uploaded files such as photos and PDFs, so download those separately. If you connected your own Supabase project, check your backup settings there instead.',
           ],
           list: [
@@ -132,13 +132,41 @@ export const fixLovableArticles: Article[] = [
         {
           h: '"It worked in the preview and broke after I published"',
           p: [
-            'Something is different between the two places. Check these four first.',
+            'The live site does not update by itself. It keeps showing the version you last published until you click Publish again, so rule that out first. The preview and the live site share the same data, so a database change affects both straight away.',
+            'If the latest version is live and still broken, something is set up differently between the two places. Check these four.',
           ],
           list: [
             'Sign-in redirects that still point to the preview address',
             'A payment or email service still using test keys',
             'A key or setting that was never added to the live version',
             'A custom domain that the sign-in or payment provider does not know about',
+          ],
+        },
+        {
+          h: 'Sign-in errors: login works in preview but not on the live site',
+          p: [
+            'Lovable\'s docs give one main cause: the published address or custom domain is missing from the list of allowed redirect URLs. Where you fix it depends on your setup.',
+            'After the change, test in a private window on the live address, once with email and once with each other sign-in method you offer.',
+          ],
+          list: [
+            'Built-in backend: open More, then Users, and check the address settings under Advanced',
+            'Your own Supabase project: set the Site URL and redirect URLs in the Supabase dashboard, not in Lovable',
+            'Google sign-in with your own credentials: add every redirect address to your Google OAuth client too. A missing one causes a "redirect URI mismatch" error',
+          ],
+        },
+        {
+          h: 'The Lovable and Supabase connection broke',
+          p: [
+            'If Lovable shows "Supabase connection issue", its docs list two likely reasons: the linked project was deleted in Supabase, or your workspace lost access to the Supabase organization. An expired connection can also stop you from publishing.',
+            'Open the Supabase dashboard first. Check that the project still exists, that it is not paused, and that you are signed in to the right organization. Then disconnect and reconnect it from Lovable. According to the docs, disconnecting does not change your code or delete anything in Supabase, but export your data first anyway.',
+          ],
+        },
+        {
+          h: 'Payments work in preview but not in production',
+          p: [
+            'With Lovable\'s built-in payments, the preview runs in test mode and only takes test cards. The published app does not take real money until you finish the go-live steps.',
+            'If you connected your own Stripe account instead, be careful: the preview has no separate test mode. With a live key, a payment made in the preview is a real charge.',
+            'Also check that an order is marked as paid only when Stripe confirms it, not when the customer reaches the thank-you page. That confirmation comes through a webhook, a message Stripe sends to your app. With your own Stripe account, webhooks are off until you set them up.',
           ],
         },
         {
@@ -219,6 +247,10 @@ export const fixLovableArticles: Article[] = [
         {
           q: 'How long does it take a developer to get a Lovable app ready for launch?',
           a: 'For a focused app with a moderate set of features, we typically need 2 to 3 weeks from audit to launch. Larger apps, or ones with serious security gaps, can take 4 to 6 weeks.',
+        },
+        {
+          q: 'What maintenance does a Lovable app need after launch?',
+          a: 'Plan a short check every month: export the data, run the security checks, test sign-up and payment on the live site, and confirm that connected services such as Supabase and Stripe are still working. Check again after every large change.',
         },
         {
           q: 'Can a developer keep working on it outside Lovable?',
