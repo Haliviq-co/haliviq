@@ -91,17 +91,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       'Design System ช่วยลดเวลาออกแบบและพัฒนาฟีเจอร์ใหม่ 30-50% เพราะหน้าจอประกอบจากชิ้นส่วนที่มีอยู่แล้ว',
       'ทดสอบต้นแบบกับผู้ใช้ 5 คนก่อนพัฒนา ก็พบปัญหาการใช้งานร้ายแรงเกือบทั้งหมดตอนที่ยังแก้ได้ไม่แพง',
     ]
-  const outcomes    = isEN ? [
-      {stat: '9,900%', label: 'Average UX ROI', desc: 'Forrester Research benchmark'},
-      {stat: '20%', label: 'Task Completion Improvement', desc: 'After UX redesign'},
-      {stat: '50%', label: 'Faster Feature Delivery', desc: 'With a design system'},
-      {stat: '4.8★', label: 'Average Usability Score', desc: 'Post-launch user testing'}
-    ] : [
-      {stat: '9,900%', label: 'ROI เฉลี่ยจาก UX', desc: 'อ้างอิง Forrester Research'},
-      {stat: '20%', label: 'ผู้ใช้ทำงานสำเร็จมากขึ้น', desc: 'หลังปรับ UX ใหม่'},
-      {stat: '50%', label: 'ส่งมอบฟีเจอร์เร็วขึ้น', desc: 'ด้วย Design System'},
-      {stat: '4.8★', label: 'คะแนนความง่ายในการใช้งานเฉลี่ย', desc: 'จากการทดสอบหลังเปิดตัว'}
-    ]
   const features    = isEN ? [
       {icon: 'ti-user-search', title: 'User Research', desc: 'We interview real users, run short surveys and watch usability tests to understand what people are trying to do and where they get stuck. You get personas, journey maps and a ranked list of problems, based on what we heard.'},
       {icon: 'ti-sitemap', title: 'Information Architecture', desc: 'We organise content, menus and labels so people find what they need without thinking about your org chart. Card sorting and tree testing show whether the structure makes sense to your users before it is built.'},
@@ -129,15 +118,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       {no: '03', title: 'Design & Prototype', desc: 'เราวาด Wireframe แล้วทำหน้าจอความละเอียดสูง ต่อเป็นต้นแบบที่กดใช้ได้และทำงานเหมือนผลิตภัณฑ์จริง'},
       {no: '04', title: 'Test & Validate', desc: 'เราทดสอบกับผู้ใช้จริง แก้จุดที่เขาติดขัด แล้วตรวจซ้ำ จนงานหลักๆ ทำได้เองโดยไม่ต้องมีคนช่วย'},
       {no: '05', title: 'Handoff & Support', desc: 'เราส่งสเปก ไฟล์ภาพ และ Design System พาทีมพัฒนาเดินดู logic และอยู่ตอบคำถามระหว่างที่เขาสร้าง'}
-    ]
-  const caseStudies = isEN ? [
-      {tag: 'FinTech · Bangkok', title: 'Mobile Banking Redesign, +62% DAU', desc: 'Research with 200 users, full UX redesign, improved task completion rate.', result: 'DAU up 62%'},
-      {tag: 'Healthcare · Bangkok', title: 'Most Usable Patient App in Thailand', desc: 'Designed end-to-end patient journey from appointment to results.', result: 'App Store Rating 4.9★'},
-      {tag: 'E-Commerce · Nationwide', title: 'Checkout Redesign, -45% Abandonment', desc: 'Single-page checkout tested with real users, reduced steps from 7 to 3.', result: 'Cart Abandonment down 45%'}
-    ] : [
-      {tag: 'FinTech · กรุงเทพฯ', title: 'ออกแบบ Mobile Banking ใหม่ DAU เพิ่ม 62%', desc: 'วิจัยกับผู้ใช้ 200 คน ออกแบบ UX ใหม่ทั้งหมด ผู้ใช้ทำงานสำเร็จมากขึ้น', result: 'DAU เพิ่ม 62%'},
-      {tag: 'Healthcare · กรุงเทพฯ', title: 'แอปผู้ป่วยที่ใช้งานง่ายที่สุดในไทย', desc: 'ออกแบบเส้นทางผู้ป่วยตั้งแต่นัดหมายถึงรับผลตรวจ', result: 'App Store Rating 4.9★'},
-      {tag: 'E-Commerce · ทั่วประเทศ', title: 'ออกแบบหน้า Checkout ใหม่ ลดการทิ้งตะกร้า 45%', desc: 'Checkout หน้าเดียวที่ทดสอบกับผู้ใช้จริง ลดขั้นตอนจาก 7 เหลือ 3', result: 'ทิ้งตะกร้าลด 45%'}
     ]
   const faqs        = isEN ? [
       {q: 'What is the difference between UX and UI?', a: 'UX is the whole experience: the flow, the structure and how it feels to get something done. UI is the visual interface people see and touch. We do both so they fit together.'},
@@ -439,8 +419,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       heroCtaLabel={isEN ? 'Get Started' : 'เริ่มเลย'}
       postHeroSlot={postHeroSlot}
       whyTitle={whyTitle} whyDesc={whyDesc} whyPoints={whyPoints}
-      outcomes={outcomes} ctaTitle={ctaTitle} ctaDesc={ctaDesc}
-      features={features} steps={steps} caseStudies={caseStudies}
+      ctaTitle={ctaTitle} ctaDesc={ctaDesc}
+      features={features} steps={steps}
       faqs={faqs} related={related}
       color="var(--accent)" bg="var(--purple-bg)"
       whyImg="/images/services/ux-ui-design/why1.jpg"

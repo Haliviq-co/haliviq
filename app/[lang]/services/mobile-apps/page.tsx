@@ -94,17 +94,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       'กลยุทธ์ Push Notification ที่คิดมาแล้ว เพิ่มผู้ใช้ที่ใช้งานรายวันได้ 20-40% ตราบใดที่ข้อความมีประโยชน์และไม่ส่งถี่เกินไป',
       'การปรับหน้าแอปใน Store (ASO) เพิ่มยอดดาวน์โหลดแบบธรรมชาติได้เป็นเท่าตัวโดยไม่เพิ่มค่าโฆษณา และเริ่มจากหน้าแสดงแอปที่ชัดเจน',
     ]
-  const outcomes    = isEN ? [
-      {stat: '3x', label: 'Better Retention', desc: 'vs. non-research-led apps'},
-      {stat: '<2s', label: 'App Load Time', desc: 'Optimised for all networks'},
-      {stat: '40%', label: 'DAU Increase', desc: 'With smart push strategy'},
-      {stat: '4.7★', label: 'Average App Store Rating', desc: 'Across our published apps'}
-    ] : [
-      {stat: '3x', label: 'Retention ดีกว่า', desc: 'เทียบกับแอปที่ไม่ได้ทำ Research'},
-      {stat: '<2s', label: 'App Load Time', desc: 'ปรับให้เหมาะกับทุกเครือข่าย'},
-      {stat: '40%', label: 'DAU เพิ่มขึ้น', desc: 'ด้วยกลยุทธ์ Push ที่ดี'},
-      {stat: '4.7★', label: 'คะแนน App Store เฉลี่ย', desc: 'จากแอปที่เราพัฒนา'}
-    ]
   const features    = isEN ? [
       {icon: 'ti-device-mobile', title: 'Native iOS & Android', desc: 'Separate apps in Swift for iOS and Kotlin for Android, for products that need the smoothest animation, camera or sensor access, or the newest platform features. Each app follows its platform’s habits, so users feel at home.'},
       {icon: 'ti-brand-react-native', title: 'React Native', desc: 'One codebase for iOS and Android, which lowers cost and keeps both apps in step. It is a good fit for content, commerce, booking, and internal apps, and we add native modules for the few screens that need them.'},
@@ -132,15 +121,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       {no: '03', title: 'Development Sprints', desc: 'เราพัฒนาเป็น Sprint ละ 2 สัปดาห์ และจบทุก Sprint ด้วยการสาธิตและ Build ที่ติดตั้งได้ คุณเห็นเสมอว่าอะไรเสร็จแล้ว อะไรต่อไป และกระทบอะไรบ้าง'},
       {no: '04', title: 'QA & Testing', desc: 'เราทดสอบข้ามอุปกรณ์ เวอร์ชัน OS ขนาดหน้าจอ และสภาพเครือข่ายไม่ดี รวมถึงกรณีพิเศษ แล้วเปิดรุ่นทดลองให้ผู้ทดสอบจริงก่อนส่งตรวจ'},
       {no: '05', title: 'Launch & Iterate', desc: 'เราเตรียมหน้าแสดงแอปบน Store ส่งตรวจ และจัดการข้อเสนอแนะจากการตรวจ หลังเปิดตัวเราเฝ้าดูแอปค้างและตัวเลขหลัก แล้ววางแผนปรับปรุงจากการใช้งานจริง'}
-    ]
-  const caseStudies = isEN ? [
-      {tag: 'FinTech · Bangkok', title: 'Mobile Banking App for 4 Million Users', desc: 'A full UX redesign, new features, and performance tuning so the app holds up under heavy daily use by millions of customers.', result: 'DAU up 62%'},
-      {tag: 'Healthcare · Bangkok', title: 'End-to-end Telemedicine App', desc: 'Video consultation, prescriptions, and lab results in a single app, so patients do not need to switch between services.', result: '92% Completion Rate'},
-      {tag: 'Retail · Nationwide', title: 'Grocery Delivery in 30 Minutes', desc: 'Real-time inventory, route optimisation, and in-app payment working together to make a 30-minute promise realistic.', result: '4.8★ App Store Rating'}
-    ] : [
-      {tag: 'FinTech · กรุงเทพฯ', title: 'แอป Mobile Banking สำหรับ 4 ล้านคน', desc: 'ออกแบบ UX ใหม่ทั้งหมด เพิ่มฟีเจอร์ และปรับประสิทธิภาพ ให้แอปรับการใช้งานหนักทุกวันของลูกค้าหลายล้านคนได้', result: 'DAU เพิ่ม 62%'},
-      {tag: 'Healthcare · กรุงเทพฯ', title: 'แอป Telemedicine ครบในแอปเดียว', desc: 'ปรึกษาแพทย์ผ่านวิดีโอ ใบสั่งยา และผลตรวจแล็บ ในแอปเดียว ผู้ป่วยไม่ต้องสลับไปมาระหว่างหลายบริการ', result: '92% Completion Rate'},
-      {tag: 'Retail · ทั่วประเทศ', title: 'ส่งของชำใน 30 นาที', desc: 'สต็อกเรียลไทม์ การจัดเส้นทางส่งให้เหมาะสม และชำระเงินในแอป ทำงานร่วมกันให้คำสัญญา 30 นาทีทำได้จริง', result: 'Rating 4.8★ App Store'}
     ]
   const faqs        = isEN ? [
       {q: 'React Native or Native, which is better?', a: 'It depends on the product. React Native is faster and more economical for most apps. Native is better when you need top performance, heavy animation, or deep hardware features. We explain the trade-off for your case before you commit.'},
@@ -452,8 +432,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       heroCtaLabel={isEN ? 'Get Started' : 'เริ่มเลย'}
       postHeroSlot={postHeroSlot}
       whyTitle={whyTitle} whyDesc={whyDesc} whyPoints={whyPoints}
-      outcomes={outcomes} ctaTitle={ctaTitle} ctaDesc={ctaDesc}
-      features={features} steps={steps} caseStudies={caseStudies}
+      ctaTitle={ctaTitle} ctaDesc={ctaDesc}
+      features={features} steps={steps}
       faqs={faqs} related={related}
       color="var(--purple)" bg="var(--purple-bg)"
       whyImg="/images/services/mobile-apps/why1.jpg"

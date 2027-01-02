@@ -75,17 +75,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       'การเข้ารหัสและการควบคุมสิทธิ์เข้าถึงปกป้องข้อมูลส่วนบุคคลได้ไม่ว่าจะมีคำขอเข้ามาหรือไม่ และช่วยจำกัดความเสียหายถ้าบัญชีใดบัญชีหนึ่งถูกเจาะ',
       'ลูกค้าและพาร์ตเนอร์องค์กรถามมากขึ้นว่าคุณดูแลข้อมูลส่วนบุคคลอย่างไร คำตอบที่ชัดและทำงานได้จริงช่วยให้แบบสอบถามด้านความปลอดภัยและรอบการขายจบเร็วขึ้น',
     ]
-  const outcomes    = isEN ? [
-      {stat: '100%', label: 'DSAR Fulfillment Rate', desc: 'Across implemented workflows'},
-      {stat: '0', label: 'Compliance Fines', desc: 'Across audited client organizations'},
-      {stat: '<48h', label: 'DSAR Response Time', desc: 'From request to action'},
-      {stat: '20+', label: 'Systems Data-Mapped', desc: 'Average per full audit'}
-    ] : [
-      {stat: '100%', label: 'อัตราทำตามคำขอ DSAR', desc: 'ในทุกระบบรับคำขอที่เราสร้าง'},
-      {stat: '0', label: 'ค่าปรับจากการไม่ทำตามกฎหมาย', desc: 'ในองค์กรลูกค้าที่ตรวจสอบ'},
-      {stat: '<48h', label: 'เวลาตอบคำขอ DSAR', desc: 'ตั้งแต่รับคำขอถึงดำเนินการ'},
-      {stat: '20+', label: 'ระบบที่ทำแผนผังข้อมูล', desc: 'เฉลี่ยต่อการตรวจเต็มรูปแบบ'}
-    ]
   const features    = isEN ? [
       {icon: 'ti-search', title: 'PDPA Audit & Gap Analysis', desc: 'We review where personal data comes in, where it is stored, who can see it and what you tell people about it, then compare that with PDPA requirements. Suits companies that have a policy but are not sure it matches reality. You get a ranked list of gaps with the reason each one matters.'},
       {icon: 'ti-cookie', title: 'Consent & Cookie Management', desc: 'We build consent capture and a cookie banner into your site and apps, with a preference centre where people can change their mind. Each choice is stored with a timestamp, so you can show what a visitor agreed to. Tags and trackers only fire after consent.'},
@@ -115,15 +104,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       {no: '04', title: 'Implementation', desc: 'เราสร้างระบบ Consent ขั้นตอนรับคำขอ และมาตรการความปลอดภัย โดยทำงานร่วมกับทีมพัฒนาและทีมกฎหมายของคุณ'},
       {no: '05', title: 'Training', desc: 'เราพาทีมของคุณลองใช้ขั้นตอนและเครื่องมือใหม่ด้วยตัวอย่างจริง และทิ้งคู่มือสั้นๆ ไว้ให้กลับมาเปิดดู'},
       {no: '06', title: 'Monitoring', desc: 'เราทบทวนระบบตามรอบที่ตกลงกัน เมื่อระบบของคุณหรือกฎเปลี่ยน และอัปเดตส่วนที่ต้องแก้'}
-    ]
-  const caseStudies = isEN ? [
-      {tag: 'FinTech · Bangkok', title: 'Full PDPA Compliance in 10 Weeks', desc: 'Audit, gap analysis, and implementation of consent and DSAR workflows.', result: 'Zero findings on external review'},
-      {tag: 'Healthcare · Bangkok', title: 'DSAR Response Time Cut from Weeks to 48 Hours', desc: 'Automated data subject request workflow across 8 internal systems.', result: '100% requests fulfilled on time'},
-      {tag: 'Retail · Nationwide', title: 'Cookie Consent Rebuilt for Real Compliance', desc: 'Consent management platform integrated across web and mobile properties.', result: 'Full consent audit trail'}
-    ] : [
-      {tag: 'FinTech · กรุงเทพฯ', title: 'ทำตาม PDPA ครบถ้วนใน 10 สัปดาห์', desc: 'ตรวจ วิเคราะห์ช่องว่าง และสร้างระบบ Consent และ DSAR', result: 'ไม่พบข้อบกพร่องจากการตรวจสอบภายนอก'},
-      {tag: 'Healthcare · กรุงเทพฯ', title: 'ลดเวลาตอบ DSAR จากหลักสัปดาห์เหลือ 48 ชั่วโมง', desc: 'ทำระบบรับคำขอสิทธิ์เจ้าของข้อมูลให้ทำงานอัตโนมัติ ครอบคลุม 8 ระบบภายใน', result: 'ตอบคำขอทันเวลา 100%'},
-      {tag: 'Retail · ทั่วประเทศ', title: 'สร้างระบบ Cookie Consent ใหม่ให้ทำตามกฎหมายจริง', desc: 'เชื่อมแพลตฟอร์มจัดการ Consent ครอบคลุมเว็บและมือถือ', result: 'มีบันทึกการให้ Consent ครบถ้วน'}
     ]
   const faqs        = isEN ? [
       {q: 'What is a PDPA gap analysis?', a: 'A structured review of your actual data flows, consent points and controls compared with PDPA requirements. The output is a prioritised list of gaps, each with a plain-language explanation and a suggested fix, rather than a generic checklist.'},
@@ -425,8 +405,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       heroCtaLabel={isEN ? 'Get Started' : 'เริ่มเลย'}
       postHeroSlot={postHeroSlot}
       whyTitle={whyTitle} whyDesc={whyDesc} whyPoints={whyPoints}
-      outcomes={outcomes} ctaTitle={ctaTitle} ctaDesc={ctaDesc}
-      features={features} steps={steps} caseStudies={caseStudies}
+      ctaTitle={ctaTitle} ctaDesc={ctaDesc}
+      features={features} steps={steps}
       faqs={faqs} related={related}
       color="var(--purple)" bg="var(--purple-bg)"
       whyImg="/images/services/pdpa-compliance/why1.jpg"

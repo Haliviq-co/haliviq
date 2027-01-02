@@ -88,17 +88,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       'แพลตฟอร์ม Kubernetes ที่ดูแลดี ลดการ Deploy จากงานมือหลายวันเหลือไม่กี่นาที และกู้บริการที่ล้มให้เองได้',
       'ออกแบบความปลอดภัยไว้ในสถาปัตยกรรมตั้งแต่วันแรก ถูกกว่าการมาแก้ย้อนหลังหลังเกิดเหตุมาก',
     ]
-  const outcomes    = isEN ? [
-      {stat: '30%', label: 'Average Cost Reduction', desc: 'After FinOps review and right-sizing'},
-      {stat: '99.9%', label: 'Uptime SLA', desc: 'Multi-AZ redundant architecture'},
-      {stat: '0', label: 'Downtime Migrations', desc: 'With rollback-safe cutover plans'},
-      {stat: '24/7', label: 'Platform Monitoring', desc: 'Observability from day one'}
-    ] : [
-      {stat: '30%', label: 'ลดต้นทุนเฉลี่ย', desc: 'หลังรีวิว FinOps และปรับขนาดให้พอดี'},
-      {stat: '99.9%', label: 'Uptime SLA', desc: 'สถาปัตยกรรมสำรองข้าม Multi-AZ'},
-      {stat: '0', label: 'ระบบหยุดจากการย้าย', desc: 'ด้วยแผนสลับระบบที่ย้อนกลับได้'},
-      {stat: '24/7', label: 'ติดตามแพลตฟอร์ม', desc: 'วางระบบติดตามตั้งแต่วันแรก'}
-    ]
   const features    = isEN ? [
       {icon: 'ti-cloud-upload', title: 'Migration & Cutover', desc: 'Applications move in planned waves. Data is validated after each transfer, the old and new systems run side by side until the numbers match, and every wave has a documented rollback.'},
       {icon: 'ti-topology-star-3', title: 'Multi-Cloud & Hybrid', desc: 'We use more than one provider only when there is a real reason, such as regulation, vendor risk or a service one cloud does better. Otherwise we keep the design simple, with portable tooling to limit lock-in.'},
@@ -128,15 +117,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       {no: '04', title: 'Optimize', desc: 'จากข้อมูลการใช้งานจริง เราปรับต้นทุน ปริมาณงานที่รับได้ และความทนทาน และปิดสิ่งที่ไม่จำเป็นแล้ว'},
       {no: '05', title: 'Observe', desc: 'วางระบบติดตาม การแจ้งเตือน และ Runbook ให้ทีมคุณรู้ว่าสภาพปกติเป็นอย่างไร และต้องทำอะไรเมื่อไม่ปกติ'},
       {no: '06', title: 'Support', desc: 'เราดูแลแพลตฟอร์มต่อให้ได้ หรือสอนทีมคุณแล้วเป็นตัวสำรองในส่วนที่ยาก'}
-    ]
-  const caseStudies = isEN ? [
-      {tag: 'FinTech · Bangkok', title: 'On-prem to AWS Migration, Zero Downtime', desc: 'Core banking workloads moved in phases. Each wave had a tested rollback plan and ran in parallel with the old system until the results matched.', result: 'Cost down 34%'},
-      {tag: 'Retail · Nationwide', title: 'Multi-Cloud Consolidation to GCP', desc: 'Six scattered cloud accounts, each with its own owner and rules, were merged into one governed platform with shared networking, identity and cost reporting.', result: 'Ops overhead down 50%'},
-      {tag: 'Logistics · Bangkok', title: 'Kubernetes Platform for 40+ Microservices', desc: 'A self-healing, autoscaling platform replaced hand-built VM deployments, so engineers ship through a pipeline instead of a manual checklist.', result: 'Deploy time: days to minutes'}
-    ] : [
-      {tag: 'FinTech · กรุงเทพฯ', title: 'ย้าย On-prem สู่ AWS โดยไม่มีระบบหยุด', desc: 'ย้ายระบบธนาคารหลักเป็นเฟส แต่ละรอบมีแผนย้อนกลับที่ทดสอบแล้ว และรันคู่ขนานกับระบบเก่าจนผลลัพธ์ตรงกัน', result: 'ต้นทุนลดลง 34%'},
-      {tag: 'Retail · ทั่วประเทศ', title: 'รวม Multi-Cloud เข้าสู่ GCP', desc: 'รวม Cloud Account 6 บัญชีที่กระจัดกระจาย ซึ่งแต่ละบัญชีมีเจ้าของและกฎของตัวเอง ให้เป็นแพลตฟอร์มเดียวที่ควบคุมได้ พร้อมเครือข่าย สิทธิ์ผู้ใช้ และรายงานต้นทุนร่วมกัน', result: 'งานดูแลระบบลดลง 50%'},
-      {tag: 'Logistics · กรุงเทพฯ', title: 'แพลตฟอร์ม Kubernetes สำหรับ 40+ Microservices', desc: 'แพลตฟอร์มที่ซ่อมตัวเองและขยายอัตโนมัติ มาแทนการ Deploy VM ที่ทำด้วยมือ วิศวกรปล่อยงานผ่าน Pipeline แทนเช็กลิสต์ที่ทำเอง', result: 'เวลา Deploy: จากหลักวันเหลือหลักนาที'}
     ]
   const faqs        = isEN ? [
       {q: 'Which cloud platforms do you support?', a: 'AWS, Google Cloud and Azure, with Kubernetes, Docker, Terraform and Helm for infrastructure as code. We recommend the platform that suits your team\'s skills and workload, not one we prefer for every client.'},
@@ -269,7 +249,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
   const darkFaqs = isEN ? [
     { q: 'Which cloud platforms does Haliviq support?', a: 'AWS, Google Cloud, and Azure, with Kubernetes, Docker, Terraform, Pulumi, and Helm for infrastructure as code. We pick the platform and toolset pragmatically based on your team\'s existing skills and workload requirements — not a house preference we push on every client.' },
     { q: 'Can you migrate us without business disruption?', a: 'Yes. Every migration plan includes predetermined rollback checkpoints, pre-cutover rehearsals, and a period of parallel system operation until validation confirms the new environment is stable. If something goes wrong mid-cutover, we roll back to the known-good state rather than pushing through.' },
-    { q: 'Will this actually reduce our cloud bill?', a: 'In almost every engagement, yes. Cost considerations inform every architecture decision from the start, and our FinOps reviews typically identify 20-40% in savings through instance right-sizing, unused resource elimination, and storage tier optimization before we even propose any structural changes.' },
+    { q: 'Will this actually reduce our cloud bill?', a: 'Often, but it depends on what you run today. We look at cost in every architecture decision, and we start with right-sizing servers, removing resources nobody uses and moving data to cheaper storage. We show you the estimated bill before you decide.' },
     { q: 'How do you approach cloud security?', a: 'Secure by default: least-privilege IAM, network isolation, secrets management, and audit logging are part of the initial architecture, not bolted on afterward. We build in comprehensive monitoring from day one so anomalies get caught early, not discovered during an incident review.' },
     { q: 'Do you support hybrid or multi-cloud setups?', a: 'Yes, when there is a real business reason for it — regulatory requirements, vendor risk diversification, or workload-specific strengths. We are explicit about the added operational complexity multi-cloud brings, and we do not recommend it just because it sounds more resilient on paper.' },
     { q: 'How long does a typical migration take?', a: 'A single-application migration with moderate complexity usually takes 6-10 weeks from assessment to cutover. A full data-center exit or large-scale multi-cloud consolidation can run 4-9 months, phased so that each application group is validated in production before the next one begins.' },
@@ -278,7 +258,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
   ] : [
     { q: 'Haliviq รองรับ Cloud Platform ไหนบ้าง?', a: 'AWS, Google Cloud และ Azure พร้อม Kubernetes, Docker, Terraform, Pulumi และ Helm สำหรับ Infrastructure as Code เราเลือกแพลตฟอร์มและเครื่องมือตามความเหมาะสมจริง ทั้งทักษะของทีมคุณและความต้องการของงาน ไม่ใช่ตามความชอบส่วนตัวที่เอาไปยัดให้ลูกค้าทุกราย' },
     { q: 'ย้ายได้โดยไม่กระทบธุรกิจใช่ไหม?', a: 'ใช่ ทุกแผนย้ายมีจุดย้อนกลับที่กำหนดไว้ล่วงหน้า ซ้อมสลับระบบก่อนทำจริง และให้ระบบเก่าใหม่รันคู่ขนานกันจนกว่าจะแน่ใจว่าเสถียร หากมีปัญหาระหว่างสลับระบบ เราจะย้อนกลับไปสถานะที่ปลอดภัย ไม่ฝืนดันต่อ' },
-    { q: 'จะช่วยลดค่าใช้จ่าย Cloud ได้จริงไหม?', a: 'เกือบทุกโปรเจกต์ทำได้ เราคิดเรื่องต้นทุนในทุกการตัดสินใจด้านสถาปัตยกรรมตั้งแต่ต้น และการรีวิว FinOps ของเรามักพบโอกาสประหยัด 20-40% จากการปรับขนาดให้พอดี ตัดทรัพยากรที่ไม่ได้ใช้ และปรับชั้นเก็บข้อมูล ก่อนจะเสนอให้ปรับโครงสร้างใดๆ ด้วยซ้ำ' },
+    { q: 'จะช่วยลดค่าใช้จ่าย Cloud ได้จริงไหม?', a: 'ส่วนใหญ่ลดได้ แต่ขึ้นกับว่าตอนนี้ใช้อะไรอยู่ เราคิดเรื่องต้นทุนในทุกการตัดสินใจ โดยเริ่มจากปรับขนาดเครื่องให้พอดี ตัดส่วนที่ไม่ได้ใช้ และย้ายข้อมูลไปที่เก็บที่ถูกกว่า แล้วประเมินค่าใช้จ่ายให้ดูก่อนคุณตัดสินใจ' },
     { q: 'ดูแลความปลอดภัยของ Cloud อย่างไร?', a: 'ปลอดภัยโดยค่าเริ่มต้น มีการให้สิทธิ์น้อยที่สุดเท่าที่จำเป็น (Least-privilege) แยกเครือข่าย จัดการ Secrets และเก็บ Audit Log เป็นส่วนหนึ่งของสถาปัตยกรรมตั้งแต่ต้น ไม่ใช่มาติดตั้งเพิ่มทีหลัง เรามีระบบติดตามครอบคลุมตั้งแต่วันแรก เพื่อจับความผิดปกติได้เร็ว ไม่ใช่ไปพบตอนสอบสวนเหตุการณ์' },
     { q: 'รองรับ Hybrid หรือ Multi-cloud ไหม?', a: 'รองรับ เมื่อมีเหตุผลทางธุรกิจจริง เช่น ข้อกำหนดทางกฎหมาย การกระจายความเสี่ยงจากผู้ให้บริการรายเดียว หรือจุดแข็งเฉพาะของแต่ละงาน เราจะบอกตรงๆ ถึงภาระการดูแลที่เพิ่มขึ้นจาก Multi-cloud และไม่แนะนำเพียงเพราะฟังดูทนทานกว่าบนกระดาษ' },
     { q: 'การย้ายทั่วไปใช้เวลานานแค่ไหน?', a: 'ย้ายแอปพลิเคชันเดียวที่ความซับซ้อนปานกลาง มักใช้เวลา 6-10 สัปดาห์ ตั้งแต่ประเมินระบบจนสลับใช้งาน ส่วนการปิด Data Center ทั้งหมดหรือรวม Multi-cloud ขนาดใหญ่ อาจใช้เวลา 4-9 เดือน โดยแบ่งเป็นเฟส ให้แต่ละกลุ่มแอปพลิเคชันผ่านการตรวจสอบบนระบบจริงก่อนเริ่มกลุ่มถัดไป' },
@@ -444,8 +424,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       heroCtaLabel={isEN ? 'Get Started' : 'เริ่มต้นเลย'}
       postHeroSlot={postHeroSlot}
       whyTitle={whyTitle} whyDesc={whyDesc} whyPoints={whyPoints}
-      outcomes={outcomes} ctaTitle={ctaTitle} ctaDesc={ctaDesc}
-      features={features} steps={steps} caseStudies={caseStudies}
+      ctaTitle={ctaTitle} ctaDesc={ctaDesc}
+      features={features} steps={steps}
       faqs={faqs} related={related}
       color="var(--purple)" bg="var(--purple-bg)"
       whyImg="/images/services/cloud-services-migration/why1.jpg"

@@ -108,17 +108,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       'การออกแบบให้ทุกคนเข้าถึงได้ ขยายกลุ่มผู้ใช้ รวมถึงผู้สูงวัย และลดความเสี่ยงทางกฎหมาย',
       'สถาปัตยกรรมที่สะอาดและมีเอกสาร ทำให้นักพัฒนาคนถัดไปหรือทีมของคุณรับช่วงต่อได้โดยไม่ต้องเขียนใหม่',
     ]
-  const outcomes    = isEN ? [
-      {stat: '<1s', label: 'Page Load Time', desc: 'Lighthouse score 90+'},
-      {stat: '2-4x', label: 'Conversion Rate', desc: 'vs. generic templates'},
-      {stat: 'Top 3', label: 'Google Rankings', desc: 'For target keywords'},
-      {stat: '99.9%', label: 'Uptime SLA', desc: 'With proactive monitoring'}
-    ] : [
-      {stat: '<1s', label: 'Page Load Time', desc: 'Lighthouse Score 90+'},
-      {stat: '2-4x', label: 'Conversion Rate', desc: 'เทียบกับเทมเพลตทั่วไป'},
-      {stat: 'Top 3', label: 'Google Ranking', desc: 'สำหรับคีย์เวิร์ดเป้าหมาย'},
-      {stat: '99.9%', label: 'Uptime SLA', desc: 'ด้วยการเฝ้าระบบล่วงหน้า'}
-    ]
   const features    = isEN ? [
       {icon: 'ti-brand-nextjs', title: 'Next.js & React', desc: 'We pick server rendering, static generation or incremental regeneration page by page, so a product catalogue stays fresh while a brochure page is served instantly. It suits marketing sites, e-commerce and web apps that need both speed and search visibility.'},
       {icon: 'ti-search', title: 'SEO & Core Web Vitals', desc: 'Clean URLs, semantic HTML, schema markup, sitemaps, canonical tags and page-speed tuning, all built in rather than patched on. We measure with Lighthouse and real-user data, and report the numbers.'},
@@ -146,15 +135,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       {no: '03', title: 'Development', desc: 'เราพัฒนาด้วย Next.js และ TypeScript เป็นรอบสั้นๆ ทุกการเปลี่ยนแปลงขึ้นลิงก์ตัวอย่าง คุณเปิดดูความคืบหน้าระหว่างสร้างได้ ไม่ต้องรอดูตอนจบ'},
       {no: '04', title: 'Testing & Optimization', desc: 'เราทดสอบประสิทธิภาพ SEO การเข้าถึง และการใช้งานข้ามเบราว์เซอร์บนอุปกรณ์จริง แล้วแก้สิ่งที่พบก่อนเปิดตัว'},
       {no: '05', title: 'Launch & Monitor', desc: 'เรา deploy ตั้งค่า analytics กับการเฝ้า uptime และจับตาสัปดาห์แรกๆ อย่างใกล้ชิด ช่วงรับประกันครอบคลุมบั๊กทุกตัวจากงานที่เราสร้าง'}
-    ]
-  const caseStudies = isEN ? [
-      {tag: 'E-Commerce · Bangkok', title: 'Page 1 Google Rankings for Every Target Keyword', desc: 'Next.js + headless commerce that loads in <1s with complete SEO.', result: 'Organic Traffic up 3x'},
-      {tag: 'Healthcare · Nationwide', title: 'Hospital Website Handling 50,000 Visits/Day', desc: 'Performance optimisation for fast load even at traffic spikes.', result: 'Bounce Rate down 40%'},
-      {tag: 'SaaS · Bangkok', title: 'Marketing Site Converting 8% to Trial', desc: 'A/B tested landing pages with a CMS the team manages themselves.', result: 'Trial Signup up 8%'}
-    ] : [
-      {tag: 'E-Commerce · กรุงเทพฯ', title: 'เว็บ E-Commerce ติดหน้าแรก Google ทุกคีย์เวิร์ด', desc: 'Next.js + Headless Commerce โหลดเร็วไม่ถึง 1 วินาที และทำ SEO ครบ', result: 'ผู้เข้าเว็บจากการค้นหาเพิ่ม 3 เท่า'},
-      {tag: 'Healthcare · ทั่วประเทศ', title: 'เว็บโรงพยาบาลรองรับ 50,000 ครั้งต่อวัน', desc: 'ปรับประสิทธิภาพให้โหลดได้เร็วแม้ผู้ใช้พุ่งสูง', result: 'Bounce Rate ลด 40%'},
-      {tag: 'SaaS · กรุงเทพฯ', title: 'เว็บการตลาดแปลงผู้ใช้ทดลองได้ 8%', desc: 'Landing Page ที่ผ่านการทำ A/B Test พร้อม CMS ที่ทีมอัปเดตเองได้', result: 'ผู้สมัครทดลองใช้เพิ่ม 8%'}
     ]
   const faqs        = isEN ? [
       {q: 'How long does it take?', a: 'Timelines depend on scope and integrations, but as a rough guide: a corporate or marketing website takes about 4-8 weeks from discovery to launch, an e-commerce platform with payments, inventory and a CMS typically runs 8-16 weeks, and a custom web application with user accounts, dashboards or third-party integrations usually needs 3-6 months. We break every project into phases with clear milestones, so you always know what ships next and when, and we flag scope changes immediately instead of letting them quietly push the deadline.'},
@@ -461,8 +441,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       heroCtaLabel={isEN ? 'Get Started' : 'เริ่มเลย'}
       postHeroSlot={postHeroSlot}
       whyTitle={whyTitle} whyDesc={whyDesc} whyPoints={whyPoints}
-      outcomes={outcomes} ctaTitle={ctaTitle} ctaDesc={ctaDesc}
-      features={features} steps={steps} caseStudies={caseStudies}
+      ctaTitle={ctaTitle} ctaDesc={ctaDesc}
+      features={features} steps={steps}
       faqs={faqs} related={related}
       color="var(--accent)" bg="var(--purple-bg)"
       whyImg="/images/services/web-development/why1.jpg"

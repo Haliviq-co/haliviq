@@ -93,17 +93,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       'การซ่อมบำรุงเชิงพยากรณ์ช่วยลดเวลาเครื่องจักรหยุดทำงานได้ถึง 50% เพราะเตือนก่อนที่ชิ้นส่วนจะพังจนไลน์หยุด',
       'Generative AI ย่นงานเขียนเนื้อหา โค้ด และดีไซน์ที่เคยใช้หลายสัปดาห์ เหลือไม่กี่ชั่วโมง ให้คนมาตรวจและปรับแต่งต่อ',
     ]
-  const outcomes    = isEN ? [
-      {stat: '22%', label: 'Operational Cost Reduction', desc: 'Average year-one result'},
-      {stat: '5x', label: 'Conversion Rate Uplift', desc: 'With ML personalisation'},
-      {stat: '24/7', label: 'AI Customer Support', desc: 'First reply at any hour'},
-      {stat: '50%', label: 'Less Downtime', desc: 'With predictive maintenance'}
-    ] : [
-      {stat: '22%', label: 'ลดต้นทุนดำเนินงาน', desc: 'ผลเฉลี่ยในปีแรก'},
-      {stat: '5x', label: 'อัตราการซื้อเพิ่มขึ้น', desc: 'ด้วยระบบแนะนำแบบ ML'},
-      {stat: '24/7', label: 'AI ดูแลลูกค้า', desc: 'ตอบครั้งแรกได้ทุกเวลา'},
-      {stat: '50%', label: 'ลดเวลาเครื่องหยุดทำงาน', desc: 'ด้วยการซ่อมบำรุงเชิงพยากรณ์'}
-    ]
   const features    = isEN ? [
       {icon: 'ti-brain', title: 'AI Strategy & Use Case Discovery', desc: 'We go through your workflows and data, list where AI could help, and rank each idea by expected value, effort, and data readiness. You leave with a short, honest list of what to build first and why.'},
       {icon: 'ti-robot', title: 'Custom ML Model Development', desc: 'When a ready-made model is not accurate enough for your problem, we train one on your own data, check it against held-out examples, and document how it behaves.'},
@@ -131,15 +120,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       {no: '03', title: 'Model Development & Testing', desc: 'สร้างโมเดลหรือเอเจนต์ ปรับแต่ง และวัดความแม่นยำกับตัวอย่างที่มันไม่เคยเห็น รวมถึงกรณีภาษาไทย'},
       {no: '04', title: 'Integration & Deployment', desc: 'เชื่อมกับระบบที่มีอยู่ แล้วเปิดใช้งานเป็นระยะ ให้ปัญหาไปโผล่กับผู้ใช้กลุ่มเล็กก่อน ไม่ใช่ทุกคนพร้อมกัน'},
       {no: '05', title: 'Monitor & Improve', desc: 'ติดตามความแม่นยำ ความคลาดเคลื่อน (Drift) และต้นทุนหลังเปิดใช้งาน แล้วฝึกใหม่หรือปรับเมื่อตัวเลขเริ่มแย่ลง'}
-    ]
-  const caseStudies = isEN ? [
-      {tag: 'FinTech · Bangkok', title: 'AI Document Processing, 93% Faster', desc: 'An OCR model combined with a rule engine reads incoming loan documents, checks each field against the lender\'s rules, and sends clean records on. Manual work fell by 80%, and staff now look only at the documents the model is unsure about.', result: 'Processing Time down 93%'},
-      {tag: 'Healthcare · Bangkok', title: 'Medical Chatbot for Initial Triage', desc: 'The assistant answers basic health questions, screens symptoms and books appointments without staff involvement, and passes the conversation to a person when a case needs one.', result: 'Doctor workload reduced 40%'},
-      {tag: 'Retail · Nationwide', title: 'AI Product Recommendation, +32% Revenue', desc: 'A recommendation engine that changes what it shows to each customer based on what they browsed and bought, replacing one fixed list of best-sellers for everyone.', result: 'Revenue up 32%'}
-    ] : [
-      {tag: 'FinTech · กรุงเทพฯ', title: 'AI อ่านเอกสารกู้เงิน ลดเวลาประมวลผล 93%', desc: 'โมเดล OCR ทำงานร่วมกับ Rule Engine อ่านเอกสารสินเชื่อที่เข้ามา ตรวจแต่ละช่องกับกฎของผู้ให้กู้ แล้วส่งข้อมูลที่สะอาดต่อ งานมือลดลง 80% พนักงานดูเฉพาะเอกสารที่โมเดลไม่แน่ใจ', result: 'เวลาประมวลผลลดลง 93%'},
-      {tag: 'Healthcare · กรุงเทพฯ', title: 'แชตบอตคัดกรองเบื้องต้นด้านการแพทย์', desc: 'ผู้ช่วยตอบคำถามสุขภาพเบื้องต้น คัดกรองอาการ และนัดหมายแพทย์ได้เอง โดยไม่ต้องให้เจ้าหน้าที่เข้าไปช่วย และส่งต่อให้คนเมื่อเคสนั้นต้องใช้คน', result: 'ลดภาระงานแพทย์ 40%'},
-      {tag: 'Retail · ทั่วประเทศ', title: 'AI แนะนำสินค้า รายได้เพิ่ม 32%', desc: 'ระบบแนะนำสินค้าที่ปรับสิ่งที่แสดงให้ลูกค้าแต่ละคนตามสิ่งที่ดูและซื้อ แทนรายการสินค้าขายดีชุดเดียวที่ทุกคนเห็นเหมือนกัน', result: 'รายได้เพิ่ม 32%'}
     ]
   const faqs        = isEN ? [
       {q: 'How much data do we need to start?', a: 'It depends on the task. Some can begin with a few hundred rows, others need tens of thousands. We check what you have during the assessment and tell you plainly if the data is not ready yet, and what to collect first.'},
@@ -445,8 +425,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       heroCtaLabel={isEN ? 'Get Started' : 'เริ่มต้นเลย'}
       postHeroSlot={postHeroSlot}
       whyTitle={whyTitle} whyDesc={whyDesc} whyPoints={whyPoints}
-      outcomes={outcomes} ctaTitle={ctaTitle} ctaDesc={ctaDesc}
-      features={features} steps={steps} caseStudies={caseStudies}
+      ctaTitle={ctaTitle} ctaDesc={ctaDesc}
+      features={features} steps={steps}
       faqs={faqs} related={related}
       color="var(--accent)" bg="var(--purple-bg)"
       whyImg="/images/services/ai/why1.jpg"

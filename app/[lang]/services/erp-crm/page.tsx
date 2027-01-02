@@ -70,17 +70,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       'Workflow อนุมัติอัตโนมัติลดเวลาดำเนินการ 70% เพราะคำขอไม่ต้องไปรอในอีเมลหรือแชต LINE ของใครคนใดคนหนึ่งอีก',
       'ข้อมูลลูกค้าชุดเดียวทุกทีม ทำให้ฝ่ายขาย ฝ่ายซัพพอร์ต และฝ่ายบัญชี คุยกับลูกค้าด้วยข้อเท็จจริงชุดเดียวกัน',
     ]
-  const outcomes    = isEN ? [
-      {stat: '3.5h', label: 'Saved Per Employee Per Week', desc: 'No more manual reconciliation'},
-      {stat: '40%', label: 'Fewer Stock-Outs', desc: 'With real-time inventory'},
-      {stat: '29%', label: 'Sales Productivity Gain', desc: 'With CRM automation'},
-      {stat: '70%', label: 'Faster Approvals', desc: 'With automated workflows'}
-    ] : [
-      {stat: '3.5h', label: 'ประหยัดต่อคนต่อสัปดาห์', desc: 'ไม่ต้องกระทบยอดด้วยมืออีก'},
-      {stat: '40%', label: 'สินค้าขาดสต็อกลดลง', desc: 'ด้วย Inventory แบบ Real-time'},
-      {stat: '29%', label: 'ทีมขายทำงานได้มากขึ้น', desc: 'ด้วย CRM อัตโนมัติ'},
-      {stat: '70%', label: 'อนุมัติเร็วขึ้น', desc: 'ด้วย Workflow อัตโนมัติ'}
-    ]
   const features    = isEN ? [
       {icon: 'ti-building-factory', title: 'ERP Implementation', desc: 'We install and configure ERP such as SAP, Oracle, Odoo, or Microsoft Dynamics around your finance, purchasing, inventory, production, and HR steps. You get chart of accounts, units, taxes, and document flows set up for how a Thai business actually books and ships, not the vendor’s demo defaults.'},
       {icon: 'ti-users', title: 'CRM Setup & Customization', desc: 'We set up Salesforce, HubSpot, or Zoho CRM with the fields, pipeline stages, workflows, and reports your sales team will really use. Leads, quotes, follow-ups, and customer history end up in one record that anyone on the team can open.'},
@@ -108,15 +97,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       {no: '03', title: 'Configuration & Development', desc: 'เราตั้งค่าระบบ พัฒนา Module เฉพาะและการเชื่อมต่อ และเอาของที่ใช้ได้จริงมาให้ผู้ใช้หลักลองทุกสองสามสัปดาห์ เรื่องไม่คาดคิดจะพบเร็วและแก้ได้ถูก'},
       {no: '04', title: 'Data Migration & Testing', desc: 'เราย้ายข้อมูลเข้าชุดทดสอบ ไล่ทดสอบทุกสถานการณ์ในรายการ และทำ UAT กับคนที่จะใช้ระบบทุกวัน ปัญหาที่พบตรงนี้จะถูกแก้ก่อนที่ใครจะต้องพึ่งพาระบบจริง'},
       {no: '05', title: 'Go-live & Support', desc: 'เราเปิดใช้ทีละระยะ ตามแผนกหรือตาม Module ดูแลใกล้ชิดในช่วงสัปดาห์แรกๆ และตอบคำถามให้เร็ว เราอยู่จนทีมมั่นใจ แล้วค่อยตกลงการดูแลต่อเนื่องถ้าคุณต้องการ'}
-    ]
-  const caseStudies = isEN ? [
-      {tag: 'Manufacturing · Nationwide', title: 'ERP Connecting 5 Factories in Real-time', desc: 'Odoo ERP brought inventory, production, finance, and HR for five plants into one system, so head office reads the same figures the plants do.', result: 'OpEx down 28%'},
-      {tag: 'Retail · Nationwide', title: 'CRM Boosting Sales Team Productivity 29%', desc: 'Salesforce was reshaped around the real sales process, with dashboards the team opens every morning rather than reports nobody reads.', result: 'Revenue up 18%'},
-      {tag: 'Healthcare · Bangkok', title: 'End-to-end Hospital Management System', desc: 'An ERP linking HIS, pharmacy, finance, and HR, cutting the manual hand-offs between hospital departments.', result: 'Manual Work down 60%'}
-    ] : [
-      {tag: 'Manufacturing · ทั่วประเทศ', title: 'ERP เชื่อม 5 โรงงานแบบ Real-time', desc: 'Odoo ERP รวม Inventory, Production, Finance และ HR ของห้าโรงงานไว้ในระบบเดียว สำนักงานใหญ่เห็นตัวเลขชุดเดียวกับที่โรงงานเห็น', result: 'OpEx ลด 28%'},
-      {tag: 'Retail · ทั่วประเทศ', title: 'CRM เพิ่มประสิทธิภาพทีมขาย 29%', desc: 'ปรับ Salesforce ให้ตรงกับขั้นตอนขายจริง พร้อม Dashboard ที่ทีมเปิดดูทุกเช้า ไม่ใช่รายงานที่ไม่มีใครอ่าน', result: 'รายได้เพิ่ม 18%'},
-      {tag: 'Healthcare · กรุงเทพฯ', title: 'ระบบบริหารโรงพยาบาลตั้งแต่ต้นจนจบ', desc: 'ERP ที่เชื่อม HIS ร้านยา การเงิน และ HR ลดการส่งต่องานด้วยมือระหว่างแผนกในโรงพยาบาล', result: 'งานมือลด 60%'}
     ]
   const faqs        = isEN ? [
       {q: 'Which ERP is best?', a: 'There is no single best one. SAP suits large enterprises with complex needs, Odoo suits growing SMEs that want flexibility and a lower licence cost, and Microsoft Dynamics fits organisations already living in the Microsoft ecosystem. We compare them against your processes, budget, and team, and recommend whichever fits, whoever the vendor is.'},
@@ -199,8 +179,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       heroDesc={heroDesc} heroBullets={heroBullets}
       postHeroSlot={postHeroSlot}
       whyTitle={whyTitle} whyDesc={whyDesc} whyPoints={whyPoints}
-      outcomes={outcomes} ctaTitle={ctaTitle} ctaDesc={ctaDesc}
-      features={features} steps={steps} caseStudies={caseStudies}
+      ctaTitle={ctaTitle} ctaDesc={ctaDesc}
+      features={features} steps={steps}
       faqs={faqs} related={related}
       color="var(--accent)" bg="var(--purple-bg)"
       heroImg="/images/services/erp-crm/hero.jpg"

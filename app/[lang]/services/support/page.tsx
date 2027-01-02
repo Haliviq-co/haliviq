@@ -67,17 +67,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       'การปรับปรุงเล็กๆ น้อยๆ อย่างต่อเนื่อง สะสมเป็นความได้เปรียบสำคัญภายใน 12-24 เดือน',
       'มีผู้ติดต่อที่ระบุชื่อและลำดับการส่งต่อที่เขียนไว้ชัดเจน จะได้ไม่ต้องตามหาฟรีแลนซ์ตอนห้าทุ่มในวัน Sale',
     ]
-  const outcomes    = isEN ? [
-      {stat: '99.9%', label: 'Uptime Achieved', desc: 'With proactive monitoring'},
-      {stat: '<1hr', label: 'Incident Response Time', desc: 'SLA-backed guarantee'},
-      {stat: '0', label: 'Known Vulnerabilities', desc: 'With regular security patches'},
-      {stat: '24/7', label: 'System Monitoring', desc: 'Automated alerts and escalation'}
-    ] : [
-      {stat: '99.9%', label: 'Uptime ที่ทำได้จริง', desc: 'ด้วยการเฝ้าระบบล่วงหน้า'},
-      {stat: '<1 ชม.', label: 'เวลาตอบรับเหตุขัดข้อง', desc: 'รับประกันตาม SLA'},
-      {stat: '0', label: 'ช่องโหว่ที่รู้แล้วและยังไม่ได้แก้', desc: 'ด้วยการอุดช่องโหว่สม่ำเสมอ'},
-      {stat: '24/7', label: 'เฝ้าระบบตลอดเวลา', desc: 'แจ้งเตือนอัตโนมัติและส่งต่อผู้รับผิดชอบ'}
-    ]
   const features    = isEN ? [
       {icon: 'ti-activity', title: '24/7 Monitoring & Alerting', desc: 'We watch uptime, response time, error rates and security events around the clock, and send an alert to the right engineer the moment a threshold is crossed. Alerts are tuned so that the team is woken only for things that matter. You get a status page or report that shows how the system has behaved.'},
       {icon: 'ti-alarm', title: 'Incident Response', desc: 'When something breaks, an on-call engineer picks it up within the response time in your SLA and follows a written runbook for that type of problem. We fix first, communicate as we go, and write a short post-incident note explaining what happened and what we changed so it does not repeat.'},
@@ -105,15 +94,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       {no: '03', title: 'SLA & Runbook', desc: 'เราตกลง SLA กับคุณเป็นลายลักษณ์อักษร ทั้งเวลาตอบรับ ช่วงเวลาดูแล และผู้ติดต่อเมื่อต้องส่งต่อ และเขียนคู่มือรับมือสำหรับเหตุแต่ละประเภท การแก้ปัญหาจึงไม่ต้องพึ่งความจำของคนใดคนหนึ่ง'},
       {no: '04', title: 'Regular Maintenance', desc: 'เราบำรุงรักษาตามกำหนด อุดช่องโหว่ และอัปเดต Dependency ตามแผน โดยทดลองบน staging ก่อนในกรณีที่เหมาะสม และแจ้งคุณก่อนทำอะไรที่อาจกระทบผู้ใช้'},
       {no: '05', title: 'Review & Plan', desc: 'ทุกเดือนเรานั่งทบทวนร่วมกัน ทั้งเหตุขัดข้อง ประสิทธิภาพ งานที่ทำเสร็จ และรายการงานที่ค้าง ทุกไตรมาสเราวางแผนการปรับปรุงรอบต่อไป และเช็กว่าระดับการดูแลยังเหมาะอยู่ไหม'}
-    ]
-  const caseStudies = isEN ? [
-      {tag: 'FinTech · Bangkok', title: '3 Years of Support with Zero Critical Incidents', desc: 'Proactive monitoring caught 47 issues before users experienced them over 3 years.', result: '99.97% Uptime for 3 years'},
-      {tag: 'E-Commerce · Nationwide', title: 'Maintenance Eliminates Security Incidents', desc: 'Monthly patching and vulnerability scanning kept the platform free of security breaches.', result: '0 Security Incidents in 2 years'},
-      {tag: 'Healthcare · Bangkok', title: 'Continuous Improvement Triples Performance', desc: '12 months of steady performance work reduced page load from 4.2s to 1.1s.', result: 'Page Load 3x faster'}
-    ] : [
-      {tag: 'FinTech · กรุงเทพฯ', title: 'ดูแล 3 ปี ไม่มีเหตุร้ายแรงเลย', desc: 'การเฝ้าระบบล่วงหน้าจับปัญหาได้ 47 ครั้งก่อนผู้ใช้พบ ในเวลา 3 ปี', result: 'Uptime 99.97% ตลอด 3 ปี'},
-      {tag: 'E-Commerce · ทั่วประเทศ', title: 'การบำรุงรักษาลดเหตุด้านความปลอดภัยเหลือศูนย์', desc: 'อุดช่องโหว่และสแกนทุกเดือน ทำให้แพลตฟอร์มไม่ถูกเจาะระบบเลย', result: 'ไม่มีเหตุด้านความปลอดภัยใน 2 ปี'},
-      {tag: 'Healthcare · กรุงเทพฯ', title: 'ปรับปรุงต่อเนื่อง ประสิทธิภาพเพิ่ม 3 เท่า', desc: 'ทำงานด้านประสิทธิภาพอย่างต่อเนื่อง 12 เดือน ลดเวลาโหลดหน้าจาก 4.2s เหลือ 1.1s', result: 'โหลดหน้าเร็วขึ้น 3 เท่า'}
     ]
   const faqs        = isEN ? [
       {q: 'What does the SLA cover?', a: 'It depends on the package. In general it covers the response time, the target resolution time, the uptime commitment, and whether support runs in business hours or 24/7. We write these down before you sign, so you know exactly what to expect.'},
@@ -149,8 +129,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       badge={badge} title={title} subtitle={subtitle}
       heroDesc={heroDesc} heroBullets={heroBullets}
       whyTitle={whyTitle} whyDesc={whyDesc} whyPoints={whyPoints}
-      outcomes={outcomes} ctaTitle={ctaTitle} ctaDesc={ctaDesc}
-      features={features} steps={steps} caseStudies={caseStudies}
+      ctaTitle={ctaTitle} ctaDesc={ctaDesc}
+      features={features} steps={steps}
       faqs={faqs} related={related}
       color="var(--purple)" bg="var(--purple-bg)"
       heroImg="/images/services/support/hero.jpg"

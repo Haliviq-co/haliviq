@@ -95,17 +95,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       'การทำงานภายในขอบเขตของคุณ ตัดความล่าช้าและความเสี่ยงจากการส่งข้อมูลสำคัญออกไปให้ผู้รับเหมาภายนอก',
       'เอกสารส่งมอบที่เขียนดี ทำให้ทีมคุณไม่ต้องผูกกับเราเพื่อให้ระบบเดินต่อได้',
     ]
-  const outcomes    = isEN ? [
-      {stat: '1wk', label: 'First Shipped Increment', desc: 'From embed to first production commit'},
-      {stat: '100%', label: 'Handovers Fully Documented', desc: 'Runbooks, architecture, and decisions'},
-      {stat: '0', label: 'Vendor Black Boxes', desc: 'Every line of code is yours'},
-      {stat: '15+', label: 'Systems Integrated', desc: 'Across forward-deployed engagements'}
-    ] : [
-      {stat: '1wk', label: 'ส่งงานแรกภายใน', desc: 'ตั้งแต่เข้าไปทำงานจนถึง Commit แรกบนระบบจริง'},
-      {stat: '100%', label: 'เอกสารส่งมอบครบ', desc: 'Runbook, Architecture และการตัดสินใจ'},
-      {stat: '0', label: 'กล่องดำจากผู้รับเหมา', desc: 'โค้ดทุกบรรทัดเป็นของคุณ'},
-      {stat: '15+', label: 'ระบบที่เชื่อมต่อแล้ว', desc: 'ตลอดโครงการแบบ Forward-Deployed'}
-    ]
   const features    = isEN ? [
       {icon: 'ti-users', title: 'Your Team, Your Tools, Your Office', desc: 'Our engineers join your chat, your issue tracker, your repositories, and your standup, at your office or remotely. They follow your branching rules and review process, so their work looks like part of your team’s from the first day.'},
       {icon: 'ti-rocket', title: 'AI That Reaches Production', desc: 'We build AI systems with logging, evaluation, fallbacks, and access control from the start, then take them live and watch them run. The aim is a system your staff relies on every day, not a demo that impresses once.'},
@@ -135,15 +124,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       {no: '04', title: 'Ship Every Week', desc: 'เราปล่อยงานที่ใช้ได้ทุกสัปดาห์และรีวิวกับทีมคุณ สิ่งที่เรียนรู้ในแต่ละสัปดาห์ป้อนเข้าสัปดาห์ถัดไป แผนจึงตามความจริง ไม่ใช่เอกสารที่เขียนไว้ตอนเริ่ม'},
       {no: '05', title: 'Harden for Production', desc: 'ก่อนขึ้นระบบจริง เราทำเรื่องรีวิวความปลอดภัย พฤติกรรมตอนโหลดสูง Monitoring การรับมือเมื่อระบบล้ม และแผนย้อนกลับ สำหรับฟีเจอร์ AI รวมถึงประเมินคุณภาพของผลลัพธ์บนข้อมูลจริงของคุณ'},
       {no: '06', title: 'Hand Over or Extend', desc: 'เราส่งเอกสารและพาวิศวกรของคุณเดินดูทั้งหมด จากนั้นคุณจะรับช่วงเองเต็มตัว เก็บทีมเล็กๆ ของเราไว้ต่อ หรือให้ภารกิจถัดไปกับเราก็ได้'}
-    ]
-  const caseStudies = isEN ? [
-      {tag: 'FinTech · Bangkok', title: 'AI System Reached Production in 6 Weeks', desc: 'An embedded team shipped weekly and connected the AI system to 4 legacy internal systems. By month six the client’s own engineers ran it without us.', result: 'Zero handover dependency after 6 months'},
-      {tag: 'Logistics · Nationwide', title: 'Legacy Integration Nobody Else Would Touch', desc: 'We integrated directly with a 15-year-old dispatch system through undocumented APIs, working out its behaviour from code and logs.', result: '15+ systems connected successfully'},
-      {tag: 'Enterprise SaaS · Bangkok', title: 'SSO & Compliance Work Inside Client Perimeter', desc: 'Engineers worked entirely within the client’s security boundary using SAML and OIDC, so no data was copied out to our side.', result: 'Zero data left client infrastructure'}
-    ] : [
-      {tag: 'FinTech · กรุงเทพฯ', title: 'ระบบ AI ใช้งานจริงภายใน 6 สัปดาห์', desc: 'ทีมที่ฝังตัวส่งงานรายสัปดาห์ และเชื่อมระบบ AI กับระบบภายในเดิม 4 ระบบ พอเดือนที่หก วิศวกรของลูกค้าเองก็ดูแลได้โดยไม่ต้องมีเรา', result: 'ไม่ต้องพึ่งทีมเราหลังผ่านไป 6 เดือน'},
-      {tag: 'Logistics · ทั่วประเทศ', title: 'เชื่อมต่อระบบเดิมที่ไม่มีใครอยากแตะ', desc: 'เราเชื่อมโดยตรงกับระบบจัดส่งอายุ 15 ปี ผ่าน API ที่ไม่มีเอกสาร โดยไล่ดูพฤติกรรมของมันจากโค้ดและ Log', result: 'เชื่อมต่อสำเร็จมากกว่า 15 ระบบ'},
-      {tag: 'Enterprise SaaS · กรุงเทพฯ', title: 'ทำงาน SSO และด้านกฎระเบียบภายในระบบของลูกค้า', desc: 'วิศวกรทำงานทั้งหมดภายในขอบเขตความปลอดภัยของลูกค้าด้วย SAML และ OIDC จึงไม่มีข้อมูลถูกคัดลอกออกมาฝั่งเรา', result: 'ไม่มีข้อมูลออกจากระบบของลูกค้า'}
     ]
   const faqs        = isEN ? [
       {q: 'How is this different from a typical outsourced project?', a: 'Our engineers work inside your tools, repositories, and standups and release weekly. You see the work as it happens instead of waiting months for a delivery that may miss the point.'},
@@ -461,8 +441,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       heroCtaLabel={isEN ? 'Get Started' : 'เริ่มต้นเลย'}
       postHeroSlot={postHeroSlot}
       whyTitle={whyTitle} whyDesc={whyDesc} whyPoints={whyPoints}
-      outcomes={outcomes} ctaTitle={ctaTitle} ctaDesc={ctaDesc}
-      features={features} steps={steps} caseStudies={caseStudies}
+      ctaTitle={ctaTitle} ctaDesc={ctaDesc}
+      features={features} steps={steps}
       faqs={faqs} related={related}
       color="var(--purple)" bg="var(--purple-bg)"
       whyImg="/images/services/forward-deployed-engineering/why1.jpg"

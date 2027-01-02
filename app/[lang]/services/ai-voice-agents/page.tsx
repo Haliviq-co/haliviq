@@ -87,17 +87,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       'ถ้า Agent อ่านและแก้ข้อมูลในระบบของคุณได้ ก็แก้ปัญหาให้เลย ไม่ใช่แค่รับเรื่องไว้',
       'หลังจัดโปรโมชันหรือเวลาระบบมีปัญหา สายจะเข้ามาพร้อมกันมาก Agent รับได้หมดโดยไม่ต้องจ้างหรืออบรมคนเพิ่ม',
     ]
-  const outcomes    = isEN ? [
-      {stat: '25+', label: 'Languages Supported', desc: 'Thai included'},
-      {stat: '<500ms', label: 'Response Latency', desc: 'Keeps the pace of a real conversation'},
-      {stat: '70%', label: 'Calls Fully Resolved', desc: 'Without a transfer to a person'},
-      {stat: '24/7', label: 'Availability', desc: 'No queue, no hold music'}
-    ] : [
-      {stat: '25+', label: 'ภาษาที่รองรับ', desc: 'รวมภาษาไทย'},
-      {stat: '<500ms', label: 'ตอบกลับภายใน', desc: 'จังหวะการคุยเหมือนคุยกับคนจริง'},
-      {stat: '70%', label: 'สายที่ปิดจบได้เอง', desc: 'ไม่ต้องโอนสายหาคน'},
-      {stat: '24/7', label: 'พร้อมรับสายตลอดเวลา', desc: 'ไม่มีคิว ไม่มีเพลงรอสาย'}
-    ]
   const features    = isEN ? [
       {icon: 'ti-phone-calling', title: 'Phone Line Integration', desc: 'The agent connects to your carrier or PBX over SIP and PSTN and answers real phone lines, on the numbers customers already know. It is not a chat widget with a microphone bolted on.'},
       {icon: 'ti-language', title: 'English, Thai and More', desc: 'Callers speak the way they normally do and the agent understands and replies in the same language, with natural pronunciation and tone instead of translated text read aloud.'},
@@ -127,15 +116,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       {no: '04', title: 'เชื่อมสายโทรศัพท์', desc: 'ต่อสาย SIP หรือ PSTN ให้ Agent รับสายจริงที่เบอร์ของคุณได้'},
       {no: '05', title: 'Testing', desc: 'ลองทั้งสำเนียงแปลกๆ เสียงรบกวน การพูดแทรก และคำขอที่ตอบยาก ก่อนที่ลูกค้าจริงจะได้ยิน'},
       {no: '06', title: 'Monitoring', desc: 'หลังเปิดใช้งาน เราดูรายงานสด อ่านบันทึกการโทร และปรับ Agent ตามสิ่งที่สายจริงบอกเราว่าต้องแก้'}
-    ]
-  const caseStudies = isEN ? [
-      {tag: 'Retail · Bangkok', title: 'AI Agent Handles 70% of Support Calls', desc: 'We connected the agent to a national customer service line. It now answers routine questions such as delivery status and return policy, and closes most of them without a person, so human agents keep the calls that need judgement.', result: '70% resolved without transfer'},
-      {tag: 'Healthcare · Bangkok', title: 'Bilingual Booking Line Built in 6 Weeks', desc: 'A Thai and English voice agent wired straight into the clinic booking system, so callers book, move or cancel appointments during the call itself instead of leaving a voicemail for someone to return.', result: 'Zero missed appointments from voicemail'},
-      {tag: 'Logistics · Nationwide', title: 'Order Status Line Handles 24/7 Volume', desc: 'The voice agent reads a live tracking API and tells callers where their parcel is, at any hour, which removed the hold queue that used to build up every morning.', result: '24/7 coverage, zero hold time'}
-    ] : [
-      {tag: 'Retail · กรุงเทพฯ', title: 'AI Agent ปิดเรื่อง Support ได้ 70%', desc: 'เราเชื่อม Agent เข้ากับสายลูกค้าสัมพันธ์ทั่วประเทศ ตอนนี้รับคำถามประจำอย่างสถานะการจัดส่งและนโยบายคืนสินค้า และปิดเรื่องส่วนใหญ่ได้โดยไม่ต้องใช้คน เจ้าหน้าที่จึงได้รับสายที่ต้องใช้วิจารณญาณ', result: 'ปิดเรื่องได้ 70% โดยไม่ต้องโอนสาย'},
-      {tag: 'Healthcare · กรุงเทพฯ', title: 'สายจองคิวสองภาษา สร้างเสร็จใน 6 สัปดาห์', desc: 'Voice Agent ไทย-อังกฤษที่เชื่อมตรงกับระบบจองคิวของคลินิก ผู้โทรจอง เลื่อน หรือยกเลิกนัดได้ในสายเลย ไม่ต้องฝากข้อความไว้ให้ใครโทรกลับ', result: 'ไม่มีนัดหมายตกหล่นไปอยู่ใน Voicemail'},
-      {tag: 'Logistics · ทั่วประเทศ', title: 'สายเช็คสถานะออเดอร์ รองรับ 24 ชั่วโมง', desc: 'Voice Agent ดึงข้อมูลจาก API ติดตามพัสดุแบบสด บอกผู้โทรได้ทุกเวลาว่าพัสดุอยู่ที่ไหน คิวรอสายที่เคยสะสมทุกเช้าจึงหายไป', result: 'รับสาย 24/7 ไม่ต้องรอสาย'}
     ]
   const faqs        = isEN ? [
       {q: 'What can your AI voice agents actually do?', a: 'They answer real phone calls from start to finish. The agent understands natural speech, holds a conversation, and resolves the request by working with your CRM, booking tool, or internal systems, for example checking an order or moving an appointment.'},
@@ -445,8 +425,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       heroCtaLabel={isEN ? 'Get Started' : 'เริ่มต้นเลย'}
       postHeroSlot={postHeroSlot}
       whyTitle={whyTitle} whyDesc={whyDesc} whyPoints={whyPoints}
-      outcomes={outcomes} ctaTitle={ctaTitle} ctaDesc={ctaDesc}
-      features={features} steps={steps} caseStudies={caseStudies}
+      ctaTitle={ctaTitle} ctaDesc={ctaDesc}
+      features={features} steps={steps}
       faqs={faqs} related={related}
       color="var(--purple)" bg="var(--purple-bg)"
       whyImg="/images/services/ai-voice-agents/why1.jpg"

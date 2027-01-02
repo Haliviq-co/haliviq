@@ -95,17 +95,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       'รายงานบั๊กที่ชัดพร้อมขั้นตอนทำซ้ำ ลดเวลาตั้งแต่ "มีอะไรพัง" จนถึง "แก้เสร็จแล้ว" และจบการถามตอบไปมาระหว่าง QA กับนักพัฒนา',
       'นักพัฒนาที่เชื่อถือชุดทดสอบกล้า refactor มากขึ้นและรีวิวเร็วขึ้น ซึ่งคืนผลเป็นความเร็วในการส่งมอบในหลายเดือนต่อมา',
     ]
-  const outcomes    = isEN ? [
-      {stat: '90%+', label: 'Automated Coverage', desc: 'Across critical user journeys'},
-      {stat: '70%', label: 'Fewer Prod Defects', desc: 'After test strategy overhaul'},
-      {stat: '3x', label: 'Faster Release Cycles', desc: 'With CI-integrated automation'},
-      {stat: '<1%', label: 'Flaky Test Rate', desc: 'In maintained suites'}
-    ] : [
-      {stat: '90%+', label: 'Automated Coverage', desc: 'ครอบคลุมเส้นทางผู้ใช้สำคัญ'},
-      {stat: '70%', label: 'บั๊กบนระบบจริงลดลง', desc: 'หลังปรับกลยุทธ์ทดสอบใหม่'},
-      {stat: '3x', label: 'ปล่อยเวอร์ชันเร็วขึ้น', desc: 'ด้วยระบบอัตโนมัติที่เชื่อมกับ CI'},
-      {stat: '<1%', label: 'อัตราเทสต์ที่ไม่นิ่ง (Flaky)', desc: 'ในชุดทดสอบที่ดูแลต่อเนื่อง'}
-    ]
   const features    = isEN ? [
       {icon: 'ti-robot', title: 'Test Automation', desc: 'We write unit, API and end-to-end tests that run in your CI pipeline and catch regressions before users do. We begin with the highest-risk journeys such as sign-up, payment and the main back-office flow, then widen coverage a little every sprint.'},
       {icon: 'ti-gauge', title: 'Performance & Load', desc: 'Load, stress and soak tests against traffic that looks like your real users, run before launches and big campaigns. You get the capacity limit in plain numbers and a short list of the slowest parts for your developers to fix.'},
@@ -135,15 +124,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       {no: '04', title: 'Execution', desc: 'Regression รันทุกครั้งที่มีการเปลี่ยนแปลง ฟีเจอร์ใหม่ทดสอบแบบสำรวจ และด่านตรวจก่อนปล่อยจะรันก่อนขึ้นระบบจริงทุกครั้ง'},
       {no: '05', title: 'Reporting', desc: 'บั๊กเข้า tracker พร้อมขั้นตอนทำซ้ำ ระดับความรุนแรง และหลักฐาน และมีสรุปสั้นๆ บอกผู้เกี่ยวข้องว่าเวอร์ชันนี้ปลอดภัยพอไหม'},
       {no: '06', title: 'Improve', desc: 'ทุกรอบเรากำจัดเทสต์ที่ไม่นิ่ง ทำให้ชุดทดสอบเร็วขึ้น และเพิ่มความครอบคลุมในจุดที่พบบั๊กจริง'}
-    ]
-  const caseStudies = isEN ? [
-      {tag: 'FinTech · Bangkok', title: 'Zero Critical Bugs Across 40 Releases', desc: 'Full CI-integrated regression suite covering payment flows end-to-end.', result: 'Release cadence: weekly'},
-      {tag: 'E-Commerce · Nationwide', title: 'Checkout Load-Tested for 10x Traffic', desc: 'Performance testing ahead of a major sale event caught 3 bottlenecks.', result: 'Zero downtime on sale day'},
-      {tag: 'Healthcare · Bangkok', title: 'Security Gaps Closed Before Launch', desc: 'SAST/DAST scanning integrated into CI caught 12 vulnerabilities pre-launch.', result: '12 vulnerabilities fixed pre-launch'}
-    ] : [
-      {tag: 'FinTech · กรุงเทพฯ', title: 'ไม่มีบั๊กร้ายแรงตลอด 40 รอบปล่อยเวอร์ชัน', desc: 'ชุด Regression Test ที่เชื่อมกับ CI ครอบคลุมขั้นตอนชำระเงินแบบ End-to-end', result: 'ปล่อยเวอร์ชันทุกสัปดาห์'},
-      {tag: 'E-Commerce · ทั่วประเทศ', title: 'ทดสอบโหลดหน้า Checkout รองรับผู้ใช้เพิ่ม 10 เท่า', desc: 'ทดสอบประสิทธิภาพก่อนงาน Sale ใหญ่ พบจุดคอขวด 3 จุด', result: 'ไม่มีระบบล่มในวัน Sale'},
-      {tag: 'Healthcare · กรุงเทพฯ', title: 'ปิดช่องโหว่ความปลอดภัยก่อนเปิดตัว', desc: 'สแกน SAST/DAST ที่เชื่อมกับ CI จับช่องโหว่ได้ 12 จุดก่อนเปิดตัว', result: 'แก้ช่องโหว่ 12 จุดก่อนเปิดตัว'}
     ]
   const faqs        = isEN ? [
       {q: 'What testing services do you offer?', a: 'Automated and exploratory testing built into delivery: unit and integration tests, end-to-end suites, performance testing and security scanning, run by QA engineers who work alongside your developers.'},
@@ -455,8 +435,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       heroCtaLabel={isEN ? 'Get Started' : 'เริ่มเลย'}
       postHeroSlot={postHeroSlot}
       whyTitle={whyTitle} whyDesc={whyDesc} whyPoints={whyPoints}
-      outcomes={outcomes} ctaTitle={ctaTitle} ctaDesc={ctaDesc}
-      features={features} steps={steps} caseStudies={caseStudies}
+      ctaTitle={ctaTitle} ctaDesc={ctaDesc}
+      features={features} steps={steps}
       faqs={faqs} related={related}
       color="var(--purple)" bg="var(--purple-bg)"
       whyImg="/images/services/quality-assurance-testing/why1.jpg"

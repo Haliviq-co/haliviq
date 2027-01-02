@@ -53,30 +53,19 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       'จบด้วยการตัดสินใจที่ชัดเจนว่าจะสร้างต่อ เปลี่ยนทิศทาง หรือหยุด',
     ]
   const whyPoints   = isEN ? [
-      '42% of startups fail because there is no market need. Discovery surfaces this before you build, when changing course still costs very little.',
+      'Some products fail simply because nobody needs them. Discovery surfaces this before you build, when changing course still costs very little.',
       'A clearly defined problem statement keeps the whole team pointed at the same target and stops scope creep during development.',
       'Jobs-To-Be-Done research shows the functional, social and emotional needs behind the features customers ask for, which are often different from the features themselves.',
       'Prioritisation frameworks like RICE, ICE or Kano put the highest-value features first, so the first release carries the parts that matter.',
-      'A well-run discovery process typically cuts MVP scope by 40% while improving the chance the product lands.',
+      'A well-run discovery process cuts what the first version does not need, so you launch sooner and spend less.',
       'The written outputs become a shared reference for designers, engineers, sales and investors, so nobody has to re-explain the idea later.',
     ] : [
-      'Startup 42% ล้มเหลวเพราะไม่มีความต้องการในตลาด Discovery ช่วยให้เห็นความจริงข้อนี้ก่อนลงมือสร้าง ตอนที่เปลี่ยนทางยังแทบไม่เสียอะไร',
+      'หลายผลิตภัณฑ์ไปไม่รอดเพราะทำออกมาแล้วไม่มีใครต้องการ Discovery ช่วยให้เห็นความจริงข้อนี้ก่อนลงมือสร้าง ตอนที่เปลี่ยนทางยังแทบไม่เสียอะไร',
       'โจทย์ปัญหาที่ชัดทำให้ทั้งทีมมองเป้าหมายเดียวกัน และกันไม่ให้ขอบเขตงานบานปลายระหว่างพัฒนา',
       'วิจัยแบบ Jobs-To-Be-Done ทำให้เห็นว่าเบื้องหลังฟีเจอร์ที่ลูกค้าขอ มีความต้องการด้านการใช้งาน ด้านสังคม และด้านความรู้สึกอะไรอยู่ ซึ่งมักไม่ตรงกับฟีเจอร์ที่เขาพูดถึงเลย',
       'กรอบจัดลำดับความสำคัญอย่าง RICE, ICE หรือ Kano ช่วยให้ฟีเจอร์ที่มีคุณค่าสูงสุดได้สร้างก่อน เวอร์ชันแรกเลยมีแต่ส่วนที่สำคัญจริง',
-      'Discovery ที่ทำดีมักลดขอบเขต MVP ลงได้ 40% และเพิ่มโอกาสที่ผลิตภัณฑ์จะไปได้',
+      'Discovery ที่ทำดีช่วยตัดส่วนที่เวอร์ชันแรกยังไม่ต้องมี เปิดตัวได้เร็วขึ้นและใช้งบน้อยลง',
       'เอกสารที่ส่งมอบกลายเป็นข้อมูลอ้างอิงกลางของดีไซเนอร์ วิศวกร ทีมขาย และนักลงทุน ไม่ต้องมานั่งอธิบายไอเดียซ้ำทีหลัง',
-    ]
-  const outcomes    = isEN ? [
-      {stat: '40%', label: 'Smaller MVP Scope', desc: 'With clear discovery output'},
-      {stat: '2x', label: 'Launch Success Rate', desc: 'Discovery-led vs assumption-led'},
-      {stat: '3 weeks', label: 'Discovery Sprint', desc: 'From brief to validated concept'},
-      {stat: '100%', label: 'Stakeholder Alignment', desc: 'Before development begins'}
-    ] : [
-      {stat: '40%', label: 'ลดขอบเขต MVP', desc: 'เมื่อมีผล Discovery ที่ชัดเจน'},
-      {stat: '2x', label: 'โอกาสเปิดตัวสำเร็จ', desc: 'ทำ Discovery ก่อน เทียบกับสร้างจากการเดา'},
-      {stat: '3 สัปดาห์', label: 'Discovery Sprint', desc: 'จากบรีฟไปถึงแนวคิดที่ผ่านการทดสอบ'},
-      {stat: '100%', label: 'ทุกฝ่ายเห็นตรงกัน', desc: 'ก่อนเริ่มพัฒนา'}
     ]
   const features    = isEN ? [
       {icon: 'ti-bulb', title: 'Problem Framing', desc: 'We sit down with founders, product owners and the people who talk to customers every day, then write one problem statement everyone signs off on. We scope the opportunity and size the addressable market so you know how big the prize is. It suits teams that have many ideas and no agreed starting point.'},
@@ -105,15 +94,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       {no: '03', title: 'Synthesize & Ideate', desc: 'เรานำสิ่งที่ได้ยินมาจัดกลุ่มเป็นข้อค้นพบที่ชัดเจน แปลงปัญหาใหญ่เป็นคำถามแบบ How Might We แล้วจัดเวิร์กช็อปคิดแนวทางแก้ปัญหาออกมาหลายแบบ'},
       {no: '04', title: 'Validate & Decide', desc: 'เราเอาแนวคิดที่ดีที่สุดไปทดสอบกับผู้ใช้ ให้วิศวกรของเราช่วยประเมินความเป็นไปได้และแรงที่ต้องใช้คร่าวๆ แล้วช่วยคุณเลือกทิศทาง พร้อมจดเหตุผลไว้ให้'},
       {no: '05', title: 'Define & Plan', desc: 'เรากำหนดขอบเขต MVP ทำโรดแมป และเขียนแผนธุรกิจ ปิดท้ายด้วยการพาผู้เกี่ยวข้องดูหลักฐานทั้งหมด เพื่อให้ทุกฝ่ายตัดสินใจร่วมกันก่อนจะใช้งบพัฒนา'}
-    ]
-  const caseStudies = isEN ? [
-      {tag: 'SaaS · Bangkok', title: 'Discovery Changes Direction Before Wasting 12 Months', desc: 'A 3-week discovery showed that the core assumption behind the product was wrong. The team changed direction on paper, before any code existed.', result: '12 months of development saved'},
-      {tag: 'Healthcare · Bangkok', title: 'MVP Scope Reduced 60% While Achieving Business Goals', desc: 'Discovery identified 3 core jobs users needed done. We built the MVP around those three and left everything else for later.', result: 'Launched 6 months earlier'},
-      {tag: 'FinTech · Bangkok', title: 'Discovery Aligns 5 Stakeholders in 3 Weeks', desc: 'Structured workshops and decisions backed by evidence got five stakeholder groups committed to one direction.', result: '0 Scope Changes throughout the project'}
-    ] : [
-      {tag: 'SaaS · กรุงเทพฯ', title: 'Discovery เปลี่ยนทิศทางก่อนเสียเวลา 12 เดือน', desc: 'Discovery 3 สัปดาห์ชี้ว่าสมมติฐานหลักของผลิตภัณฑ์ผิด ทีมจึงเปลี่ยนทางตั้งแต่ยังอยู่บนกระดาษ ก่อนจะมีโค้ดสักบรรทัด', result: 'ประหยัดเวลาพัฒนา 12 เดือน'},
-      {tag: 'Healthcare · กรุงเทพฯ', title: 'ลดขอบเขต MVP 60% แต่ยังได้ตามเป้าธุรกิจ', desc: 'Discovery ระบุงานหลักที่ผู้ใช้ต้องการ 3 ข้อ เราสร้าง MVP รอบ 3 ข้อนี้ ส่วนที่เหลือเก็บไว้ทำทีหลัง', result: 'เปิดตัวเร็วขึ้น 6 เดือน'},
-      {tag: 'FinTech · กรุงเทพฯ', title: 'Discovery ทำให้ผู้เกี่ยวข้อง 5 ฝ่ายเห็นตรงกันใน 3 สัปดาห์', desc: 'เวิร์กช็อปที่มีขั้นตอนชัดและการตัดสินใจที่อิงหลักฐาน ทำให้ทั้ง 5 ฝ่ายเดินไปทางเดียวกัน', result: 'ไม่มีการเปลี่ยนขอบเขตตลอดโปรเจกต์'}
     ]
   const faqs        = isEN ? [
       {q: 'How long does product discovery take?', a: 'An initial discovery sprint takes 2-3 weeks. A fuller discovery with deeper research may take 4-6 weeks, depending on how big and how unclear the problem is. We agree the length with you in the scoping call, so you know the timeline before you commit.'},
@@ -149,8 +129,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       badge={badge} title={title} subtitle={subtitle}
       heroDesc={heroDesc} heroBullets={heroBullets}
       whyTitle={whyTitle} whyDesc={whyDesc} whyPoints={whyPoints}
-      outcomes={outcomes} ctaTitle={ctaTitle} ctaDesc={ctaDesc}
-      features={features} steps={steps} caseStudies={caseStudies}
+      ctaTitle={ctaTitle} ctaDesc={ctaDesc}
+      features={features} steps={steps}
       faqs={faqs} related={related}
       color="var(--purple)" bg="var(--purple-bg)"
       heroImg="/images/services/product-discovery/hero.jpg"
