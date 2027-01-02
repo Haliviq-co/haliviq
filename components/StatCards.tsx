@@ -42,7 +42,7 @@ export function RollingNumber({ value, run }: { value: string; run: number }) {
 
 export type Stat = { n: string; label: string; note?: string }
 
-/** Pastel stat cards. Numbers roll when they come into view, and again on hover or tap. */
+/** Stat cards in Haliviq purple. Numbers roll when they come into view, and again on hover or tap. */
 export default function StatCards({ items, className = '' }: { items: Stat[]; className?: string }) {
   const box = useRef<HTMLDivElement>(null)
   // -1 waiting for view, 0 still (first paint, or reduced motion), 1+ roll count
@@ -72,9 +72,9 @@ export default function StatCards({ items, className = '' }: { items: Stat[]; cl
   }, [])
 
   return (
-    <div ref={box} className={`grid gap-3 lg:gap-5 ${className}`}>
+    <div ref={box} className={`stat-panel grid ${className}`}>
       {items.map((s, i) => (
-        <div key={i} className={`stat-card stat-card-${(i % 4) + 1}`} onPointerEnter={() => again(i)} onClick={() => again(i)}>
+        <div key={i} className="stat-card" onPointerEnter={() => again(i)} onClick={() => again(i)}>
           <div className="stat-card-num"><RollingNumber value={s.n} run={runs[i]} /></div>
           <div className="stat-card-label">{s.label}</div>
           {s.note && <div className="stat-card-note">{s.note}</div>}
