@@ -95,7 +95,7 @@ export default function Hero({ lang, tr }: Props) {
         </div>
       </div>
 
-      {/* Stats: pastel cards, digits roll into place */}
+      {/* Stats: purple cards, digits roll into place */}
       <div className="max-w-7xl mx-auto px-5 lg:px-10 pb-16 lg:pb-20">
         <StatCards className="grid-cols-2 lg:grid-cols-4" items={stats} />
       </div>
