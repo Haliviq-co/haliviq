@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import StatCards from '@/components/StatCards'
 import Navbar from '@/components/Navbar'
 import { t, type Lang } from '@/lib/i18n'
 import Footer from '@/components/Footer'
@@ -155,16 +156,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
 
         {/* Stats */}
         <div style={{ borderTop: '1px solid rgb(var(--fg) / 0.08)', borderBottom: '1px solid rgb(var(--fg) / 0.08)', background: 'var(--bg-1)' }}>
-          <div className="max-w-7xl mx-auto px-6 lg:px-10">
-            <div className="grid grid-cols-2 lg:grid-cols-4">
-              {stats.map((s, i) => (
-                <div key={s.l} className="px-6 lg:px-10 py-8" style={{ borderLeft: i ? '1px solid rgb(var(--fg) / 0.08)' : undefined }}>
-                  <div className="text-[clamp(2rem,3.5vw,2.8rem)] leading-none mb-1" style={{ fontFamily: 'var(--font-main)', fontWeight: 500, ...G }}>{s.n}</div>
-                  <p className="text-base mb-0.5" style={{ color: 'var(--ink)', fontWeight: 400 }}>{s.l}</p>
-                  <p className="text-sm" style={{ color: 'rgb(var(--fg) / 0.5)', fontWeight: 400 }}>{s.d}</p>
-                </div>
-              ))}
-            </div>
+          <div className="max-w-7xl mx-auto px-6 lg:px-10 py-10">
+            <StatCards className="grid-cols-2 lg:grid-cols-4" items={stats.map(s => ({ n: s.n, label: s.l, note: s.d }))} />
           </div>
         </div>
 

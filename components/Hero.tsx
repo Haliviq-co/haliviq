@@ -2,6 +2,7 @@
 import Link from 'next/link'
 import { useEffect, useRef } from 'react'
 import { type Lang, type T } from '@/lib/i18n'
+import StatCards from './StatCards'
 
 type Props = { lang: Lang; tr: T }
 
@@ -10,12 +11,13 @@ type Props = { lang: Lang; tr: T }
   - Desktop: full-bleed team video, pill tag + big headline + buttons bottom-left, short copy bottom-right.
   - Mobile: video on top, copy on a dark block underneath.
   The dark section is pinned to the dark theme. In light mode it is hidden and a
-  separate light layout (banner style: black + purple headline, video
-  on a lavender block; full width on mobile) shows instead. Only the visible layout's video plays.
+  separate light layout (full-width video on top, black + purple headline
+  underneath) shows instead. Only the visible layout's video plays.
 */
 export default function Hero({ lang, tr }: Props) {
   const h = tr.hero
   const prefix = `/${lang}`
+  const stats = h.statsN.map((n, i) => ({ n, label: h.stats[i] }))
   const tag = lang === 'th' ? 'ความคิดของคน · อนาคตที่ฉลาดขึ้น' : 'Human ideas. Intelligent future.'
   const start = lang === 'th' ? 'เริ่มโปรเจกต์' : 'Start a Project'
   const darkVid = useRef<HTMLVideoElement>(null)
@@ -48,18 +50,32 @@ export default function Hero({ lang, tr }: Props) {
     <>
     {/* Light mode hero */}
     <section className="hero-light relative overflow-hidden" style={{ background: 'var(--bg)' }}>
-      <div className="max-w-7xl mx-auto px-5 lg:px-10 pt-14 lg:pt-36 pb-14 lg:pb-20 grid lg:grid-cols-[1fr_1.15fr] gap-10 lg:gap-14 items-center">
+      {/* Video first, edge to edge on every screen, melting into the page */}
+      <div className="relative w-full mt-[57px] lg:mt-0 aspect-video lg:aspect-auto lg:h-[min(56.25vw,78vh)] lg:min-h-[460px] overflow-hidden fade-up">
+        <video ref={lightVid} muted loop playsInline preload="none" poster="/images/hero/hero-natural.jpg" aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover object-[50%_10%]">
+          {sources}
+        </video>
+        <div aria-hidden="true" className="absolute inset-0 pointer-events-none"
+          style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0) 62%, rgba(255,255,255,0.6) 86%, var(--bg) 100%)' }} />
+        {/* Desktop: the menu sits on the video, so keep it readable. Mobile: the video starts under the menu. */}
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[116px] hidden lg:block pointer-events-none"
+          style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0.8) 48%, rgba(255,255,255,0) 100%)' }} />
+      </div>
+      <div className="relative max-w-7xl mx-auto px-5 lg:px-10 pt-10 lg:pt-0 lg:-mt-10 pb-14 lg:pb-16 grid lg:grid-cols-[1.15fr_1fr] gap-7 lg:gap-16 lg:items-end">
         <div>
           <span className="inline-block fade-up rounded-full mb-6"
             style={{ background: '#EEEDFB', color: '#5A4ED4', fontWeight: 700, fontSize: 'clamp(0.7rem,1vw,0.8rem)', letterSpacing: '0.16em', textTransform: 'uppercase', padding: '9px 18px' }}>
             {tag}
           </span>
-          <h1 className="t-display fade-up text-[clamp(2.3rem,3.9vw,4.1rem)]" style={{ animationDelay: '0.1s', color: 'var(--heading)', lineHeight: 1.12, letterSpacing: '-0.02em' }}>
+          <h1 className="t-display fade-up text-[clamp(2.3rem,4.3vw,4.5rem)]" style={{ animationDelay: '0.1s', color: 'var(--heading)', lineHeight: 1.12, letterSpacing: '-0.02em' }}>
             {h.h1a}{' '}<br />
             <span className="whitespace-nowrap" style={{ color: '#7B6EF6' }}>{h.h1b}</span>{' '}<br />
             <span className="whitespace-nowrap" style={{ color: '#7B6EF6' }}>{h.h1c}</span>
           </h1>
-          <div className="fade-up mt-6 mb-7" style={{ animationDelay: '0.15s', width: 120, height: 5, borderRadius: 3, background: '#7B6EF6' }} />
+        </div>
+        <div>
+          <div className="fade-up mb-6" style={{ animationDelay: '0.15s', width: 120, height: 5, borderRadius: 3, background: '#7B6EF6' }} />
           <p className="fade-up mb-8 max-w-xl" style={{ animationDelay: '0.2s', fontSize: '1.05rem', lineHeight: 1.7, color: '#3D3D55' }}>
             {h.sub}
           </p>
@@ -77,31 +93,11 @@ export default function Hero({ lang, tr }: Props) {
             </Link>
           </div>
         </div>
-
-        {/* Mobile: video first, full screen width (edge to edge, no frame).
-            Desktop: video on a lavender block, like the banners. */}
-        <div className="relative fade-up order-first lg:order-none -mx-5 lg:mx-0" style={{ animationDelay: '0.2s' }}>
-          <div aria-hidden="true" className="absolute hidden lg:block" style={{ inset: '-6% -4% -8% 8%', borderRadius: 48, background: 'linear-gradient(135deg,#E6E2FC 0%,#D2CBF9 100%)', transform: 'rotate(-3deg)' }} />
-          <div className="relative overflow-hidden aspect-video lg:rounded-[28px] lg:border-[6px] lg:border-white lg:shadow-[0_30px_60px_rgba(90,78,212,.25)]">
-            <video ref={lightVid} muted loop playsInline preload="none" poster="/images/hero/hero-natural.jpg" aria-hidden="true"
-              className="absolute inset-0 w-full h-full object-cover object-center">
-              {sources}
-            </video>
-            {/* Mobile: soft fade at the bottom so the video melts into the page */}
-            <div aria-hidden="true" className="absolute inset-0 lg:hidden pointer-events-none"
-              style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0) 65%, rgba(255,255,255,0.55) 86%, var(--bg) 100%)' }} />
-          </div>
-        </div>
       </div>
 
-      {/* Stats as white cards */}
-      <div className="max-w-7xl mx-auto px-5 lg:px-10 pb-16 lg:pb-20 grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-5">
-        {h.statsN.map((n, i) => (
-          <div key={i} className="rounded-2xl text-center py-5 px-3" style={{ background: '#fff', border: '1px solid #E4E4EC', boxShadow: '0 8px 24px rgba(90,78,212,.08)' }}>
-            <div className="stat-num" style={{ color: '#7B6EF6', fontSize: '1.6rem' }}>{n}</div>
-            <div className="text-sm mt-1" style={{ color: '#3D3D55' }}>{h.stats[i]}</div>
-          </div>
-        ))}
+      {/* Stats: pastel cards, digits roll into place */}
+      <div className="max-w-7xl mx-auto px-5 lg:px-10 pb-16 lg:pb-20">
+        <StatCards className="grid-cols-2 lg:grid-cols-4" items={stats} />
       </div>
     </section>
 
@@ -164,13 +160,8 @@ export default function Hero({ lang, tr }: Props) {
 
         {/* Stats strip under the hero */}
         <div className="border-t border-white/10" style={{ background: 'rgba(5,3,16,0.6)', backdropFilter: 'blur(16px)' }}>
-          <div className="max-w-7xl mx-auto px-4 lg:px-10 flex flex-wrap items-center justify-center gap-x-12 gap-y-4 py-6">
-            {h.statsN.map((n, i) => (
-              <div key={i} className="text-center">
-                <span className="stat-num" style={{ color: '#fff', fontSize: '1.35rem' }}>{n}</span>
-                <span className="ml-2 text-xs" style={{ fontWeight: 400, color: 'rgba(255,255,255,0.8)' }}>{h.stats[i]}</span>
-              </div>
-            ))}
+          <div className="max-w-7xl mx-auto px-5 lg:px-10 py-8">
+            <StatCards className="grid-cols-2 lg:grid-cols-4" items={stats} />
           </div>
         </div>
       </div>

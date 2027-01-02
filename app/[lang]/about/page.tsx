@@ -1,3 +1,4 @@
+import StatCards from '@/components/StatCards'
 import type { Metadata } from 'next'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
@@ -108,14 +109,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
               {a.p2}
             </p>
 
-            <div className="grid grid-cols-3 gap-6 max-w-lg mx-auto mt-14 pt-10" style={{ borderTop: '1px solid rgb(var(--fg) / 0.1)' }}>
-              {['120+', isEN ? '8 yrs' : '8 ปี', '95%'].map((n, idx) => (
-                <div key={idx}>
-                  <div className="t-display" style={{ fontSize: 'clamp(1.6rem,3vw,2.4rem)', color: 'var(--ink)' }}>{n}</div>
-                  <p className="text-xs mt-1" style={{ color: 'rgb(var(--fg) / 0.5)', fontWeight: 400 }}>{a.stats[idx]}</p>
-                </div>
-              ))}
-            </div>
+            <StatCards className="grid-cols-1 sm:grid-cols-3 max-w-3xl mx-auto mt-14"
+              items={['120+', isEN ? '8 yrs' : '8 ปี', '95%'].map((n, idx) => ({ n, label: a.stats[idx] }))} />
           </div>
         </section>
 
