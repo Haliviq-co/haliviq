@@ -205,7 +205,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang; slug: 
                     </thead>
                     <tbody>
                       {s.table.rows.map((r) => (
-                        <tr key={r[0]} className="border-t border-[color:var(--line)] align-top">{r.map((c, k) => <td key={k} className={`px-4 py-3${k === 0 ? " whitespace-nowrap" : ""}`}>{c}</td>)}</tr>
+                        <tr key={r[0]} className="border-t border-[color:var(--line)] align-top">{r.map((c, k) => <td key={k} className={`px-4 py-3${k === 0 && r.length > 3 ? " whitespace-nowrap" : ""}`}>{c}</td>)}</tr>
                       ))}
                     </tbody>
                   </table>
