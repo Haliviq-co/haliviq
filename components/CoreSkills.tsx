@@ -215,7 +215,8 @@ export default function CoreSkills({ lang, tr }: Props) {
                       animation: 'floatY 5s ease-in-out infinite',
                     }}
                   >
-                    <div className="rounded-xl overflow-hidden" style={{ background: '#1C1836', border: '1px solid rgb(var(--fg) / 0.08)' }}>
+                    {/* The editor stays dark in light mode, so its text stays white */}
+                    <div className="rounded-xl overflow-hidden" style={{ '--fg': '255 255 255', '--ink': '#fff', background: '#1C1836', border: '1px solid rgb(var(--fg) / 0.08)' } as React.CSSProperties}>
                       <div className="flex items-center gap-1.5 px-3 py-2.5 border-b" style={{ borderColor: 'rgb(var(--fg) / 0.08)' }}>
                         <span className="w-2 h-2 rounded-full" style={{ background: '#FF6B6B', opacity: 0.8 }} />
                         <span className="w-2 h-2 rounded-full" style={{ background: '#F5D76E', opacity: 0.8 }} />
@@ -234,7 +235,7 @@ export default function CoreSkills({ lang, tr }: Props) {
                         { l: 'Deploy', st: 'run' },
                       ].map((st, n) => (
                         <div key={st.l} className="flex items-center gap-1.5 flex-1">
-                          <div className="flex-1 flex items-center gap-1.5 rounded-lg px-2.5 py-2" style={{ background: '#1C1836', border: `1px solid ${st.st === 'run' ? '#F0B429' : 'rgb(var(--fg) / 0.1)'}`, animation: st.st === 'run' ? 'tooltipPulse 2.5s ease-in-out infinite' : undefined }}>
+                          <div className="flex-1 flex items-center gap-1.5 rounded-lg px-2.5 py-2" style={{ background: CARD_BG, border: `1px solid ${st.st === 'run' ? '#F0B429' : 'rgb(var(--fg) / 0.1)'}`, animation: st.st === 'run' ? 'tooltipPulse 2.5s ease-in-out infinite' : undefined }}>
                             {st.st === 'ok' ? (
                               <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="6" fill="#5AD18F" fillOpacity="0.2" /><path d="M3.5 6.2l1.7 1.7 3.3-3.6" stroke="#5AD18F" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
                             ) : (
@@ -249,16 +250,17 @@ export default function CoreSkills({ lang, tr }: Props) {
                     {/* platforms */}
                     <div className="mt-3 flex flex-wrap gap-1.5">
                       {['iOS', 'Android', 'Web', 'API'].map((pl, n) => (
-                        <span key={pl} className="text-[10px] px-2.5 py-1 rounded-full" style={{ background: ['rgba(123,110,246,0.18)', 'rgba(90,209,143,0.14)', 'rgba(83,195,215,0.14)', 'rgba(245,215,110,0.14)'][n], color: ['#B8A9FA', '#5AD18F', '#53C3D7', '#F5D76E'][n], fontWeight: 500 }}>{pl}</span>
+                        <span key={pl} className="text-[10px] px-2.5 py-1 rounded-full" style={{ background: n % 2 ? 'rgba(83,195,215,0.24)' : 'rgba(123,110,246,0.22)', color: 'rgb(var(--fg) / 0.85)', fontWeight: 500 }}>{pl}</span>
                       ))}
                     </div>
                   </div>
                 ) : vis === 3 ? (
                   /* ── AI & Innovation: neural network + copilot chat mockup ── */
                   <div
-                    className="relative rounded-2xl p-5"
+                    className="theme-dark relative rounded-2xl p-5"
                     style={{
-                      background: '#0D0A1A',
+                      background: CANVAS_BG,
+                      border: '1px solid rgb(var(--fg) / 0.08)',
                       backgroundImage: 'radial-gradient(rgb(var(--fg) / 0.07) 1px, transparent 1px)',
                       backgroundSize: '16px 16px',
                       animation: 'floatY 5s ease-in-out infinite',
@@ -266,7 +268,7 @@ export default function CoreSkills({ lang, tr }: Props) {
                   >
                     <div className="flex gap-3">
                       {/* Neural network panel */}
-                      <div className="theme-dark flex-1 rounded-xl p-3" style={{ background: '#171232', border: '1px solid rgb(var(--fg) / 0.08)' }}>
+                      <div className="flex-1 rounded-xl p-3" style={{ background: CARD_BG, border: '1px solid rgb(var(--fg) / 0.08)' }}>
                         <span className="text-[9px]" style={{ letterSpacing: '0.15em', color: 'rgb(var(--fg) / 0.45)' }}>NEURAL NETWORK</span>
                         <svg viewBox="0 0 140 130" className="w-full mt-2" style={{ height: 150 }}>
                           {[0, 1, 2].map((li) =>
@@ -321,7 +323,7 @@ export default function CoreSkills({ lang, tr }: Props) {
                       </div>
 
                       {/* Copilot chat panel */}
-                      <div className="theme-dark flex-1 rounded-xl p-3 flex flex-col" style={{ background: '#171232', border: '1px solid rgb(var(--fg) / 0.08)' }}>
+                      <div className="flex-1 rounded-xl p-3 flex flex-col" style={{ background: CARD_BG, border: '1px solid rgb(var(--fg) / 0.08)' }}>
                         <div className="flex items-center gap-1.5 mb-3">
                           <span className="w-1.5 h-1.5 rounded-full" style={{ background: 'var(--lime)' }} />
                           <span className="text-[9px]" style={{ letterSpacing: '0.12em', color: 'rgb(var(--fg) / 0.85)' }}>HALIVIQ / COPILOT</span>

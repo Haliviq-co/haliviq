@@ -6,7 +6,7 @@ type Props = { lang: Lang; tr: T }
 
 export default function FeaturedWork({ lang, tr }: Props) {
   const fw = (tr as any).featuredWork
-  const items = fw.items as { tag: string; title: string; desc: string; img: string; slug?: string }[]
+  const items = fw.items as { tag: string; title: string; desc: string; slug: string }[]
   const prefix = `/${lang}`
 
   return (
@@ -69,24 +69,24 @@ export default function FeaturedWork({ lang, tr }: Props) {
                   </p>
                   <div>
                     <Link
-                      href={it.slug ? `${prefix}/case-studies/${it.slug}` : `${prefix}/work`}
+                      href={`${prefix}/case-studies/${it.slug}`}
                       className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm"
                       style={{ background: 'rgb(var(--fg) / 0.08)', color: 'var(--ink)', fontWeight: 500 }}
                     >
-                      {it.slug ? fw.viewProject : fw.viewAll}
+                      {fw.viewProject}
                       <svg width="15" height="15" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2v6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
                     </Link>
                   </div>
                 </div>
-                <div className="relative order-1 lg:order-2 rounded-2xl overflow-hidden" style={{ minHeight: 300 }}>
-                  {it.img ? (
-                    <img loading="lazy" decoding="async" src={it.img} alt={it.title} className="absolute inset-0 w-full h-full object-cover" />
-                  ) : (
-                    <div className="absolute inset-0 flex items-center justify-center" style={{ background: i % 2 === 0 ? 'linear-gradient(135deg, var(--purple) 0%, var(--purple-light) 100%)' : 'linear-gradient(135deg, var(--purple-light) 0%, var(--lime) 100%)' }}>
-                      <i className="ti ti-photo" style={{ fontSize: 36, color: 'var(--ink)', opacity: 0.35 }} aria-hidden="true" />
-                    </div>
-                  )}
-                  <div className="absolute inset-0" style={{ background: 'linear-gradient(90deg, rgba(20,19,41,0.2) 0%, transparent 30%)' }} />
+                {/* The live website, on a desktop window and a phone */}
+                <div className="fw-stage order-1 lg:order-2">
+                  <div className="fw-desk">
+                    <div className="fw-bar" aria-hidden="true"><i /><i /><i /></div>
+                    <img loading="lazy" decoding="async" width={1600} height={1000} src={`/images/case-studies/${it.slug}/d-1.jpg`} alt={lang === 'th' ? `หน้าเว็บ ${it.title} บนคอมพิวเตอร์` : `${it.title} website on desktop`} />
+                  </div>
+                  <div className="fw-phone">
+                    <img loading="lazy" decoding="async" src={`/images/case-studies/${it.slug}/p-1.jpg`} alt={lang === 'th' ? `หน้าเว็บ ${it.title} บนมือถือ` : `${it.title} website on a phone`} />
+                  </div>
                 </div>
               </div>
             </div>
