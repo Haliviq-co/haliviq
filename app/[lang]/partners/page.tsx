@@ -92,22 +92,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
           </div>
         </section>
 
-        <div className="border-y border-[color:var(--line)] bg-[var(--bg-1)]">
-          <div className="max-w-7xl mx-auto px-6 lg:px-10">
-            <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-[color:var(--line)]">
-              {(isEN
-                ? [{ n:'40+',l:'Active Partners' },{ n:'12',l:'Countries' },{ n:'300+',l:'Joint Projects' },{ n:'95%',l:'Partner Retention' }]
-                : [{ n:'40+',l:'พาร์ทเนอร์ที่ทำงานร่วมกันอยู่' },{ n:'12',l:'ประเทศ' },{ n:'300+',l:'โปรเจกต์ร่วมกัน' },{ n:'95%',l:'พาร์ทเนอร์ที่ร่วมงานต่อ' }]
-              ).map(s => (
-                <div key={s.l} className="px-6 lg:px-10 py-8">
-                  <div className="text-[clamp(2rem,3.5vw,2.8rem)] leading-none mb-1" style={{ fontFamily:'var(--font-main)', fontWeight:500, color:'var(--purple)' }}>{s.n}</div>
-                  <p className="text-base text-[color:var(--text-3)]" style={{ fontWeight:400 }}>{s.l}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
         <section className="bg-[var(--bg)] py-24 lg:py-32">
           <div className="max-w-7xl mx-auto px-6 lg:px-10">
             <div className="text-center max-w-2xl mx-auto mb-16">
