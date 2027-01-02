@@ -10,10 +10,11 @@ import { shopArticles } from './blog/shop'
 import { guideArticles } from './blog/guides'
 import { fixLovableArticles } from './blog/fixlovable'
 import { restaurantCostArticles } from './blog/restaurantcost'
+import { launchArticles } from './blog/launch'
 
 export type { Article, BlogCat }
 
-export const articles: Article[] = [...restaurantCostArticles, ...techArticles, ...tech2Articles, ...aiBizArticles, ...designArticles, ...caseArticles, ...vibeArticles, ...qaArticles, ...shopArticles, ...guideArticles, ...fixLovableArticles]
+export const articles: Article[] = [...restaurantCostArticles, ...techArticles, ...tech2Articles, ...aiBizArticles, ...designArticles, ...caseArticles, ...vibeArticles, ...qaArticles, ...shopArticles, ...guideArticles, ...fixLovableArticles, ...launchArticles]
   .sort((a, b) => (a.date < b.date ? 1 : -1))
 
 export const blogCategories: BlogCat[] = ['Technology', 'AI', 'Design', 'Business', 'Case Study']

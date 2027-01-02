@@ -77,6 +77,9 @@ const svcFor: Record<string, string[]> = {
   'restaurant-website-cost': ['thai-restaurant-marketing-usa', 'monthly-website', 'web-development', 'seo-aeo-geo'],
   'small-hotel-direct-bookings': ['web-development', 'line-mini-apps', 'seo-aeo-geo'],
   'website-redesign-keep-google-rankings': ['web-development', 'seo-aeo-geo'],
+  'line-mini-app-guide': ['line-mini-apps', 'mobile-apps'],
+  'vibe-coded-app-to-production': ['finish-your-vibe-coded-app', 'qa-testing'],
+  'ai-receptionist-which-calls': ['ai-voice-agents', 'automation'],
 }
 
 // Slugs not in generateStaticParams get the site 404 (app/not-found.tsx).
@@ -196,7 +199,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang; slug: 
               )}
               {s.table && (
                 <div className="mb-6 overflow-x-auto rounded-2xl border border-[color:var(--line)]" tabIndex={0} role="region" aria-label={s.h}>
-                  <table className="w-full text-sm text-left text-[color:var(--text-2)]" style={{ minWidth: 640, lineHeight: 1.7 }}>
+                  <table className="w-full text-sm text-left text-[color:var(--text-2)]" style={{ minWidth: s.table.head.length > 3 ? 640 : undefined, lineHeight: 1.7 }}>
                     <thead className="bg-[var(--bg-1)] text-[color:var(--ink)]">
                       <tr>{s.table.head.map((c) => <th key={c} scope="col" className="px-4 py-3" style={{ fontWeight: 600 }}>{c}</th>)}</tr>
                     </thead>
