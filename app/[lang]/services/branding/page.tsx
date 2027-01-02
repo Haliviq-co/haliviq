@@ -4,6 +4,7 @@ import BrandingServices from '@/components/service/BrandingServices'
 import BrandingPackages from '@/components/service/BrandingPackages'
 import { type Lang } from '@/lib/i18n'
 import { alt, OG_IMAGES } from '@/lib/seo'
+import { startPrice } from '@/lib/company'
 
 export async function generateStaticParams() {
   return [{ lang: 'th' }, { lang: 'en' }]
@@ -117,17 +118,23 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       {no: '05', title: 'นำไปใช้งานจริง', desc: 'นำแบรนด์ไปใช้บนเว็บไซต์ แอป และ LINE พร้อมอบรมทีมงานให้รักษาความสม่ำเสมอของแบรนด์ได้ต่อเอง'},
     ]
   const faqs = isEN ? [
+      {q: 'Does Haliviq rebrand established businesses?', a: 'Yes. Rebrand & Refresh is a package for a business that has outgrown its image. It covers research, a new position, a refreshed identity, guidelines and a rollout plan, so you move over without losing the recognition you have built.'},
+      {q: 'When should an established business rebrand?', a: 'Common signs are that customers still see the old version of your business, you have added services the name or look no longer fits, you are entering a new market, or materials from different teams no longer look like one brand. If people recognise and trust the current brand, a refresh is often enough.'},
+      {q: 'What is the difference between a rebrand and a brand refresh?', a: 'A refresh updates how the brand looks and sounds, such as the logo, colours and tone, and keeps the position. A rebrand also changes the position: who the business is for, what it promises and sometimes its name.'},
+      {q: 'How do you rebrand without losing existing customers?', a: 'We find out what customers already recognise and value, and keep it where we can. Then we plan the change in order, tell customers what is changing and why, and update the website, social pages, signs and documents together so they do not see two brands at once.'},
       {q: 'Can I buy one service only?', a: 'Yes. Each of the eight services can be bought on its own, for example only a logo and guideline, or only a research and strategy project.'},
       {q: 'What are the packages?', a: 'There are five: Brand Creation & Launch, Rebrand & Refresh, Brand + Website, Brand System for Growth, and Thai-English Localisation. They are described on this page, and we adjust the content to your case.'},
-      {q: 'How much does it cost?', a: 'The price depends on the scope, for example whether research and naming are included and how many applications need designing. We give a quote after the first conversation, once the scope is clear.'},
-      {q: 'How long does it take?', a: 'A basic identity takes about 8-12 weeks. A full brand system with guidelines and digital applications takes about 16-20 weeks. The pace depends mostly on how quickly feedback comes back.'},
+      {q: 'How much does branding or rebranding cost?', a: `Brand packages start at ${startPrice('brand', 0, 'en')} for a logo and basic identity, ${startPrice('brand', 1, 'en')} with a positioning workshop and a full brand book, and ${startPrice('brand', 2, 'en')} with research, interviews and brand strategy. The final price is confirmed in writing after a free first call.`},
+      {q: 'How long does it take?', a: 'About 2-3 weeks for the Starter package, 4-6 weeks for Standard and 8-12 weeks for Premium, which includes research and strategy. The pace depends mostly on how quickly feedback comes back.'},
       {q: 'Can you build the website after the brand?', a: 'Yes. Our design and development teams build the website from the finished identity, so the brand and the website match from the first page.'},
       {q: 'Who owns the final files?', a: 'The intent is that the identity belongs to you. Ownership is written into the contract, and at handover you receive the final and editable source files.'},
     ] : [
+      {q: 'ธุรกิจที่เปิดมานานแล้ว รีแบรนด์ได้ไหม?', a: 'ได้ เรามีแพ็กเกจปรับภาพลักษณ์แบรนด์สำหรับธุรกิจที่โตเกินภาพเดิม มีทั้งวิจัย กำหนดจุดยืนใหม่ ปรับโลโก้และหน้าตา ทำคู่มือ และวางแผนเปลี่ยนผ่าน เพื่อไม่ให้ลูกค้าเก่าจำเราไม่ได้'},
+      {q: 'รีแบรนด์กับปรับโลโก้ต่างกันยังไง?', a: 'ปรับโลโก้คือเปลี่ยนหน้าตาให้ทันสมัยขึ้น แต่ยังขายให้คนกลุ่มเดิมแบบเดิม ส่วนรีแบรนด์เปลี่ยนลึกกว่า คือทบทวนว่าขายให้ใคร ต่างจากคนอื่นยังไง และบางครั้งเปลี่ยนชื่อด้วย'},
       {q: 'ซื้อบริการเดียวได้ไหม?', a: 'ได้ บริการทั้ง 8 อย่างซื้อแยกได้ เช่น เฉพาะโลโก้และคู่มือแบรนด์ หรือเฉพาะโครงการวิจัยและกลยุทธ์'},
       {q: 'แพ็กเกจมีอะไรบ้าง?', a: 'มี 5 แพ็กเกจ ได้แก่ สร้างแบรนด์และเปิดตัว, ปรับภาพลักษณ์แบรนด์, แบรนด์พร้อมเว็บไซต์, ระบบแบรนด์สำหรับการเติบโต และการปรับแบรนด์สองภาษา อธิบายไว้ในหน้านี้ และเราปรับเนื้อหาให้ตรงกับกรณีของคุณได้'},
-      {q: 'ค่าบริการเท่าไร?', a: 'ราคาขึ้นอยู่กับขอบเขตงาน เช่น รวมการวิจัยและการตั้งชื่อหรือไม่ และต้องออกแบบงานนำไปใช้กี่ชิ้น เราเสนอราคาหลังพูดคุยครั้งแรก เมื่อขอบเขตงานชัดเจนแล้ว'},
-      {q: 'ใช้เวลานานแค่ไหน?', a: 'อัตลักษณ์พื้นฐานใช้ประมาณ 8-12 สัปดาห์ ระบบแบรนด์เต็มรูปแบบที่มีคู่มือและงานดิจิทัลใช้ประมาณ 16-20 สัปดาห์ ระยะเวลาขึ้นอยู่กับความเร็วในการให้ข้อเสนอแนะเป็นหลัก'},
+      {q: 'ค่าบริการเท่าไร?', a: `แพ็กเกจเริ่มต้นที่ ${startPrice('brand', 0, 'th')} สำหรับโลโก้และชุดพื้นฐาน ${startPrice('brand', 1, 'th')} เมื่อรวมเวิร์กช็อปวางจุดยืนและคู่มือแบรนด์ และ ${startPrice('brand', 2, 'th')} เมื่อรวมวิจัยและวางกลยุทธ์ ราคาจริงสรุปเป็นใบเสนอราคาหลังคุยฟรี`},
+      {q: 'ใช้เวลานานแค่ไหน?', a: 'แพ็กเกจ Starter ใช้ 2–3 สัปดาห์ Standard 4–6 สัปดาห์ และ Premium ที่รวมวิจัยและกลยุทธ์ 8–12 สัปดาห์ ขึ้นกับว่าคุณส่งความเห็นกลับมาเร็วแค่ไหน'},
       {q: 'ทำเว็บไซต์ต่อจากแบรนด์ได้ไหม?', a: 'ได้ ทีมออกแบบและทีมพัฒนาของเราสร้างเว็บไซต์จากอัตลักษณ์ที่เสร็จแล้ว แบรนด์และเว็บไซต์จึงตรงกันตั้งแต่หน้าแรก'},
       {q: 'ใครเป็นเจ้าของไฟล์ฉบับสุดท้าย?', a: 'เจตนาคือให้อัตลักษณ์เป็นของคุณ ความเป็นเจ้าของระบุไว้ในสัญญา และเมื่อส่งมอบ คุณจะได้รับไฟล์ฉบับสุดท้ายและไฟล์ต้นฉบับที่แก้ไขได้'},
     ]
@@ -218,7 +225,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       whyTitle={whyTitle} whyDesc={whyDesc} whyPoints={whyPoints}
       ctaTitle={ctaTitle} ctaDesc={ctaDesc}
       steps={steps}
-      faqs={faqs} related={related}
+      faqs={faqs} showFaqs related={related}
       postHeroSlot={programs}
       color="var(--accent)" bg="var(--purple-bg)"
       heroDark heroMotion heroShowBullets heroSlot={heroSlot} heroCtaLabel={isEN ? 'Free Consultation' : 'ปรึกษาฟรี'}

@@ -148,7 +148,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       whyTitle={whyTitle} whyDesc={whyDesc} whyPoints={whyPoints}
       ctaTitle={ctaTitle} ctaDesc={ctaDesc}
       features={features} steps={steps}
-      faqs={faqs} related={related}
+      faqs={faqs} showFaqs related={related}
       color="var(--accent)" bg="var(--purple-bg)"
       whyImg="/images/services/erp-crm/why1.jpg"
       whyImg2="/images/services/erp-crm/why2.jpg"

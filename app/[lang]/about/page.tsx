@@ -1,3 +1,5 @@
+import FAQ from '@/components/FAQ'
+import { organizationLd, startPrice } from '@/lib/company'
 import StatCards from '@/components/StatCards'
 import type { Metadata } from 'next'
 import Navbar from '@/components/Navbar'
@@ -17,7 +19,7 @@ export async function generateMetadata(props: { params: Promise<{ lang: Lang }> 
     ? 'About Haliviq | Human Ideas. Intelligent Future.'
     : 'เกี่ยวกับ Haliviq | ความคิดของคน สู่อนาคตที่ฉลาดขึ้น'
   const description = isEN
-    ? 'Meet the team behind Haliviq. Human Ideas. Intelligent Future. We combine UX/UI design and AI to build products for Thai and Southeast Asian businesses.'
+    ? 'Meet the team behind Haliviq. Human Ideas. Intelligent Future. We combine UX/UI design, software and AI for businesses in the US and Thailand.'
     : 'รู้จักทีม Haliviq ความคิดของคน สู่อนาคตที่ฉลาดขึ้น เรารวมงานออกแบบ UX/UI กับ AI เพื่อสร้างผลิตภัณฑ์ให้ธุรกิจในไทยและเอเชียตะวันออกเฉียงใต้'
   const siteUrl = `https://www.haliviq.com/${params.lang}/about`
   return {
@@ -67,9 +69,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
     name: isEN ? 'About Haliviq' : 'เกี่ยวกับ Haliviq',
     url: `https://www.haliviq.com/${lang}/about`,
     mainEntity: {
-      '@type': 'Organization',
-      name: 'Haliviq',
-      url: 'https://www.haliviq.com',
+      ...organizationLd(lang),
       employee: team.map((m) => ({
         '@type': 'Person',
         name: m.name,
@@ -77,6 +77,23 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       })),
     },
   }
+
+  const facts = isEN ? [
+    { q: 'What is Haliviq?', a: 'Haliviq is a software, design and AI studio. It designs and builds websites, web and mobile apps, AI assistants, AI voice agents, ERP and CRM systems, and brands.' },
+    { q: 'Who does Haliviq work with?', a: 'Businesses across the United States and Thailand, from small shops and restaurants to hospitals and larger companies. Work is done online, so clients do not need to be near an office.' },
+    { q: 'Where is Haliviq located?', a: 'Haliviq has a US team in Shelton, Washington that serves clients across the country, and an office in Bangkok, Thailand.' },
+    { q: 'How much does Haliviq charge?', a: `Every package has a published starting price. Websites start at ${startPrice('web', 0, 'en')}, branding at ${startPrice('brand', 0, 'en')}, AI systems at ${startPrice('ai', 1, 'en')} and mobile apps at ${startPrice('app', 0, 'en')}. The final price is confirmed in writing after a free first call.` },
+    { q: 'Can Haliviq take over an app built with AI tools?', a: `Yes. We check, fix and finish apps built with tools such as Lovable, Bolt, Cursor and v0. An audit starts at ${startPrice('fix', 0, 'en')}.` },
+    { q: 'Who owns the code and design?', a: 'You do. Clients own the code, the design files and the accounts.' },
+    { q: 'How do I contact Haliviq?', a: 'Email info@haliviq.com, message +1 (206) 379-3643 on WhatsApp in the US, or call +66 90 918 9009 in Thailand. The first call is free and we reply within 24 hours.' },
+  ] : [
+    { q: 'Haliviq คือใคร ทำอะไร?', a: 'Haliviq เป็นสตูดิโอซอฟต์แวร์ ดีไซน์ และ AI รับทำเว็บไซต์ แอปมือถือ ระบบ AI, AI รับสาย, ระบบ ERP และ CRM, LINE Mini App และงานสร้างแบรนด์' },
+    { q: 'รับงานที่ไหนบ้าง?', a: 'รับงานทั่วไทยและทั่วสหรัฐอเมริกา ตั้งแต่ร้านเล็ก ร้านอาหาร ไปจนถึงโรงพยาบาลและบริษัทใหญ่ คุยและส่งงานออนไลน์ได้ ไม่ต้องอยู่ใกล้ออฟฟิศ' },
+    { q: 'Haliviq อยู่ที่ไหน?', a: 'มีออฟฟิศที่ทรู ดิจิทัล พาร์ค กรุงเทพฯ และมีทีมที่เมือง Shelton รัฐวอชิงตัน สหรัฐอเมริกา' },
+    { q: 'ราคาเริ่มต้นเท่าไร?', a: `ทุกแพ็กเกจมีราคาเริ่มต้นบอกไว้บนเว็บ เว็บไซต์เริ่มที่ ${startPrice('web', 0, 'th')} งานแบรนด์ ${startPrice('brand', 0, 'th')} แชทบอท AI ${startPrice('ai', 0, 'th')} และแอปมือถือ ${startPrice('app', 0, 'th')} ราคาจริงสรุปเป็นใบเสนอราคาหลังคุยฟรี` },
+    { q: 'งานเสร็จแล้วใครเป็นเจ้าของ?', a: 'คุณเป็นเจ้าของ ทั้งโค้ด ไฟล์งานออกแบบ และบัญชีต่างๆ' },
+    { q: 'ติดต่อ Haliviq ยังไง?', a: 'ทัก LINE @haliviq โทร 090-918-9009 หรืออีเมล info@haliviq.com คุยครั้งแรกฟรี ตอบกลับภายใน 24 ชั่วโมง' },
+  ]
 
   return (
     <>
@@ -312,6 +329,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
             </div>
           </div>
         </section>
+
+        <FAQ lang={lang} h2={isEN ? 'Haliviq at a glance' : 'รู้จัก Haliviq ใน 1 นาที'} items={facts} />
 
         {/* CTA */}
         <section className="relative overflow-hidden" style={{ background: 'var(--bg)' }}>
