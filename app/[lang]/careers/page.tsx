@@ -89,8 +89,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
   ]
 
   const stats = isEN
-    ? [{ n:'7',l:'Team Members',d:'And growing' },{ n:'8 yrs',l:'Company Age',d:'Founded 2017' },{ n:'120+',l:'Projects',d:'Delivered' },{ n:'4.9★',l:'Glassdoor Score',d:'From real employees' }]
-    : [{ n:'7',l:'คนในทีม',d:'และกำลังเติบโต' },{ n:'8 ปี',l:'อายุบริษัท',d:'ก่อตั้งปี 2017' },{ n:'120+',l:'โปรเจกต์',d:'ส่งมอบแล้ว' },{ n:'4.9★',l:'คะแนน Glassdoor',d:'จากพนักงานจริง' }]
+    ? [{ n:'7',l:'Team Members',d:'And growing' },{ n:'8 yrs',l:'Experience',d:'In design and software' },{ n:'120+',l:'Projects',d:'Delivered' }]
+    : [{ n:'7',l:'คนในทีม',d:'และกำลังเติบโต' },{ n:'8 ปี',l:'ประสบการณ์',d:'ด้านดีไซน์และซอฟต์แวร์' },{ n:'120+',l:'โปรเจกต์',d:'ส่งมอบแล้ว' }]
 
   const steps = isEN ? [
     { no:'01', icon:'ti-mail', title:'Apply', desc:'Send your CV and portfolio to info@haliviq.com, or fill in the form below. A short note about what you want to work on helps us read your CV in context. We reply within 3 business days.', time:'~1 day' },
@@ -157,7 +157,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
         {/* Stats */}
         <div style={{ borderTop: '1px solid rgb(var(--fg) / 0.08)', borderBottom: '1px solid rgb(var(--fg) / 0.08)', background: 'var(--bg-1)' }}>
           <div className="max-w-7xl mx-auto px-6 lg:px-10 py-10">
-            <StatCards className="grid-cols-2 lg:grid-cols-4" items={stats.map(s => ({ n: s.n, label: s.l, note: s.d }))} />
+            <StatCards className="grid-cols-1 sm:grid-cols-3" items={stats.map(s => ({ n: s.n, label: s.l, note: s.d }))} />
           </div>
         </div>
 
