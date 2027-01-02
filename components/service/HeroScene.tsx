@@ -311,7 +311,7 @@ const SCENES: Record<string, (t: X) => React.ReactNode> = {
     <Wrap float={<Float label="Accuracy"><Ring n="94%" o={6} size={64} /></Float>}>
       <Phone head="AI Assistant" w={270}>
         <Bubble me i={0}>{t('สรุปยอดขายเดือนนี้ให้หน่อย', 'Summarize this month sales')}</Bubble>
-        <Bubble i={1}>{t('ยอดรวม ฿1.2M เพิ่มขึ้น 18% จากเดือนก่อน', 'Total ฿1.2M, up 18% on last month')}</Bubble>
+        <Bubble i={1}>{t('ยอดรวม ฿1.2M เพิ่มขึ้น 18% จากเดือนก่อน', 'Total $1.2M, up 18% on last month')}</Bubble>
         <Bubble me i={2}>{t('ลูกค้าถามอะไรบ่อยสุด', 'Top customer questions?')}</Bubble>
         <div className="hx-in flex gap-1 pl-2" style={dl(3, 1.1)}>{[0, 1, 2].map((i) => <span key={i} className="hx-blink w-1.5 h-1.5 rounded-full" style={{ ...dl(i, 0.2), background: Y }} />)}</div>
       </Phone>
@@ -329,7 +329,7 @@ const SCENES: Record<string, (t: X) => React.ReactNode> = {
   'data-analytics': (t) => (
     <Wrap float={<Float label="Revenue"><div style={{ fontSize: 22, fontWeight: 700, color: YT }}>+32%</div></Float>}>
       <Win url="dashboard.yourco">
-        <div className="grid grid-cols-3 gap-3 mb-4">{[['฿1.2M', t('ยอดขาย', 'Sales')], ['4.8k', t('ลูกค้า', 'Users')], ['3.1%', 'Conv.']].map(([v, l], i) => <div key={i} className="hx-in rounded-lg p-2.5" style={{ ...dl(i, 0.5), background: CARD, border: `1px solid ${fg(0.08)}` }}><div style={{ fontSize: 15, fontWeight: 700, color: fg(1) }}>{v}</div><div style={{ fontSize: 9, color: fg(0.55) }}>{l}</div></div>)}</div>
+        <div className="grid grid-cols-3 gap-3 mb-4">{[[t('฿1.2M', '$1.2M'), t('ยอดขาย', 'Sales')], ['4.8k', t('ลูกค้า', 'Users')], ['3.1%', 'Conv.']].map(([v, l], i) => <div key={i} className="hx-in rounded-lg p-2.5" style={{ ...dl(i, 0.5), background: CARD, border: `1px solid ${fg(0.08)}` }}><div style={{ fontSize: 15, fontWeight: 700, color: fg(1) }}>{v}</div><div style={{ fontSize: 9, color: fg(0.55) }}>{l}</div></div>)}</div>
         <svg viewBox="0 0 300 110" className="w-full"><path d="M0 95 C40 85 60 70 100 72 S170 40 210 38 S270 14 300 8" fill="none" stroke={Y} strokeWidth="3" strokeLinecap="round" className="hx-draw" /><path d="M0 95 C40 85 60 70 100 72 S170 40 210 38 S270 14 300 8 V110 H0Z" fill={`${P}22`} /></svg>
       </Win>
     </Wrap>
