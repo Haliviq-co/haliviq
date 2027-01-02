@@ -18,8 +18,8 @@ export const t = {
       sub: 'เราช่วยดูให้ตั้งแต่วางกลยุทธ์ ออกแบบ ไปจนถึงเขียนโค้ดและเปิดใช้งานจริง ทั้งหมดอยู่ในทีมเดียวที่กรุงเทพฯ ทำงานด้านนี้มากว่า 8 ปี เน้นสร้างผลิตภัณฑ์ที่ธุรกิจเอาไปใช้แล้วเห็นผลจริง ไม่ว่าจะเป็นเว็บไซต์ แอป ระบบ AI หรือระบบหลังบ้านขององค์กร',
       btn1: 'เริ่มโปรเจกต์', btn2: 'ดูผลงานของเรา',
       currentProject: 'โปรเจกต์ปัจจุบัน', mobileApp: 'ออกแบบแอปธนาคาร\nมือถือใหม่',
-      stats: ['โปรเจกต์ที่ส่งมอบ', 'ประสบการณ์ในวงการ', 'ทีมผู้เชี่ยวชาญ', 'ลูกค้าที่กลับมาใช้อีก'],
-      statsN: ['120+', '8 ปี', '40+', '95%'],
+      stats: ['โปรเจกต์ที่ส่งมอบ', 'ประสบการณ์ในวงการ', 'คนในทีม', 'ลูกค้าที่กลับมาใช้อีก'],
+      statsN: ['120+', '8 ปี', '7', '95%'],
     },
     // ── CLIENTS ──
     clients: { label: 'แบรนด์และองค์กรชั้นนำทั่วเอเชียไว้วางใจให้เราช่วยดูแล' },
@@ -262,7 +262,7 @@ export const t = {
     about: {
       label: 'เกี่ยวกับ Haliviq', h2a: 'ความคิดของคน', h2b: 'สู่อนาคตที่ฉลาดขึ้น',
       p1: 'Haliviq เป็นสตูดิโอดีไซน์และ AI ในกรุงเทพฯ เราเริ่มจากความคิดของคนก่อนเสมอ คือดูว่าคนใช้งานคิดอย่างไร ตัดสินใจอย่างไร และติดตรงไหน แล้วค่อยเลือกเทคโนโลยีที่ช่วยให้ไอเดียของเขาไปได้ไกลขึ้น ไม่ใช่เอาเทคโนโลยีมาตั้งแล้วให้คนปรับตัวตาม',
-      p2: 'เรามีทีมกว่า 40 คน ทั้งนักกลยุทธ์ ดีไซเนอร์ และวิศวกร งานของเราคือ UX/UI ที่คนใช้แล้วเข้าใจง่าย กับ AI ที่ช่วยงานจริง ตั้งแต่ค้นหาข้อมูล สรุปเอกสาร ไปจนถึงตอบลูกค้า ทุกโปรเจกต์คุณจะได้คุยกับคนที่ลงมือทำงานเอง และรู้ตลอดว่างานไปถึงไหนแล้ว',
+      p2: 'เราเป็นทีม 7 คน ดูแลทั้งกลยุทธ์ ดีไซน์ และงานพัฒนา งานของเราคือ UX/UI ที่คนใช้แล้วเข้าใจง่าย กับ AI ที่ช่วยงานจริง ตั้งแต่ค้นหาข้อมูล สรุปเอกสาร ไปจนถึงตอบลูกค้า ทุกโปรเจกต์คุณจะได้คุยกับคนที่ลงมือทำงานเอง และรู้ตลอดว่างานไปถึงไหนแล้ว',
       stats: ['โปรเจกต์', 'ประสบการณ์', 'ลูกค้ากลับมา'],
       pillars: [
         { title: 'เริ่มจากคน', desc: 'เราถามก่อนว่าคนใช้งานคิดและทำงานกันอย่างไร แล้วค่อยเลือกวิธีแก้ ทุกโปรเจกต์เลยเริ่มจากการคุยกับผู้ใช้และทีมของคุณ ไม่ใช่เริ่มจากเทคโนโลยีที่กำลังฮิต' },
@@ -349,8 +349,8 @@ export const t = {
       sub: 'Strategy, design and engineering sit in one team, so the people who shape your idea are still in the room when it ships. We have spent 8+ years building websites, apps, AI tools and internal systems for businesses and organizations across Thailand and Asia.',
       btn1: 'Start a Project', btn2: 'View Our Work',
       currentProject: 'Current Project', mobileApp: 'Mobile Banking\nApp Redesign',
-      stats: ['Products Shipped', 'Industry Experience', 'Expert Team', 'Client Retention'],
-      statsN: ['120+', '8 yrs', '40+', '95%'],
+      stats: ['Products Shipped', 'Industry Experience', 'People on the Team', 'Client Retention'],
+      statsN: ['120+', '8 yrs', '7', '95%'],
     },
     clients: { label: 'Trusted by leading brands and organizations across Asia' },
     // ── CORE SKILLS ──
@@ -588,7 +588,7 @@ export const t = {
     about: {
       label: 'About Haliviq', h2a: 'Human Ideas.', h2b: 'Intelligent Future.',
       p1: 'Haliviq is a design and AI studio. We start with people: how your users think, how they decide, and where they get stuck. Only then do we pick the technology that helps their ideas go further, instead of asking people to bend around whatever tool is fashionable.',
-      p2: 'Our team of 40+ strategists, designers and engineers focuses on two things: UX/UI that people understand at first glance, and AI that does real work, from finding information and summarizing documents to answering customers. On every project you talk to the people doing the work and always know where things stand.',
+      p2: 'We are a team of seven covering strategy, design and engineering, and we focus on two things: UX/UI that people understand at first glance, and AI that does real work, from finding information and summarizing documents to answering customers. On every project you talk to the people doing the work and always know where things stand.',
       stats: ['Projects', 'Experience', 'Retention'],
       pillars: [
         { title: 'Start With People', desc: 'We ask how your users think and work before we decide what to build. Every project begins with conversations with your users and your team, not with whatever technology happens to be trending.' },

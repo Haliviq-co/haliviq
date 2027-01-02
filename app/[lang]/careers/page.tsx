@@ -89,8 +89,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
   ]
 
   const stats = isEN
-    ? [{ n:'40+',l:'Team Members',d:'And growing' },{ n:'8 yrs',l:'Company Age',d:'Founded 2017' },{ n:'120+',l:'Projects',d:'Delivered' },{ n:'4.9★',l:'Glassdoor Score',d:'From real employees' }]
-    : [{ n:'40+',l:'คนในทีม',d:'และกำลังเติบโต' },{ n:'8 ปี',l:'อายุบริษัท',d:'ก่อตั้งปี 2017' },{ n:'120+',l:'โปรเจกต์',d:'ส่งมอบแล้ว' },{ n:'4.9★',l:'คะแนน Glassdoor',d:'จากพนักงานจริง' }]
+    ? [{ n:'7',l:'Team Members',d:'And growing' },{ n:'8 yrs',l:'Company Age',d:'Founded 2017' },{ n:'120+',l:'Projects',d:'Delivered' },{ n:'4.9★',l:'Glassdoor Score',d:'From real employees' }]
+    : [{ n:'7',l:'คนในทีม',d:'และกำลังเติบโต' },{ n:'8 ปี',l:'อายุบริษัท',d:'ก่อตั้งปี 2017' },{ n:'120+',l:'โปรเจกต์',d:'ส่งมอบแล้ว' },{ n:'4.9★',l:'คะแนน Glassdoor',d:'จากพนักงานจริง' }]
 
   const steps = isEN ? [
     { no:'01', icon:'ti-mail', title:'Apply', desc:'Send your CV and portfolio to info@haliviq.com, or fill in the form below. A short note about what you want to work on helps us read your CV in context. We reply within 3 business days.', time:'~1 day' },
