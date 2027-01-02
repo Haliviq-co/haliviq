@@ -17,7 +17,7 @@ const gradients = [
 function ArticleImage({ src, i, top, alt }: { src: string; i: number; top?: boolean; alt?: string }) {
   const [broken, setBroken] = useState(false)
   return (
-    <div className="relative w-full rounded-2xl overflow-hidden" style={{ aspectRatio: '16/10' }}>
+    <div className="relative w-full rounded-xl lg:rounded-2xl overflow-hidden" style={{ aspectRatio: '16/10' }}>
       {!broken ? (
         <img
           src={src}
@@ -48,7 +48,7 @@ export default function LatestThinking({ lang, tr }: Props) {
   const picked: typeof articles = []
   for (const a of articles) if (!picked.some((x) => x.cat === a.cat)) picked.push(a)
   for (const a of articles) if (picked.length < 6 && !picked.includes(a)) picked.push(a)
-  const items = picked.map((a) => ({ slug: a.slug, img: coverOf(a), top: a.cat === 'Case Study', title: a[lang].title, excerpt: a[lang].excerpt }))
+  const items = picked.map((a) => ({ slug: a.slug, img: coverOf(a, lang), top: a.cat === 'Case Study', title: a[lang].title, excerpt: a[lang].excerpt }))
   const prefix = `/${lang}`
   const scrollerRef = useRef<HTMLDivElement>(null)
 
@@ -81,7 +81,7 @@ export default function LatestThinking({ lang, tr }: Props) {
       <div className="relative max-w-[1600px] mx-auto px-4 lg:px-10">
         <div className="flex flex-wrap items-end justify-between gap-6 mb-10 lg:mb-12">
           <div>
-            <h2 className="t-display mb-3" style={{ color: 'var(--ink)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
+            <h2 className="t-display mb-3" style={{ color: 'var(--heading)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
               {lt.h2}
             </h2>
             <p
@@ -130,14 +130,15 @@ export default function LatestThinking({ lang, tr }: Props) {
               key={post.slug}
               data-card
               href={`${prefix}/blog/${post.slug}`}
-              className="group flex-none snap-start flex flex-col gap-5 p-5 rounded-3xl border border-[color:rgb(var(--fg)/0.1)] hover:border-[var(--purple)]/50 transition-colors duration-300"
-              style={{ width: 'clamp(210px, calc((100% - 4*1.25rem)/5), 280px)' }}
+              // Phones and tablets: 2.5 cards in view, so the half card shows there is more to swipe.
+              // Desktop: up to 5 cards, 210-280px each.
+              className="group flex-none snap-start flex flex-col gap-3 p-4 lg:gap-5 lg:p-5 rounded-2xl lg:rounded-3xl border border-[color:rgb(var(--fg)/0.1)] hover:border-[var(--purple)]/50 transition-colors duration-300 w-[calc((100%-1.25rem)/1.15)] lg:w-[clamp(210px,calc((100%-5rem)/5),280px)]"
             >
               <ArticleImage src={post.img} i={i} top={post.top} alt={post.title} />
-              <div className="flex flex-col gap-3 px-1 pb-1">
+              <div className="flex flex-col gap-3 px-1.5 pb-2 lg:px-1 lg:pb-1">
                 <h3
                   className="t-display transition-colors duration-300"
-                  style={{ color: 'var(--ink)', fontSize: '1rem', lineHeight: 1.5, fontWeight: 600 }}
+                  style={{ color: 'var(--heading)', fontSize: '1rem', lineHeight: 1.5, fontWeight: 600 }}
                 >
                   <span className="group-hover:opacity-80 transition-opacity">{post.title}</span>
                 </h3>

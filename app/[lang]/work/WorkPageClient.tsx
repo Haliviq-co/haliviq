@@ -72,6 +72,9 @@ const projectsEN = [
   { id:42, service:'beauty', tags:["Beauty", "Brand"], year:'2025', title:"Brand, Website and Graphics for an Aesthetic Hospital", client:"MEKO International Hospital", desc:"Brand guidelines, treatment-focused website pages and reusable campaign and social templates for the hospital's in-house team.", result:"Brand + Website", slug:'meko-international-hospital' },
   { id:43, service:'government', tags:["Energy", "Mobile App", "Website"], year:'2025', title:"DEDE Inspection Check-in App and Website", client:"DEDE", desc:"A mobile app that lets energy management auditors and certifiers photograph and check in with a time stamp during on-site inspections, plus a website for the program.", result:"Mobile App + Website", slug:'dede' },
   { id:44, service:'fnb', tags:["F&B","Brand"], year:'2026', title:"Brand and Website for a Thai Restaurant in the US", client:"SUDA", desc:"Gold-on-green brand identity and a launch website for a contemporary Thai restaurant and cocktail bar in Bellevue, Washington.", result:"Brand + Website", slug:'suda' },
+  { id:45, service:'sme', tags:["E-Commerce","Shopify"], year:'2026', title:"Shopify Store for a Fine Jewelry House", client:"Folium Fine Jewelry", desc:"Editorial Shopify website for a hand-engraved fine jewelry brand from California, with a story for every collection, a bespoke commission page and a mobile-first layout.", result:"Website + Online Store", slug:'folium' },
+  { id:46, service:'sme', tags:["E-Commerce","Shopify"], year:'2026', title:"Shopify Store for a Unisex Jewelry Brand in New York", client:"Outsider Artist", desc:"Fashion-led Shopify store for a sculptural sterling silver jewelry brand, with best sellers, sale badges and a mobile shopping bar built for quick checkout.", result:"Website + Online Store", slug:'outsider-artist' },
+  { id:47, service:'sme', tags:["E-Commerce","Next.js"], year:'2026', title:"Website for a Luxury Engagement Ring House", client:"Tacori", desc:"Fast, editorial website for a Los Angeles jewelry house founded in 1979, with engagement rings, wedding bands, fine jewelry, a gift guide and boutique appointments.", result:"Brand Website + Store", slug:'tacori' },
 ]
 
 const projectsTH = [
@@ -118,6 +121,9 @@ const projectsTH = [
   { id:42, service:'beauty', tags:["Beauty", "Brand"], year:'2025', title:"แบรนด์ เว็บไซต์ และกราฟิกสำหรับโรงพยาบาลศัลยกรรมความงาม", client:"MEKO International Hospital", desc:"แนวทางแบรนด์ หน้าเว็บที่เน้นบริการรักษา และเทมเพลตแคมเปญกับโซเชียลที่ทีมโรงพยาบาลนำไปใช้ซ้ำได้", result:"แบรนด์ + เว็บไซต์", slug:'meko-international-hospital' },
   { id:43, service:'government', tags:["Energy", "Mobile App", "Website"], year:'2025', title:"แอป DEDE สำหรับเช็กอินตรวจสอบ และเว็บไซต์", client:"DEDE", desc:"แอปพลิเคชันที่ให้ผู้ตรวจสอบและรับรองการจัดการพลังงานถ่ายภาพและเช็กอินระบุเวลาขณะเข้าตรวจ พร้อมเว็บไซต์ของโครงการ", result:"แอปมือถือและเว็บไซต์", slug:'dede' },
   { id:44, service:'fnb', tags:["F&B","Brand"], year:'2026', title:"แบรนด์และเว็บไซต์ร้านอาหารไทยในอเมริกา", client:"SUDA", desc:"อัตลักษณ์แบรนด์โทนทองบนเขียวเข้ม และเว็บไซต์เปิดตัวของร้านอาหารไทยร่วมสมัยและค็อกเทลบาร์ที่ Bellevue รัฐวอชิงตัน", result:"แบรนด์ + เว็บไซต์", slug:'suda' },
+  { id:45, service:'sme', tags:["E-Commerce","Shopify"], year:'2026', title:"ร้านค้าออนไลน์ Shopify แบรนด์จิวเวลรี่ชั้นสูง", client:"Folium Fine Jewelry", desc:"เว็บไซต์ร้านค้าบน Shopify แบบนิตยสาร ของแบรนด์เครื่องประดับแกะสลักมือจากแคลิฟอร์เนีย เล่าเรื่องทุกคอลเลกชัน มีหน้าสั่งทำพิเศษ และออกแบบให้มือถือใช้ง่าย", result:"เว็บไซต์ + ร้านค้าออนไลน์", slug:'folium' },
+  { id:46, service:'sme', tags:["E-Commerce","Shopify"], year:'2026', title:"ร้านค้าออนไลน์ Shopify แบรนด์จิวเวลรี่ยูนิเซ็กซ์จากนิวยอร์ก", client:"Outsider Artist", desc:"ร้านค้า Shopify สไตล์แฟชั่นของแบรนด์เครื่องประดับเงินแท้ทรงประติมากรรม มีสินค้าขายดี ป้ายส่วนลด และแถบช้อปบนมือถือที่ช่วยให้ซื้อได้เร็ว", result:"เว็บไซต์ร้านค้าออนไลน์", slug:'outsider-artist' },
+  { id:47, service:'sme', tags:["E-Commerce","Next.js"], year:'2026', title:"เว็บไซต์แบรนด์แหวนหมั้นและจิวเวลรี่ระดับหรู", client:"Tacori", desc:"เว็บไซต์แบบนิตยสารที่โหลดเร็ว ของแบรนด์จิวเวลรี่จากลอสแอนเจลิสที่ก่อตั้งปี 1979 มีแหวนหมั้น แหวนแต่งงาน เครื่องประดับ คู่มือของขวัญ และการนัดหมายที่บูทีค", result:"เว็บไซต์แบรนด์ + ร้านค้า", slug:'tacori' },
 ]
 
 const gradients = [
@@ -158,7 +164,7 @@ export default function WorkPageClient({ params }: { params: { lang: Lang } }) {
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <div>
                 <p className="t-label mb-5">{isEN ? 'Our Work' : 'ผลงานของเรา'}</p>
-                <h1 className="t-display text-[clamp(3rem,7vw,6.5rem)] leading-relaxed" style={{ color: 'var(--ink)' }}>
+                <h1 className="t-display text-[clamp(3rem,7vw,6.5rem)] leading-relaxed" style={{ color: 'var(--heading)' }}>
                   {isEN ? 'Products We Are' : 'ผลงานที่เรา'}<br />
                   <span style={{ background: 'linear-gradient(135deg,var(--purple) 0%,var(--purple-light) 50%,var(--lime) 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
                     {isEN ? 'Proud Of' : 'ภูมิใจนำเสนอ'}
@@ -182,7 +188,7 @@ export default function WorkPageClient({ params }: { params: { lang: Lang } }) {
                 <div key={sg.key}>
                   <div className="flex items-end justify-between mb-8">
                     <div className="max-w-xl">
-                      <h2 className="t-display text-[clamp(1.6rem,2.8vw,2.4rem)] leading-tight mb-2" style={{ color:'var(--ink)' }}>{sg.label}</h2>
+                      <h2 className="t-display text-[clamp(1.6rem,2.8vw,2.4rem)] leading-tight mb-2" style={{ color:'var(--heading)' }}>{sg.label}</h2>
                       <p className="text-sm mb-1.5" style={{ color:'rgb(var(--fg) / 0.6)', fontWeight:400, lineHeight:1.5 }}>
                         {(sg as any).desc}
                       </p>
@@ -222,7 +228,7 @@ export default function WorkPageClient({ params }: { params: { lang: Lang } }) {
                       <CardTag
                         key={p.id}
                         {...cardProps}
-                        className="group shrink-0 w-[300px] snap-start rounded-2xl p-4 transition-all duration-300 hover:-translate-y-1 cursor-pointer block"
+                        className="group shrink-0 w-[calc((100%-1.25rem)/1.15)] sm:w-[300px] snap-start rounded-2xl p-4 transition-all duration-300 hover:-translate-y-1 cursor-pointer block"
                         style={{ background:'rgb(var(--fg) / 0.03)', border:'1px solid rgb(var(--fg) / 0.08)' }}
                       >
                         <div className="relative h-36 rounded-xl flex items-center justify-center mb-4 overflow-hidden" style={cover ? undefined : { background: gradients[i % gradients.length] }}>
@@ -238,7 +244,7 @@ export default function WorkPageClient({ params }: { params: { lang: Lang } }) {
                           </span>
                         </div>
                         <p className="text-xs mb-1.5" style={{ color:'var(--accent)', fontWeight:400 }}>{p.client}</p>
-                        <h3 className="text-[color:var(--ink)] leading-snug mb-2 group-hover:text-[color:var(--accent)] transition-colors" style={{ fontWeight:500, fontSize:'0.98rem' }}>{p.title}</h3>
+                        <h3 className="text-[color:var(--heading)] leading-snug mb-2 group-hover:text-[color:var(--accent)] transition-colors" style={{ fontWeight:500, fontSize:'0.98rem' }}>{p.title}</h3>
                         <p style={{ color:'rgb(var(--fg) / 0.55)', fontWeight:400, fontSize:'0.8rem', lineHeight:1.5 }} className="mb-4 line-clamp-5">{p.desc}</p>
                         <span className="text-sm flex items-center gap-1.5 group-hover:gap-2.5 transition-all" style={{ color:'var(--accent)', fontWeight:400 }}>
                           {isEN ? 'View project' : 'ดูรายละเอียด'} <i className="ti ti-arrow-up-right" style={{ fontSize:13 }} aria-hidden="true" />

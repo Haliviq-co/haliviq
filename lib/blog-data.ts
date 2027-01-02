@@ -8,16 +8,21 @@ import { tech3Articles } from './blog/tech3'
 import { ai2Articles } from './blog/ai2'
 import { design2Articles } from './blog/design2'
 import { biz2Articles } from './blog/biz2'
+import { vibeArticles } from './blog/vibe'
+import { soroArticles } from './blog/soro'
 
 export type { Article, BlogCat }
 
-export const articles: Article[] = [...techArticles, ...tech2Articles, ...aiBizArticles, ...designArticles, ...caseArticles,
+export const articles: Article[] = [...techArticles, ...tech2Articles, ...aiBizArticles, ...designArticles, ...caseArticles, ...vibeArticles, ...soroArticles,
   ...tech3Articles, ...ai2Articles, ...design2Articles, ...biz2Articles]
   .sort((a, b) => (a.date < b.date ? 1 : -1))
 
 export const blogCategories: BlogCat[] = ['Technology', 'AI', 'Design', 'Business', 'Case Study']
 
-export const coverOf = (a: Article) => `/images/blog/${a.slug}/cover.jpg`
+// Covers with the Thai headline baked in have an English copy (cover-en.jpg) for /en pages.
+const EN_COVERS = new Set<string>(['accessibility-wcag', 'ai-agent-guardrails', 'ai-product-2025', 'ai-regulation-world', 'before-hiring-web-developer-checklist', 'build-vs-buy', 'choose-custom-web-app-development-company', 'clinic-booking-no-missed-appointments', 'dx-mistakes', 'how-to-write-test-cases', 'legacy-modernization', 'lovable-app-security-checklist', 'mobile-payments-asean', 'nextjs-perf', 'passkeys-passwordless', 'rag-in-production', 'shop-app-or-line-oa', 'thai-typography', 'thailand-pdpa-guide', 'ux-research', 'why-design-system-matters'])
+export const coverOf = (a: Article, lang: 'th' | 'en' = 'th') =>
+  lang === 'en' && EN_COVERS.has(a.slug) ? `/images/blog/${a.slug}/cover-en.jpg` : `/images/blog/${a.slug}/cover.jpg`
 export const figureOf = (a: Article) => `/images/blog/${a.slug}/figure.jpg`
 export const getArticle = (slug: string) => articles.find((a) => a.slug === slug)
 

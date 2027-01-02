@@ -47,7 +47,7 @@ export default function BlogClient({ lang, newsletter }: { lang: Lang; newslette
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
               <div>
                 <p className="t-label mb-5">{isEN ? 'Insights' : 'บทความ'}</p>
-                <h1 className="t-display text-[clamp(2.8rem,6.5vw,6rem)]" style={{ color: 'var(--ink)', lineHeight: 1.3 }}>
+                <h1 className="t-display text-[clamp(2.8rem,6.5vw,6rem)]" style={{ color: 'var(--heading)', lineHeight: 1.3 }}>
                   {isEN ? <>Ideas &amp;<br /><span style={{ background: 'linear-gradient(135deg,var(--purple) 0%,var(--purple-light) 50%,var(--lime) 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Knowledge</span></>
                     : <>ความรู้และ<br /><span style={{ background: 'linear-gradient(135deg,var(--purple) 0%,var(--purple-light) 50%,var(--lime) 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>เรื่องที่ควรรู้</span></>}
                 </h1>
@@ -62,14 +62,14 @@ export default function BlogClient({ lang, newsletter }: { lang: Lang; newslette
             <Link href={`/${lang}/blog/${featured.slug}`} className="group block rounded-3xl overflow-hidden" style={{ border: '1px solid rgb(var(--fg) / 0.1)' }}>
               <div className="grid lg:grid-cols-2">
                 <div className="relative min-h-[260px] lg:min-h-[380px] overflow-hidden">
-                  <img src={coverOf(featured)} alt={f.title} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" style={{ objectPosition: objPos(featured) }} />
+                  <img src={coverOf(featured, lang)} alt={f.title} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" style={{ objectPosition: objPos(featured) }} />
                 </div>
                 <div className="adaptive-panel p-8 lg:p-12 flex flex-col justify-center">
                   <div className="flex items-center gap-3 mb-5">
                     <span className="px-3 py-1 rounded-full text-xs" style={{ background: 'rgba(123,110,246,0.15)', color: 'var(--accent)' }}>{catLabel[featured.cat][lang]}</span>
                     <span className="text-sm" style={{ color: 'rgb(var(--fg) / 0.5)' }}>{formatDate(featured.date, lang)} · {featured.readMin} {isEN ? 'min read' : 'นาที'}</span>
                   </div>
-                  <h2 className="t-display text-[clamp(1.5rem,2.4vw,2.1rem)] mb-5" style={{ color: 'var(--ink)', lineHeight: 1.45 }}>{f.title}</h2>
+                  <h2 className="t-display text-[clamp(1.5rem,2.4vw,2.1rem)] mb-5" style={{ color: 'var(--heading)', lineHeight: 1.45 }}>{f.title}</h2>
                   <p className="text-sm leading-relaxed mb-7" style={{ color: 'rgb(var(--fg) / 0.72)', lineHeight: 1.8 }}>{f.excerpt}</p>
                   <span className="text-base flex items-center gap-1.5 group-hover:gap-3 transition-all" style={{ color: 'var(--accent)' }}>
                     {isEN ? 'Read article' : 'อ่านบทความ'} <i className="ti ti-arrow-right" style={{ fontSize: 14 }} aria-hidden="true" />
@@ -129,14 +129,14 @@ export default function BlogClient({ lang, newsletter }: { lang: Lang; newslette
                   <Link key={a.slug} href={`/${lang}/blog/${a.slug}`} className="group flex flex-col rounded-3xl overflow-hidden transition-all duration-300 hover:-translate-y-1"
                     style={{ background: 'rgb(var(--fg) / 0.035)', border: '1px solid rgb(var(--fg) / 0.1)' }}>
                     <div className="relative w-full overflow-hidden" style={{ aspectRatio: '16/10' }}>
-                      <img src={coverOf(a)} alt={l.title} loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" style={{ objectPosition: objPos(a) }} />
+                      <img src={coverOf(a, lang)} alt={l.title} loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" style={{ objectPosition: objPos(a) }} />
                     </div>
                     <div className="p-6 flex flex-col flex-1">
                       <div className="flex items-center gap-3 mb-4">
                         <span className="px-3 py-1 rounded-full text-xs" style={{ background: 'rgba(123,110,246,0.15)', color: 'var(--accent)' }}>{catLabel[a.cat][lang]}</span>
                         <span className="text-xs" style={{ color: 'rgb(var(--fg) / 0.5)' }}>{formatDate(a.date, lang)} · {a.readMin} {isEN ? 'min' : 'นาที'}</span>
                       </div>
-                      <h3 className="mb-3 group-hover:text-[color:var(--accent)] transition-colors" style={{ color: 'var(--ink)', fontWeight: 600, fontSize: '1.12rem', lineHeight: 1.5 }}>{l.title}</h3>
+                      <h3 className="mb-3 group-hover:text-[color:var(--accent)] transition-colors" style={{ color: 'var(--heading)', fontWeight: 600, fontSize: '1.12rem', lineHeight: 1.5 }}>{l.title}</h3>
                       <p className="mb-5 line-clamp-3" style={{ color: 'rgb(var(--fg) / 0.62)', fontSize: '0.88rem', lineHeight: 1.75 }}>{l.excerpt}</p>
                       <span className="mt-auto text-sm flex items-center gap-1.5 group-hover:gap-2.5 transition-all" style={{ color: 'var(--accent)' }}>
                         {isEN ? 'Read article' : 'อ่านบทความ'} <i className="ti ti-arrow-up-right" style={{ fontSize: 13 }} aria-hidden="true" />

@@ -12,3 +12,6 @@ export function alt(url: string) {
     },
   }
 }
+
+/** Default share image, for pages whose openGraph/twitter metadata would otherwise drop the site image. */
+export const OG_IMAGES = ['/og/haliviq-og.png']

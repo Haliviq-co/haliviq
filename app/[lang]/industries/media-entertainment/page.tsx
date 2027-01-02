@@ -5,7 +5,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { t, type Lang } from '@/lib/i18n'
 import type { Metadata } from 'next'
-import { alt } from '@/lib/seo'
+import { alt, OG_IMAGES } from '@/lib/seo'
 
 export async function generateStaticParams() {
   return [{ lang: 'th' }, { lang: 'en' }]
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: { lang: Lang } }): 
     ? "Streaming, content, and audience software for publishers, studios, and creators who want viewers to keep coming back and be willing to pay."
     : "ซอฟต์แวร์สตรีมมิง จัดการคอนเทนต์ และวิเคราะห์ผู้ชม สำหรับสำนักข่าว สตูดิโอ และครีเอเตอร์ที่อยากให้คนดูกลับมาซ้ำและยอมจ่าย"
   const url = `https://www.haliviq.com/${params.lang}/industries/media-entertainment`
-  return { title, description, alternates: alt(url), openGraph: { title, description, url }, twitter: { card: 'summary_large_image', title, description } }
+  return { title, description, alternates: alt(url), openGraph: { title, description, url, images: OG_IMAGES }, twitter: { card: 'summary_large_image', title, description, images: OG_IMAGES } }
 }
 
 export default function Page({ params }: { params: { lang: Lang } }) {
@@ -149,7 +149,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
             <p className="mb-5 text-xs tracking-widest uppercase" style={{ color: 'var(--accent-2)', fontWeight: 600 }}>
               {isEN ? 'Challenges' : 'ความท้าทาย'}
             </p>
-            <h2 className="t-display mb-4" style={{ color: 'var(--ink)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
+            <h2 className="t-display mb-4" style={{ color: 'var(--heading)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
               {isEN ? 'Key Challenges' : 'ความท้าทายหลัก'}
             </h2>
             <p className="mb-14" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1.2rem', fontWeight: 400, maxWidth: 640 }}>
@@ -157,7 +157,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
                 ? 'Four things that decide whether a media product makes money: delivery cost at scale, viewer loyalty, rights management, and income beyond the subscription.'
                 : 'สี่เรื่องที่ตัดสินว่าผลิตภัณฑ์สื่อจะทำเงินได้ไหม คือต้นทุนส่งวิดีโอเมื่อคนดูมาก ความภักดีของผู้ชม การจัดการลิขสิทธิ์ และรายได้นอกเหนือจากค่าสมาชิก'}
             </p>
-            <div className="grid sm:grid-cols-2 gap-5">
+            <div className="card-slider">
               {challenges.map((c) => (
                 <div key={c.title} className="p-8 rounded-2xl" style={{ background: 'rgb(var(--fg) / 0.03)', border: '1px solid rgb(var(--fg) / 0.07)' }}>
                   <div className="flex items-start gap-5">
@@ -165,7 +165,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
                       <i className={`ti ${c.icon}`} style={{ fontSize: 20, color: 'var(--accent)' }} aria-hidden="true" />
                     </div>
                     <div>
-                      <h3 className="mb-2" style={{ color: 'var(--ink)', fontWeight: 600, fontSize: '1.35rem' }}>{c.title}</h3>
+                      <h3 className="mb-2" style={{ color: 'var(--heading)', fontWeight: 600, fontSize: '1.35rem' }}>{c.title}</h3>
                       <p className="leading-relaxed" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1.1rem', fontWeight: 400 }}>{c.desc}</p>
                     </div>
                   </div>
@@ -201,19 +201,19 @@ export default function Page({ params }: { params: { lang: Lang } }) {
             <p className="mb-5 text-xs tracking-widest uppercase" style={{ color: 'var(--accent-2)', fontWeight: 600 }}>
               {isEN ? 'Capabilities' : 'ความสามารถ'}
             </p>
-            <h2 className="t-display mb-4" style={{ color: 'var(--ink)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
+            <h2 className="t-display mb-4" style={{ color: 'var(--heading)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
               {isEN ? 'Our Capabilities' : 'ความสามารถของเรา'}
             </h2>
             <p className="mb-14" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1.2rem', fontWeight: 400, maxWidth: 640 }}>
               {isEN ? 'What we build for publishers, broadcasters, and creators, and what each tool does for audiences and for your own team.' : 'ระบบที่เราสร้างให้สำนักพิมพ์ สถานี และครีเอเตอร์ และสิ่งที่แต่ละเครื่องมือทำให้ทั้งผู้ชมและทีมของคุณ'}
             </p>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="card-slider card-slider-3">
               {capabilities.map((c) => (
                 <div key={c.title} className="p-8 rounded-2xl" style={{ background: 'rgb(var(--fg) / 0.03)', border: '1px solid rgb(var(--fg) / 0.07)' }}>
                   <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-6" style={{ background: 'rgba(83,195,215,0.12)' }}>
                     <i className={`ti ${c.icon}`} style={{ fontSize: 24, color: 'var(--accent-2)' }} aria-hidden="true" />
                   </div>
-                  <h3 className="mb-3" style={{ color: 'var(--ink)', fontWeight: 600, fontSize: '1.3rem' }}>{c.title}</h3>
+                  <h3 className="mb-3" style={{ color: 'var(--heading)', fontWeight: 600, fontSize: '1.3rem' }}>{c.title}</h3>
                   <p className="leading-relaxed" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1.1rem', fontWeight: 400 }}>{c.desc}</p>
                 </div>
               ))}
@@ -227,7 +227,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
             <p className="mb-5 text-xs tracking-widest uppercase" style={{ color: 'var(--accent-2)', fontWeight: 600 }}>
               {isEN ? 'Tech Stack' : 'เทคโนโลยีที่ใช้'}
             </p>
-            <h2 className="t-display mb-4" style={{ color: 'var(--ink)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
+            <h2 className="t-display mb-4" style={{ color: 'var(--heading)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
               {isEN ? 'Technologies We Use' : 'เทคโนโลยีที่เราใช้'}
             </h2>
             <p className="mb-12" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1.2rem', fontWeight: 400, maxWidth: 640 }}>
@@ -256,13 +256,13 @@ export default function Page({ params }: { params: { lang: Lang } }) {
             <p className="mb-5 text-xs tracking-widest uppercase" style={{ color: 'var(--accent-2)', fontWeight: 600 }}>
               {isEN ? 'Use Cases' : 'ตัวอย่างการใช้งาน'}
             </p>
-            <h2 className="t-display mb-4" style={{ color: 'var(--ink)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
+            <h2 className="t-display mb-4" style={{ color: 'var(--heading)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
               {isEN ? 'Use Cases' : 'ตัวอย่างการใช้งาน'}
             </h2>
             <p className="mb-14" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1.2rem', fontWeight: 400, maxWidth: 640 }}>
               {isEN ? 'Three typical projects, covering what is built, who uses it, and how it earns or saves money.' : 'ตัวอย่างโปรเจกต์ทั่วไปสามแบบ ว่าสร้างอะไร ใครใช้ และช่วยหาเงินหรือประหยัดเงินได้อย่างไร'}
             </p>
-            <div className="grid lg:grid-cols-3 gap-6">
+            <div className="card-slider card-slider-3">
               {useCases.map((u) => (
                 <div key={u.no} className="p-8 rounded-2xl" style={{ background: 'rgb(var(--fg) / 0.03)', border: '1px solid rgb(var(--fg) / 0.07)' }}>
                   <div
@@ -277,7 +277,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
                   >
                     {u.no}
                   </div>
-                  <h3 className="mb-3" style={{ color: 'var(--ink)', fontWeight: 600, fontSize: '1.3rem' }}>{u.title}</h3>
+                  <h3 className="mb-3" style={{ color: 'var(--heading)', fontWeight: 600, fontSize: '1.3rem' }}>{u.title}</h3>
                   <p className="leading-relaxed" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1.1rem', fontWeight: 400 }}>{u.desc}</p>
                 </div>
               ))}

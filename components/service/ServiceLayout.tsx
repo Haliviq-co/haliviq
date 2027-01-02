@@ -1,7 +1,10 @@
+import ServicePricing from '@/components/pricing/ServicePricing'
+import { PRICING, DISCOUNT_PCT } from '@/lib/pricing-data'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import HeroScene from '@/components/service/HeroScene'
+import ServiceDetails from '@/components/service/ServiceDetails'
 import { t, type Lang } from '@/lib/i18n'
 
 type Feature  = { icon: string; title: string; desc: string; detail?: string }
@@ -24,6 +27,8 @@ type Props = {
   heroCtaLabel?: string
   heroShowSecondaryCta?: boolean
   postHeroSlot?: React.ReactNode
+  /** Service keys from lib/pricing-data.ts; shows a package pricing section after the hero. */
+  pricing?: string[]
   whyTitle?: string; whyDesc?: string; whyPoints?: string[]
   features?: Feature[]; steps?: Step[]; outcomes?: Outcome[]
   caseStudies?: CaseStudy[]; faqs?: FAQ[]; related?: Related[]
@@ -41,12 +46,45 @@ const IP = ({ label, height=400, color='var(--purple)', bg='var(--purple-bg)' }:
   </div>
 )
 
+
+// Service + BreadcrumbList structured data for every service page.
+function serviceLd(lang: Lang, title: string, desc: string, pricing?: string[]) {
+  const isEN = lang === 'en'
+  const base = 'https://www.haliviq.com'
+  const prices = (pricing || []).flatMap((k) => PRICING.find((s) => s.key === k)?.tiers || []).map((t) => (isEN ? t.us : t.th)).filter((v): v is number => v != null)
+  const low = prices.length ? Math.round(Math.min(...prices) * (1 - DISCOUNT_PCT / 100)) : null
+  const service: Record<string, unknown> = {
+    '@type': 'Service',
+    name: title,
+    description: desc,
+    serviceType: title,
+    inLanguage: lang,
+    provider: { '@type': 'Organization', name: 'Haliviq', url: base },
+    areaServed: isEN ? ['United States', 'Thailand'] : ['Thailand'],
+  }
+  if (low) service.offers = { '@type': 'Offer', priceCurrency: isEN ? 'USD' : 'THB', price: low, url: `${base}/${lang}/pricing` }
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      service,
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: isEN ? 'Home' : 'หน้าแรก', item: `${base}/${lang}` },
+          { '@type': 'ListItem', position: 2, name: isEN ? 'Services' : 'บริการ', item: `${base}/${lang}/services` },
+          { '@type': 'ListItem', position: 3, name: title },
+        ],
+      },
+    ],
+  })
+}
+
 export default function ServiceLayout({
   lang: langProp,
   badge, title, subtitle, heroDesc, heroBullets,
   color='var(--purple)', bg='var(--purple-bg)',
   heroImg, whyImg, whyImg2, featureImg, processImg,
-  heroSlot, heroDark=false, heroMotion=false, heroVisual, heroShowBullets=false, heroCtaLabel, heroShowSecondaryCta=true, postHeroSlot,
+  heroSlot, heroDark=false, heroMotion=false, heroVisual, heroShowBullets=false, heroCtaLabel, heroShowSecondaryCta=true, postHeroSlot, pricing,
   whyTitle, whyDesc, whyPoints,
   features, steps, outcomes, caseStudies, faqs, related,
   ctaTitle='อยากเริ่มโปรเจกต์กับเราไหม?',
@@ -81,7 +119,7 @@ export default function ServiceLayout({
             <div className="relative max-w-7xl mx-auto px-4 lg:px-10 py-24 lg:py-32">
               <div className="grid lg:grid-cols-2 gap-16 items-center">
                 <div>
-                  <h1 className={`t-display mb-6 leading-relaxed${heroMotion ? ' svc-rise' : ''}`} style={{ color: 'var(--ink)', fontSize: 'clamp(2.8rem,6vw,5.5rem)' }}>
+                  <h1 className={`t-display mb-6 leading-relaxed${heroMotion ? ' svc-rise' : ''}`} style={{ color: 'var(--heading)', fontSize: 'clamp(2.8rem,6vw,5.5rem)' }}>
                     {title}
                     {subtitle && (
                       <>
@@ -134,7 +172,7 @@ export default function ServiceLayout({
                   <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-8 text-xs tracking-widest uppercase" style={{ background: bg, color }}>
                     <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ background: color }} />{badge}
                   </div>
-                  <h1 className="t-display text-[clamp(2.8rem,6vw,5.5rem)] text-[color:var(--ink)] mb-6 leading-relaxed">
+                  <h1 className="t-display text-[clamp(2.8rem,6vw,5.5rem)] text-[color:var(--heading)] mb-6 leading-relaxed">
                     {title}<br />
                     <span style={{ background: `linear-gradient(135deg,${color},var(--purple-light))`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>{subtitle}</span>
                   </h1>
@@ -170,7 +208,12 @@ export default function ServiceLayout({
           </section>
         )}
 
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serviceLd(lang as Lang, title, heroDesc || subtitle, pricing).replace(/</g, '\\u003c') }} />
+        {pricing && pricing.length > 0 && <ServicePricing lang={lang as Lang} keys={pricing} />}
         {postHeroSlot}
+        {!postHeroSlot && (
+          <ServiceDetails lang={lang as Lang} color={color ?? 'var(--accent)'} whyTitle={whyTitle} whyDesc={whyDesc} whyPoints={whyPoints} features={features} steps={steps} faqs={faqs} related={related} />
+        )}
 
       </main>
       <Footer lang={lang} tr={tr}/>

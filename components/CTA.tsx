@@ -37,7 +37,7 @@ export default function CTA({ lang, tr }: Props) {
       <div className="relative max-w-6xl mx-auto px-4 lg:px-10">
         <h2
           className="t-display mb-5"
-          style={{ color: 'var(--ink)', fontSize: 'clamp(2.5rem,6vw,4.5rem)', maxWidth: 720 }}
+          style={{ color: 'var(--heading)', fontSize: 'clamp(2.5rem,6vw,4.5rem)', maxWidth: 720 }}
         >
           {c.h2}
         </h2>

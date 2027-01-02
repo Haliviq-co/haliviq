@@ -84,7 +84,7 @@ export default function FlowDiagram({ lang }: { lang: Lang }) {
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <div className="relative max-w-7xl mx-auto px-4 lg:px-10 py-20 lg:py-28">
         <p className="t-label mb-4">{c.label}</p>
-        <h2 className="t-display mb-4 leading-tight" style={{ color: 'var(--ink)', fontSize: 'clamp(2rem,4.2vw,3.2rem)' }}>{c.h2}</h2>
+        <h2 className="t-display mb-4 leading-tight" style={{ color: 'var(--heading)', fontSize: 'clamp(2rem,4.2vw,3.2rem)' }}>{c.h2}</h2>
         <p className="mb-12 max-w-2xl" style={{ color: 'rgb(var(--fg) / 0.8)', fontSize: '1.1rem', fontWeight: 400 }}>{c.sub}</p>
 
         {/* Desktop: one SVG that scales */}

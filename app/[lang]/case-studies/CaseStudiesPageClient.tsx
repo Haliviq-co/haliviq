@@ -37,7 +37,7 @@ const featuredTH = {
 
 const groupsEN = [
   { label: 'FinTech', ids: [1, 5, 11] },
-  { label: 'E-Commerce', ids: [2, 6, 12, 18, 34] },
+  { label: 'E-Commerce', ids: [2, 6, 12, 18, 34, 45, 46, 47] },
   { label: 'Healthcare', ids: [3, 10] },
   { label: 'AI', ids: [4, 8] },
   { label: 'Enterprise', ids: [7, 9] },
@@ -100,6 +100,9 @@ const casesEN = [
   { id:42, tags:['Beauty & Aesthetics'], client:"MEKO International Hospital", title:"Brand, Website and Graphics for an Aesthetic Hospital", desc:"Brand identity, website and graphics for an aesthetic surgery hospital, giving patients one polished look across web, social and print.", result:"Brand + Website", slug:"meko-international-hospital" },
   { id:43, tags:['Government & Public Sector'], client:"DEDE", title:"DEDE Inspection Check-in App and Website", desc:"A mobile app that lets energy management auditors and certifiers photograph and check in with a time stamp during on-site inspections, plus a website for the program.", result:"Mobile App + Website", slug:"dede" },
   { id:44, tags:['F&B'], client:"SUDA", title:"Brand and Website for a Thai Restaurant in the US", desc:"Brand identity and a launch website for SUDA, a contemporary Thai restaurant and cocktail bar in Bellevue, Washington, built around the idea of Thai food, reimagined.", result:"Brand + Website", slug:"suda" },
+  { id:45, tags:['E-Commerce'], client:"Folium Fine Jewelry", title:"Shopify Store for a Fine Jewelry House", desc:"A Shopify website and online store for a hand-engraved fine jewelry house in California, telling the story of every collection, with a bespoke commission page.", result:"Website + Online Store", slug:"folium" },
+  { id:46, tags:['E-Commerce'], client:"Outsider Artist", title:"Shopify Store for a Unisex Jewelry Brand in New York", desc:"Fashion-led Shopify store for a sculptural sterling silver jewelry brand, with best sellers, sale badges and a mobile shopping bar built for quick checkout.", result:"Website + Online Store", slug:"outsider-artist" },
+  { id:47, tags:['E-Commerce'], client:"Tacori", title:"Website for a Luxury Engagement Ring House", desc:"Fast, editorial website for a Los Angeles jewelry house founded in 1979, with engagement rings, wedding bands, fine jewelry, a gift guide and boutique appointments.", result:"Brand Website + Store", slug:"tacori" },
 ]
 
 const groupsTH = groupsEN
@@ -147,6 +150,9 @@ const casesTH = [
   { id:42, tags:['Beauty & Aesthetics'], client:"MEKO International Hospital", title:"แบรนด์ เว็บไซต์ และกราฟิกสำหรับโรงพยาบาลศัลยกรรมความงาม", desc:"อัตลักษณ์แบรนด์ เว็บไซต์ และกราฟิกของโรงพยาบาลศัลยกรรมความงาม ให้คนไข้เห็นหน้าตาที่ประณีตเป็นแบบเดียวกันทั้งบนเว็บ โซเชียล และสื่อพิมพ์", result:"แบรนด์ + เว็บไซต์", slug:"meko-international-hospital" },
   { id:43, tags:['Government & Public Sector'], client:"DEDE", title:"แอป DEDE สำหรับเช็กอินตรวจสอบ และเว็บไซต์", desc:"แอปพลิเคชันที่ให้ผู้ตรวจสอบและรับรองการจัดการพลังงานถ่ายภาพและเช็กอินระบุเวลาขณะเข้าตรวจ พร้อมเว็บไซต์ของโครงการ", result:"แอปมือถือและเว็บไซต์", slug:"dede" },
   { id:44, tags:['F&B'], client:"SUDA", title:"แบรนด์และเว็บไซต์ร้านอาหารไทยในอเมริกา", desc:"อัตลักษณ์แบรนด์และเว็บไซต์เปิดตัวของ SUDA ร้านอาหารไทยร่วมสมัยและค็อกเทลบาร์ที่ Bellevue รัฐวอชิงตัน ที่ตีความอาหารไทยใหม่บนรากเดิม", result:"แบรนด์ + เว็บไซต์", slug:"suda" },
+  { id:45, tags:['E-Commerce'], client:"Folium Fine Jewelry", title:"ร้านค้าออนไลน์ Shopify แบรนด์จิวเวลรี่ชั้นสูง", desc:"เว็บไซต์และร้านค้าออนไลน์บน Shopify ของแบรนด์เครื่องประดับแกะสลักมือจากแคลิฟอร์เนีย เล่าเรื่องทุกคอลเลกชัน พร้อมหน้าสั่งทำพิเศษ", result:"เว็บไซต์ + ร้านค้าออนไลน์", slug:"folium" },
+  { id:46, tags:['E-Commerce'], client:"Outsider Artist", title:"ร้านค้าออนไลน์ Shopify แบรนด์จิวเวลรี่ยูนิเซ็กซ์จากนิวยอร์ก", desc:"ร้านค้า Shopify สไตล์แฟชั่นของแบรนด์เครื่องประดับเงินแท้ทรงประติมากรรม มีสินค้าขายดี ป้ายส่วนลด และแถบช้อปบนมือถือที่ช่วยให้ซื้อได้เร็ว", result:"เว็บไซต์ร้านค้าออนไลน์", slug:"outsider-artist" },
+  { id:47, tags:['E-Commerce'], client:"Tacori", title:"เว็บไซต์แบรนด์แหวนหมั้นและจิวเวลรี่ระดับหรู", desc:"เว็บไซต์แบบนิตยสารที่โหลดเร็ว ของแบรนด์จิวเวลรี่จากลอสแอนเจลิสที่ก่อตั้งปี 1979 มีแหวนหมั้น แหวนแต่งงาน เครื่องประดับ คู่มือของขวัญ และการนัดหมายที่บูทีค", result:"เว็บไซต์แบรนด์ + ร้านค้า", slug:"tacori" },
 ]
 
 const gradients = [
@@ -228,7 +234,7 @@ export default function CaseStudiesPageClient({ params }: { params: { lang: Lang
           <div className="relative max-w-7xl mx-auto px-6 lg:px-10 pt-20 lg:pt-28 pb-16">
             <div className="mb-16">
               <p className="t-label mb-5">{isEN ? 'Case Studies' : 'Case Studies'}</p>
-              <h1 className="t-display text-[clamp(3rem,7vw,6.5rem)] leading-relaxed mb-6" style={{ color: 'var(--ink)' }}>
+              <h1 className="t-display text-[clamp(3rem,7vw,6.5rem)] leading-relaxed mb-6" style={{ color: 'var(--heading)' }}>
                 {isEN ? <>Real work,<br /><span style={{ background:'linear-gradient(135deg,var(--purple) 0%,var(--purple-light) 50%,var(--lime) 100%)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text' }}>Real results</span></> : <>ผลงานจริง<br /><span style={{ background:'linear-gradient(135deg,var(--purple) 0%,var(--purple-light) 50%,var(--lime) 100%)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text' }}>ผลลัพธ์ที่วัดได้</span></>}
               </h1>
               <p className="text-sm max-w-2xl leading-relaxed" style={{ color: 'rgb(var(--fg) / 0.75)', fontWeight: 400 }}>
@@ -271,7 +277,7 @@ export default function CaseStudiesPageClient({ params }: { params: { lang: Lang
 
                   <div className="lg:hidden order-2 -mx-6 px-6 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-3" style={{ scrollbarWidth: 'none' }}>
                     {featureCards.map((c, i) => (
-                      <div key={c.title} className="snap-center shrink-0 w-[80%] sm:w-[46%] rounded-2xl p-5" style={{ background: 'rgb(var(--fg) / 0.05)', border: '1px solid rgb(var(--fg) / 0.08)' }}>
+                      <div key={c.title} className="snap-start shrink-0 w-[calc((100vw-2.5rem)/1.15)] sm:w-[46%] rounded-2xl p-5" style={{ background: 'rgb(var(--fg) / 0.05)', border: '1px solid rgb(var(--fg) / 0.08)' }}>
                         <div className="w-10 h-10 rounded-lg flex items-center justify-center mb-3" style={{ background: i < 3 ? 'rgba(123,110,246,0.18)' : 'rgba(196,232,106,0.18)' }}>
                           <i className={`ti ${c.icon}`} style={{ fontSize: 18, color: i < 3 ? 'var(--accent)' : 'var(--accent-2)' }} aria-hidden="true" />
                         </div>
@@ -293,7 +299,7 @@ export default function CaseStudiesPageClient({ params }: { params: { lang: Lang
                 <h2 className="t-display text-[clamp(1.7rem,3vw,2.6rem)] leading-tight mb-5" style={{ color: 'var(--accent-2)' }}>{featured.title}</h2>
                 <p className="max-w-2xl mb-8" style={{ color: 'rgb(var(--fg) / 0.65)', fontWeight: 400, fontSize: '0.95rem', lineHeight: 1.6 }}>{featured.desc}</p>
                 <Link href={`/${lang}/work`} className="inline-flex items-center gap-2 text-base transition-all hover:gap-3" style={{ color: 'var(--accent-2)', fontWeight: 400 }}>
-                  {isEN ? 'View Case Study' : 'ดูรายละเอียด'} <i className="ti ti-arrow-right" style={{ fontSize: 15 }} aria-hidden="true" />
+                  {isEN ? 'View All Work' : 'ดูผลงานทั้งหมด'} <i className="ti ti-arrow-right" style={{ fontSize: 15 }} aria-hidden="true" />
                 </Link>
               </div>
             </div>
@@ -310,7 +316,7 @@ export default function CaseStudiesPageClient({ params }: { params: { lang: Lang
                 <div key={g.label}>
                   <div className="flex items-end justify-between mb-8">
                     <div>
-                      <h2 className="t-display text-[clamp(1.8rem,3vw,2.6rem)] leading-none mb-2" style={{ color: 'var(--ink)' }}>{g.label}</h2>
+                      <h2 className="t-display text-[clamp(1.8rem,3vw,2.6rem)] leading-none mb-2" style={{ color: 'var(--heading)' }}>{g.label}</h2>
                       <p className="text-sm" style={{ color: 'var(--accent-2)', fontWeight: 400 }}>
                         {isEN ? 'Projects we have delivered for clients in this industry.' : 'งานที่เราทำให้ลูกค้าในอุตสาหกรรมนี้'}
                       </p>
@@ -345,7 +351,7 @@ export default function CaseStudiesPageClient({ params }: { params: { lang: Lang
                       <Link
                         key={c.id}
                         href={(c as any).slug ? `/${lang}/case-studies/${(c as any).slug}` : `/${lang}/work`}
-                        className="group shrink-0 w-[280px] snap-start rounded-2xl p-4 transition-all duration-300 hover:-translate-y-1"
+                        className="group shrink-0 w-[calc((100%-1.25rem)/1.15)] sm:w-[280px] snap-start rounded-2xl p-4 transition-all duration-300 hover:-translate-y-1"
                         style={{ background: 'rgb(var(--fg) / 0.03)', border: '1px solid rgb(var(--fg) / 0.08)' }}
                       >
                         <div className="h-32 rounded-xl flex items-center justify-center mb-4 relative overflow-hidden" style={cover ? undefined : { background: gradients[i % gradients.length] }}>
@@ -358,7 +364,7 @@ export default function CaseStudiesPageClient({ params }: { params: { lang: Lang
                           <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs" style={{ background: 'rgb(var(--fg) / 0.9)', color: 'var(--purple)', fontWeight: 500 }}>{c.result}</span>
                         </div>
                         <p className="text-xs mb-1.5" style={{ color: 'rgb(var(--fg) / 0.45)', fontWeight: 400 }}>{c.client}</p>
-                        <h3 className="text-[color:var(--ink)] leading-snug mb-2 group-hover:text-[color:var(--accent)] transition-colors" style={{ fontWeight: 500, fontSize: '0.98rem' }}>{c.title}</h3>
+                        <h3 className="text-[color:var(--heading)] leading-snug mb-2 group-hover:text-[color:var(--accent)] transition-colors" style={{ fontWeight: 500, fontSize: '0.98rem' }}>{c.title}</h3>
                         <p style={{ color: 'rgb(var(--fg) / 0.55)', fontWeight: 400, fontSize: '0.8rem', lineHeight: 1.5 }} className="mb-4 line-clamp-5">{c.desc}</p>
                         <span className="text-sm flex items-center gap-1.5 group-hover:gap-2.5 transition-all" style={{ color: 'var(--accent)', fontWeight: 400 }}>
                           {isEN ? 'View Case Study' : 'ดูรายละเอียด'} <i className="ti ti-arrow-up-right" style={{ fontSize: 13 }} aria-hidden="true" />

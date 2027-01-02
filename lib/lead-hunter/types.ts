@@ -1,4 +1,4 @@
-export const LEAD_STATUSES = ['new', 'audited', 'qualified', 'contacted', 'replied', 'won', 'lost', 'skip'] as const
+export const LEAD_STATUSES = ['new', 'audited', 'qualified', 'contacted', 'replied', 'demo', 'won', 'lost', 'skip'] as const
 export type LeadStatus = (typeof LEAD_STATUSES)[number]
 
 export type Severity = 'high' | 'med' | 'low'
@@ -61,6 +61,8 @@ export type Lead = {
   audit: Audit | null
   ai: LeadAI | null
   notes: string | null
+  /** Who brought this lead in (a partner, backup salesperson or existing customer), for referral commission. */
+  referred_by: string | null
   audited_at: string | null
   brevo_synced_at: string | null
 }

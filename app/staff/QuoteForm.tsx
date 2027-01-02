@@ -14,7 +14,7 @@ type Step = { title: string; bullets: string; days: string }
 type Section = { title: string; price: number; included: boolean; steps: Step[] }
 
 const CO = {
-  th: { name: 'บริษัท ฮาลิวิก จำกัด (Haliviq Co., Ltd.)', short: 'Haliviq Co., Ltd.', address: ['อาคาร Spaces ถนนพญาไท ชั้น 4 ห้อง 402', 'เขตราชเทวี กรุงเทพฯ 10400'], phone: '+66 90 918 9009' },
+  th: { name: 'บริษัท ฮาลิวิก จำกัด (Haliviq Co., Ltd.)', short: 'Haliviq Co., Ltd.', address: ['อาคาร True Digital Park East เลขที่ 101 ถนนสุขุมวิท', 'แขวงบางจาก เขตพระโขนง กรุงเทพฯ 10260'], phone: '+66 90 918 9009' },
   us: { name: 'HALIVIQ LLC', short: 'HALIVIQ LLC', address: ['315 East J. Street,', 'Shelton, WA 98584'], phone: '+1 (206) 379-3643' },
 }
 const EMAIL = 'info@haliviq.com'

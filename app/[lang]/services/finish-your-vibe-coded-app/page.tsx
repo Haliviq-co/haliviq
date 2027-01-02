@@ -3,7 +3,7 @@ import FAQ from '@/components/FAQ'
 import Link from 'next/link'
 import ServiceLayout from '@/components/service/ServiceLayout'
 import { type Lang } from '@/lib/i18n'
-import { alt } from '@/lib/seo'
+import { alt, OG_IMAGES } from '@/lib/seo'
 
 const BRAND_LOGOS: Record<string, { hex: string; path: string }> = {
   cursor: { hex: '#FFFFFF', path: 'M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23' },
@@ -47,8 +47,8 @@ export async function generateMetadata({ params }: { params: { lang: Lang } }): 
     title,
     description,
     alternates: alt(url),
-    openGraph: { title, description, url },
-    twitter: { card: 'summary_large_image', title, description },
+    openGraph: { title, description, url, images: OG_IMAGES },
+    twitter: { card: 'summary_large_image', title, description, images: OG_IMAGES },
   }
 }
 
@@ -330,14 +330,14 @@ export default function Page({ params }: { params: { lang: Lang } }) {
         <p className="mb-5 text-xs tracking-widest uppercase" style={{ color: 'var(--accent-2)', fontWeight: 600 }}>
           {isEN ? 'Capabilities' : 'ความสามารถ'}
         </p>
-        <h2 className="t-display mb-4" style={{ color: 'var(--ink)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
+        <h2 className="t-display mb-4" style={{ color: 'var(--heading)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
           {isEN ? 'Key Capabilities' : 'ความสามารถหลัก'}
         </h2>
         <p className="mb-12" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1.2rem', fontWeight: 400 }}>
           {isEN ? 'Concrete capabilities we bring to this engagement — not buzzwords.' : 'สิ่งที่เราทำได้จริงในทุกโปรเจกต์ ไม่ใช่แค่คำสวยหรู'}
         </p>
 
-        <div className="grid sm:grid-cols-2 gap-5">
+        <div className="card-slider">
           {capabilities.map((c) => (
             <div key={c.title} className="p-8 rounded-2xl" style={{ background: 'rgb(var(--fg) / 0.03)', border: '1px solid rgb(var(--fg) / 0.07)' }}>
               <div className="flex items-start gap-5">
@@ -345,7 +345,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
                   <i className={`ti ${c.icon}`} style={{ fontSize: 20, color: 'var(--accent)' }} aria-hidden="true" />
                 </div>
                 <div>
-                  <h3 className="mb-2" style={{ color: 'var(--ink)', fontWeight: 600, fontSize: '1.35rem' }}>{c.title}</h3>
+                  <h3 className="mb-2" style={{ color: 'var(--heading)', fontWeight: 600, fontSize: '1.35rem' }}>{c.title}</h3>
                   <p className="leading-relaxed" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1.1rem', fontWeight: 400 }}>{c.desc}</p>
                 </div>
               </div>
@@ -357,7 +357,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
           <p className="mb-5 text-xs tracking-widest uppercase" style={{ color: 'var(--accent-2)', fontWeight: 600 }}>
             {isEN ? 'Tools We Support' : 'เครื่องมือที่รองรับ'}
           </p>
-          <h2 className="t-display mb-4" style={{ color: 'var(--ink)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
+          <h2 className="t-display mb-4" style={{ color: 'var(--heading)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
             {isEN ? 'Technologies We Work With' : 'เทคโนโลยีที่เราทำงานด้วย'}
           </h2>
           <p className="mb-12" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1.2rem', fontWeight: 400, maxWidth: 640 }}>
@@ -388,7 +388,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
           <p className="mb-5 text-xs tracking-widest uppercase" style={{ color: 'var(--accent-2)', fontWeight: 600 }}>
             {isEN ? 'How We Work' : 'วิธีการทำงาน'}
           </p>
-          <h2 className="t-display mb-4" style={{ color: 'var(--ink)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
+          <h2 className="t-display mb-4" style={{ color: 'var(--heading)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
             {isEN ? 'Our Approach' : 'แนวทางการทำงานของเรา'}
           </h2>
           <p className="mb-16" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1.2rem', fontWeight: 400, maxWidth: 640 }}>
@@ -417,7 +417,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
                   >
                     {s.no}
                   </div>
-                  <h3 className="mb-2" style={{ color: 'var(--ink)', fontWeight: 600, fontSize: '1.2rem' }}>{s.title}</h3>
+                  <h3 className="mb-2" style={{ color: 'var(--heading)', fontWeight: 600, fontSize: '1.2rem' }}>{s.title}</h3>
                   <p className="leading-relaxed" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1rem', fontWeight: 400 }}>{s.desc}</p>
                 </div>
               ))}
@@ -437,7 +437,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
         <p className="mb-5 text-xs tracking-widest uppercase" style={{ color: 'var(--accent-2)', fontWeight: 600 }}>
           {isEN ? 'Pricing' : 'ราคา'}
         </p>
-        <h2 className="t-display mb-4" style={{ color: 'var(--ink)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
+        <h2 className="t-display mb-4" style={{ color: 'var(--heading)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
           {isEN ? 'Fixed prices. Clear timelines.' : 'ราคาคงที่ ระยะเวลาชัดเจน'}
         </h2>
         <p className="mb-12" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1.2rem', fontWeight: 400 }}>
@@ -446,7 +446,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {pricingTiers.map((t) => (
             <div key={t.name} className="p-8 rounded-2xl flex flex-col" style={{ background: 'rgb(var(--fg) / 0.03)', border: '1px solid rgb(var(--fg) / 0.07)' }}>
-              <h3 className="mb-3" style={{ color: 'var(--ink)', fontWeight: 600, fontSize: '1.15rem' }}>{t.name}</h3>
+              <h3 className="mb-3" style={{ color: 'var(--heading)', fontWeight: 600, fontSize: '1.15rem' }}>{t.name}</h3>
               <p className="t-display mb-1" style={{ color: 'var(--ink)', fontSize: '2rem' }}>{t.price}</p>
               <p className="mb-4 text-sm" style={{ color: 'var(--accent-2)', fontWeight: 600 }}>{t.time}</p>
               <p className="leading-relaxed" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1rem', fontWeight: 400 }}>{t.desc}</p>
@@ -457,10 +457,20 @@ export default function Page({ params }: { params: { lang: Lang } }) {
           {isEN ? 'Ongoing maintenance and monitoring is available from $500/month.' : 'บริการดูแลและเฝ้าระวังต่อเนื่องเริ่มที่ ฿5,900/เดือน'}
         </p>
         <div className="mt-10 flex flex-wrap items-center gap-4">
+          <a
+            href={isEN ? `https://wa.me/12063793643?text=${encodeURIComponent('Hi Haliviq, I need help fixing an app I built with AI.')}` : 'https://lin.ee/zyTrkx4'}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl text-base font-medium transition-opacity hover:opacity-90"
+            style={{ background: isEN ? '#25D366' : '#06C755', color: '#fff', fontWeight: 600 }}
+          >
+            <i className={`ti ${isEN ? 'ti-brand-whatsapp' : 'ti-brand-line'}`} style={{ fontSize: 19 }} aria-hidden="true" />
+            {isEN ? 'Message us on WhatsApp' : 'ทักทาง LINE'}
+          </a>
           <Link
             href={`${prefix}/contact`}
             className="inline-flex items-center gap-2 px-8 py-4 rounded-xl text-base font-medium transition-opacity hover:opacity-90"
-            style={{ background: 'linear-gradient(135deg, var(--purple) 0%, var(--purple-dark) 100%)', color: '#fff', fontWeight: 500 }}
+            style={{ border: '1px solid rgb(var(--fg) / 0.3)', color: 'var(--ink)', fontWeight: 500 }}
           >
             {isEN ? 'Book an audit' : 'จองการตรวจ'}
             <i className="ti ti-arrow-right" style={{ fontSize: 17 }} aria-hidden="true" />
@@ -489,13 +499,23 @@ export default function Page({ params }: { params: { lang: Lang } }) {
         style={{ height: 260, background: 'radial-gradient(ellipse 70% 100% at 50% 100%, rgba(123,110,246,0.35) 0%, rgba(83,195,215,0.08) 45%, transparent 75%)' }}
       />
       <div className="relative max-w-7xl mx-auto px-4 lg:px-10 py-28 lg:py-36">
-        <h2 className="t-display mb-5 leading-tight" style={{ color: 'var(--ink)', fontSize: 'clamp(2.5rem,5.5vw,4.2rem)' }}>
+        <h2 className="t-display mb-5 leading-tight" style={{ color: 'var(--heading)', fontSize: 'clamp(2.5rem,5.5vw,4.2rem)' }}>
           {isEN ? 'Have a project in mind?' : 'มีโปรเจกต์ในใจแล้วใช่ไหม?'}
         </h2>
         <p className="mb-10" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1.25rem', fontWeight: 400 }}>
           {isEN ? "We'd love to hear what you're building." : 'เรายินดีฟังว่าคุณกำลังสร้างอะไรอยู่'}
         </p>
         <div className="flex flex-wrap items-center gap-6">
+          <a
+            href={isEN ? `https://wa.me/12063793643?text=${encodeURIComponent('Hi Haliviq, I need help fixing an app I built with AI.')}` : 'https://lin.ee/zyTrkx4'}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl text-base font-medium transition-opacity hover:opacity-90"
+            style={{ background: isEN ? '#25D366' : '#06C755', color: '#fff', fontWeight: 600 }}
+          >
+            <i className={`ti ${isEN ? 'ti-brand-whatsapp' : 'ti-brand-line'}`} style={{ fontSize: 19 }} aria-hidden="true" />
+            {isEN ? 'Message us on WhatsApp' : 'ทักทาง LINE'}
+          </a>
           <Link
             href={`${prefix}/contact`}
             className="inline-flex items-center gap-2 px-8 py-4 rounded-xl text-base font-medium transition-opacity hover:opacity-90"
@@ -514,7 +534,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
   )
 
   return (
-    <ServiceLayout
+    <ServiceLayout pricing={["fix"]}
       lang={params.lang as Lang}
       badge={badge} title={title} subtitle={subtitle}
       heroDesc={heroDesc} heroBullets={heroBullets}

@@ -3,7 +3,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import Link from 'next/link'
 import { t, type Lang } from '@/lib/i18n'
-import { alt } from '@/lib/seo'
+import { alt, OG_IMAGES } from '@/lib/seo'
 import { ServiceVisual } from '@/components/service/ServiceVisual'
 
 export async function generateStaticParams() {
@@ -23,8 +23,8 @@ export async function generateMetadata({ params }: { params: { lang: Lang } }): 
     title,
     description,
     alternates: alt(url),
-    openGraph: { title, description, url },
-    twitter: { card: 'summary_large_image', title, description },
+    openGraph: { title, description, url, images: OG_IMAGES },
+    twitter: { card: 'summary_large_image', title, description, images: OG_IMAGES },
   }
 }
 
@@ -81,6 +81,13 @@ export default function Page({ params }: { params: { lang: Lang } }) {
       ],
     },
     {
+      key: 'industry',
+      label: isEN ? 'Industry Solutions' : 'โซลูชันเฉพาะธุรกิจ',
+      items: [
+        { icon: 'ti-building-hospital', title: isEN ? 'Hospital & Clinic Websites' : 'เว็บไซต์โรงพยาบาลและคลินิก', href: '/services/hospital-website', desc: isEN ? 'Booking, doctor finder, health packages, telemedicine and LINE OA, connected to your HIS and built for PDPA health data.' : 'นัดหมาย ค้นหาแพทย์ แพ็กเกจตรวจสุขภาพ Telemedicine และ LINE OA เชื่อมกับ HIS และดูแลข้อมูลสุขภาพตาม PDPA' },
+      ],
+    },
+    {
       key: 'enterprise-security',
       label: isEN ? 'Enterprise & Security' : 'องค์กรและความปลอดภัย',
       items: [
@@ -120,7 +127,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
           <div className="svc-sweep" aria-hidden="true" />
           <div className="relative max-w-5xl mx-auto px-6 lg:px-10 pt-20 lg:pt-28 pb-14 text-center">
             <p className="t-label mb-5 svc-rise" style={{ animationDelay: '0s' }}>{isEN ? 'Services' : 'บริการ'}</p>
-            <h1 className="t-display text-[clamp(2.6rem,5.5vw,4.8rem)] leading-relaxed mb-6 svc-rise" style={{ color: 'var(--ink)', animationDelay: '.1s' }}>
+            <h1 className="t-display text-[clamp(2.6rem,5.5vw,4.8rem)] leading-relaxed mb-6 svc-rise" style={{ color: 'var(--heading)', animationDelay: '.1s' }}>
               {isEN ? (
                 <>Everything You Need,<br /><span className="svc-grad-text">In One Studio</span></>
               ) : (
@@ -180,7 +187,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
                           <ServiceVisual slug={slug} />
                         </div>
                         {/* Content */}
-                        <h3 className="text-[color:var(--ink)] mb-2.5" style={{ fontWeight: 500, fontSize: '1.2rem' }}>{it.title}</h3>
+                        <h3 className="text-[color:var(--heading)] mb-2.5" style={{ fontWeight: 500, fontSize: '1.2rem' }}>{it.title}</h3>
                         <p className="text-sm leading-relaxed mb-4" style={{ color: 'rgb(var(--fg) / 0.85)', fontWeight: 400 }}>{it.desc}</p>
                         <span className="inline-flex items-center gap-1.5 text-sm mt-auto" style={{ color: 'var(--accent-2)', fontWeight: 500 }}>
                           {isEN ? 'Learn more' : 'ดูเพิ่มเติม'}
@@ -200,17 +207,17 @@ export default function Page({ params }: { params: { lang: Lang } }) {
           <div className="max-w-5xl mx-auto px-6 lg:px-10">
             <div className="text-center mb-12">
               <p className="t-label mb-5">{isEN ? 'Who We Work With' : 'เราทำงานกับใคร'}</p>
-              <h2 className="t-display text-[clamp(2rem,4vw,3rem)] text-[color:var(--ink)]">
+              <h2 className="t-display text-[clamp(2rem,4vw,3rem)] text-[color:var(--heading)]">
                 {isEN ? 'Built for Your Scale' : 'ออกแบบให้เหมาะกับขนาดธุรกิจคุณ'}
               </h2>
             </div>
-            <div className="grid sm:grid-cols-2 gap-6">
+            <div className="card-slider">
               {segments.map((seg) => (
                 <Link key={seg.title} href={`${prefix}${seg.href}`} className="group bg-[var(--bg)] border border-[color:var(--line)] rounded-2xl p-8 block transition-colors hover:border-[var(--purple-light)]/50">
                   <div className="w-12 h-12 rounded-xl bg-[var(--purple-bg)] flex items-center justify-center mb-6">
                     <i className={`ti ${seg.icon}`} style={{ fontSize: 22, color: 'var(--purple)' }} aria-hidden="true" />
                   </div>
-                  <h3 className="text-[color:var(--ink)] mb-3" style={{ fontWeight: 500, fontSize: '1.3rem' }}>{seg.title}</h3>
+                  <h3 className="text-[color:var(--heading)] mb-3" style={{ fontWeight: 500, fontSize: '1.3rem' }}>{seg.title}</h3>
                   <p className="t-body text-sm leading-relaxed mb-5">{seg.desc}</p>
                   <span className="inline-flex items-center gap-1.5 text-sm" style={{ color: 'var(--accent-2)', fontWeight: 500 }}>
                     {seg.href === '/contact' ? (isEN ? 'Talk to us' : 'คุยกับเรา') : (isEN ? 'Learn more' : 'ดูเพิ่มเติม')}
@@ -227,7 +234,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
           <div className="cta-dots absolute inset-0 pointer-events-none" />
           <div className="relative max-w-4xl mx-auto px-4 lg:px-10 text-center">
             <p className="mb-6" style={{ color: 'var(--ink)', fontSize: '0.85rem', fontWeight: 400 }}>{isEN ? 'Start Today' : 'เริ่มวันนี้'}</p>
-            <h2 className="t-display mb-4 leading-tight" style={{ color: 'var(--ink)', fontSize: 'clamp(2rem,4vw,4rem)', fontWeight: 500 }}>
+            <h2 className="t-display mb-4 leading-tight" style={{ color: 'var(--heading)', fontSize: 'clamp(2rem,4vw,4rem)', fontWeight: 500 }}>
               {isEN ? 'Not Sure Where to Start?' : 'ไม่แน่ใจว่าจะเริ่มจากตรงไหน?'}
             </h2>
             <p className="text-[color:var(--ink)] text-base mb-10 max-w-lg mx-auto" style={{ fontWeight: 400 }}>

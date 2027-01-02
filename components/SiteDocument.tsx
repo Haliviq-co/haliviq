@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Script from 'next/script'
+import AdsClickTracker from '@/components/AdsClickTracker'
 import '@/app/globals.css'
 
 // Shared <html> document for the site's root layouts (app/[lang]/layout.tsx and
@@ -34,8 +35,8 @@ export default function SiteDocument({ lang, children }: { lang: 'th' | 'en'; ch
   return (
     <html lang={lang} suppressHydrationWarning>
       <head>
-        {/* Apply the saved theme before first paint so there is no flash. Dark is the default. React does not manage this attribute, so a client re-render cannot reset it. */}
-        <script dangerouslySetInnerHTML={{ __html: "var t='dark';try{var s=localStorage.getItem('haliviq-theme');if(s==='light'||s==='dark')t=s}catch(e){}document.documentElement.setAttribute('data-theme',t)" }} />
+        {/* Apply the saved theme before first paint so there is no flash. Light is the default. React does not manage this attribute, so a client re-render cannot reset it. */}
+        <script dangerouslySetInnerHTML={{ __html: "var t='light';try{var s=localStorage.getItem('haliviq-theme');if(s==='light'||s==='dark')t=s}catch(e){}document.documentElement.setAttribute('data-theme',t)" }} />
         <link rel="preload" href="/fonts/LINESeedSansTH_Th.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/>
         <link rel="preload" href="/fonts/LINESeedSansTH_Rg.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/>
         <link rel="preload" href="/fonts/LINESeedSansTH_Bd.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/>
@@ -45,7 +46,8 @@ export default function SiteDocument({ lang, children }: { lang: 'th' | 'en'; ch
       </head>
       <body>
         {children}
-        <Script async src="https://www.googletagmanager.com/gtag/js?id=AW-18293218603" strategy="afterInteractive"/>
+        <AdsClickTracker />
+        <Script async src="https://www.googletagmanager.com/gtag/js?id=AW-18501969992" strategy="afterInteractive"/>
         <Script id="gtag-init" strategy="afterInteractive">{`
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
@@ -56,7 +58,7 @@ export default function SiteDocument({ lang, children }: { lang: 'th' | 'en'; ch
             ad_personalization: 'denied'
           });
           gtag('js', new Date());
-          gtag('config', 'AW-18293218603');
+          gtag('config', 'AW-18501969992');
         `}</Script>
       </body>
     </html>

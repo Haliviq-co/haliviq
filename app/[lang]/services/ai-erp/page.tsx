@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import ServiceLayout from '@/components/service/ServiceLayout'
 import { type Lang } from '@/lib/i18n'
-import { alt } from '@/lib/seo'
+import { alt, OG_IMAGES } from '@/lib/seo'
 
 export async function generateStaticParams() {
   return [{ lang: 'th' }, { lang: 'en' }]
@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: { lang: Lang } }): 
     ? 'Add AI on top of the ERP you already use: read documents into the system, take orders from chat, ask business data in plain language and more. Start with one job, measure it, then expand.'
     : 'ต่อยอด ERP ที่ใช้อยู่ด้วย AI อ่านเอกสารเข้าระบบ รับออเดอร์จากแชต ถามข้อมูลธุรกิจด้วยภาษาคน และอื่นๆ เริ่มจากหนึ่งงาน วัดผล แล้วค่อยขยาย'
   const url = `https://www.haliviq.com/${params.lang}/services/ai-erp`
-  return { title, description, alternates: alt(url), openGraph: { title, description, url }, twitter: { card: 'summary_large_image', title, description } }
+  return { title, description, alternates: alt(url), openGraph: { title, description, url, images: OG_IMAGES }, twitter: { card: 'summary_large_image', title, description, images: OG_IMAGES } }
 }
 
 export default function Page({ params }: { params: { lang: Lang } }) {
@@ -119,7 +119,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
   const postHeroSlot = (
     <section style={{ background: 'var(--bg)' }}>
       <div className="max-w-7xl mx-auto px-4 lg:px-10 py-16 lg:py-20">
-        <h2 className="t-display mb-8" style={{ color: 'var(--ink)', fontSize: 'clamp(1.75rem,3.5vw,2.5rem)', maxWidth: 820 }}>{demoTitle}</h2>
+        <h2 className="t-display mb-8" style={{ color: 'var(--heading)', fontSize: 'clamp(1.75rem,3.5vw,2.5rem)', maxWidth: 820 }}>{demoTitle}</h2>
         <ol className="grid md:grid-cols-5 gap-3">
           {demo.map((d, i) => (
             <li key={d} className="relative p-5 rounded-2xl" style={{ background: 'rgb(var(--fg) / 0.03)', border: '1px solid rgb(var(--fg) / 0.07)' }}>
@@ -137,7 +137,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
   )
 
   return (
-    <ServiceLayout
+    <ServiceLayout pricing={["erp"]}
       lang={params.lang as Lang}
       badge={badge} title={title} subtitle={subtitle}
       heroDesc={heroDesc} heroBullets={heroBullets}

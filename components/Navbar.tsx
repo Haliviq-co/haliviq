@@ -235,16 +235,16 @@ export default function Navbar({ lang, tr, transparent = false }: Props) {
 
   return (
     <>
-      <header className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 backdrop-blur-xl border-b ${
-        transparent && !scrolled ? 'border-transparent' : 'shadow-sm border-[color:var(--line)]'
+      <header className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b ${
+        transparent && !scrolled ? 'border-transparent' : 'backdrop-blur-xl shadow-sm border-[color:var(--line)]'
       }`} style={{ background: transparent && !scrolled ? 'transparent' : 'color-mix(in srgb, var(--bg) 92%, transparent)' }}>
         {/* Brand gradient hairline across the very top edge */}
         <div className="h-[3px] w-full" style={{background:'linear-gradient(90deg, var(--purple-dark) 0%, var(--purple) 30%, var(--purple-light) 60%, var(--lime) 100%)', opacity: isTransparent && !scrolled ? 1 : 0, transition:'opacity 0.3s'}}/>
-        <div className="max-w-7xl mx-auto px-4 lg:px-6 flex items-center justify-between h-[60px]">
+        <div className="max-w-7xl mx-auto px-4 lg:px-6 flex items-center justify-between h-[52px] lg:h-[60px]">
 
           <Link href={`${prefix}`}>
-            <img src="/haliviq-logo-light.svg" alt="Haliviq" className="logo-for-dark h-9 w-auto transition-all duration-300"/>
-            <img src="/haliviq-logo.svg" alt="" aria-hidden="true" className="logo-for-light h-9 w-auto transition-all duration-300"/>
+            <img src="/haliviq-logo-light.svg" alt="Haliviq" className="logo-for-dark h-6 lg:h-9 w-auto transition-all duration-300"/>
+            <img src="/haliviq-logo.svg" alt="" aria-hidden="true" className="logo-for-light h-6 lg:h-9 w-auto transition-all duration-300"/>
           </Link>
 
           {/* Desktop nav */}
@@ -444,6 +444,7 @@ export default function Navbar({ lang, tr, transparent = false }: Props) {
             </Link>
           </div>
 
+          {/* Mobile: language + theme sit in the header bar, next to the menu button */}
           <div className="lg:hidden flex items-center gap-2">
             <LangSwitcher/>
             <ThemeToggle lang={lang}/>
@@ -460,7 +461,7 @@ export default function Navbar({ lang, tr, transparent = false }: Props) {
       <div className={`fixed inset-0 z-40 transition-all duration-300 lg:hidden ${menuOpen?'opacity-100 visible':'opacity-0 invisible'}`} style={{ background: mobileBg }}>
         <div className="flex flex-col h-full pt-20 pb-10 px-5 overflow-y-auto">
           <nav className="flex flex-col mt-2">
-            <Link href={`${prefix}`} onClick={() => setMenuOpen(false)} className="block py-3 border-b" style={{fontWeight:400,fontSize:"1.15rem", color: 'var(--ink)', borderColor: mobileBorder}}>{n.home}</Link>
+            <Link href={`${prefix}`} onClick={() => setMenuOpen(false)} className="block py-3 border-b" style={{fontWeight:400,fontSize:"1.15rem", color: mobileHeadColor, borderColor: mobileBorder}}>{n.home}</Link>
 
             {/* บริการ accordion */}
             <div className="border-b" style={{ borderColor: mobileBorder }}>

@@ -2,6 +2,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { t, type Lang } from '@/lib/i18n'
+import { PRICING, DISCOUNT_PCT } from '@/lib/pricing-data'
+import { trackConversion } from '@/lib/ads'
 
 // A free, rule-based assistant. It answers from the FAQ already on the site, so it has no API cost.
 // Optional dashboard: set NEXT_PUBLIC_CHAT_LOG_URL to a Google Apps Script web-app URL and each question is
@@ -25,6 +27,22 @@ const START_Q = /(อยากมี|ต้องการมี|อยากท
 
 // What the visitor is asking about, so price / time / "can you do X" questions get an answer about THAT service,
 // instead of being matched to the website FAQ just because they share words like "ราคา" or "ทำ".
+
+// Starting prices for Havy, from the same data as the pricing pages. Thai visitors get THB, English visitors USD.
+const PRICE_KEY: Record<string, string> = { chatbot: 'ai', line: 'line', app: 'app', erp: 'crm', ai: 'ai', seo: 'seo', brand: 'brand', design: 'ux', web: 'web' }
+const PRICE_PAGE: Record<string, string> = { chatbot: 'ai', line: 'line-mini-apps', app: 'mobile-apps', erp: 'erp-crm', ai: 'ai', seo: 'seo-aeo-geo', brand: 'branding', design: 'ux-ui-design', web: 'web-development' }
+function startPrice(prodKey: string, en: boolean): string | null {
+  const svc = PRICING.find((s) => s.key === PRICE_KEY[prodKey])
+  if (!svc) return null
+  const vals = svc.tiers.map((x) => (en ? x.us : x.th)).filter((v): v is number => v != null)
+  if (!vals.length) return null
+  const base = Math.min(...vals)
+  const step = en ? (base >= 10000 ? 100 : base >= 1000 ? 50 : 10) : base >= 100000 ? 1000 : 500
+  const sale = DISCOUNT_PCT > 0 ? Math.round((base * (1 - DISCOUNT_PCT / 100)) / step) * step : base
+  const monthly = svc.tiers.some((x) => x.monthly)
+  const n = sale.toLocaleString('en-US')
+  return en ? `$${n}${monthly ? ' per month' : ''}` : `${n} บาท${monthly ? 'ต่อเดือน' : ''}`
+}
 type Prod = { k: string; re: RegExp; chip: string; chipEn: string; th: string; en: string; fTh: string; fEn: string; qTh: string; qEn: string; capTh: string; capEn: string }
 const PRODUCTS: Prod[] = [
   { k: 'chatbot', re: /แชท\s?บอท|แชตบอท|chat\s?bot|บอทตอบ/i, chip: 'แชทบอท', chipEn: 'Chatbot', th: 'แชทบอท', en: 'a chatbot',
@@ -165,6 +183,7 @@ const ROUTES: Route[] = [
   { p: 'services', th: 'บริการทั้งหมด', en: 'All services', k: 'บริการ services' },
   { p: 'services/web-mobile', th: 'เว็บและแอปมือถือ', en: 'Web & mobile apps', k: 'ทำเว็บ เว็บไซต์ แอปมือถือ แอปพลิเคชัน website mobile app ios android' },
   { p: 'services/web-development', th: 'พัฒนาเว็บ', en: 'Web development', k: 'พัฒนาเว็บ เว็บแอป web development web app' },
+  { p: 'services/hospital-website', th: 'เว็บไซต์โรงพยาบาล', en: 'Hospital websites', k: 'เว็บโรงพยาบาล คลินิก นัดหมายแพทย์ ระบบนัดหมาย hospital clinic website booking telemedicine his' },
   { p: 'services/ecommerce', th: 'อีคอมเมิร์ซ', en: 'E-commerce', k: 'อีคอมเมิร์ซ ร้านออนไลน์ ขายของออนไลน์ ecommerce e-commerce online store' },
   { p: 'services/ux-ui-design', th: 'ออกแบบ UX/UI', en: 'UX/UI design', k: 'ออกแบบ ux ui ดีไซน์ design' },
   { p: 'services/user-research', th: 'วิจัยผู้ใช้', en: 'User research', k: 'วิจัยผู้ใช้ user research สัมภาษณ์ผู้ใช้' },
@@ -464,6 +483,7 @@ export default function ChatBot({ lang }: { lang: Lang }) {
       const d = await r.json().catch(() => ({}))
       if (r.ok && d.ok) {
         setLeadDone(true)
+        trackConversion('chat_lead')
         setMsgs((m) => [...m, { from: 'bot', fresh: true, noChips: true, text: isEN ? 'Thank you. I have passed your details and what we talked about to the team, so you will not need to repeat yourself. They will contact you soon. You can keep asking me anything in the meantime.' : 'ขอบคุณครับ ผมส่งข้อมูลและเรื่องที่คุยกันให้ทีมงานแล้ว คุณไม่ต้องเล่าซ้ำ ทีมจะติดต่อกลับเร็ว ๆ นี้ครับ ระหว่างนี้ถามผมต่อได้เลย' }])
       } else {
         setLeadErr(isEN ? 'Sorry, I could not send it just now. Please use one of the channels above.' : 'ขออภัยครับ ส่งไม่สำเร็จในตอนนี้ ลองใช้ช่องทางด้านบนได้เลยครับ')
@@ -592,19 +612,30 @@ export default function ChatBot({ lang }: { lang: Lang }) {
     if (q.length < 120 && PRICE_W.test(q) && !PRICE_SKIP.test(q) && !(TIME_W.test(q) && !PRICE_EXPLICIT.test(q))) {
       const pr = prodOf(q)
       if (pr) {
+        const sp = startPrice(pr.k, isEN)
+        const disc = DISCOUNT_PCT > 0 ? (isEN ? ` after our ${DISCOUNT_PCT}% launch discount` : ` (ลด ${DISCOUNT_PCT}% แล้ว)`) : ''
         return {
           idx: -1,
-          text: isEN
-            ? `The price of ${pr.en} depends on ${pr.fEn}. I would rather not guess a number and get it wrong. ${pr.qEn} Tell the team roughly what you need and they will give you a clear estimate for free, with no cost for the first chat.`
-            : `ราคา${pr.th}ขึ้นอยู่กับ${pr.fTh}ครับ ผมไม่อยากเดาตัวเลขให้คลาดเคลื่อน ${pr.qTh} เล่าให้ทีมฟังคร่าว ๆ แล้วเราจะประเมินราคาที่ชัดเจนให้ฟรี ไม่มีค่าใช้จ่ายในการคุยครั้งแรกครับ`,
+          text: sp
+            ? isEN
+              ? `${pr.en.charAt(0).toUpperCase() + pr.en.slice(1)} starts at ${sp}${disc}. The final price depends on ${pr.fEn}, and the team confirms it after a free 30-minute call. ${pr.qEn}`
+              : `${pr.th}เริ่มต้นที่ ${sp}${disc}ครับ ราคาจริงขึ้นอยู่กับ${pr.fTh} ทีมจะสรุปให้หลังคุยฟรี 30 นาทีครับ ${pr.qTh}`
+            : isEN
+              ? `The price of ${pr.en} depends on ${pr.fEn}. ${pr.qEn} Tell the team roughly what you need and they will give you a clear estimate for free.`
+              : `ราคา${pr.th}ขึ้นอยู่กับ${pr.fTh}ครับ ${pr.qTh} เล่าให้ทีมฟังคร่าว ๆ แล้วเราจะประเมินราคาให้ฟรีครับ`,
+          links: [
+            { label: isEN ? 'See packages and prices' : 'ดูแพ็กเกจและราคา', href: `/${lang}/services/${PRICE_PAGE[pr.k] || ''}#pricing` },
+            { label: isEN ? 'All prices' : 'ราคาทุกบริการ', href: `/${lang}/pricing` },
+          ],
           agent: true,
         }
       }
       return {
         idx: -1,
         text: isEN
-          ? 'Pricing depends on what you need, and I would rather not guess. What are you interested in? Tap one below, or ask the team.'
-          : 'ราคาขึ้นอยู่กับงานที่ต้องการครับ ผมไม่อยากเดาให้ผิด สนใจทำอะไรอยู่ครับ กดเลือกได้เลย หรือสอบถามแอดมินได้ครับ',
+          ? 'Every service has starting prices on our pricing page. Which one are you interested in? Tap one below and I will tell you where it starts.'
+          : 'ทุกบริการมีราคาเริ่มต้นอยู่ในหน้าราคาครับ สนใจบริการไหนครับ กดเลือกด้านล่าง แล้วผมจะบอกราคาเริ่มต้นให้ครับ',
+        links: [{ label: isEN ? 'All prices' : 'ดูราคาทุกบริการ', href: `/${lang}/pricing` }],
         choices: [
           ...PRODUCTS.map((x) => ({ key: 'svc:' + x.k, label: isEN ? x.chipEn : x.chip })),
           { key: 'agent', label: isEN ? '💬 Talk to the team' : '💬 คุยกับแอดมิน' },
@@ -846,8 +877,8 @@ export default function ChatBot({ lang }: { lang: Lang }) {
                   <BotBubble text={m.text} fresh={m.fresh} onTick={toEnd}>
                 {(m.agent || m.meet) && (
                   <div className="flex flex-col gap-2 mt-2">
-                    {m.agent && CHANNELS.map((c) => (
-                      <a key={c.id} href={c.href} onClick={() => copySummary(c.label)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 px-3.5 py-2 rounded-2xl text-[13px]" style={{ background: c.bg, color: '#fff', fontWeight: 600 }}>
+                    {m.agent && CHANNELS.filter((c) => isEN || c.id !== 'whatsapp').map((c) => (
+                      <a key={c.id} href={isEN && c.id === 'whatsapp' ? 'https://wa.me/12063793643' : c.href} onClick={() => copySummary(c.label)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 px-3.5 py-2 rounded-2xl text-[13px]" style={{ background: c.bg, color: '#fff', fontWeight: 600 }}>
                         <ChannelIcon id={c.id} />{isEN ? `Chat on ${c.label}` : `คุยทาง ${c.label}`}
                       </a>
                     ))}

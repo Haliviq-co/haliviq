@@ -6,7 +6,7 @@ type Props = { lang: Lang; tr: T }
 
 export default function FeaturedWork({ lang, tr }: Props) {
   const fw = (tr as any).featuredWork
-  const items = fw.items as { tag: string; title: string; desc: string; img: string }[]
+  const items = fw.items as { tag: string; title: string; desc: string; img: string; slug?: string }[]
   const prefix = `/${lang}`
 
   return (
@@ -20,7 +20,7 @@ export default function FeaturedWork({ lang, tr }: Props) {
       />
 
       <div className="relative max-w-7xl mx-auto px-4 lg:px-10">
-        <h2 className="t-display mb-14 lg:mb-20" style={{ color: 'var(--ink)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
+        <h2 className="t-display mb-14 lg:mb-20" style={{ color: 'var(--heading)', fontSize: 'clamp(2.25rem,4.5vw,3.5rem)' }}>
           {fw.h2}
         </h2>
 
@@ -61,7 +61,7 @@ export default function FeaturedWork({ lang, tr }: Props) {
                   >
                     {it.tag}
                   </p>
-                  <h3 className="t-display mb-5" style={{ color: 'var(--ink)', fontSize: 'clamp(1.6rem,2.8vw,2.4rem)', lineHeight: 1.15 }}>
+                  <h3 className="t-display mb-5" style={{ color: 'var(--heading)', fontSize: 'clamp(1.6rem,2.8vw,2.4rem)', lineHeight: 1.15 }}>
                     {it.title}
                   </h3>
                   <p className="t-body mb-9" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1rem', lineHeight: 1.75, maxWidth: 460 }}>
@@ -69,11 +69,11 @@ export default function FeaturedWork({ lang, tr }: Props) {
                   </p>
                   <div>
                     <Link
-                      href={`${prefix}/work`}
+                      href={it.slug ? `${prefix}/case-studies/${it.slug}` : `${prefix}/work`}
                       className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm"
                       style={{ background: 'rgb(var(--fg) / 0.08)', color: 'var(--ink)', fontWeight: 500 }}
                     >
-                      {fw.viewProject}
+                      {it.slug ? fw.viewProject : fw.viewAll}
                       <svg width="15" height="15" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2v6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
                     </Link>
                   </div>

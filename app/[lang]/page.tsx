@@ -6,6 +6,7 @@ import WhatWeDo from '@/components/WhatWeDo'
 import FlowDiagram from '@/components/FlowDiagram'
 import Testimonials from '@/components/Testimonials'
 import Clients from '@/components/Clients'
+import AdVideo from '@/components/AdVideo'
 import Work from '@/components/Work'
 import FeaturedWork from '@/components/FeaturedWork'
 import PortfolioGallery from '@/components/PortfolioGallery'
@@ -47,12 +48,15 @@ export default function HomePage({ params }: { params: { lang: string } }) {
         email: 'info@haliviq.com',
         address: {
           '@type': 'PostalAddress',
-          streetAddress: 'Spaces Building, Phaya Thai Road, 4th Floor, Room 402, Ratchathewi',
+          streetAddress: 'True Digital Park East, 101 Sukhumvit Road, Bang Chak, Phra Khanong',
           addressLocality: 'Bangkok',
-          postalCode: '10400',
+          postalCode: '10260',
           addressCountry: 'TH',
         },
-        areaServed: ['TH', 'SG', 'MY', 'ID', 'VN', 'PH'],
+        areaServed: [
+          ...['Bangkok', 'Nonthaburi', 'Pathum Thani', 'Samut Prakan', 'Samut Sakhon', 'Nakhon Pathom'].map((name) => ({ '@type': 'AdministrativeArea', name: `${name}, Thailand` })),
+          ...['TH', 'SG', 'MY', 'ID', 'VN', 'PH'].map((name) => ({ '@type': 'Country', name })),
+        ],
         knowsAbout: ['UX/UI design', 'Artificial intelligence', 'Web development', 'Mobile app development', 'PDPA compliance'],
         sameAs: [lang === 'en' ? 'https://www.facebook.com/haliviqco' : 'https://www.facebook.com/haliviq', lang === 'en' ? 'https://www.instagram.com/haliviq.co' : 'https://www.instagram.com/haliviq.asia', 'https://lin.ee/zyTrkx4'],
       },
@@ -73,6 +77,7 @@ export default function HomePage({ params }: { params: { lang: string } }) {
       <Navbar lang={lang} tr={tr} transparent />
       <Hero lang={lang} tr={tr} />
       <Clients lang={lang} tr={tr} />
+      <AdVideo lang={lang} />
       <CoreSkills lang={lang} tr={tr} />
       <FeaturedWork lang={lang} tr={tr} />
       <WhatWeDo lang={lang} tr={tr} />

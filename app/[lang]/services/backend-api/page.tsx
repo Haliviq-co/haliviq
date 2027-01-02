@@ -1,8 +1,26 @@
+import type { Metadata } from 'next'
+import { alt, OG_IMAGES } from '@/lib/seo'
 import ServiceLayout from '@/components/service/ServiceLayout'
 import { type Lang } from '@/lib/i18n'
 
 export async function generateStaticParams() {
   return [{ lang: 'th' }, { lang: 'en' }]
+}
+
+export async function generateMetadata({ params }: { params: { lang: Lang } }): Promise<Metadata> {
+  const isEN = params.lang === 'en'
+  const title = isEN ? 'Backend & API Development Services | Haliviq' : 'รับพัฒนา Backend และ API ที่ปลอดภัย รองรับการขยาย | Haliviq'
+  const description = isEN
+    ? 'Haliviq designs and builds the APIs, databases and background jobs behind your web and mobile apps: secure authentication, documented APIs and room to scale.'
+    : 'รับออกแบบและพัฒนา Backend, REST/GraphQL API และฐานข้อมูลสำหรับเว็บและแอป มีระบบยืนยันตัวตนที่ปลอดภัย เอกสาร API ครบ และรองรับผู้ใช้ที่เพิ่มขึ้น'
+  const url = `https://www.haliviq.com/${params.lang}/services/backend-api`
+  return {
+    title,
+    description,
+    alternates: alt(url),
+    openGraph: { title, description, url, images: OG_IMAGES },
+    twitter: { card: 'summary_large_image', title, description, images: OG_IMAGES },
+  }
 }
 
 export default function Page({ params }: { params: { lang: Lang } }) {

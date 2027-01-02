@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { type Lang, type T } from '@/lib/i18n'
 
 type Props = { lang: Lang; tr: T }
-type Item = { tag: string; title: string; img: string }
+type Item = { tag: string; title: string; img: string; slug?: string }
 
 const gradients = [
   'linear-gradient(135deg, var(--purple) 0%, var(--purple-light) 100%)',
@@ -15,7 +15,7 @@ const gradients = [
 function GalleryCard({ it, prefix, height, index }: { it: Item; prefix: string; height: number; index: number }) {
   return (
     <Link
-      href={`${prefix}/work`}
+      href={it.slug ? `${prefix}/case-studies/${it.slug}` : `${prefix}/work`}
       className="group relative rounded-2xl overflow-hidden block"
       style={{ height, background: '#141329', border: '1px solid rgb(var(--fg) / 0.08)' }}
     >
@@ -50,7 +50,7 @@ function GalleryCard({ it, prefix, height, index }: { it: Item; prefix: string; 
         >
           {it.tag}
         </p>
-        <h3 style={{ color: 'var(--ink)', fontWeight: 500, fontSize: '0.95rem', lineHeight: 1.3 }}>{it.title}</h3>
+        <h3 style={{ color: 'var(--heading)', fontWeight: 500, fontSize: '0.95rem', lineHeight: 1.3 }}>{it.title}</h3>
       </div>
     </Link>
   )
@@ -65,7 +65,7 @@ export default function PortfolioGallery({ lang, tr }: Props) {
     <section className="relative overflow-hidden pb-24 lg:pb-32" style={{ background: 'var(--bg)' }}>
       <div className="relative max-w-7xl mx-auto px-4 lg:px-10">
         <div className="flex flex-wrap items-end justify-between gap-6 mb-10 lg:mb-12">
-          <h2 className="t-display" style={{ color: 'var(--ink)', fontSize: 'clamp(1.75rem,3.2vw,2.5rem)' }}>
+          <h2 className="t-display" style={{ color: 'var(--heading)', fontSize: 'clamp(1.75rem,3.2vw,2.5rem)' }}>
             {pg.h2}
           </h2>
         </div>

@@ -16,7 +16,7 @@ export default function LegalPage({ lang, title, sections, intro }: { lang: Lang
           <div className="absolute -top-40 -left-32 w-[560px] h-[560px] rounded-full pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(123,110,246,0.28) 0%, transparent 70%)', filter: 'blur(20px)' }} />
           <div className="relative max-w-3xl mx-auto px-6 lg:px-10 pt-20 lg:pt-28 pb-16 text-center">
             <p className="t-label mb-5" style={{ color: 'rgb(var(--fg) / 0.6)' }}>{isEN ? 'Legal' : 'กฎหมาย'}</p>
-            <h1 className="t-display text-[clamp(2.4rem,5vw,4rem)] leading-relaxed mb-5" style={{ color: 'var(--ink)' }}>{title}</h1>
+            <h1 className="t-display text-[clamp(2.4rem,5vw,4rem)] leading-relaxed mb-5" style={{ color: 'var(--heading)' }}>{title}</h1>
             <p className="text-sm" style={{ color: 'rgb(var(--fg) / 0.5)', fontWeight: 400 }}>{isEN ? 'Last updated: October 5, 2026' : 'ปรับปรุงล่าสุด: 5 ตุลาคม 2569'}</p>
           </div>
         </section>
@@ -38,7 +38,7 @@ export default function LegalPage({ lang, title, sections, intro }: { lang: Lang
             <div className="space-y-12">
               {sections.map((s, i) => (
                 <div key={s.title} id={`section-${i + 1}`} className="scroll-mt-28">
-                  <h2 className="mb-4" style={{ color: 'var(--ink)', fontWeight: 500, fontSize: '1.4rem' }}>{s.title}</h2>
+                  <h2 className="mb-4" style={{ color: 'var(--heading)', fontWeight: 500, fontSize: '1.4rem' }}>{s.title}</h2>
                   {s.body && <p className="leading-relaxed mb-4" style={{ color: 'rgb(var(--fg) / 0.72)', fontSize: '1rem', fontWeight: 400 }}>{s.body}</p>}
                   {s.items && (
                     <ul className="space-y-2.5 mb-4">

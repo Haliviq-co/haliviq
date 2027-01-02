@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { caseStudies } from '@/lib/case-studies-data'
 import { articles } from '@/lib/blog-data'
 import { tilNotes } from '@/lib/til-data'
+import { WA_CITIES } from '@/lib/wa-cities'
 
 const BASE_URL = 'https://www.haliviq.com'
 
@@ -11,6 +12,7 @@ const staticRoutes = [
   'careers',
   'case-studies',
   'contact',
+  'pricing',
   'industries',
   'industries/aerospace-defense',
   'industries/agriculture',
@@ -46,6 +48,7 @@ const staticRoutes = [
   'services/design-systems',
   'services/digital-transformation',
   'services/ecommerce',
+  'services/hospital-website',
   'services/enterprise-solutions',
   'services/erp-crm',
   'services/ai-erp',
@@ -109,6 +112,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.6,
       })
     }
+  }
+
+  // English-only US local pages
+  entries.push({ url: `${BASE_URL}/en/web-design`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 })
+  for (const c of WA_CITIES) {
+    entries.push({ url: `${BASE_URL}/en/web-design/${c.slug}`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 })
   }
 
   return entries

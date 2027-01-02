@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import SiteGallery from '@/components/SiteGallery'
 import FAQ from '@/components/FAQ'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
@@ -121,7 +122,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
               {c.badge}
             </span>
 
-            <h1 className="t-display leading-relaxed text-[clamp(2.1rem,4.6vw,3.6rem)] mb-6" style={{ color: 'var(--ink)' }}>
+            <h1 className="t-display text-[clamp(1.5rem,3.2vw,2.5rem)] mb-6" style={{ color: 'var(--heading)', lineHeight: 1.4 }}>
               {c.h1}
             </h1>
 
@@ -163,10 +164,12 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
           </div>
         </section>
 
+        <SiteGallery slug={project.slug} lang={lang} client={c.client} />
+
         {/* Objectives */}
         <section className="pb-16 lg:pb-24">
           <div className="max-w-5xl mx-auto px-6 lg:px-10">
-            <h2 className="t-display leading-relaxed text-[clamp(1.5rem,2.8vw,2.1rem)] mb-6" style={{ color: 'var(--ink)' }}>
+            <h2 className="t-display leading-relaxed text-[clamp(1.5rem,2.8vw,2.1rem)] mb-6" style={{ color: 'var(--heading)' }}>
               {c.objectivesHeading}
             </h2>
             <div className="rounded-2xl p-8" style={{ background: 'rgb(var(--fg) / 0.03)', border: '1px solid rgb(var(--fg) / 0.08)' }}>
@@ -185,7 +188,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
         {/* Deliverables */}
         <section className="pb-16 lg:pb-24">
           <div className="max-w-5xl mx-auto px-6 lg:px-10">
-            <h2 className="t-display leading-relaxed text-[clamp(1.5rem,2.8vw,2.1rem)] mb-6" style={{ color: 'var(--ink)' }}>
+            <h2 className="t-display leading-relaxed text-[clamp(1.5rem,2.8vw,2.1rem)] mb-6" style={{ color: 'var(--heading)' }}>
               {c.deliverablesHeading}
             </h2>
             <div className="rounded-2xl p-8" style={{ background: 'rgb(var(--fg) / 0.03)', border: '1px solid rgb(var(--fg) / 0.08)' }}>
@@ -204,10 +207,10 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
         {/* Approach */}
         <section className="pb-16 lg:pb-24">
           <div className="max-w-5xl mx-auto px-6 lg:px-10">
-            <h2 className="t-display leading-relaxed text-[clamp(1.5rem,2.8vw,2.1rem)] mb-10" style={{ color: 'var(--ink)' }}>
+            <h2 className="t-display leading-relaxed text-[clamp(1.5rem,2.8vw,2.1rem)] mb-10" style={{ color: 'var(--heading)' }}>
               {c.approachHeading}
             </h2>
-            <div className="grid sm:grid-cols-2 gap-5">
+            <div className="card-slider">
               {c.approach.map((step, i) => (
                 <div key={step.title} className="rounded-2xl p-7" style={{ background: 'rgb(var(--fg) / 0.03)', border: '1px solid rgb(var(--fg) / 0.08)' }}>
                   <span
@@ -227,7 +230,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
         {/* Tech */}
         <section className="pb-16 lg:pb-24">
           <div className="max-w-5xl mx-auto px-6 lg:px-10">
-            <h2 className="t-display leading-relaxed text-[clamp(1.5rem,2.8vw,2.1rem)] mb-6" style={{ color: 'var(--ink)' }}>
+            <h2 className="t-display leading-relaxed text-[clamp(1.5rem,2.8vw,2.1rem)] mb-6" style={{ color: 'var(--heading)' }}>
               {c.techHeading}
             </h2>
             <div className="flex flex-wrap gap-3">
@@ -248,7 +251,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
         {/* Results */}
         <section className="pb-16 lg:pb-24">
           <div className="max-w-5xl mx-auto px-6 lg:px-10">
-            <h2 className="t-display leading-relaxed text-[clamp(1.5rem,2.8vw,2.1rem)] mb-6" style={{ color: 'var(--ink)' }}>
+            <h2 className="t-display leading-relaxed text-[clamp(1.5rem,2.8vw,2.1rem)] mb-6" style={{ color: 'var(--heading)' }}>
               {c.resultsHeading}
             </h2>
             <ul className="flex flex-col gap-3">
@@ -265,7 +268,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
         {/* FAQ */}
         <section className="pb-24 lg:pb-32">
           <div className="max-w-5xl mx-auto px-6 lg:px-10">
-            <FAQ embedded lang={lang} h2={c.faqHeading} subtitle={lang === 'en' ? 'Short answers about this project.' : 'คำตอบสั้น ๆ เกี่ยวกับโปรเจกต์นี้'} items={c.faq.map((f) => ({ q: f.question, a: f.answer }))} />
+            <FAQ schema={false} embedded lang={lang} h2={c.faqHeading} subtitle={lang === 'en' ? 'Short answers about this project.' : 'คำตอบสั้น ๆ เกี่ยวกับโปรเจกต์นี้'} items={c.faq.map((f) => ({ q: f.question, a: f.answer }))} />
 
             <div className="mt-14 text-center">
               <Link

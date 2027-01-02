@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import ServiceLayout from '@/components/service/ServiceLayout'
 import { type Lang } from '@/lib/i18n'
-import { alt } from '@/lib/seo'
+import { alt, OG_IMAGES } from '@/lib/seo'
 import Link from 'next/link'
 
 export async function generateStaticParams() {
@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: { params: { lang: Lang } }): 
   const isEN = params.lang === 'en'
   const title = isEN
     ? 'ERP & CRM Implementation Company in Bangkok | Haliviq'
-    : 'รับติดตั้ง ERP และ CRM กรุงเทพฯ | Haliviq'
+    : 'บริษัทรับติดตั้ง ERP และ CRM ที่ปรึกษาระบบ ERP | Haliviq'
   const description = isEN
     ? 'ERP and CRM implementation in Thailand: platform selection, Odoo, SAP, Salesforce or HubSpot setup, data migration, workflow automation, and staff training.'
     : 'Haliviq รับติดตั้งและปรับแต่ง ERP กับ CRM ในไทย ช่วยเลือกแพลตฟอร์ม ตั้งค่า Odoo SAP Salesforce HubSpot ย้ายข้อมูลเก่า ทำ Workflow อนุมัติ และอบรมทีม'
@@ -21,8 +21,8 @@ export async function generateMetadata({ params }: { params: { lang: Lang } }): 
     title,
     description,
     alternates: alt(url),
-    openGraph: { title, description, url },
-    twitter: { card: 'summary_large_image', title, description },
+    openGraph: { title, description, url, images: OG_IMAGES },
+    twitter: { card: 'summary_large_image', title, description, images: OG_IMAGES },
   }
 }
 
@@ -30,8 +30,8 @@ export default function Page({ params }: { params: { lang: Lang } }) {
   const isEN = params.lang === 'en'
 
   const badge    = isEN ? 'Enterprise Systems / ERP & CRM'  : 'Enterprise Systems / ERP & CRM'
-  const title    = isEN ? 'Manage Your Business'  : 'บริหารธุรกิจด้วย'
-  const subtitle = isEN ? 'With Intelligent Systems'    : 'ระบบอัจฉริยะ'
+  const title    = isEN ? 'Manage Your Business'  : 'รับติดตั้ง ERP และ CRM'
+  const subtitle = isEN ? 'With Intelligent Systems'    : 'บริหารธุรกิจด้วยระบบอัจฉริยะ'
   const heroDesc = isEN ? 'When finance keeps one spreadsheet, sales keeps another, and the warehouse relies on a third, nobody is looking at the same numbers. Haliviq sets up and tailors ERP and CRM systems so orders, stock, invoices, customers, and approvals all live in one place. We help you choose between platforms such as Odoo, SAP, Microsoft Dynamics, Salesforce, HubSpot, or Zoho, configure the one that fits, move your old data across, and train your people until they are comfortable using it.'  : 'ถ้าฝ่ายการเงินมี Spreadsheet ชุดหนึ่ง ฝ่ายขายมีอีกชุด และคลังสินค้าก็ใช้อีกไฟล์ ก็ไม่มีใครได้ดูตัวเลขชุดเดียวกันจริงๆ Haliviq ช่วยติดตั้งและปรับแต่ง ERP กับ CRM ให้ออเดอร์ สต็อก ใบแจ้งหนี้ ข้อมูลลูกค้า และการอนุมัติ อยู่ที่เดียวกันทั้งหมด เราช่วยเทียบแพลตฟอร์มอย่าง Odoo, SAP, Microsoft Dynamics, Salesforce, HubSpot หรือ Zoho ว่าตัวไหนเหมาะกับคุณ ตั้งค่าตัวที่เลือก ย้ายข้อมูลเก่าเข้ามา แล้วอยู่ช่วยสอนจนทีมใช้งานได้คล่อง'
   const whyTitle = isEN ? 'Why disconnected systems limit your potential'    : 'ทำไมระบบที่ไม่เชื่อมกันถึงดึงธุรกิจให้ช้าลง'
   const whyDesc  = isEN ? 'Finance, sales, operations, and HR each tend to grow their own tools and spreadsheets. The result is the same customer typed in three places, month-end figures that take days to reconcile, and managers deciding on reports that were already out of date when they opened them. None of it looks urgent on any single day, but it adds up to hours of lost time per person every week.'  : 'ฝ่ายการเงิน ฝ่ายขาย ฝ่ายปฏิบัติการ และ HR มักค่อยๆ มีเครื่องมือกับ Spreadsheet ของตัวเองขึ้นมา ผลที่ตามมาคือลูกค้าคนเดียวถูกพิมพ์ลงสามที่ ตัวเลขปิดงวดต้องใช้หลายวันกว่าจะกระทบยอดตรงกัน และผู้บริหารต้องตัดสินใจจากรายงานที่ล้าหลังตั้งแต่ตอนเปิดดู ไม่มีวันไหนที่ดูเป็นเรื่องด่วน แต่รวมกันแล้วทำให้แต่ละคนเสียเวลาไปหลายชั่วโมงทุกสัปดาห์'
@@ -167,16 +167,16 @@ export default function Page({ params }: { params: { lang: Lang } }) {
     <section className="relative overflow-hidden" style={{ background: 'var(--bg)' }}>
       <div className="relative max-w-7xl mx-auto px-4 lg:px-10 py-16 lg:py-24">
         <p className="mb-5 text-xs tracking-widest uppercase" style={{ color: 'var(--accent-2)', fontWeight: 600 }}>{aiTag}</p>
-        <h2 className="t-display mb-4" style={{ color: 'var(--ink)', fontSize: 'clamp(2rem,4vw,3rem)' }}>{aiTitle}</h2>
+        <h2 className="t-display mb-4" style={{ color: 'var(--heading)', fontSize: 'clamp(2rem,4vw,3rem)' }}>{aiTitle}</h2>
         <p className="mb-12" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1.15rem', maxWidth: 780 }}>{aiIntro}</p>
 
-        <div className="grid md:grid-cols-3 gap-5">
+        <div className="card-slider card-slider-3">
           {aiJobs.map((j) => (
             <div key={j.title} className="p-7 rounded-2xl" style={{ background: 'rgb(var(--fg) / 0.03)', border: '1px solid rgb(var(--fg) / 0.07)' }}>
               <div className="w-11 h-11 rounded-xl flex items-center justify-center mb-4" style={{ background: 'rgba(123,110,246,0.15)' }}>
                 <i className={`ti ${j.icon}`} style={{ fontSize: 20, color: 'var(--accent)' }} aria-hidden="true" />
               </div>
-              <h3 className="mb-2" style={{ color: 'var(--ink)', fontWeight: 600, fontSize: '1.25rem' }}>{j.title}</h3>
+              <h3 className="mb-2" style={{ color: 'var(--heading)', fontWeight: 600, fontSize: '1.25rem' }}>{j.title}</h3>
               <p className="leading-relaxed" style={{ color: 'rgb(var(--fg) / 0.85)', fontSize: '1.05rem' }}>{j.desc}</p>
             </div>
           ))}
@@ -191,7 +191,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
   )
 
   return (
-    <ServiceLayout
+    <ServiceLayout pricing={["crm", "erp"]}
       lang={params.lang as Lang}
       badge={badge} title={title} subtitle={subtitle}
       heroDesc={heroDesc} heroBullets={heroBullets}

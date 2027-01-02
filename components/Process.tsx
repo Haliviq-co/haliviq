@@ -13,14 +13,14 @@ export default function Process({ tr }: Props) {
             <span style={{background:'linear-gradient(135deg,var(--purple),var(--lime))',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent',backgroundClip:'text'}}>{p.h2b}</span>
           </h2>
         </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="card-slider card-slider-4">
           {p.steps.map((s) => (
             <div key={s.no} className="card p-7 group">
               <div className="flex items-center justify-between mb-4">
                 <span style={{fontWeight:700,fontSize:'3rem',lineHeight:1,background:'linear-gradient(135deg,var(--purple),var(--lime))',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent',backgroundClip:'text'}}>{s.no}</span>
                 <span className="pill text-xs">{s.time}</span>
               </div>
-              <h3 className="text-[color:var(--ink)] leading-snug mb-3 group-hover:text-[var(--purple)] transition-colors" style={{fontWeight:500,fontSize:'1.3rem'}}>{s.title}</h3>
+              <h3 className="text-[color:var(--heading)] leading-snug mb-3 group-hover:text-[var(--purple)] transition-colors" style={{fontWeight:500,fontSize:'1.3rem'}}>{s.title}</h3>
               <p className="t-body" style={{fontSize:'0.82rem',fontWeight:400}}>{s.desc}</p>
             </div>
           ))}

@@ -19,7 +19,7 @@ export default function CoreSkills({ lang, tr }: Props) {
   return (
     <section style={{ background: SECTION_BG }} className="py-24 lg:py-32 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 lg:px-10 mb-20 fade-up">
-        <h2 className="t-display text-[clamp(2.25rem,4.5vw,3.5rem)] mb-3" style={{ color: 'var(--ink)' }}>{cs.h2}</h2>
+        <h2 className="t-display text-[clamp(2.25rem,4.5vw,3.5rem)] mb-3" style={{ color: 'var(--heading)' }}>{cs.h2}</h2>
         <p className="mb-6" style={{ fontFamily: 'var(--font-main)', fontWeight: 500, fontSize: '1.15rem', color: 'var(--accent-2)' }}>{cs.subtitle}</p>
         <p className="max-w-2xl" style={{ fontWeight: 400, fontSize: '1.05rem', lineHeight: 1.75, color: 'rgb(var(--fg) / 0.75)' }}>{lang === 'th' ? String(cs.desc).split(' ').map((w: string, i: number, a: string[]) => (<span key={i}><span className="inline-block">{w}</span>{i < a.length - 1 ? ' ' : ''}</span>)) : cs.desc}</p>
       </div>
@@ -442,7 +442,7 @@ export default function CoreSkills({ lang, tr }: Props) {
 
               {/* Text content */}
               <div className="flex-1 w-full pt-1">
-                <h3 className="t-display text-[clamp(1.4rem,2.2vw,1.85rem)] mb-3" style={{ color: 'var(--ink)' }}>{g.heading}</h3>
+                <h3 className="t-display text-[clamp(1.4rem,2.2vw,1.85rem)] mb-3" style={{ color: 'var(--heading)' }}>{g.heading}</h3>
                 <p className="mb-4 max-w-xl" style={{ fontWeight: 400, fontSize: '0.95rem', lineHeight: 1.7, color: 'rgb(var(--fg) / 0.75)' }}>
                   {g.desc}
                 </p>

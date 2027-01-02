@@ -472,6 +472,85 @@ export const caseStacks: Record<string, CaseStack> = {
     ],
     "infra": []
   },
+  "folium": {
+    "languages": ["Liquid", "HTML", "CSS", "JavaScript"],
+    "frameworks": ["Shopify"],
+    "infra": ["Shopify hosting", "CDN"],
+    "solutions": [
+      {
+        "problem": { "th": "แบรนด์จิวเวลรี่ชั้นสูงต้องการร้านค้าออนไลน์ที่ไม่ดูเป็นแคตตาล็อกสินค้า", "en": "A fine jewelry house needed an online store that does not feel like a catalogue" },
+        "solution": { "th": "หน้าแรกเล่าเรื่องทีละคอลเลกชันด้วยภาพใหญ่และตัวอักษรเซอริฟ แล้วพาไปหน้าสินค้าในคลิกเดียว ทั้งบนมือถือและเดสก์ท็อป", "en": "The home page tells one collection at a time with large imagery and serif type, then leads to the products in one click, on phone and desktop alike." },
+        "images": ["/images/case-studies/folium/m-1.jpg", "/images/case-studies/folium/m-2.jpg", "/images/case-studies/folium/m-3.jpg"]
+      }
+    ]
+  },
+  "outsider-artist": {
+    "languages": [
+      "Liquid",
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "frameworks": [
+      "Shopify"
+    ],
+    "infra": [
+      "Shopify hosting",
+      "CDN"
+    ],
+    "solutions": [
+      {
+        "problem": {
+          "th": "แบรนด์แฟชั่นที่ลูกค้าส่วนใหญ่ช้อปจากมือถือ ต้องซื้อได้เร็วโดยไม่เสียภาพลักษณ์",
+          "en": "A fashion brand whose customers mostly shop on their phones needed fast checkout without losing its look"
+        },
+        "solution": {
+          "th": "หน้ามือถือเปิดด้วยภาพแฟชั่นเต็มจอ มีแถบช้อปติดล่างจอ และการ์ดสินค้าที่เห็นราคาลดชัดเจน",
+          "en": "The mobile home page opens on full-screen fashion imagery, with a fixed bottom shopping bar and product cards that show the sale price clearly."
+        },
+        "images": [
+          "/images/case-studies/outsider-artist/m-1.jpg",
+          "/images/case-studies/outsider-artist/m-2.jpg",
+          "/images/case-studies/outsider-artist/m-3.jpg"
+        ]
+      }
+    ]
+  },
+  "tacori": {
+    "languages": [
+      "TypeScript",
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "frameworks": [
+      "React",
+      "Next.js",
+      "Headless commerce"
+    ],
+    "infra": [
+      "Vercel",
+      "CDN",
+      "Klaviyo"
+    ],
+    "solutions": [
+      {
+        "problem": {
+          "th": "สินค้าราคาสูงที่ลูกค้าดูออนไลน์ก่อนไปลองของจริง ต้องสร้างแรงบันดาลใจและพาไปที่ร้านได้",
+          "en": "High-value pieces that clients research online before trying them on needed to inspire and lead to the boutique"
+        },
+        "solution": {
+          "th": "หน้ามือถือเปิดด้วยแคมเปญเต็มจอ พาไปหมวดหลักด้วยการ์ดแนวนอน และมีทางลัดไปค้นหาบูทีคและนัดหมายจากแถบด้านบน",
+          "en": "The mobile home page opens on a full-screen campaign, moves into the core categories with swipeable cards, and keeps boutique finder and appointments in the top bar."
+        },
+        "images": [
+          "/images/case-studies/tacori/m-1.jpg",
+          "/images/case-studies/tacori/m-2.jpg",
+          "/images/case-studies/tacori/m-3.jpg"
+        ]
+      }
+    ]
+  },
   "suda": {
     "languages": [
       "HTML",

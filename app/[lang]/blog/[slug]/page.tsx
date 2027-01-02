@@ -98,7 +98,7 @@ export function generateMetadata({ params }: { params: { lang: string; slug: str
   const lang = params.lang === 'en' ? 'en' : 'th'
   const l = a[lang]
   const url = `https://www.haliviq.com/${lang}/blog/${a.slug}`
-  const img = `https://www.haliviq.com${coverOf(a)}`
+  const img = `https://www.haliviq.com${coverOf(a, lang)}`
   return {
     title: l.metaTitle,
     description: l.metaDescription,
@@ -126,7 +126,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
     '@type': 'Article',
     headline: l.title,
     description: l.metaDescription,
-    image: `https://www.haliviq.com${coverOf(a)}`,
+    image: `https://www.haliviq.com${coverOf(a, lang)}`,
     datePublished: a.date,
     dateModified: a.date,
     inLanguage: lang,
@@ -160,7 +160,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
               <span className="text-xs text-[color:var(--text-3)]">·</span>
               <time className="text-xs text-[color:var(--text-3)]" dateTime={a.date}>{formatDate(a.date, lang)}</time>
             </div>
-            <h1 className="t-display text-[clamp(2rem,4.6vw,3.4rem)] text-[color:var(--ink)] mb-7" style={{ lineHeight: 1.35 }}>{l.title}</h1>
+            <h1 className="t-display text-[clamp(2rem,4.6vw,3.4rem)] text-[color:var(--heading)] mb-7" style={{ lineHeight: 1.35 }}>{l.title}</h1>
             <p className="text-lg text-[color:var(--text-2)] mb-9" style={{ lineHeight: 1.85 }}>{l.intro}</p>
             <div className="flex items-center gap-4 pb-8 border-b border-[color:var(--line)]">
               <div className="w-11 h-11 rounded-full flex items-center justify-center text-white text-sm" style={{ background: 'var(--purple)' }}>H</div>
@@ -174,7 +174,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
 
         <div className="max-w-6xl mx-auto px-6 lg:px-10 mb-14">
           <div className="relative w-full rounded-3xl overflow-hidden bg-[var(--bg)]" style={{ aspectRatio: '16/8' }}>
-            <img loading="lazy" decoding="async" src={coverOf(a)} alt={l.title} className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: topPos }} />
+            <img loading="lazy" decoding="async" src={coverOf(a, lang)} alt={l.title} className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: topPos }} />
           </div>
         </div>
 
@@ -182,7 +182,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
         <article className="min-w-0 max-w-3xl mx-auto lg:mx-0 w-full">
           {l.sections.map((s, i) => (
             <section key={s.h}>
-              <h2 className="t-display text-[color:var(--ink)]" style={h2}>{s.h}</h2>
+              <h2 className="t-display text-[color:var(--heading)]" style={h2}>{s.h}</h2>
               {s.p.map((para, j) => (
                 <p key={j} className="text-base text-[color:var(--text-2)] mb-5" style={{ lineHeight: 1.95 }}>{para}</p>
               ))}
@@ -226,7 +226,7 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
 
           {l.faq && l.faq.length > 0 && (
             <div className="mt-14">
-              <FAQ embedded lang={lang} h2={isEN ? 'FAQ' : 'คำถามที่พบบ่อย'} items={l.faq.map((f) => ({ q: f.q, a: f.a }))} />
+              <FAQ schema={false} embedded lang={lang} h2={isEN ? 'FAQ' : 'คำถามที่พบบ่อย'} items={l.faq.map((f) => ({ q: f.q, a: f.a }))} />
             </div>
           )}
 
@@ -275,18 +275,18 @@ export default function Page({ params }: { params: { lang: Lang; slug: string } 
         <section className="bg-[var(--bg-1)] border-t border-[color:var(--line)] py-16">
           <div className="max-w-7xl mx-auto px-6 lg:px-10">
             <p className="t-label mb-8">{isEN ? 'Related articles' : 'บทความที่เกี่ยวข้อง'}</p>
-            <div className="grid sm:grid-cols-3 gap-6">
+            <div className="card-slider card-slider-3">
               {related.map((r) => (
                 <Link key={r.slug} href={`/${lang}/blog/${r.slug}`} className="group border border-[color:var(--line)] bg-[var(--bg)] rounded-3xl overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
                   <div className="relative w-full overflow-hidden" style={{ aspectRatio: '16/10' }}>
-                    <img src={coverOf(r)} alt={r[lang].title} loading="lazy" className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: r.cat === 'Case Study' ? 'center top' : 'center' }} />
+                    <img src={coverOf(r, lang)} alt={r[lang].title} loading="lazy" className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: r.cat === 'Case Study' ? 'center top' : 'center' }} />
                   </div>
                   <div className="p-6">
                     <div className="flex items-center gap-2 mb-3">
                       <span className="text-xs px-3 py-1 rounded-full" style={{ background: 'var(--purple-bg)', color: 'var(--purple)' }}>{catLabel[r.cat][lang]}</span>
                       <span className="text-xs text-[color:var(--text-3)]">{r.readMin} {isEN ? 'min' : 'นาที'}</span>
                     </div>
-                    <h3 className="text-[color:var(--ink)] group-hover:text-[var(--purple)] transition-colors" style={{ fontWeight: 600, fontSize: '1rem', lineHeight: 1.55 }}>{r[lang].title}</h3>
+                    <h3 className="text-[color:var(--heading)] group-hover:text-[var(--purple)] transition-colors" style={{ fontWeight: 600, fontSize: '1rem', lineHeight: 1.55 }}>{r[lang].title}</h3>
                   </div>
                 </Link>
               ))}

@@ -7,7 +7,7 @@ import SocialIcons from '@/components/SocialIcons'
 import ContactFields from '@/components/ContactFields'
 import ContactFormShell from '@/components/ContactFormShell'
 import ChatPrefill from '@/components/ChatPrefill'
-import { alt } from '@/lib/seo'
+import { alt, OG_IMAGES } from '@/lib/seo'
 
 export async function generateStaticParams() {
   return [{ lang: 'th' }, { lang: 'en' }]
@@ -24,8 +24,8 @@ export async function generateMetadata({ params }: { params: { lang: Lang } }): 
     title,
     description,
     alternates: alt(url),
-    openGraph: { title, description, url },
-    twitter: { card: 'summary_large_image', title, description },
+    openGraph: { title, description, url, images: OG_IMAGES },
+    twitter: { card: 'summary_large_image', title, description, images: OG_IMAGES },
   }
 }
 
@@ -35,7 +35,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
   const tr = t[lang] as any
 
   const faqs = isEN ? [
-    { q: 'How much does a project cost?', a: 'Pricing depends on scope, complexity and team size. We estimate every project individually once we understand what needs to be built, so we do not publish a minimum price. The things that move the price most are the number of screens or page types, how many systems we have to connect to (payments, CRM, ERP, LINE and so on), and how much design and research is needed up front. Contact us for a free estimate.' },
+    { q: 'How much does a project cost?', a: 'Pricing depends on scope, complexity and team size. Every service has published starting prices on our pricing page (www.haliviq.com/en/pricing), and the final price is confirmed once we understand what needs to be built. The things that move the price most are the number of screens or page types, how many systems we have to connect to (payments, CRM, ERP, LINE and so on), and how much design and research is needed up front. Contact us for a free estimate.' },
     { q: 'How long does a project take?', a: 'A simple website usually takes 4-8 weeks. A full product takes 3-6 months. We always begin with a Discovery phase, where we agree on the goal, the scope and the order of work, so the timeline we give you is based on a real plan rather than a guess.' },
     { q: 'Do you work with startups?', a: 'Yes. We work with funded startups, SMEs and larger organizations. What matters most is that you have a clear goal and are ready to make decisions during the project. If your idea is still rough, a short Discovery or prototype phase is a good way to test it before committing to a full build.' },
     { q: 'Do you handle maintenance after launch?', a: 'Yes. We offer maintenance packages that cover bug fixes, updates, performance monitoring and new feature work. A launch is rarely the end of a product, so we would rather stay on and keep it healthy than hand over a system nobody is looking after.' },
@@ -44,7 +44,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
     { q: 'Can we sign an NDA first, and who owns the work?', a: 'Yes, we can sign an NDA before you share anything sensitive. Ownership, handover and what you receive at the end (source code, design files, documentation) are agreed in the project contract, so both sides know the terms before work starts.' },
     { q: 'Do you build for Thai users and Thai-market needs?', a: 'Yes. We are based in Bangkok and regularly work on Thai-language interfaces, LINE integrations, PromptPay and local payment flows, and PDPA-conscious data handling. We also build bilingual Thai and English products when your audience spans more than one market.' },
   ] : [
-    { q: 'ราคาโปรเจกต์เท่าไหร่?', a: 'ราคาขึ้นอยู่กับขอบเขตงาน ความซับซ้อน และขนาดทีม เราประเมินราคาเป็นรายโปรเจกต์ หลังจากเข้าใจว่าต้องสร้างอะไรบ้าง จึงไม่ได้กำหนดราคาขั้นต่ำไว้ สิ่งที่ทำให้ราคาขึ้นลงมากที่สุดคือจำนวนหน้าจอหรือประเภทหน้า จำนวนระบบที่ต้องเชื่อมต่อ (เช่น ระบบชำระเงิน CRM ERP หรือ LINE) และงานออกแบบกับงานวิจัยที่ต้องทำก่อนเริ่มพัฒนา ติดต่อเราเพื่อขอใบเสนอราคาฟรีได้เลย' },
+    { q: 'ราคาโปรเจกต์เท่าไหร่?', a: 'ราคาขึ้นอยู่กับขอบเขตงาน ความซับซ้อน และขนาดทีม ทุกบริการมีราคาเริ่มต้นแจ้งไว้ในหน้าราคา (www.haliviq.com/th/pricing) ส่วนราคาจริงจะสรุปหลังจากเข้าใจว่าต้องสร้างอะไรบ้าง สิ่งที่ทำให้ราคาขึ้นลงมากที่สุดคือจำนวนหน้าจอหรือประเภทหน้า จำนวนระบบที่ต้องเชื่อมต่อ (เช่น ระบบชำระเงิน CRM ERP หรือ LINE) และงานออกแบบกับงานวิจัยที่ต้องทำก่อนเริ่มพัฒนา ติดต่อเราเพื่อขอใบเสนอราคาฟรีได้เลย' },
     { q: 'ใช้เวลานานแค่ไหน?', a: 'เว็บไซต์ทั่วไปใช้เวลา 4-8 สัปดาห์ ส่วนผลิตภัณฑ์เต็มรูปแบบใช้ 3-6 เดือน เราจะเริ่มจากช่วงสำรวจความต้องการ (Discovery) ก่อนทุกครั้ง เพื่อคุยให้ชัดว่าเป้าหมายคืออะไร ขอบเขตแค่ไหน และทำอะไรก่อนหลัง ระยะเวลาที่บอกจึงมาจากแผนงานจริง ไม่ใช่การเดา' },
     { q: 'รับงาน Startup ไหม?', a: 'รับ เราทำงานกับ Startup ที่ได้รับเงินทุนแล้ว SME และองค์กรใหญ่ สิ่งที่สำคัญที่สุดคือคุณมีเป้าหมายชัดเจนและพร้อมช่วยตัดสินใจระหว่างโปรเจกต์ ถ้าไอเดียยังไม่นิ่ง การทำ Discovery สั้น ๆ หรือ Prototype ก่อนเป็นวิธีที่ดีในการลองไอเดียก่อนลงทุนสร้างจริง' },
     { q: 'ดูแลหลัง Launch ด้วยไหม?', a: 'ดูแล เรามีแพ็กเกจดูแลรักษาระบบ ครอบคลุมการแก้บั๊ก การอัปเดต การเช็กประสิทธิภาพ และการพัฒนาฟีเจอร์เพิ่ม เพราะหลังเปิดตัวงานยังไม่จบ เราอยากอยู่ช่วยดูแลต่อ มากกว่าส่งมอบระบบแล้วไม่มีใครดูแล' },
@@ -55,17 +55,16 @@ export default function Page({ params }: { params: { lang: Lang } }) {
   ]
 
   const channels = isEN ? [
-    { icon: 'ti-brand-whatsapp', title: 'WhatsApp', value: '+66 90 914 9236', sub: 'Chat with us', href: 'https://wa.me/66909149236' },
+    { icon: 'ti-brand-whatsapp', title: 'WhatsApp (US)', value: '+1 (206) 379-3643', sub: 'Message our US team on WhatsApp', href: 'https://wa.me/12063793643' },
     { icon: 'ti-mail', title: 'Sales', value: 'info@haliviq.com', sub: 'New projects & partnerships', href: 'mailto:info@haliviq.com' },
-    { icon: 'ti-brand-whatsapp', title: 'Phone (US)', value: '+1 (206) 379-3643', sub: 'Message our US office on WhatsApp', href: 'https://wa.me/66909149236' },
     { icon: 'ti-video', title: 'Book a call', value: 'Free 30-min video call', sub: 'Pick a time, Google Meet', href: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0je6QG4mvfhRlih-PGXzRyFuCp-M3VyWFMwv8cbGiikwZ9Lo_17rWIR7q_ssEg92l9juim9xXE' },
-    { icon: 'ti-map-pin', title: 'Office — USA', value: '315 East J. Street,', sub: 'Shelton, WA 98584', href: '#' },
+    { icon: 'ti-map-pin', title: 'USA', value: 'Shelton, Washington', sub: 'Serving clients across the US', href: '#' },
   ] : [
     { icon: 'ti-phone', title: 'โทร', value: '+66 90 918 9009', sub: 'ติดต่อโดยตรง', href: 'tel:+66909189009' },
     { icon: 'ti-mail', title: 'ฝ่ายขาย', value: 'info@haliviq.com', sub: 'โปรเจกต์ใหม่และพาร์ทเนอร์', href: 'mailto:info@haliviq.com' },
     { icon: 'ti-brand-line', title: 'LINE OA', value: '@haliviq', sub: 'ตอบไวที่สุด', href: 'https://lin.ee/zyTrkx4' },
     { icon: 'ti-video', title: 'จองนัดคุย', value: 'วิดีโอคอลฟรี 30 นาที', sub: 'เลือกเวลาได้เอง ผ่าน Google Meet', href: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0je6QG4mvfhRlih-PGXzRyFuCp-M3VyWFMwv8cbGiikwZ9Lo_17rWIR7q_ssEg92l9juim9xXE' },
-    { icon: 'ti-map-pin', title: 'ออฟฟิศ — ไทย', value: 'อาคาร Spaces ถนนพญาไท ชั้น 4 ห้อง 402', sub: 'เขตราชเทวี กรุงเทพฯ 10400', href: '#' },
+    { icon: 'ti-map-pin', title: 'ออฟฟิศ — ไทย', value: 'อาคาร True Digital Park East เลขที่ 101 ถนนสุขุมวิท', sub: 'แขวงบางจาก เขตพระโขนง กรุงเทพฯ 10260', href: '#' },
   ]
 
   return (
@@ -85,7 +84,7 @@ export default function Page({ params }: { params: { lang: Lang } }) {
             <div className="grid lg:grid-cols-2 gap-x-16 lg:gap-x-24 gap-y-16 lg:gap-y-0 items-start">
               <div className="lg:col-start-1 lg:row-start-1">
                 <p className="t-label mb-5">{isEN ? 'Get in Touch' : 'ติดต่อเรา'}</p>
-                <h1 className="t-display text-[clamp(3rem,6vw,5.5rem)] leading-relaxed mb-8" style={{ color: 'var(--ink)' }}>
+                <h1 className="t-display text-[clamp(3rem,6vw,5.5rem)] leading-relaxed mb-8" style={{ color: 'var(--heading)' }}>
                   {isEN
                     ? <>Let&apos;s build<br /><span style={{ background: 'linear-gradient(135deg,var(--purple) 0%,var(--purple-light) 50%,#53C3D7 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>something great</span></>
                     : <>มาสร้าง<br /><span style={{ background: 'linear-gradient(135deg,var(--purple) 0%,var(--purple-light) 50%,#53C3D7 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>สิ่งดี ๆ ด้วยกัน</span></>}
@@ -111,9 +110,9 @@ export default function Page({ params }: { params: { lang: Lang } }) {
               </div>
 
               <div className="contact-card rounded-3xl p-[15px] sm:p-8 lg:p-10 lg:sticky lg:top-24 lg:col-start-2 lg:row-start-1 lg:row-span-3" style={{ border: '1px solid rgb(var(--fg) / 0.08)' }}>
-                <h2 className="mb-8" style={{ fontWeight: 500, fontSize: '1.3rem', color: 'var(--ink)' }}>{isEN ? 'Tell us about your project' : 'ประเมินโปรเจกต์ของคุณ'}</h2>
+                <h2 className="mb-8" style={{ fontWeight: 500, fontSize: '1.3rem', color: 'var(--heading)' }}>{isEN ? 'Tell us about your project' : 'ประเมินโปรเจกต์ของคุณ'}</h2>
                 <ContactFormShell lang={lang}>
-                  <div className="grid sm:grid-cols-2 gap-5">
+                  <div className="card-slider">
                     <div>
                       <label className="block text-xs mb-2" style={{ fontWeight: 400, color: 'rgb(var(--fg) / 0.5)' }}>
                         {isEN ? 'Name' : 'ชื่อ'} <span style={{ color: '#F87171' }}>*</span>
