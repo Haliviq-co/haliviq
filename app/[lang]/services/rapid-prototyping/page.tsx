@@ -34,7 +34,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
   const subtitle = isEN ? 'Before You Build Them'    : 'ก่อนสร้างจริง'
   const heroDesc = isEN ? 'The most expensive mistake in product development is building the wrong thing. Haliviq designs clickable, realistic prototypes in Figma that you can put in front of real customers, investors or your own team before a line of code is written. In a focused design sprint of one to four weeks, a rough idea becomes something people can tap through, react to and tell you honestly whether they would use it.'  : 'ความผิดพลาดที่แพงที่สุดในการพัฒนาผลิตภัณฑ์คือการสร้างสิ่งที่ผิด Haliviq ออกแบบต้นแบบที่กดใช้ได้เหมือนจริงใน Figma เพื่อให้คุณเอาไปให้ลูกค้าจริง นักลงทุน หรือทีมของคุณลองใช้ก่อนที่จะมีโค้ดสักบรรทัด ใน Design Sprint ที่ใช้เวลา 1-4 สัปดาห์ ไอเดียหยาบๆ จะกลายเป็นสิ่งที่คนกดดูได้ ให้ความเห็นได้ และบอกตรงๆ ได้ว่าเขาจะใช้จริงไหม'
   const whyTitle = isEN ? 'Why prototyping is the smartest investment in product'    : 'ทำไมการทำต้นแบบถึงเป็นการลงทุนที่คุ้มที่สุด'
-  const whyDesc  = isEN ? 'Changes made in design cost 10x less than changes made during development. Changes after launch cost 100x. Prototyping is not a luxury; it is the cheapest form of risk reduction available. A prototype also ends the debate in the meeting room, because people stop arguing about what a document means and start reacting to something they can actually use.'  : 'การแก้ในขั้นออกแบบถูกกว่าแก้ระหว่างพัฒนา 10 เท่า และถูกกว่าแก้หลังเปิดตัว 100 เท่า ต้นแบบไม่ใช่ของฟุ่มเฟือย แต่เป็นวิธีลดความเสี่ยงที่ถูกที่สุด ต้นแบบยังช่วยจบการเถียงกันในห้องประชุมได้ด้วย เพราะทุกคนเลิกตีความเอกสารคนละแบบ แล้วมาตอบสนองต่อของที่กดใช้ได้จริงแทน'
+  const whyDesc  = isEN ? 'Changing a design takes hours. Changing finished code takes much longer, and changing it after launch affects customers too. Prototyping is not a luxury; it is a cheap way to reduce risk. A prototype also ends the debate in the meeting room, because people stop arguing about what a document means and start reacting to something they can actually use.'  : 'แก้ตอนออกแบบใช้เวลาไม่นาน แก้ตอนเขียนโค้ดแล้วนานกว่ามาก และแก้หลังเปิดตัวกระทบลูกค้าด้วย ต้นแบบไม่ใช่ของฟุ่มเฟือย แต่เป็นวิธีลดความเสี่ยงที่ใช้งบน้อย ต้นแบบยังช่วยจบการเถียงกันในห้องประชุมได้ด้วย เพราะทุกคนเลิกตีความเอกสารคนละแบบ แล้วมาตอบสนองต่อของที่กดใช้ได้จริงแทน'
   const ctaTitle = isEN ? 'Ready to test before you build?'    : 'พร้อมทดสอบก่อนสร้างหรือยัง?'
   const ctaDesc  = isEN ? 'Book a free Design Sprint scoping session. Bring a rough idea or a list of screens, and we will leave the call with a plan for your prototype, who should test it, and how long it will take.'   : 'จองคุยกำหนดขอบเขต Design Sprint ฟรี เอาไอเดียหยาบๆ หรือรายการหน้าจอมาคุยกัน จบการคุยคุณจะได้แผนทำต้นแบบ รู้ว่าควรให้ใครทดสอบ และใช้เวลาเท่าไหร่'
   const heroBullets = isEN ? [
@@ -54,29 +54,18 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
     ]
   const whyPoints   = isEN ? [
       'Prototyping surfaces assumptions that would otherwise survive all the way to production, such as a button label nobody understands or a step users skip.',
-      'User testing with just 5 participants reveals 85% of usability problems, so a small, quick round is already worth doing.',
+      'Nielsen Norman Group estimates that testing with 5 people uncovers about 85% of usability problems, so a small, quick round is already worth doing.',
       'Stakeholders give far more valuable feedback on an interactive prototype than on a document or a slide deck.',
       'Rapid iteration on prototypes compresses months of back-and-forth into focused design sprints.',
       'A validated prototype becomes the north star for the development team, which reduces scope creep and ambiguity when building starts.',
       'A realistic prototype is also useful outside the project: for investor meetings, for pre-sales conversations and for checking a concept with customers.',
     ] : [
       'ต้นแบบเผยสมมติฐานที่ซ่อนอยู่ ซึ่งถ้าไม่พบก็จะหลุดไปถึงระบบจริง เช่น ชื่อปุ่มที่ไม่มีใครเข้าใจ หรือขั้นตอนที่ผู้ใช้ข้ามไปเลย',
-      'ทดสอบการใช้งานกับผู้ใช้เพียง 5 คนก็พบปัญหาได้ถึง 85% ดังนั้นรอบทดสอบเล็กๆ แบบเร็วๆ ก็คุ้มที่จะทำแล้ว',
+      'Nielsen Norman Group ประเมินว่าทดสอบกับผู้ใช้ 5 คนก็พบปัญหาการใช้งานราว 85% ดังนั้นรอบทดสอบเล็กๆ แบบเร็วๆ ก็คุ้มที่จะทำแล้ว',
       'ผู้เกี่ยวข้องให้ความเห็นที่มีประโยชน์กับต้นแบบที่กดใช้ได้มากกว่าเอกสารหรือสไลด์',
       'ปรับต้นแบบซ้ำๆ อย่างรวดเร็ว ย่นการคุยไปมาหลายเดือนให้เหลือ Design Sprint ที่โฟกัส',
       'ต้นแบบที่ผ่านการทดสอบแล้วเป็นแนวทางให้ทีมพัฒนา ลดขอบเขตที่บานปลายและความคลุมเครือตอนเริ่มสร้างจริง',
       'ต้นแบบที่เหมือนจริงยังใช้ประโยชน์นอกโปรเจกต์ได้ด้วย เช่น นำเสนอนักลงทุน คุยกับลูกค้าก่อนขาย หรือเช็กแนวคิดกับกลุ่มลูกค้า',
-    ]
-  const outcomes    = isEN ? [
-      {stat: '10x', label: 'Cheaper Than Dev Changes', desc: 'Design-stage fixes'},
-      {stat: '5', label: 'Users to Find 85% of Issues', desc: 'Nielsen Norman research'},
-      {stat: '2 weeks', label: 'From Brief to Prototype', desc: 'In a focused design sprint'},
-      {stat: '0', label: 'Surprises at Launch', desc: 'Validated before build'}
-    ] : [
-      {stat: '10x', label: 'ถูกกว่าแก้ตอนพัฒนา', desc: 'เมื่อแก้ในขั้นออกแบบ'},
-      {stat: '5 คน', label: 'พบปัญหา 85%', desc: 'ตามงานวิจัยของ Nielsen Norman'},
-      {stat: '2 สัปดาห์', label: 'จากบรีฟสู่ต้นแบบ', desc: 'ใน Design Sprint ที่โฟกัส'},
-      {stat: '0', label: 'เซอร์ไพรส์ตอนเปิดตัว', desc: 'ทดสอบก่อนสร้าง'}
     ]
   const features    = isEN ? [
       {icon: 'ti-bulb', title: 'Concept Ideation', desc: 'We run a workshop with your team to put every idea on the table, sketch several different concepts, and score them against your goals. You leave with a chosen direction and the reasons behind it. It suits teams who have strong opinions but no shared picture yet.'},
@@ -107,15 +96,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       {no: '04', title: 'High-fidelity Design', desc: 'เราแปลง Wireframe ที่อนุมัติแล้วเป็นต้นแบบที่กดใช้ได้เหมือนจริง ใส่เนื้อหาจริงและปฏิสัมพันธ์หลักๆ พร้อมทดสอบกับผู้ใช้'},
       {no: '05', title: 'Test & Iterate', desc: 'เราทดสอบกับผู้ใช้ 5 คนขึ้นไป สรุปสิ่งที่เห็นเป็นข้อค้นพบที่ชัดเจน แล้วปรับดีไซน์ตามผล ทีมของคุณนั่งดูแบบสดหรือดูคลิปย้อนหลังก็ได้'},
       {no: '06', title: 'Handoff', desc: 'เราส่งสเปก ไฟล์ภาพ และต้นแบบให้ทีมพัฒนา พาเดินดู logic ของแต่ละหน้า และอยู่ตอบคำถามระหว่างที่ทีมเริ่มสร้าง'}
-    ]
-  const caseStudies = isEN ? [
-      {tag: 'FinTech · Bangkok', title: 'Prototype Prevents 6M THB Redesign', desc: 'User testing with a prototype revealed a wrong assumption, so the direction changed before development started.', result: '6M THB saved'},
-      {tag: 'Healthcare · Bangkok', title: '2-week Design Sprint Aligns 5 Stakeholders', desc: 'An interactive prototype gave everyone the same picture of the product, which cut meetings and revision rounds.', result: '0 Major Revisions after kick-off'},
-      {tag: 'SaaS · Bangkok', title: 'Prototype Test Finds 7 Critical Issues Before Launch', desc: 'A usability test with 8 users found the issues, and the team fixed them before development started.', result: 'On-time launch with no rollback'}
-    ] : [
-      {tag: 'FinTech · กรุงเทพฯ', title: 'ต้นแบบช่วยกันการออกแบบใหม่มูลค่า 6 ล้านบาท', desc: 'ทดสอบต้นแบบกับผู้ใช้แล้วพบว่าสมมติฐานผิด จึงปรับทิศทางก่อนทีมพัฒนาเริ่มงาน', result: 'ประหยัด 6 ล้านบาท'},
-      {tag: 'Healthcare · กรุงเทพฯ', title: 'Design Sprint 2 สัปดาห์ ทำให้ผู้เกี่ยวข้อง 5 ฝ่ายเห็นตรงกัน', desc: 'ต้นแบบที่กดใช้ได้ทำให้ทุกคนเห็นภาพผลิตภัณฑ์เดียวกัน ลดการประชุมและรอบแก้งาน', result: 'ไม่มีการแก้ใหญ่หลังเริ่มโปรเจกต์'},
-      {tag: 'SaaS · กรุงเทพฯ', title: 'ทดสอบต้นแบบพบปัญหาร้ายแรง 7 ข้อก่อนเปิดตัว', desc: 'ทดสอบการใช้งานกับผู้ใช้ 8 คนแล้วพบปัญหา ทีมแก้ได้ก่อนเริ่มพัฒนา', result: 'เปิดตัวตรงเวลา ไม่ต้องย้อนเวอร์ชัน'}
     ]
   const faqs        = isEN ? [
       {q: 'How is a prototype different from a mockup?', a: 'A mockup is a static image showing the visual design. A prototype is interactive: users can click, navigate and complete tasks, so you test the experience and not just the look.'},
@@ -151,8 +131,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       badge={badge} title={title} subtitle={subtitle}
       heroDesc={heroDesc} heroBullets={heroBullets}
       whyTitle={whyTitle} whyDesc={whyDesc} whyPoints={whyPoints}
-      outcomes={outcomes} ctaTitle={ctaTitle} ctaDesc={ctaDesc}
-      features={features} steps={steps} caseStudies={caseStudies}
+      ctaTitle={ctaTitle} ctaDesc={ctaDesc}
+      features={features} steps={steps}
       faqs={faqs} related={related}
       color="var(--purple)" bg="var(--purple-bg)"
       heroImg="/images/services/rapid-prototyping/hero.jpg"

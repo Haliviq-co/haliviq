@@ -98,17 +98,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       'กรณีพิเศษของการชำระเงิน ระบบล็อกอิน และข้อมูล จะโผล่ตอนที่ผู้ใช้จริงเริ่มทำอะไรที่ไม่คาดคิด',
       'จบ 10% สุดท้ายให้ดี ถูกกว่าข้อมูลรั่วหรือระบบล่มหลังเปิดตัวมาก',
     ]
-  const outcomes    = isEN ? [
-      {stat: '15+', label: 'Security Issues Found', desc: 'Average per audited codebase'},
-      {stat: '<3wk', label: 'Typical Time to Launch', desc: 'From audit to production-ready'},
-      {stat: '100%', label: 'Codebases Ownable', desc: 'Full understanding, no black box'},
-      {stat: '0', label: 'Rewrites Required', desc: 'We build on what exists'}
-    ] : [
-      {stat: '15+', label: 'ปัญหาด้านความปลอดภัยที่พบ', desc: 'เฉลี่ยต่อ Codebase ที่ตรวจ'},
-      {stat: '<3wk', label: 'เวลาถึงวันเปิดตัว', desc: 'ตั้งแต่ตรวจจนพร้อมใช้งานจริง'},
-      {stat: '100%', label: 'เข้าใจ Codebase ได้เต็มที่', desc: 'ไม่มีส่วนไหนเป็นกล่องดำ'},
-      {stat: '0', label: 'ต้องเขียนใหม่ทั้งหมด', desc: 'เราต่อยอดจากของเดิม'}
-    ]
   const features    = isEN ? [
       {icon: 'ti-search-code', title: 'Codebase & Architecture Audit', desc: 'We read the whole repository and map how it is put together: data model, auth flow, third-party services, and environment setup. You get a ranked list of problems with a plain explanation of each, and a fixed-price quote for fixing them.'},
       {icon: 'ti-shield-lock', title: 'Security Hardening', desc: 'We close the gaps that turn up again and again in AI-written apps: keys committed to the repo, endpoints with no permission check, database rules that let any user read any row, and unchecked form input. Fixes are tested, not just patched.'},
@@ -138,15 +127,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       {no: '04', title: 'Complete', desc: 'เราทำขั้นตอนที่ AI ทำค้างไว้ให้เสร็จ และจัดการกรณีพิเศษ ตั้งแต่จ่ายเงินไม่ผ่านไปจนถึง Session หมดอายุ แล้วลองใช้แอปแบบที่ผู้ใช้ใหม่จะใช้'},
       {no: '05', title: 'Launch', desc: 'เราย้ายแอปขึ้น Hosting สำหรับ Production พร้อม Backup, Monitoring และขั้นตอน Deploy ที่ทำซ้ำได้ และซ้อมปล่อยก่อน วันเปิดตัวจะได้เรียบๆ ไม่มีเรื่องวุ่น'},
       {no: '06', title: 'Support', desc: 'เราดูใกล้ชิดในสัปดาห์แรกๆ แก้ปัญหาที่ผู้ใช้จริงพบ และส่งมอบโน้ตอธิบายว่าแอปสร้างอย่างไร ส่วนการดูแลต่อเนื่องเป็นทางเลือก'}
-    ]
-  const caseStudies = isEN ? [
-      {tag: 'SaaS Startup · Bangkok', title: 'Lovable Prototype Hardened & Launched', desc: 'A founder-built Lovable prototype got a security audit, a rebuilt login system, and production hosting, all in 3 weeks.', result: '0 critical vulnerabilities at launch'},
-      {tag: 'Marketplace · Bangkok', title: 'Bolt-Built App Made Payment-Ready', desc: 'We hardened the Stripe integration, fixed the failure and retry cases around payments, and moved the app onto real hosting.', result: 'Zero failed transactions post-launch'},
-      {tag: 'Internal Tool · Nationwide', title: 'Cursor-Generated Tool Scaled to 200 Users', desc: 'We cleaned up the architecture and rebuilt the infrastructure so a tool written by one person could be rolled out to the whole company.', result: 'Scaled from prototype to 200 daily users'}
-    ] : [
-      {tag: 'SaaS Startup · กรุงเทพฯ', title: 'Harden และเปิดตัว Prototype จาก Lovable', desc: 'Prototype ที่ผู้ก่อตั้งสร้างด้วย Lovable ได้รับการตรวจความปลอดภัย สร้างระบบล็อกอินใหม่ และขึ้น Hosting จริง ทั้งหมดใน 3 สัปดาห์', result: 'ไม่พบช่องโหว่ร้ายแรงตอนเปิดตัว'},
-      {tag: 'Marketplace · กรุงเทพฯ', title: 'ทำให้แอปจาก Bolt พร้อมรับชำระเงิน', desc: 'เราเสริมความแข็งแรงให้การเชื่อมต่อ Stripe แก้กรณีล้มเหลวและลองใหม่ของการจ่ายเงิน และย้ายแอปไปอยู่บน Hosting จริง', result: 'ไม่มีธุรกรรมล้มเหลวหลังเปิดตัว'},
-      {tag: 'Internal Tool · ทั่วประเทศ', title: 'ขยายเครื่องมือจาก Cursor รองรับผู้ใช้ 200 คน', desc: 'เราจัดระเบียบสถาปัตยกรรมและสร้างระบบรองรับใหม่ เพื่อให้เครื่องมือที่คนคนเดียวเขียนไว้ ใช้ได้ทั้งบริษัท', result: 'ขยายจาก Prototype สู่ผู้ใช้ 200 คนต่อวัน'}
     ]
   const faqs        = isEN ? [
       {q: 'What tools do you support finishing apps from?', a: 'Cursor, Claude Code, Lovable, Bolt, v0, Replit, and similar AI-assisted tools. We work with whatever code exists, however it was built.'},
@@ -544,8 +524,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       heroCtaLabel={isEN ? 'Get Started' : 'เริ่มต้นเลย'}
       postHeroSlot={postHeroSlot}
       whyTitle={whyTitle} whyDesc={whyDesc} whyPoints={whyPoints}
-      outcomes={outcomes} ctaTitle={ctaTitle} ctaDesc={ctaDesc}
-      features={features} steps={steps} caseStudies={caseStudies}
+      ctaTitle={ctaTitle} ctaDesc={ctaDesc}
+      features={features} steps={steps}
       faqs={faqs} related={related}
       color="var(--purple)" bg="var(--purple-bg)"
       whyImg="/images/services/finish-your-vibe-coded-app/why1.jpg"

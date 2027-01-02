@@ -49,28 +49,17 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       'ติดตามผลตอบแทน (ROI) หลังใช้งาน แล้วแก้ไขและเพิ่มงานอัตโนมัติตามที่ต้องการ',
     ]
   const whyPoints   = isEN ? [
-      'Knowledge workers spend an average of 19% of their week searching for information. Connecting systems and automating lookups gives a good part of that time back',
-      'Manual data entry runs at an error rate of roughly 1-5%. Automated validation catches bad values before they reach your finance or inventory systems',
+      'Office teams lose working time every week looking for information. Connecting systems and automating lookups gives a good part of that time back',
+      'Anyone typing the same data by hand all day will make mistakes. Automated validation catches bad values before they reach your finance or inventory systems',
       'An automation that runs 24/7 adds capacity at month-end or during a sale without adding headcount or overtime',
       'Automated steps behave the same way every time and leave a log, which makes audits and compliance checks far easier to pass',
       'Teams freed from repetitive work report higher engagement and lower turnover, because the dull part of the job is gone',
     ] : [
-      'พนักงานออฟฟิศใช้เวลาเฉลี่ย 19% ของสัปดาห์ไปกับการหาข้อมูล ถ้าเชื่อมระบบและทำให้การค้นหาเป็นอัตโนมัติ ก็ได้เวลาส่วนนี้คืนมาไม่น้อย',
-      'คนที่คีย์ข้อมูลด้วยมือพลาดอยู่ราว 1-5% ระบบตรวจสอบอัตโนมัติจะจับค่าที่ผิดได้ก่อนข้อมูลไปถึงระบบบัญชีหรือสต็อก',
+      'พนักงานออฟฟิศเสียเวลาทุกสัปดาห์ไปกับการหาข้อมูล ถ้าเชื่อมระบบและทำให้การค้นหาเป็นอัตโนมัติ ก็ได้เวลาส่วนนี้คืนมาไม่น้อย',
+      'คนที่คีย์ข้อมูลด้วยมือทั้งวันย่อมมีพลาดบ้าง ระบบตรวจสอบอัตโนมัติจะจับค่าที่ผิดได้ก่อนข้อมูลไปถึงระบบบัญชีหรือสต็อก',
       'ระบบที่ทำงาน 24/7 ช่วยรับงานช่วงปิดบัญชีหรือช่วงแคมเปญใหญ่ได้โดยไม่ต้องเพิ่มคนหรือจ่ายค่าล่วงเวลา',
       'ขั้นตอนที่ทำอัตโนมัติจะทำเหมือนเดิมทุกครั้งและมี Log เก็บไว้ ทำให้ผ่านการตรวจสอบและ Compliance ได้ง่ายขึ้นมาก',
       'ทีมที่ไม่ต้องทำงานซ้ำๆ บอกว่าอยากทำงานมากขึ้นและลาออกน้อยลง เพราะส่วนที่น่าเบื่อของงานหายไป',
-    ]
-  const outcomes    = isEN ? [
-      {stat: '80%', label: 'Manual Work Eliminated', desc: 'In the processes we automate'},
-      {stat: '0%', label: 'Data Entry Errors', desc: 'Where automated validation applies'},
-      {stat: '24/7', label: 'Process Availability', desc: 'Runs without waiting on a person'},
-      {stat: '6 months', label: 'Average ROI Payback', desc: 'Across all automation projects'}
-    ] : [
-      {stat: '80%', label: 'ลดงานที่ทำด้วยมือ', desc: 'ในขั้นตอนที่เราทำให้อัตโนมัติ'},
-      {stat: '0%', label: 'ความผิดพลาดจากการคีย์ข้อมูล', desc: 'ในจุดที่มีการตรวจสอบอัตโนมัติ'},
-      {stat: '24/7', label: 'ทำงานได้ตลอดเวลา', desc: 'ไม่ต้องรอให้มีคนมาทำ'},
-      {stat: '6 เดือน', label: 'คืนทุนเฉลี่ย (ROI)', desc: 'จากทุกโปรเจกต์ระบบอัตโนมัติ'}
     ]
   const features    = isEN ? [
       {icon: 'ti-map-2', title: 'Process Mapping & Analysis', desc: 'We sit with the people who do the work, write down each step as it really happens, and mark where time is lost to waiting, re-keying or hand-offs. You get a process map and a ranked list of automation candidates with rough effort against payoff.'},
@@ -99,15 +88,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       {no: '03', title: 'Build & Test', desc: 'เราทำทีละชิ้นเล็กๆ และทดสอบทุกชิ้นด้วย Unit Test, Integration Test และ UAT ให้พนักงานของคุณลองกับเคสจริง แล้วบอกว่าขาดอะไร'},
       {no: '04', title: 'Deploy & Monitor', desc: 'ขึ้นใช้งานจริงพร้อมระบบติดตามและการแจ้งเตือนถึงคนที่ถูกต้องเมื่อมีรอบที่ทำงานล้มเหลว และสอนทีมคุณว่าต้องทำอย่างไรเมื่อเกิดเหตุแบบนั้น'},
       {no: '05', title: 'Measure & Optimize', desc: 'ผ่านไปสองสามสัปดาห์เราจะเทียบเวลาที่ประหยัดได้จริงกับที่ประเมินไว้ แก้กรณีพิเศษที่พบตอนใช้งานจริง แล้วใช้วิธีเดียวกันกับขั้นตอนถัดไปในลิสต์'}
-    ]
-  const caseStudies = isEN ? [
-      {tag: 'Banking · Bangkok', title: 'Loan Document Automation, 93% Faster', desc: 'RPA and AI OCR read incoming loan documents, validate the data against the bank\'s rules, and pass clean records to the core systems, so staff only handle the exceptions instead of typing every file.', result: 'Processing Time down 93%'},
-      {tag: 'Insurance · Bangkok', title: 'Automated Claims Processing, 73% Faster', desc: 'A workflow that connects 5 systems and removes repeat keying, cutting the manual steps in a claim from 23 to 6 while keeping each decision visible and auditable.', result: 'Claims Time down 73%'},
-      {tag: 'Manufacturing · Nationwide', title: 'Daily Automated Inventory Reports', desc: 'A scheduled job pulls stock data from 8 systems, builds one consolidated report and emails it to executives every morning, replacing a spreadsheet exercise someone used to do by hand.', result: '40 hours saved per month'}
-    ] : [
-      {tag: 'ธนาคาร · กรุงเทพฯ', title: 'ทำเอกสารสินเชื่ออัตโนมัติ ลดเวลาประมวลผล 93%', desc: 'RPA ร่วมกับ AI OCR อ่านเอกสารสินเชื่อที่เข้ามา ตรวจข้อมูลตามกฎของธนาคาร แล้วส่งข้อมูลที่สะอาดไปยังระบบหลัก พนักงานจึงดูเฉพาะเคสที่ผิดปกติ ไม่ต้องนั่งคีย์ทุกไฟล์', result: 'เวลาประมวลผลลด 93%'},
-      {tag: 'Insurance · กรุงเทพฯ', title: 'ประมวลผลเคลมอัตโนมัติ ลดเวลา 73%', desc: 'เวิร์กโฟลว์ที่เชื่อม 5 ระบบเข้าด้วยกันและตัดการคีย์ซ้ำ ลดขั้นตอนที่ทำด้วยมือในแต่ละเคลมจาก 23 เหลือ 6 โดยที่ยังเห็นและตรวจย้อนหลังได้ว่าแต่ละการตัดสินใจเกิดขึ้นอย่างไร', result: 'เวลาจัดการเคลมลด 73%'},
-      {tag: 'Manufacturing · ทั่วประเทศ', title: 'รายงานสต็อกอัตโนมัติทุกวัน', desc: 'งานที่ตั้งเวลาไว้จะดึงข้อมูลสต็อกจาก 8 ระบบ รวมเป็นรายงานฉบับเดียว แล้วส่งอีเมลให้ผู้บริหารทุกเช้า แทนงานสเปรดชีตที่เมื่อก่อนมีคนทำด้วยมือ', result: 'ประหยัด 40 ชั่วโมง/เดือน'}
     ]
   const faqs        = isEN ? [
       {q: 'Can every process be automated?', a: 'No, and we will tell you which ones should not be. The best candidates are rule-based, repeated often, high in volume and already digital. Work that depends on judgement, negotiation or creativity still needs a person, though automation can prepare the information for them.'},
@@ -143,8 +123,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       badge={badge} title={title} subtitle={subtitle}
       heroDesc={heroDesc} heroBullets={heroBullets}
       whyTitle={whyTitle} whyDesc={whyDesc} whyPoints={whyPoints}
-      outcomes={outcomes} ctaTitle={ctaTitle} ctaDesc={ctaDesc}
-      features={features} steps={steps} caseStudies={caseStudies}
+      ctaTitle={ctaTitle} ctaDesc={ctaDesc}
+      features={features} steps={steps}
       faqs={faqs} related={related}
       color="var(--accent)" bg="var(--purple-bg)"
       heroImg="/images/services/automation/hero.jpg"

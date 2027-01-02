@@ -95,17 +95,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       'ค่าดูแลรายเดือนที่คาดการณ์ได้ ดีกว่าบิลแก้ปัญหาฉุกเฉินที่เดาไม่ได้เสมอ และตั้งงบประมาณง่ายกว่า',
       'คู่มือรับมือและการทบทวนหลังเหตุการณ์ ทำให้ทุกเหตุขัดข้องกลายเป็นบทเรียนของระบบ ปัญหาเดิมจึงไม่วนกลับมา',
     ]
-  const outcomes    = isEN ? [
-      {stat: '99.99%', label: 'Uptime', desc: 'Across managed production systems'},
-      {stat: '42ms', label: 'Average Latency', desc: 'Monitored and optimized continuously'},
-      {stat: '0', label: 'Unplanned Errors', desc: 'Caught before customer impact'},
-      {stat: '<15min', label: 'Alert Response', desc: 'For critical severity incidents'}
-    ] : [
-      {stat: '99.99%', label: 'Uptime', desc: 'ในระบบจริงที่เราดูแล'},
-      {stat: '42ms', label: 'Latency เฉลี่ย', desc: 'ติดตามและปรับปรุงต่อเนื่อง'},
-      {stat: '0', label: 'ข้อผิดพลาดที่ไม่ได้วางแผนไว้', desc: 'จับได้ก่อนกระทบลูกค้า'},
-      {stat: '<15min', label: 'เวลาตอบสนองต่อการแจ้งเตือน', desc: 'สำหรับเหตุร้ายแรง'}
-    ]
   const features    = isEN ? [
       {icon: 'ti-chart-dots', title: 'Observability & Alerts', desc: 'We instrument your services with metrics, logs and traces and set alerts that point to a real problem, not noise. Dashboards show health in one view. You hear about trouble from us, not from a customer.'},
       {icon: 'ti-shield-check', title: 'Proactive Support', desc: 'We review capacity, certificates, backups and dependency health on a schedule, and fix what is drifting before it fails. It is the routine work that stops most weekend incidents from happening.'},
@@ -135,15 +124,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       {no: '04', title: 'Maintain', desc: 'เราอัปเดต อัปเกรด และแก้ปัญหาตามปฏิทิน โดยทดสอบก่อนและมีทางย้อนกลับถ้ามีอะไรผิดพลาด'},
       {no: '05', title: 'Improve', desc: 'เราไล่ทำรายการปรับปรุงด้านความเสถียร ประสิทธิภาพ และต้นทุน ทีละไม่กี่ข้อทุกเดือน'},
       {no: '06', title: 'Report', desc: 'คุณได้รับรายงานประจำเดือนที่อ่านง่าย มี uptime เหตุขัดข้อง การเปลี่ยนแปลง และข้อเสนอของเราสำหรับเดือนถัดไป'}
-    ]
-  const caseStudies = isEN ? [
-      {tag: 'FinTech · Bangkok', title: '99.99% Uptime Across 18 Months', desc: 'Full observability stack with proactive capacity planning.', result: 'Zero critical outages'},
-      {tag: 'E-Commerce · Nationwide', title: 'Sale-Day Traffic Handled Without Incident', desc: 'Capacity planning and load monitoring ahead of peak events.', result: '10x traffic, zero downtime'},
-      {tag: 'Healthcare · Bangkok', title: 'Incident Response Time Cut to 12 Minutes', desc: 'PagerDuty escalation and runbooks replaced ad-hoc firefighting.', result: 'MTTR down from 3 hours'}
-    ] : [
-      {tag: 'FinTech · กรุงเทพฯ', title: 'Uptime 99.99% ตลอด 18 เดือน', desc: 'Observability เต็มรูปแบบ พร้อมวางแผนรองรับผู้ใช้ล่วงหน้า', result: 'ไม่มีระบบล่มร้ายแรง'},
-      {tag: 'E-Commerce · ทั่วประเทศ', title: 'รองรับผู้ใช้วัน Sale ได้โดยไม่มีปัญหา', desc: 'วางแผนรองรับผู้ใช้และเฝ้าดูโหลดล่วงหน้าก่อนงานใหญ่', result: 'ผู้ใช้เพิ่ม 10 เท่า ไม่มีระบบล่ม'},
-      {tag: 'Healthcare · กรุงเทพฯ', title: 'ลดเวลารับมือเหตุขัดข้องเหลือ 12 นาที', desc: 'ใช้ PagerDuty ส่งต่อปัญหาและมีคู่มือรับมือ แทนการดับไฟเฉพาะหน้า', result: 'MTTR ลดจาก 3 ชั่วโมง'}
     ]
   const faqs        = isEN ? [
       {q: 'What does managed support cover?', a: 'Proactive monitoring, incident response, dependency and security updates, performance tuning and continuous improvement, for the production systems we agree to take on.'},
@@ -446,8 +426,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       heroCtaLabel={isEN ? 'Get Started' : 'เริ่มเลย'}
       postHeroSlot={postHeroSlot}
       whyTitle={whyTitle} whyDesc={whyDesc} whyPoints={whyPoints}
-      outcomes={outcomes} ctaTitle={ctaTitle} ctaDesc={ctaDesc}
-      features={features} steps={steps} caseStudies={caseStudies}
+      ctaTitle={ctaTitle} ctaDesc={ctaDesc}
+      features={features} steps={steps}
       faqs={faqs} related={related}
       color="var(--purple)" bg="var(--purple-bg)"
       whyImg="/images/services/support-maintenance/why1.jpg"

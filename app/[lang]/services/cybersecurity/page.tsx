@@ -84,17 +84,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       'การสแกน Dependency จับช่องโหว่ที่รู้จักแล้วและถูกใช้โจมตีจริงได้เป็นส่วนใหญ่ ก่อนโค้ดจะขึ้นระบบ',
       'แผนรับมือเหตุที่ซ้อมไว้แล้ว ทำให้วิกฤตที่อาจเกิดกลายเป็นเรื่องที่ควบคุมได้ มีผู้รับผิดชอบและไทม์ไลน์ชัดเจน',
     ]
-  const outcomes    = isEN ? [
-      {stat: '0', label: 'Critical Incidents', desc: 'Across audited client systems'},
-      {stat: '100%', label: 'SOC 2 Pass Rate', desc: 'On first audit attempt'},
-      {stat: '<24h', label: 'Incident Response', desc: 'Time to containment'},
-      {stat: '40+', label: 'Vulnerabilities Fixed', desc: 'Average per assessment'}
-    ] : [
-      {stat: '0', label: 'เหตุการณ์ระดับ Critical', desc: 'ในระบบของลูกค้าที่เราตรวจ'},
-      {stat: '100%', label: 'อัตราผ่าน SOC 2', desc: 'ตั้งแต่การตรวจครั้งแรก'},
-      {stat: '<24h', label: 'เวลารับมือเหตุ', desc: 'ถึงตอนควบคุมสถานการณ์ได้'},
-      {stat: '40+', label: 'ช่องโหว่ที่แก้ไข', desc: 'เฉลี่ยต่อการตรวจประเมิน'}
-    ]
   const features    = isEN ? [
       {icon: 'ti-shield-search', title: 'Security Assessments', desc: 'We review your architecture, data flows and cloud configuration, build a threat model for what you actually protect, and rank the risks by business impact, so you know what to fix this month and what can wait.'},
       {icon: 'ti-bug', title: 'Penetration Testing', desc: 'Manual testing of web apps, mobile apps, APIs and infrastructure, going beyond automated scanners. Every finding comes with steps to reproduce it and a concrete suggestion for the fix, and we retest after your team patches.'},
@@ -124,15 +113,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       {no: '04', title: 'Monitor', desc: 'ตั้งระบบตรวจจับ เก็บ Log และแจ้งเตือน พร้อมนัดทบทวนและทดสอบซ้ำเป็นระยะ เพื่อให้ภาพความปลอดภัยทันสมัยอยู่เสมอ'},
       {no: '05', title: 'Respond', desc: 'เมื่อเกิดเหตุ เราช่วยควบคุมสถานการณ์ เก็บหลักฐาน กู้ระบบกลับมา และสื่อสารกับลูกค้าและหน่วยงานกำกับ'},
       {no: '06', title: 'Improve', desc: 'ทุกช่องโหว่และทุกเหตุการณ์ถูกนำกลับเข้าสู่ขั้นตอนพัฒนาซอฟต์แวร์ (SDLC) ปัญหาประเภทเดียวกันจะถูกจับได้เร็วขึ้นในครั้งหน้า'}
-    ]
-  const caseStudies = isEN ? [
-      {tag: 'FinTech · Bangkok', title: 'SOC 2 Type II Passed on First Attempt', desc: 'We hardened the architecture and implemented the required controls with evidence collection built in, so the auditors found everything in place on the first pass.', result: 'Zero audit findings'},
-      {tag: 'Healthcare · Bangkok', title: '23 Critical Vulnerabilities Found & Fixed', desc: 'A penetration test across the app, API and infrastructure before launch uncovered 23 critical issues, each handed to the developers with reproduction steps and a suggested fix.', result: 'Fixed before go-live'},
-      {tag: 'E-Commerce · Nationwide', title: 'Incident Contained in 4 Hours', desc: 'A prepared playbook and live monitoring flagged an intrusion attempt early, and the team followed the plan to contain it before customer data was touched.', result: 'Zero customer data lost'}
-    ] : [
-      {tag: 'FinTech · กรุงเทพฯ', title: 'ผ่าน SOC 2 Type II ตั้งแต่ครั้งแรก', desc: 'เราเสริมความแข็งแรงของสถาปัตยกรรมและติดตั้งมาตรการควบคุมที่จำเป็น พร้อมวางการเก็บหลักฐานไว้ในระบบ ผู้ตรวจจึงพบทุกอย่างพร้อมตั้งแต่รอบแรก', result: 'ไม่พบข้อบกพร่องจากการตรวจ'},
-      {tag: 'Healthcare · กรุงเทพฯ', title: 'พบและแก้ช่องโหว่ Critical 23 จุด', desc: 'ทดสอบเจาะระบบทั้งแอป API และโครงสร้างพื้นฐานก่อนเปิดใช้งาน พบปัญหาระดับ Critical 23 จุด และส่งให้นักพัฒนาพร้อมขั้นตอนทำซ้ำและข้อเสนอการแก้ทุกจุด', result: 'แก้ไขเสร็จก่อนเปิดใช้งานจริง'},
-      {tag: 'E-Commerce · ทั่วประเทศ', title: 'ควบคุมเหตุการณ์ได้ใน 4 ชั่วโมง', desc: 'Playbook ที่เตรียมไว้และระบบติดตามแบบเรียลไทม์เห็นความพยายามบุกรุกตั้งแต่ต้น ทีมทำตามแผนจนควบคุมได้ก่อนข้อมูลลูกค้าถูกแตะต้อง', result: 'ไม่มีข้อมูลลูกค้าสูญหาย'}
     ]
   const faqs        = isEN ? [
       {q: 'What cybersecurity services do you provide?', a: 'Security assessments, secure-by-design engineering and compliance support: threat modelling, hardening, identity and access management, and monitoring. We can do a one-off test or work alongside your team across several sprints.'},
@@ -439,8 +419,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       heroCtaLabel={isEN ? 'Get Started' : 'เริ่มต้นเลย'}
       postHeroSlot={postHeroSlot}
       whyTitle={whyTitle} whyDesc={whyDesc} whyPoints={whyPoints}
-      outcomes={outcomes} ctaTitle={ctaTitle} ctaDesc={ctaDesc}
-      features={features} steps={steps} caseStudies={caseStudies}
+      ctaTitle={ctaTitle} ctaDesc={ctaDesc}
+      features={features} steps={steps}
       faqs={faqs} related={related}
       color="var(--purple)" bg="var(--purple-bg)"
       whyImg="/images/services/cybersecurity/why1.jpg"

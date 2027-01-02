@@ -53,30 +53,19 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       'ทำวิจัยเป็นภาษาไทยหรืออังกฤษ พร้อมโน้ตและคลิปที่ทีมนำกลับไปใช้ต่อได้',
     ]
   const whyPoints   = isEN ? [
-      'Products built with user research have 2x the success rate of those built on assumptions.',
-      'Early-stage research costs less than 1% of total budget but prevents the most expensive mistakes.',
+      'Talking to users first shows you which assumptions are wrong before you pay to build them.',
+      'Early research is a small part of the budget and helps you avoid expensive mistakes.',
       'Qualitative interviews reveal the WHY behind behaviour, which quantitative data and analytics cannot explain.',
       'Journey mapping exposes friction points invisible to internal stakeholders who are too close to the product.',
       'Continuous discovery keeps teams aligned with user needs that keep changing.',
       'Recorded sessions give designers, engineers and executives the same first-hand evidence, which is far harder to argue with than a summary.',
     ] : [
-      'ผลิตภัณฑ์ที่สร้างจาก User Research มีอัตราสำเร็จเป็น 2 เท่าของผลิตภัณฑ์ที่สร้างจากการเดา',
-      'การวิจัยตั้งแต่ต้นใช้งบน้อยกว่า 1% แต่ป้องกันความผิดพลาดที่แพงที่สุดได้',
+      'คุยกับผู้ใช้ก่อน ทำให้รู้ว่าเราเดาผิดตรงไหน ก่อนเสียเงินสร้างจริง',
+      'การวิจัยตั้งแต่ต้นใช้งบส่วนน้อย แต่ช่วยเลี่ยงความผิดพลาดที่แพงได้',
       'การสัมภาษณ์เชิงคุณภาพเผย "ทำไม" ของพฤติกรรม ซึ่งตัวเลขและ analytics อธิบายไม่ได้',
       'Journey Map เผยจุดติดขัดที่คนในองค์กรมองไม่เห็น เพราะใกล้ชิดผลิตภัณฑ์เกินไป',
       'การทำ Discovery ต่อเนื่องช่วยให้ทีมตามความต้องการของผู้ใช้ที่เปลี่ยนไปเรื่อยๆ ได้ทัน',
       'คลิปบันทึกการทดสอบทำให้ดีไซเนอร์ วิศวกร และผู้บริหารเห็นหลักฐานชิ้นเดียวกันกับตา ซึ่งเถียงยากกว่าบทสรุปมาก',
-    ]
-  const outcomes    = isEN ? [
-      {stat: '2x', label: 'Product Success Rate', desc: 'Research-led vs assumption-led'},
-      {stat: '<1%', label: 'Of Total Budget', desc: 'Prevents the biggest mistakes'},
-      {stat: '5', label: 'Interviews to Find Core Insights', desc: 'Efficient qualitative research'},
-      {stat: '100%', label: 'Evidence-Based Decisions', desc: 'After a research programme'}
-    ] : [
-      {stat: '2x', label: 'โอกาสผลิตภัณฑ์สำเร็จ', desc: 'ทำวิจัยก่อน เทียบกับสร้างจากการเดา'},
-      {stat: '<1%', label: 'ของงบทั้งหมด', desc: 'ป้องกันความผิดพลาดที่แพงที่สุด'},
-      {stat: '5', label: 'สัมภาษณ์เพื่อหาข้อค้นพบหลัก', desc: 'วิจัยเชิงคุณภาพที่คุ้มค่า'},
-      {stat: '100%', label: 'ตัดสินใจโดยมีหลักฐาน', desc: 'หลังมีโปรแกรมวิจัย'}
     ]
   const features    = isEN ? [
       {icon: 'ti-messages', title: 'User Interviews', desc: 'One-to-one conversations of 45 to 60 minutes with real users, built around open questions about their goals, frustrations, context and how they think about the problem. Interviews are held in Thai or English, by video or in person. You get transcripts, key quotes and the patterns across participants.'},
@@ -106,17 +95,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       {no: '04', title: 'Analysis & Synthesis', desc: 'เราไล่ดูโน้ตและคลิปทั้งหมด จัดกลุ่มเป็นรูปแบบ ตรวจรูปแบบเทียบกับข้อมูล แล้วเขียนเป็นข้อค้นพบ โดยมีหลักฐานแนบอยู่ข้างๆ ทุกข้อ'},
       {no: '05', title: 'Share & Action', desc: 'เรานำเสนอข้อค้นพบต่อทีม ให้คำแนะนำ และช่วยจัดลำดับขั้นตอนถัดไปร่วมกับคุณ เพื่อให้งานวิจัยนำไปสู่การตัดสินใจ ไม่ใช่รายงานที่นอนอยู่ในโฟลเดอร์'}
     ]
-  const caseStudies = isEN ? [
-      {tag: 'FinTech · Bangkok', title: 'Research Reveals Pain Point Cutting Conversion 40%', desc: 'Five user interviews uncovered friction in the verification flow that the team had never noticed.', result: 'Conversion up 40% after fix'},
-      {tag: 'Healthcare · Bangkok', title: 'Diary Study Reveals Hidden Workarounds', desc: 'Users were using WhatsApp instead of the hospital app because it was faster. That insight led to an app redesign.', result: 'App Usage up 3x'},
-      {tag: 'E-Commerce · Nationwide', title: 'Usability Test Cuts Cart Abandonment 45%', desc: 'Testing with 8 users revealed 3 points of confusion in checkout that could be fixed right away.', result: 'Cart Abandonment down 45%'}
-    ] : [
-      {tag: 'FinTech · กรุงเทพฯ', title: 'งานวิจัยเผยปัญหาที่ทำให้ Conversion ตก 40%', desc: 'สัมภาษณ์ผู้ใช้ 5 คน พบจุดติดขัดในขั้นตอนยืนยันตัวตนที่ทีมไม่เคยรู้มาก่อน', result: 'Conversion เพิ่ม 40% หลังแก้ไข'},
-      {tag: 'Healthcare · กรุงเทพฯ', title: 'บันทึกประจำวันของผู้ใช้เผยวิธีแก้ขัดที่ซ่อนอยู่', desc: 'ผู้ใช้ใช้ WhatsApp แทนแอปของโรงพยาบาล เพราะเร็วกว่า ข้อค้นพบนี้นำไปสู่การออกแบบแอปใหม่', result: 'การใช้แอปเพิ่ม 3 เท่า'},
-      {tag: 'E-Commerce · ทั่วประเทศ', title: 'ทดสอบการใช้งานลดการทิ้งตะกร้า 45%', desc: 'ทดสอบกับผู้ใช้ 8 คน พบจุดสับสนในหน้า Checkout 3 จุดที่แก้ได้ทันที', result: 'ทิ้งตะกร้าลด 45%'}
-    ]
   const faqs        = isEN ? [
-      {q: 'How many users do we need?', a: 'It depends on the method. Qualitative interviews need 5-8 participants before the answers start repeating. Usability tests need 5 to find about 85% of issues. Surveys need hundreds or more, because you are measuring how common something is.'},
+      {q: 'How many users do we need?', a: 'It depends on the method. Qualitative interviews need 5-8 participants before the answers start repeating. For usability tests, Nielsen Norman Group estimates that 5 people find about 85% of issues. Surveys need hundreds or more, because you are measuring how common something is.'},
       {q: 'How long does research take?', a: 'Lean research such as 5 interviews takes 2-3 weeks. A full programme including synthesis may take 6-8 weeks. Recruitment is usually the part that sets the pace, so the earlier we start finding participants the better.'},
       {q: 'How do you recruit users?', a: 'We recruit through our panel, your customer database, or social recruitment, based on screening criteria we agree with you. If you have hard-to-reach users, such as doctors or shop owners, tell us early so we can plan for it.'},
       {q: 'What are the deliverables?', a: 'A research report with key insights, personas, journey maps, opportunity areas and prioritised recommendations. If you want them, you also get edited clips and the raw notes, so your team can go back to the evidence.'},
@@ -124,7 +104,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       {q: 'How is research different from analytics?', a: 'Analytics tells you what people did: where they dropped off, what they clicked. Research tells you why. The two work best together, so we often start from your analytics to decide who to talk to and what to ask.'},
       {q: 'What if we only have a small budget?', a: 'Then we pick a smaller study that answers your most important question. Five well-chosen interviews or one round of usability tests can already change a decision. We will tell you honestly if a question needs a bigger sample than you can afford.'}
     ] : [
-      {q: 'ต้องใช้ผู้ใช้กี่คน?', a: 'ขึ้นกับวิธี สัมภาษณ์เชิงคุณภาพใช้ 5-8 คนจนคำตอบเริ่มซ้ำ ส่วนทดสอบการใช้งานใช้ 5 คนก็พบปัญหาประมาณ 85% แบบสำรวจต้องใช้หลักร้อยขึ้นไป เพราะเป็นการวัดว่าเรื่องนั้นเกิดบ่อยแค่ไหน'},
+      {q: 'ต้องใช้ผู้ใช้กี่คน?', a: 'ขึ้นกับวิธี สัมภาษณ์เชิงคุณภาพใช้ 5-8 คนจนคำตอบเริ่มซ้ำ ส่วนทดสอบการใช้งาน Nielsen Norman Group ประเมินว่า 5 คนก็พบปัญหาราว 85% แบบสำรวจต้องใช้หลักร้อยขึ้นไป เพราะเป็นการวัดว่าเรื่องนั้นเกิดบ่อยแค่ไหน'},
       {q: 'วิจัยใช้เวลานานแค่ไหน?', a: 'วิจัยแบบกระชับ เช่น สัมภาษณ์ 5 คน ใช้ 2-3 สัปดาห์ โปรแกรมวิจัยเต็มรูปแบบรวมการสรุปผลอาจใช้ 6-8 สัปดาห์ ส่วนที่กำหนดจังหวะมักเป็นการหาผู้เข้าร่วม ยิ่งเริ่มหาเร็วยิ่งดี'},
       {q: 'หาผู้ใช้มาร่วมวิจัยอย่างไร?', a: 'เราช่วยหาผ่านกลุ่มผู้ร่วมวิจัยของเรา ฐานข้อมูลลูกค้าของคุณ หรือโซเชียล ตามเกณฑ์คัดกรองที่ตกลงกัน ถ้าผู้ใช้ของคุณหาตัวยาก เช่น แพทย์หรือเจ้าของร้าน บอกเราแต่เนิ่นๆ จะได้วางแผนล่วงหน้า'},
       {q: 'จบงานแล้วได้อะไรบ้าง?', a: 'รายงานวิจัยพร้อมข้อค้นพบหลัก Persona, Journey Map, โอกาสที่พบ และข้อเสนอแนะที่จัดลำดับความสำคัญแล้ว ถ้าต้องการ เรายังส่งคลิปที่ตัดต่อแล้วและโน้ตดิบให้ด้วย ทีมของคุณจะกลับไปดูหลักฐานเองได้'},
@@ -149,8 +129,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       badge={badge} title={title} subtitle={subtitle}
       heroDesc={heroDesc} heroBullets={heroBullets}
       whyTitle={whyTitle} whyDesc={whyDesc} whyPoints={whyPoints}
-      outcomes={outcomes} ctaTitle={ctaTitle} ctaDesc={ctaDesc}
-      features={features} steps={steps} caseStudies={caseStudies}
+      ctaTitle={ctaTitle} ctaDesc={ctaDesc}
+      features={features} steps={steps}
       faqs={faqs} related={related}
       color="var(--accent)" bg="var(--purple-bg)"
       heroImg="/images/services/user-research/hero.jpg"

@@ -85,17 +85,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       'การออกแบบแบบ API-first เปิดช่องทางใหม่อย่างแอปมือถือ พาร์ทเนอร์ และ AI ได้ โดยไม่ต้องแตะแกนหลักของระบบเดิม',
       'ต้นทุนรวมในการเป็นเจ้าของระบบลดลงเมื่อค่าโฮสติ้ง ค่าไลเซนส์ และค่าดูแลรักษาย้ายมาใช้แนวทางสมัยใหม่',
     ]
-  const outcomes    = isEN ? [
-      {stat: '5x', label: 'Faster Feature Delivery', desc: 'After decomposition and API layer'},
-      {stat: '0', label: 'Business Downtime', desc: 'Across all modernization cutovers'},
-      {stat: '45%', label: 'Lower TCO', desc: 'Hosting, licensing, and maintenance combined'},
-      {stat: '100%', label: 'Data Parity Verified', desc: 'Before every cutover'}
-    ] : [
-      {stat: '5x', label: 'ส่งฟีเจอร์ได้เร็วขึ้น', desc: 'หลังแตกเป็นบริการย่อยและเพิ่มชั้น API'},
-      {stat: '0', label: 'ธุรกิจหยุดชะงัก', desc: 'ในทุกครั้งที่สลับระบบ'},
-      {stat: '45%', label: 'ต้นทุนรวม (TCO) ลดลง', desc: 'รวมค่าโฮสติ้ง ค่าไลเซนส์ และค่าดูแลรักษา'},
-      {stat: '100%', label: 'ตรวจความตรงกันของข้อมูล', desc: 'ก่อนสลับระบบทุกครั้ง'}
-    ]
   const features    = isEN ? [
       {icon: 'ti-search', title: 'Legacy Assessment', desc: 'We read the code, inspect the data, and talk to the people who use the system, then give each part a clear verdict: rewrite, wrap, replace, or keep. You get a plan with reasons, not a default recommendation to rebuild.'},
       {icon: 'ti-adjustments', title: 'Incremental Refactoring', desc: 'We tidy the structure and add tests a section at a time, while the team keeps releasing. Each change is small enough to review and to undo.'},
@@ -125,15 +114,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       {no: '04', title: 'Migrate', desc: 'ย้ายแพลตฟอร์มและข้อมูลเป็นช่วง และเตรียมทางย้อนกลับไว้ทุกครั้งที่สลับ'},
       {no: '05', title: 'Verify', desc: 'ยืนยันว่าข้อมูลตรงกัน ประสิทธิภาพยังดี และสิ่งที่เคยใช้ได้ยังใช้ได้'},
       {no: '06', title: 'Optimize', desc: 'ปรับต้นทุนโฮสติ้ง การขยายระบบ และการดูแลประจำวัน ให้ระบบใหม่ถูกกว่าระบบเดิมในการดูแล'}
-    ]
-  const caseStudies = isEN ? [
-      {tag: 'Banking · Bangkok', title: 'Monolith to Microservices, Zero Downtime', desc: 'We moved core banking over 8 months using the strangler-fig pattern, one capability at a time behind a gateway. Customers and branch staff never saw an outage, and each finished piece shortened the release cycle.', result: 'Feature delivery: 5x faster'},
-      {tag: 'Retail · Nationwide', title: 'Legacy ERP Wrapped with Modern APIs', desc: 'New mobile and partner channels went live on top of a modern API layer, and the core ERP, which the finance team relied on every day, was left untouched.', result: '3 new channels in 4 months'},
-      {tag: 'Logistics · Bangkok', title: '15-Year-Old System Moved to Kubernetes', desc: 'The system was containerized and migrated in stages, with data parity checked for every part before cutover so dispatch and billing kept running.', result: 'Infra cost down 45%'}
-    ] : [
-      {tag: 'ธนาคาร · กรุงเทพฯ', title: 'จาก Monolith สู่ Microservices โดยไม่มีระบบหยุด', desc: 'เราย้ายระบบธนาคารหลักด้วย Strangler-fig ตลอด 8 เดือน ทีละความสามารถ ผ่านเกตเวย์ ลูกค้าและพนักงานสาขาไม่พบระบบล่มเลย และทุกส่วนที่เสร็จทำให้รอบการปล่อยงานสั้นลง', result: 'ส่งฟีเจอร์เร็วขึ้น 5 เท่า'},
-      {tag: 'Retail · ทั่วประเทศ', title: 'ครอบ ERP เดิมด้วย API สมัยใหม่', desc: 'ช่องทางมือถือและพาร์ทเนอร์ใหม่เปิดใช้งานบนชั้น API สมัยใหม่ โดยไม่ต้องแตะ ERP หลักเดิมที่ทีมการเงินใช้ทุกวัน', result: 'เปิด 3 ช่องทางใหม่ใน 4 เดือน'},
-      {tag: 'Logistics · กรุงเทพฯ', title: 'ย้ายระบบอายุ 15 ปีขึ้น Kubernetes', desc: 'ย้ายเข้า Container และสลับระบบทีละช่วง โดยตรวจความตรงกันของข้อมูลทุกส่วนก่อนสลับ งานจัดส่งและการเรียกเก็บเงินจึงเดินต่อได้', result: 'ต้นทุนโครงสร้างพื้นฐานลดลง 45%'}
     ]
   const faqs        = isEN ? [
       {q: 'How do you modernize without stopping the business?', a: 'In steps, using the strangler pattern. New services take over one capability at a time while the legacy system keeps running, and traffic moves across only once the new piece has proven itself.'},
@@ -440,8 +420,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       heroCtaLabel={isEN ? 'Get Started' : 'เริ่มต้นเลย'}
       postHeroSlot={postHeroSlot}
       whyTitle={whyTitle} whyDesc={whyDesc} whyPoints={whyPoints}
-      outcomes={outcomes} ctaTitle={ctaTitle} ctaDesc={ctaDesc}
-      features={features} steps={steps} caseStudies={caseStudies}
+      ctaTitle={ctaTitle} ctaDesc={ctaDesc}
+      features={features} steps={steps}
       faqs={faqs} related={related}
       color="var(--purple)" bg="var(--purple-bg)"
       whyImg="/images/services/application-modernization/why1.jpg"

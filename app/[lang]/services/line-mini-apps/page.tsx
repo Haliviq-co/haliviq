@@ -90,17 +90,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       'Broadcast จาก Official Account และการสั่งซื้อผ่านแชท เปลี่ยนคำถามเล่นๆ เป็นออเดอร์ได้ในเธรดเดียวกัน',
       'เพราะเชื่อม Backend ไว้ Mini App จึงแสดงสต็อกและสถานะออเดอร์จริง ไม่ใช่สำเนาแยกที่ล้าสมัยไปเรื่อยๆ',
     ]
-  const outcomes    = isEN ? [
-      {stat: '50M+', label: 'LINE Users in Thailand', desc: 'Reachable without a new app install'},
-      {stat: '0', label: 'App Store Friction', desc: 'Mini Apps launch instantly'},
-      {stat: '40%', label: 'Avg. Chat-to-Sale Lift', desc: 'With chat commerce flows'},
-      {stat: '<6wk', label: 'Typical Launch', desc: 'From kickoff to go-live'}
-    ] : [
-      {stat: '50M+', label: 'ผู้ใช้ LINE ในไทย', desc: 'เข้าถึงได้โดยไม่ต้องติดตั้งแอปใหม่'},
-      {stat: '0', label: 'ไม่ต้องผ่าน App Store', desc: 'Mini App เปิดใช้ได้ทันที'},
-      {stat: '40%', label: 'ยอดขายเพิ่มขึ้นเฉลี่ย', desc: 'จากการขายผ่านแชท'},
-      {stat: '<6wk', label: 'ระยะเวลาเปิดตัว', desc: 'ตั้งแต่เริ่มจนถึงใช้งานจริง'}
-    ]
   const features    = isEN ? [
       {icon: 'ti-apps', title: 'LINE Mini App Development', desc: 'We build Mini Apps on LIFF with LINE Login, so customers are recognised without a sign-up form. Browsing, cart, order history, and checkout all run inside LINE and keep the look of your brand.'},
       {icon: 'ti-message-circle', title: 'Chat Commerce & Official Accounts', desc: 'We design ordering flows from Flex Messages, quick replies, and auto-responses, and set up your Official Account for segmented broadcasts. A customer can ask about a product, see it as a card, and order from the chat.'},
@@ -130,15 +119,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       {no: '04', title: 'Integration', desc: 'เราเชื่อม LINE Pay แคตตาล็อก สต็อก และระบบออเดอร์ แล้วทดสอบกรณียุ่งๆ เช่น สินค้าหมด จ่ายเงินค้าง และลูกค้าที่เปลี่ยนเครื่องกลางทาง'},
       {no: '05', title: 'Review & Launch', desc: 'เราเตรียมเอกสารส่งตรวจกับแพลตฟอร์ม LINE แก้จุดที่เขาแจ้ง แล้วเปิดใช้ Mini App จริง และช่วยประกาศให้ผู้ติดตามเดิมของคุณรู้'},
       {no: '06', title: 'Growth', desc: 'หลังเปิดตัว เราส่ง Broadcast แบบแบ่งกลุ่ม ดูว่าลูกค้าหลุดตรงไหน และปรับ Conversion กับการซื้อซ้ำไปเรื่อยๆ'}
-    ]
-  const caseStudies = isEN ? [
-      {tag: 'Retail · Bangkok', title: 'Mini App Drives 40% of Mobile Sales', desc: 'A full LIFF Mini App with catalog, cart, and LINE Pay checkout. Customers who used to be sent to a website now order without leaving the chat.', result: '40% of mobile revenue via LINE'},
-      {tag: 'F&B · Nationwide', title: 'Chat Commerce Launched in 5 Weeks', desc: 'A Flex Message ordering flow connected to the existing POS, so orders placed in LINE land in the same queue as walk-in orders.', result: 'Zero new app download required'},
-      {tag: 'Beauty · Bangkok', title: 'OA Broadcasts Lift Repeat Purchases 40%', desc: 'Segmented broadcast campaigns tied directly to the Mini App catalog, so each message opens the product it talks about.', result: '+40% repeat purchase rate'}
-    ] : [
-      {tag: 'Retail · กรุงเทพฯ', title: 'Mini App สร้างยอดขายบนมือถือ 40%', desc: 'Mini App ด้วย LIFF เต็มรูปแบบ พร้อมแคตตาล็อก ตะกร้า และชำระเงินด้วย LINE Pay ลูกค้าที่เคยต้องถูกส่งไปเว็บ ตอนนี้สั่งได้โดยไม่ต้องออกจากแชท', result: '40% ของรายได้บนมือถือมาจาก LINE'},
-      {tag: 'F&B · ทั่วประเทศ', title: 'เปิดตัวระบบขายผ่านแชทใน 5 สัปดาห์', desc: 'ระบบสั่งอาหารผ่าน Flex Message เชื่อมกับ POS ที่มีอยู่ ออเดอร์จาก LINE เข้าคิวเดียวกับออเดอร์ที่หน้าร้าน', result: 'ไม่ต้องดาวน์โหลดแอปใหม่'},
-      {tag: 'Beauty · กรุงเทพฯ', title: 'Broadcast จาก OA เพิ่มการซื้อซ้ำ 40%', desc: 'แคมเปญ Broadcast แบบแบ่งกลุ่ม เชื่อมตรงกับแคตตาล็อกใน Mini App ข้อความแต่ละอันเปิดไปที่สินค้าที่พูดถึงเลย', result: 'อัตราซื้อซ้ำ +40%'}
     ]
   const faqs        = isEN ? [
       {q: 'What is a LINE Mini App?', a: 'A web app built with LIFF that opens instantly inside LINE, with no download and no app store, for browsing, ordering, and paying. Customers reach it from a chat message, a rich menu, or a QR code.'},
@@ -450,8 +430,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       heroCtaLabel={isEN ? 'Get Started' : 'เริ่มเลย'}
       postHeroSlot={postHeroSlot}
       whyTitle={whyTitle} whyDesc={whyDesc} whyPoints={whyPoints}
-      outcomes={outcomes} ctaTitle={ctaTitle} ctaDesc={ctaDesc}
-      features={features} steps={steps} caseStudies={caseStudies}
+      ctaTitle={ctaTitle} ctaDesc={ctaDesc}
+      features={features} steps={steps}
       faqs={faqs} related={related}
       color="var(--purple)" bg="var(--purple-bg)"
       whyImg="/images/services/line-mini-apps/why1.jpg"

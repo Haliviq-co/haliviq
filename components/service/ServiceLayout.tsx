@@ -13,8 +13,6 @@ type Feature  = { icon: string; title: string; desc: string; detail?: string }
 type Step     = { no: string; title: string; desc: string; detail?: string }
 type FAQ      = { q: string; a: string }
 type Related  = { label: string; href: string }
-type Outcome  = { stat: string; label: string; desc?: string }
-type CaseStudy = { tag: string; title: string; result: string; desc: string; img?: string }
 
 type Props = {
   lang?: Lang
@@ -36,8 +34,8 @@ type Props = {
   /** Key in lib/th-service-guides.ts; Thai pages show that guide after the prices. */
   guide?: string
   whyTitle?: string; whyDesc?: string; whyPoints?: string[]
-  features?: Feature[]; steps?: Step[]; outcomes?: Outcome[]
-  caseStudies?: CaseStudy[]; faqs?: FAQ[]; related?: Related[]
+  features?: Feature[]; steps?: Step[]
+  faqs?: FAQ[]; related?: Related[]
   ctaTitle?: string; ctaDesc?: string
 }
 
@@ -92,7 +90,7 @@ export default function ServiceLayout({
   heroImg, whyImg, whyImg2, featureImg, processImg,
   heroSlot, heroDark=false, heroMotion=false, heroVisual, heroShowBullets=false, heroCtaLabel, heroShowSecondaryCta=true, postHeroSlot, demo, pricing, guide,
   whyTitle, whyDesc, whyPoints,
-  features, steps, outcomes, caseStudies, faqs, related,
+  features, steps, faqs, related,
   ctaTitle='อยากเริ่มโปรเจกต์กับเราไหม?',
   ctaDesc='คุยกับเราครั้งแรกฟรี เราตอบกลับภายใน 24 ชั่วโมง และถ้าต้องการ เราลงนาม NDA ให้ได้เลย',
 }: Props) {

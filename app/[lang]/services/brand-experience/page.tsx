@@ -49,28 +49,17 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       'นำแบรนด์ไปใช้บน Web, Mobile, สิ่งพิมพ์ และ Social พร้อมอบรมทีม',
     ]
   const whyPoints   = isEN ? [
-      'Presenting the brand the same way on every channel can lift revenue by up to 23%, because customers recognise you before they read a word',
+      'When the brand looks the same on every channel, customers recognise you before they read a word',
       'A trusted brand lowers the cost of winning customers, since part of the persuasion is done before the first conversation',
       'A clearly stated purpose attracts better candidates, because people want to join companies they can explain to their friends',
       'Brand equity builds up year after year, which makes it one of the few assets that gains value with use',
       'Designing for digital first means the identity works on a 6-inch phone screen as well as on a billboard, instead of being squeezed down later',
     ] : [
-      'การนำเสนอแบรนด์แบบเดียวกันทุกช่องทางเพิ่มรายได้ได้ถึง 23% เพราะลูกค้าจำคุณได้ตั้งแต่ก่อนอ่านข้อความ',
+      'เมื่อแบรนด์หน้าตาเหมือนกันทุกช่องทาง ลูกค้าจะจำคุณได้ตั้งแต่ก่อนอ่านข้อความ',
       'แบรนด์ที่คนเชื่อถือช่วยลดต้นทุนการหาลูกค้า เพราะการโน้มน้าวส่วนหนึ่งเกิดขึ้นก่อนได้คุยกันครั้งแรก',
       'จุดมุ่งหมายที่ชัดเจนดึงดูดคนเก่งได้ดีกว่า เพราะคนอยากเข้าบริษัทที่เล่าให้เพื่อนฟังได้ว่าทำอะไร',
       'คุณค่าของแบรนด์สะสมปีต่อปี จึงเป็นสินทรัพย์ไม่กี่อย่างที่ยิ่งใช้ยิ่งมีมูลค่า',
       'ออกแบบโดยคิดถึงดิจิทัลก่อน ตัวตนของคุณจึงใช้ได้ทั้งบนหน้าจอมือถือ 6 นิ้วและป้ายโฆษณา ไม่ต้องมาบีบให้เล็กลงทีหลัง',
-    ]
-  const outcomes    = isEN ? [
-      {stat: '23%', label: 'Revenue from Consistency', desc: 'Cross-channel brand alignment'},
-      {stat: '40%', label: 'Lower Acquisition Cost', desc: 'With strong brand trust'},
-      {stat: '3x', label: 'Better Talent Attraction', desc: 'With clear brand purpose'},
-      {stat: '10+ yrs', label: 'Brand System Lifespan', desc: 'Built to evolve, not expire'}
-    ] : [
-      {stat: '23%', label: 'รายได้เพิ่มจากความสม่ำเสมอ', desc: 'แบรนด์ตรงกันทุกช่องทาง'},
-      {stat: '40%', label: 'ลดต้นทุนการหาลูกค้า', desc: 'จากความเชื่อมั่นในแบรนด์'},
-      {stat: '3x', label: 'ดึงดูดคนเก่งได้ดีกว่า', desc: 'จากจุดมุ่งหมายของแบรนด์ที่ชัดเจน'},
-      {stat: '10+ ปี', label: 'อายุการใช้งานของระบบแบรนด์', desc: 'สร้างให้พัฒนาต่อได้ ไม่ใช่หมดอายุ'}
     ]
   const features    = isEN ? [
       {icon: 'ti-target', title: 'Brand Strategy & Positioning', desc: 'We pin down why the company exists, who it is for, what it offers and how it behaves, then find a position competitors are not already occupying. The result is a short positioning statement and key messages for each audience.'},
@@ -99,15 +88,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       {no: '03', title: 'Identity Design', desc: 'เรานำเสนอทิศทางภาพหลายแบบ ทดสอบกับทีมคุณ และกับลูกค้าจริงถ้าเหมาะ แล้วปรับแนวทางที่แข็งแรงที่สุดให้เป็นตัวตนแบรนด์ที่เสร็จสมบูรณ์'},
       {no: '04', title: 'System & Guidelines', desc: 'ตัวตนแบรนด์ถูกพัฒนาเป็นระบบครบชุด ทั้งโลโก้เวอร์ชันต่างๆ กฎการใช้สีและตัวอักษร เทมเพลต และคู่มือที่บอกวิธีใช้ในแต่ละจุดที่ลูกค้าพบแบรนด์'},
       {no: '05', title: 'Rollout & Activation', desc: 'เรานำแบรนด์ไปใช้บนเว็บไซต์ โซเชียล และสิ่งพิมพ์ และจัดอบรมให้ทีมคุณ เพื่อให้ดูแลแบรนด์ให้เป็นหนึ่งเดียวต่อได้หลังเราจบงาน'}
-    ]
-  const caseStudies = isEN ? [
-      {tag: 'F&B · Bangkok', title: 'Restaurant Rebrand Grows Revenue 35%', desc: 'We repositioned the restaurant, designed a new visual identity and applied it to the menu, signage, packaging and social channels, so guests met one clear personality at every step.', result: 'Revenue up 35% in 6 months'},
-      {tag: 'SaaS · Bangkok', title: 'Brand That Attracts Series A Funding', desc: 'We built a credible, premium-looking brand and pitch language that helped investors see the company vision more clearly.', result: 'Series A successfully closed'},
-      {tag: 'Healthcare · Bangkok', title: 'Brand Unification Across 5 Hospitals', desc: 'We created a master brand with a sub-brand structure, so each hospital keeps its own character while the network reads as one.', result: 'Brand recognition up 60%'}
-    ] : [
-      {tag: 'F&B · กรุงเทพฯ', title: 'Rebrand ร้านอาหาร รายได้เพิ่ม 35%', desc: 'เราวางตำแหน่งร้านใหม่ ออกแบบตัวตนด้านภาพ แล้วนำไปใช้บนเมนู ป้ายร้าน บรรจุภัณฑ์ และโซเชียล ลูกค้าจึงพบบุคลิกเดียวกันทุกขั้นตอน', result: 'รายได้เพิ่ม 35% ใน 6 เดือน'},
-      {tag: 'SaaS · กรุงเทพฯ', title: 'แบรนด์ที่ดึงดูดเงินทุน Series A', desc: 'เราสร้างแบรนด์ที่น่าเชื่อถือและดูพรีเมียม พร้อมภาษาที่ใช้ในการนำเสนอ ช่วยให้นักลงทุนเห็นวิสัยทัศน์ของบริษัทชัดขึ้น', result: 'ระดมทุน Series A สำเร็จ'},
-      {tag: 'Healthcare · กรุงเทพฯ', title: 'รวมแบรนด์ 5 โรงพยาบาลให้เป็นหนึ่งเดียว', desc: 'เราสร้างแบรนด์หลักพร้อมโครงสร้างแบรนด์ย่อย แต่ละโรงพยาบาลยังมีเอกลักษณ์ของตัวเอง ขณะที่ทั้งเครือข่ายดูเป็นหนึ่งเดียว', result: 'คนจำแบรนด์ได้เพิ่ม 60%'}
     ]
   const faqs        = isEN ? [
       {q: 'What is the difference between a rebrand and a refresh?', a: 'A rebrand changes the identity from the strategy level up: positioning, name or messaging may change along with the visuals. A refresh keeps the existing strategy and recognition and modernises the logo, colours or type. We assess which one fits before quoting.'},
@@ -143,8 +123,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       badge={badge} title={title} subtitle={subtitle}
       heroDesc={heroDesc} heroBullets={heroBullets}
       whyTitle={whyTitle} whyDesc={whyDesc} whyPoints={whyPoints}
-      outcomes={outcomes} ctaTitle={ctaTitle} ctaDesc={ctaDesc}
-      features={features} steps={steps} caseStudies={caseStudies}
+      ctaTitle={ctaTitle} ctaDesc={ctaDesc}
+      features={features} steps={steps}
       faqs={faqs} related={related}
       color="var(--accent)" bg="var(--purple-bg)"
       heroImg="/images/services/brand-experience/hero.jpg"

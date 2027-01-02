@@ -94,17 +94,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       'การเชื่อมระบบแบบตรงช่วยให้ร้านเชื่อมกับ ERP CRM และระบบจัดส่ง ออเดอร์ไหลเข้าไปเองโดยไม่ต้องก๊อปปี้วางข้ามระบบ',
       'คุณเป็นเจ้าของโค้ด ร้านจึงพัฒนาไปตามจังหวะของคุณ ไม่ต้องรอแผนงานของเจ้าของแพลตฟอร์ม',
     ]
-  const outcomes    = isEN ? [
-      {stat: '100%', label: 'Design Freedom', desc: 'No theme system constraints'},
-      {stat: '0%', label: 'Platform Transaction Fees', desc: 'With open-source commerce core'},
-      {stat: '3x', label: 'Faster Page Loads', desc: 'Vs. typical SaaS storefronts'},
-      {stat: '<8wk', label: 'Typical Launch', desc: 'From kickoff to go-live'}
-    ] : [
-      {stat: '100%', label: 'อิสระในการออกแบบ', desc: 'ไม่ติดข้อจำกัดของระบบ Theme'},
-      {stat: '0%', label: 'ค่าธรรมเนียมแพลตฟอร์ม', desc: 'ด้วยระบบหลักแบบ Open-source'},
-      {stat: '3x', label: 'โหลดหน้าเว็บเร็วขึ้น', desc: 'เทียบกับหน้าร้าน SaaS ทั่วไป'},
-      {stat: '<8wk', label: 'ระยะเวลาเปิดร้าน', desc: 'ตั้งแต่เริ่มจนถึงเปิดใช้งานจริง'}
-    ]
   const features    = isEN ? [
       {icon: 'ti-api', title: 'Headless, API-First Architecture', desc: 'The commerce engine and the storefront talk through APIs, so they can be changed independently. You can add a mobile app, a LINE storefront, or a second brand site later and reuse the same products, prices, and orders instead of starting over.'},
       {icon: 'ti-puzzle', title: 'Medusa.js Modules', desc: 'Carts, orders, pricing, promotions, and inventory come from Medusa.js, an open-source engine used in production. We configure it for your catalog and add custom modules where your rules differ, such as bundle pricing or B2B price lists.'},
@@ -134,15 +123,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       {no: '04', title: 'Integration', desc: 'เราเชื่อมระบบชำระเงิน การจัดส่ง บัญชี และเครื่องมืออื่นๆ แล้วลองสถานการณ์จริง เช่น จ่ายเงินไม่ผ่าน คืนเงินบางส่วน และออเดอร์ที่ต้องแยกส่งจากหลายคลัง'},
       {no: '05', title: 'Launch', desc: 'เราย้ายสินค้า ลูกค้า และออเดอร์ที่ค้างอยู่ ทดสอบโหลดรอบสุดท้าย และอยู่เป็นเพื่อนตอนเปิดใช้งานจริง ความเร็วหน้าเว็บกับหน้าชำระเงินตรวจบนมือถือจริง ไม่ใช่แค่บนโน้ตบุ๊ก'},
       {no: '06', title: 'Support & Growth', desc: 'หลังเปิดร้าน เราแก้ปัญหา เพิ่มฟีเจอร์ และปรับความเร็วกับ Conversion ต่อ จะให้เราดูแลรายเดือนก็ได้ และนักพัฒนาของคุณรับช่วงต่อได้ทุกเมื่อ เพราะโค้ดเป็นของคุณ'}
-    ]
-  const caseStudies = isEN ? [
-      {tag: 'Fashion Retail · Bangkok', title: 'Headless Rebuild Cuts Load Time 3x', desc: 'A fashion retailer moved off a legacy SaaS platform onto a custom Medusa.js storefront. Product pages that used to crawl on mobile now open about three times faster.', result: '3x faster page loads'},
-      {tag: 'Consumer Goods · Nationwide', title: 'Multi-Warehouse Fulfillment Automated', desc: 'We built custom inventory and fulfillment links across 12 warehouses, so each order is routed to the right warehouse by rule instead of by a person.', result: 'Zero manual order routing'},
-      {tag: 'Beauty · Bangkok', title: 'Launched in 6 Weeks, Zero Transaction Fees', desc: 'A full storefront and back end built on open-source Medusa.js, live in six weeks, with no platform fee taken from each sale.', result: '0% platform transaction fees'}
-    ] : [
-      {tag: 'Fashion Retail · กรุงเทพฯ', title: 'สร้างใหม่แบบ Headless ลดเวลาโหลด 3 เท่า', desc: 'ร้านแฟชั่นย้ายจากแพลตฟอร์ม SaaS เดิมมาเป็นหน้าร้าน Medusa.js ที่สร้างเอง หน้าสินค้าที่เคยโหลดช้าบนมือถือ ตอนนี้เปิดเร็วขึ้นราวสามเท่า', result: 'โหลดหน้าเว็บเร็วขึ้น 3 เท่า'},
-      {tag: 'Consumer Goods · ทั่วประเทศ', title: 'จัดส่งจากหลายคลังสินค้าแบบอัตโนมัติ', desc: 'เราสร้างตัวเชื่อมสต็อกและการจัดส่งครอบคลุม 12 คลัง ออเดอร์แต่ละใบถูกส่งไปคลังที่เหมาะตามกติกาที่ตั้งไว้ ไม่ต้องให้คนมาเลือก', result: 'ไม่ต้องจัดเส้นทางคำสั่งซื้อด้วยมือ'},
-      {tag: 'Beauty · กรุงเทพฯ', title: 'เปิดร้านใน 6 สัปดาห์ ไม่มีค่าธรรมเนียมต่อธุรกรรม', desc: 'สร้างหน้าร้านและระบบหลังบ้านเต็มรูปแบบบน Medusa.js แบบ Open-source เปิดใช้งานได้ใน 6 สัปดาห์ และไม่มีค่าธรรมเนียมแพลตฟอร์มหักจากทุกยอดขาย', result: 'ไม่มีค่าธรรมเนียมแพลตฟอร์ม'}
     ]
   const faqs        = isEN ? [
       {q: 'Why build on Medusa.js instead of Shopify or a similar SaaS platform?', a: 'Medusa.js gives you the whole codebase, no per-transaction platform fees, and no ceiling on customization. Shopify is a good fit for many shops. We suggest Medusa.js when your pricing, stock, or checkout rules need to go beyond what a hosted platform allows.'},
@@ -452,8 +432,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       heroCtaLabel={isEN ? 'Get Started' : 'เริ่มต้นเลย'}
       postHeroSlot={postHeroSlot}
       whyTitle={whyTitle} whyDesc={whyDesc} whyPoints={whyPoints}
-      outcomes={outcomes} ctaTitle={ctaTitle} ctaDesc={ctaDesc}
-      features={features} steps={steps} caseStudies={caseStudies}
+      ctaTitle={ctaTitle} ctaDesc={ctaDesc}
+      features={features} steps={steps}
       faqs={faqs} related={related}
       color="var(--purple)" bg="var(--purple-bg)"
       whyImg="/images/services/ecommerce/why1.jpg"

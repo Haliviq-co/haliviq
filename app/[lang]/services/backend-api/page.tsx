@@ -33,7 +33,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
   const subtitle = isEN ? 'That Scales and Stays Secure'    : 'รองรับการขยายและปลอดภัย'
   const heroDesc = isEN ? 'Users judge a product by its screens, but whether it stays fast and correct depends on the server behind it. Haliviq designs and builds the APIs, databases and background jobs that sit under your web or mobile app, with authentication, logging and load testing planned in from the first sprint. The aim is a system your team can read, extend and hand to the next developer without fear.'  : 'ผู้ใช้ตัดสินแอปจากหน้าจอ แต่การที่แอปเร็วและข้อมูลถูกต้องตลอด ขึ้นอยู่กับเซิร์ฟเวอร์ที่อยู่หลังบ้าน Haliviq ออกแบบและสร้าง API ฐานข้อมูล และงานเบื้องหลังที่รองรับเว็บหรือแอปของคุณ โดยวางระบบยืนยันตัวตน การเก็บ Log และการทดสอบภาระงานไว้ตั้งแต่สปรินต์แรก เป้าหมายคือระบบที่ทีมคุณอ่านเข้าใจ ต่อยอดได้ และส่งต่อให้นักพัฒนาคนถัดไปได้โดยไม่ต้องกังวล'
   const whyTitle = isEN ? 'Why backend quality determines your ceiling'    : 'ทำไมคุณภาพ Backend ถึงเป็นเพดานของธุรกิจคุณ'
-  const whyDesc  = isEN ? 'A backend that was rushed ends up limiting everything built on top of it: each new feature takes longer, each traffic spike is a gamble, and each partner integration turns into a custom job. Untangling it later typically costs around ten times more than designing it properly at the start, because by then real customer data and live traffic are involved.'  : 'Backend ที่ทำแบบเร่งๆ จะกลายเป็นตัวจำกัดทุกอย่างที่สร้างต่อบนมัน ฟีเจอร์ใหม่ทำนานขึ้น ช่วงทราฟฟิกพุ่งต้องลุ้น และทุกครั้งที่เชื่อมกับพาร์ทเนอร์ก็กลายเป็นงานเฉพาะกิจ การแก้ทีหลังมักแพงกว่าออกแบบให้ดีตั้งแต่แรกราว 10 เท่า เพราะตอนนั้นมีข้อมูลลูกค้าจริงและผู้ใช้จริงอยู่ในระบบแล้ว'
+  const whyDesc  = isEN ? 'A backend that was rushed ends up limiting everything built on top of it: each new feature takes longer, each traffic spike is a gamble, and each partner integration turns into a custom job. Untangling it later costs far more than designing it properly at the start, because by then real customer data and live traffic are involved.'  : 'Backend ที่ทำแบบเร่งๆ จะกลายเป็นตัวจำกัดทุกอย่างที่สร้างต่อบนมัน ฟีเจอร์ใหม่ทำนานขึ้น ช่วงทราฟฟิกพุ่งต้องลุ้น และทุกครั้งที่เชื่อมกับพาร์ทเนอร์ก็กลายเป็นงานเฉพาะกิจ การแก้ทีหลังมักแพงกว่าออกแบบให้ดีตั้งแต่แรกมาก เพราะตอนนั้นมีข้อมูลลูกค้าจริงและผู้ใช้จริงอยู่ในระบบแล้ว'
   const ctaTitle = isEN ? 'Ready to build a backend that lasts?'    : 'พร้อมสร้าง Backend ที่ใช้ได้ยาวหรือยัง?'
   const ctaDesc  = isEN ? 'Start with a free architecture review. Share your current setup or your plan, and we will point out the bottlenecks and risks we see, in plain language, before they turn into outages.'   : 'เริ่มจากให้เรารีวิวสถาปัตยกรรมให้ฟรี ส่งโครงสร้างระบบที่มีอยู่หรือแผนที่คิดไว้มาให้ดู เราจะบอกคอขวดและความเสี่ยงที่เห็น ด้วยภาษาที่เข้าใจง่าย ก่อนที่มันจะกลายเป็นระบบล่ม'
 
@@ -52,27 +52,16 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
     ]
   const whyPoints   = isEN ? [
       'An API designed along REST principles is easy for outside developers to pick up, so the next partner or mobile app plugs in without a rewrite',
-      'The right indexes and a few rewritten queries can cut response times 10-100x with no new hardware, which is often the cheapest speed-up available',
+      'The right indexes and a few rewritten queries can make slow pages respond much faster with no new hardware, which is often the cheapest speed-up available',
       'Zero-downtime deployments let you ship fixes during working hours, because users never see the switch',
       'Rate limiting, input validation and encryption close off the attacks seen most often against public APIs',
       'Event-driven design separates services, so a slow report or email job cannot hold up checkout and each part can scale on its own',
     ] : [
       'API ที่ออกแบบตามหลัก REST ทำให้นักพัฒนาภายนอกหยิบไปใช้ได้ง่าย พาร์ทเนอร์รายถัดไปหรือแอปมือถือตัวใหม่ก็เสียบต่อได้โดยไม่ต้องเขียนใหม่',
-      'การทำ Index ให้ถูกและเขียน Query ใหม่ไม่กี่จุด ลดเวลาตอบสนองได้ 10-100 เท่าโดยไม่ต้องซื้อฮาร์ดแวร์เพิ่ม และมักเป็นวิธีเร่งความเร็วที่ถูกที่สุด',
+      'การทำ Index ให้ถูกและเขียน Query ใหม่ไม่กี่จุด ทำให้หน้าที่ช้าตอบสนองเร็วขึ้นมากโดยไม่ต้องซื้อฮาร์ดแวร์เพิ่ม และมักเป็นวิธีเร่งความเร็วที่ถูกที่สุด',
       'Deploy แบบไม่มี Downtime ทำให้ปล่อยแก้บั๊กในเวลาทำงานได้เลย เพราะผู้ใช้ไม่เห็นว่ามีการสลับเวอร์ชัน',
       'การจำกัดจำนวนคำขอ ตรวจสอบข้อมูลขาเข้า และเข้ารหัส ช่วยปิดช่องการโจมตีที่พบบ่อยที่สุดกับ API สาธารณะ',
       'Event-driven Architecture แยกบริการออกจากกัน งานรายงานหรืออีเมลที่ช้าจะไม่ดึงหน้าชำระเงินให้ช้าตามไปด้วย และแต่ละส่วนขยายได้อิสระ',
-    ]
-  const outcomes    = isEN ? [
-      {stat: '<100ms', label: 'API Response Time', desc: 'P95 under normal load'},
-      {stat: '100x', label: 'Query Speedup', desc: 'With proper indexing'},
-      {stat: '0', label: 'Planned Downtime', desc: 'Blue-green deployments'},
-      {stat: 'SOC 2', label: 'Security Standard', desc: 'Ready architecture'}
-    ] : [
-      {stat: '<100ms', label: 'เวลาตอบสนองของ API', desc: 'P95 ภายใต้ภาระงานปกติ'},
-      {stat: '100x', label: 'Query เร็วขึ้น', desc: 'ด้วยการทำ Index ที่เหมาะสม'},
-      {stat: '0', label: 'Downtime ที่วางแผนไว้', desc: 'Deploy แบบ Blue-green'},
-      {stat: 'SOC 2', label: 'มาตรฐานความปลอดภัย', desc: 'สถาปัตยกรรมที่พร้อมรองรับ'}
     ]
   const features    = isEN ? [
       {icon: 'ti-api', title: 'RESTful & GraphQL API', desc: 'Clear, versioned APIs with an OpenAPI or GraphQL schema and worked examples. Your own front-end teams and outside partners can integrate without a call to the developer who wrote it.'},
@@ -101,15 +90,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       {no: '03', title: 'Development & Testing', desc: 'พัฒนาด้วย TDD เขียน Integration Test ในเส้นทางที่สำคัญ และบังคับรีวิวโค้ดทุก Pull Request ความรู้จะได้ไม่ติดอยู่ในหัวคนใดคนหนึ่ง'},
       {no: '04', title: 'Security Audit', desc: 'ตรวจตาม OWASP Top 10 ทำ Penetration Test แล้วแก้ช่องโหว่ที่พบก่อนเปิดใช้งาน คุณจะได้รายงานสั้นๆ ว่าพบอะไรและแก้อะไรไป'},
       {no: '05', title: 'Deploy & Monitor', desc: 'ตั้งค่า CI/CD ระบบติดตามและแจ้งเตือน พร้อมเขียน On-call Runbook บอกคนเข้าเวรว่าถ้าระบบมีปัญหาตอนตีสองให้เช็กอะไรก่อน'}
-    ]
-  const caseStudies = isEN ? [
-      {tag: 'FinTech · Bangkok', title: 'Payment API Handling 500K Transactions/Day', desc: 'A microservices payment backend that scales with load. Each service can be added or restarted independently, which kept the transaction success rate at 99.97%.', result: '99.97% Transaction Success'},
-      {tag: 'Healthcare · Bangkok', title: 'Healthcare API Connecting 15 Systems', desc: 'An integration layer that translates data from many legacy systems into one consistent format, so new applications connect once instead of fifteen times.', result: 'Integration Time reduced 80%'},
-      {tag: 'E-Commerce · Nationwide', title: 'API That Never Drops During Flash Sales', desc: 'Auto-scaling plus a queue in front of the order service absorbed traffic spikes of 50x normal, so orders waited in line instead of failing.', result: '0 Downtime for 12 months'}
-    ] : [
-      {tag: 'FinTech · กรุงเทพฯ', title: 'Payment API รองรับ 500K ธุรกรรม/วัน', desc: 'Backend ชำระเงินแบบ Microservices ที่ขยายตามภาระงาน เพิ่มหรือรีสตาร์ตทีละบริการได้ ทำให้อัตราธุรกรรมสำเร็จอยู่ที่ 99.97%', result: '99.97% ธุรกรรมสำเร็จ'},
-      {tag: 'Healthcare · กรุงเทพฯ', title: 'Healthcare API เชื่อม 15 ระบบเข้าด้วยกัน', desc: 'ชั้นเชื่อมระบบที่แปลงข้อมูลจากระบบเก่าหลายตัวให้เป็นรูปแบบเดียวกัน แอปใหม่จึงเชื่อมครั้งเดียว ไม่ต้องเชื่อมสิบห้าครั้ง', result: 'เวลาเชื่อมระบบลด 80%'},
-      {tag: 'E-Commerce · ทั่วประเทศ', title: 'API ที่ไม่ล่มแม้ช่วง Flash Sale', desc: 'Auto-scaling กับคิวที่วางหน้าบริการออเดอร์ รับทราฟฟิกที่พุ่งสูงกว่าปกติ 50 เท่าได้ ออเดอร์จึงรอในคิวแทนที่จะล้มเหลว', result: '0 Downtime ตลอด 12 เดือน'}
     ]
   const faqs        = isEN ? [
       {q: 'Node.js or Python — which is better?', a: 'Neither wins everywhere. Node.js is a good fit for real-time features and APIs with many concurrent connections, while Python is stronger for data processing and machine-learning work. We choose by what the product does and what your team can maintain, and we will explain the reasoning.'},
@@ -146,8 +126,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       badge={badge} title={title} subtitle={subtitle}
       heroDesc={heroDesc} heroBullets={heroBullets}
       whyTitle={whyTitle} whyDesc={whyDesc} whyPoints={whyPoints}
-      outcomes={outcomes} ctaTitle={ctaTitle} ctaDesc={ctaDesc}
-      features={features} steps={steps} caseStudies={caseStudies}
+      ctaTitle={ctaTitle} ctaDesc={ctaDesc}
+      features={features} steps={steps}
       faqs={faqs} related={related}
       color="var(--purple)" bg="var(--purple-bg)"
       heroImg="/images/services/backend-api/hero.jpg"

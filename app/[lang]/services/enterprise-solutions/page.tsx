@@ -89,17 +89,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       'ส่วนเสริมเล็กๆ เฉพาะจุดถูกกว่าการออกแบบวิธีทำงานของทั้งแผนกใหม่เพื่อให้เข้ากับซอฟต์แวร์ที่ตายตัวมาก',
       'การอบรมระหว่างเปิดใช้ ทีละแผนก ช่วยให้คนใช้งานจริงได้มากกว่าการอบรมรอบเดียวตอนท้าย',
     ]
-  const outcomes    = isEN ? [
-      {stat: '60%', label: 'Less Manual Entry', desc: 'After system integration'},
-      {stat: '100%', label: 'Data Visibility', desc: 'Across sales, inventory, finance'},
-      {stat: '3x', label: 'Faster Reporting', desc: 'With connected data sources'},
-      {stat: '90%+', label: 'Team Adoption Rate', desc: 'With rollout-embedded training'}
-    ] : [
-      {stat: '60%', label: 'ลดการคีย์ข้อมูลด้วยมือ', desc: 'หลังเชื่อมต่อระบบ'},
-      {stat: '100%', label: 'Data Visibility', desc: 'ครอบคลุมฝ่ายขาย สต็อก และการเงิน'},
-      {stat: '3x', label: 'ทำรายงานเร็วขึ้น', desc: 'ด้วยแหล่งข้อมูลที่เชื่อมกัน'},
-      {stat: '90%+', label: 'อัตราการใช้งานจริง', desc: 'ด้วยการอบรมที่ทำไปพร้อมการเปิดใช้'}
-    ]
   const features    = isEN ? [
       {icon: 'ti-building-warehouse', title: 'ERP Implementation', desc: 'We configure and deploy the ERP modules you need, such as general ledger, purchasing, inventory, and production planning. Master data, approval rules, and document numbering are set up around your current paperwork, so finance and operations recognise their own process on day one.'},
       {icon: 'ti-users-group', title: 'CRM Platforms', desc: 'Sales, service, and marketing tools set up with your real pipeline stages and customer fields. Enquiries from email, web forms, and LINE land in one customer record, so the next person to talk to a client sees what was already said.'},
@@ -129,15 +118,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       {no: '04', title: 'Customize', desc: 'ตรงที่ Fit-gap พบช่องว่างจริง เราสร้างส่วนเสริม รายงาน หรือหน้าจอที่ต้องใช้ แต่ละอันเล็ก มีเอกสาร และแยกจากระบบหลัก การอัปเกรดจึงปลอดภัย'},
       {no: '05', title: 'Integrate', desc: 'เราเชื่อมการเงิน งานปฏิบัติการ หน้าร้าน และช่องทางออนไลน์ แล้วทดสอบจุดส่งต่อระหว่างกัน ทั้งการขาย การคืนสินค้า การโอนสต็อก และการปิดงวดสิ้นเดือน'},
       {no: '06', title: 'Train', desc: 'เราอบรมแต่ละแผนกเมื่อโมดูลของเขาเปิดใช้ และช่วยผู้ใช้ในสัปดาห์แรกๆ รวมถึงส่งต่อความรู้ด้านการดูแลระบบ ทีมคุณจะเพิ่มผู้ใช้หรือเปลี่ยนค่าตั้งต้นได้เองโดยไม่ต้องโทรหาเรา'}
-    ]
-  const caseStudies = isEN ? [
-      {tag: 'Manufacturing · Bangkok', title: 'SAP Rollout Across 4 Plants', desc: 'Finance, supply chain, and production modules were unified into one system, so four plants book, buy, and report on the same set of master data.', result: 'Manual entry down 60%'},
-      {tag: 'Retail · Nationwide', title: 'CRM + POS Unified for 200 Stores', desc: 'Real-time inventory and customer data now flow across every location, so head office and each branch work from the same figures.', result: 'Stockouts down 45%'},
-      {tag: 'Logistics · Bangkok', title: 'Custom ERP Extension for Fleet Ops', desc: 'A standard ERP was extended with fleet-specific scheduling and tracking, so dispatchers plan inside the ERP rather than in side spreadsheets.', result: 'Dispatch time cut in half'}
-    ] : [
-      {tag: 'Manufacturing · กรุงเทพฯ', title: 'ติดตั้ง SAP ครอบคลุม 4 โรงงาน', desc: 'รวมโมดูลการเงิน ซัพพลายเชน และการผลิตเข้าเป็นระบบเดียว ทั้งสี่โรงงานลงบัญชี สั่งซื้อ และทำรายงานจากข้อมูลหลักชุดเดียวกัน', result: 'การคีย์ข้อมูลด้วยมือลดลง 60%'},
-      {tag: 'Retail · ทั่วประเทศ', title: 'รวม CRM + POS สำหรับ 200 สาขา', desc: 'ข้อมูลสต็อกและลูกค้าแบบ Real-time ไหลถึงกันทุกสาขา สำนักงานใหญ่และแต่ละสาขาทำงานจากตัวเลขชุดเดียวกัน', result: 'สินค้าหมดสต็อกลดลง 45%'},
-      {tag: 'Logistics · กรุงเทพฯ', title: 'ส่วนเสริม ERP เฉพาะสำหรับงานจัดการรถ', desc: 'ต่อยอด ERP มาตรฐานด้วยการจัดตารางและติดตามที่เฉพาะกับงานรถ ฝ่ายจัดส่งวางแผนในตัว ERP เลย ไม่ต้องใช้ Spreadsheet แยก', result: 'เวลาจัดส่งลดลงครึ่งหนึ่ง'}
     ]
   const faqs        = isEN ? [
       {q: 'Which ERP, CRM, and POS platforms do you work with?', a: 'SAP, Salesforce, Microsoft Dynamics, HubSpot, Odoo, and Oracle, plus custom integrations between them and your other systems. We recommend whichever fits your operations and budget.'},
@@ -447,8 +427,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       heroCtaLabel={isEN ? 'Get Started' : 'เริ่มต้นเลย'}
       postHeroSlot={postHeroSlot}
       whyTitle={whyTitle} whyDesc={whyDesc} whyPoints={whyPoints}
-      outcomes={outcomes} ctaTitle={ctaTitle} ctaDesc={ctaDesc}
-      features={features} steps={steps} caseStudies={caseStudies}
+      ctaTitle={ctaTitle} ctaDesc={ctaDesc}
+      features={features} steps={steps}
       faqs={faqs} related={related}
       color="var(--purple)" bg="var(--purple-bg)"
       whyImg="/images/services/enterprise-solutions/why1.jpg"

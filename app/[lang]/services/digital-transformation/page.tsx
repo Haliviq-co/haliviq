@@ -73,17 +73,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       'การเปลี่ยนแปลงที่ดีเริ่มจากคนก่อนเทคโนโลยี เพราะเครื่องมือจะใช้ได้ก็ต่อเมื่อทีมยอมใช้',
       'ทำทีละระยะได้ผลดีกว่าเปลี่ยนทั้งหมดในครั้งเดียว เราจึงเริ่มจากโครงการที่ผลสูงและเสี่ยงต่ำ แล้วสร้างความมั่นใจต่อจากนั้น',
     ]
-  const outcomes    = isEN ? [
-      {stat: '3x', label: 'Operational Efficiency', desc: 'Average across all client segments'},
-      {stat: '60%', label: 'Process Cost Reduction', desc: 'By automating manual work'},
-      {stat: '8 weeks', label: 'First Quick Win', desc: 'Counted from project kick-off'},
-      {stat: '95%', label: 'Client Referral Rate', desc: 'Net Promoter Score'}
-    ] : [
-      {stat: '3x', label: 'ประสิทธิภาพการทำงาน', desc: 'เฉลี่ยทุกกลุ่มลูกค้า'},
-      {stat: '60%', label: 'ลดต้นทุนขั้นตอนทำงาน', desc: 'ด้วยการทำงานมือให้เป็นอัตโนมัติ'},
-      {stat: '8 สัปดาห์', label: 'งานที่เห็นผลเร็วชิ้นแรก', desc: 'นับจากวันเริ่มโปรเจกต์'},
-      {stat: '95%', label: 'ลูกค้าแนะนำต่อ', desc: 'Net Promoter Score'}
-    ]
   const features    = isEN ? [
       {icon: 'ti-map', title: 'Digital Maturity Assessment', desc: 'We score your readiness across six dimensions through interviews, document review, and a look at your current tools. You receive a clear map of where you are strong, where you are exposed, and which gaps cost the most.'},
       {icon: 'ti-road', title: 'Digital Roadmap & Strategy', desc: 'A 1-3 year roadmap with milestones, owners, and rough investment per phase, ranked by impact against effort. It is written so executives can approve it and delivery teams can start from it.'},
@@ -113,15 +102,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       {no: '04', title: 'Scale & Integrate', desc: 'โครงการนำร่องที่ได้ผลจะขยายไปทั่วองค์กร และเชื่อมระบบที่เกี่ยวข้องให้ใช้ข้อมูลร่วมกัน การเปิดใช้แบ่งเป็นช่วงเพื่อไม่ให้กระทบงานประจำวัน'},
       {no: '05', title: 'Measure & Optimize', desc: 'เราติดตาม KPI ที่ตกลงกันไว้ ทบทวนผลทุกไตรมาส และปรับ Roadmap ตามข้อมูลจริง โครงการที่ผลไม่ดีจะถูกปรับหรือหยุด'},
       {no: '06', title: 'Sustain & Evolve', desc: 'ความรู้ถูกถ่ายทอดให้ทีมภายในผ่านเอกสาร การอบรม และการทำงานคู่กัน และเราช่วยวางแนวทางกำกับดูแล เพื่อให้องค์กรพัฒนาต่อได้เอง'}
-    ]
-  const caseStudies = isEN ? [
-      {tag: 'Banking · Bangkok', title: 'Loan Approval from 7 Days to 4 Hours', desc: 'AI-based OCR now reads and verifies loan documents automatically, cutting manual work by 80%.', result: 'Processing Time down 93%'},
-      {tag: 'Retail · Nationwide', title: 'Unified Commerce connecting 500 branches', desc: 'One source of truth for inventory, customer data, and orders across every branch and channel.', result: 'Revenue up 2.4× in 12 months'},
-      {tag: 'Healthcare · Bangkok', title: 'End-to-end Digital Patient Journey', desc: 'Fully paperless, from booking the appointment through to billing.', result: 'No-show Rate down 40%'}
-    ] : [
-      {tag: 'ธนาคาร · กรุงเทพฯ', title: 'ลดเวลาอนุมัติสินเชื่อจาก 7 วันเหลือ 4 ชั่วโมง', desc: 'ใช้ AI OCR อ่านและตรวจเอกสารสินเชื่ออัตโนมัติ ลดงานมือ 80%', result: 'เวลาดำเนินการลดลง 93%'},
-      {tag: 'Retail · ทั่วประเทศ', title: 'ระบบ Unified Commerce เชื่อม 500 สาขา', desc: 'แหล่งข้อมูลกลางเดียวสำหรับสินค้าคงคลัง ข้อมูลลูกค้า และคำสั่งซื้อ ครอบคลุมทุกสาขาและทุกช่องทาง', result: 'รายได้เพิ่ม 2.4× ใน 12 เดือน'},
-      {tag: 'Healthcare · กรุงเทพฯ', title: 'Digital Patient Journey ตั้งแต่ต้นจนจบ', desc: 'เปลี่ยนจากเอกสารกระดาษเป็นดิจิทัลทั้งหมด ตั้งแต่นัดหมายจนถึงชำระเงิน', result: 'ผู้ไม่มาตามนัดลดลง 40%'}
     ]
   const faqs        = isEN ? [
       {q: 'How long does it take?', a: 'We draw up 1-3 year roadmaps, but the first Quick Wins are delivered within 8-12 weeks, so you see value long before the plan ends.'},
@@ -420,8 +400,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       heroCtaLabel={isEN ? 'Get Started' : 'เริ่มต้นเลย'}
       postHeroSlot={postHeroSlot}
       whyTitle={whyTitle} whyDesc={whyDesc} whyPoints={whyPoints}
-      outcomes={outcomes} ctaTitle={ctaTitle} ctaDesc={ctaDesc}
-      features={features} steps={steps} caseStudies={caseStudies}
+      ctaTitle={ctaTitle} ctaDesc={ctaDesc}
+      features={features} steps={steps}
       faqs={faqs} related={related}
       color="var(--purple)" bg="var(--purple-bg)"
       whyImg="/images/services/digital-transformation/why1.jpg"

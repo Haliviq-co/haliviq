@@ -53,28 +53,17 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       'วางโครงสร้างทีม Growth เครื่องมือ และจังหวะการทำงานรายสัปดาห์สำหรับการทดลอง',
     ]
   const whyPoints   = isEN ? [
-      'A 5% increase in retention has 25-95x the revenue impact of an equivalent acquisition investment, so the leaking bucket is usually the first place to look',
-      'Companies with structured experimentation grow 2x faster than those without, because they learn from every test, not only the winners',
+      'Research by Frederick Reichheld of Bain & Company, reported by Harvard Business Review, links a 5% rise in customer retention to 25% to 95% more profit, so the leaking bucket is usually the first place to look',
+      'Teams that test in a structured way learn from every experiment, not only the winners',
       'Product-led growth compounds organic growth without a linear increase in marketing spend',
       'Cohort analysis reveals which user segments deliver lifetime value, often a surprisingly small group worth serving first',
       'A shared North Star Metric keeps product, marketing, and sales pulling in the same direction',
     ] : [
-      'Retention เพิ่ม 5% ส่งผลต่อรายได้ 25-95 เท่า เทียบกับการลงทุนหาลูกค้าใหม่ในปริมาณเท่ากัน ถังที่รั่วจึงมักเป็นที่แรกที่ควรดู',
-      'บริษัทที่ทดลองอย่างเป็นระบบเติบโตเร็วกว่า 2 เท่า เพราะเรียนรู้จากทุกการทดสอบ ไม่ใช่แค่ตัวที่ชนะ',
+      'งานวิจัยของ Frederick Reichheld จาก Bain & Company ที่ Harvard Business Review อ้างถึง พบว่ารักษาลูกค้าเก่าเพิ่มขึ้น 5% กำไรเพิ่ม 25% ถึง 95% ถังที่รั่วจึงมักเป็นที่แรกที่ควรดู',
+      'ทีมที่ทดลองอย่างเป็นระบบได้เรียนรู้จากทุกการทดสอบ ไม่ใช่แค่ตัวที่ชนะ',
       'Product-led Growth ทำให้ผู้ใช้เพิ่มขึ้นเองแบบทบต้น โดยไม่ต้องเพิ่มงบการตลาดเป็นเส้นตรง',
       'Cohort Analysis บอกว่ากลุ่มผู้ใช้ไหนสร้าง Lifetime Value ซึ่งมักเป็นกลุ่มเล็กที่ควรดูแลก่อน',
       'การตั้ง North Star Metric ร่วมกัน ทำให้ทีมผลิตภัณฑ์ การตลาด และฝ่ายขายไปในทิศทางเดียวกัน',
-    ]
-  const outcomes    = isEN ? [
-      {stat: '2x', label: 'Faster Growth Rate', desc: 'With structured experimentation'},
-      {stat: '95x', label: 'Retention vs Acquisition ROI', desc: 'From a 5% retention improvement'},
-      {stat: '30%', label: 'CAC Reduction', desc: 'With PLG and channel optimisation'},
-      {stat: '3 months', label: 'To See Measurable Results', desc: 'From strategy to execution'}
-    ] : [
-      {stat: '2x', label: 'อัตราเติบโตเร็วขึ้น', desc: 'ด้วยการทดลองอย่างเป็นระบบ'},
-      {stat: '95x', label: 'Retention vs Acquisition ROI', desc: 'จากการเพิ่ม Retention 5%'},
-      {stat: '30%', label: 'ลด CAC', desc: 'ด้วย PLG และการปรับช่องทาง'},
-      {stat: '3 เดือน', label: 'เห็นผลที่วัดได้', desc: 'จากกลยุทธ์ไปถึงการลงมือทำ'}
     ]
   const features    = isEN ? [
       {icon: 'ti-funnel', title: 'Funnel Analysis & CRO', desc: 'We map every stage from first visit to paid, find the steps where most people drop, and test fixes with A/B experiments sized to your traffic. You get a ranked list of what to change, with expected impact and effort.'},
@@ -103,15 +92,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       {no: '03', title: 'Experiment Roadmap', desc: 'เราสร้าง Backlog ของการทดลอง แต่ละอันมีสมมติฐาน ผลที่คาดว่าจะได้ และหลักฐานที่สนับสนุน เรียงลำดับให้การทดสอบชุดแรกเป็นตัวที่น่าจะให้ผลมากที่สุด'},
       {no: '04', title: 'Execute & Measure', desc: 'เราทดลองเป็นรอบสั้นๆ เช็กผลด้วยสถิติที่ถูกต้อง และจดสิ่งที่ได้เรียนรู้ รวมถึงจากการทดสอบที่ไม่เวิร์ก ผลทั้งหมดขึ้น Dashboard กลางที่ทีมของคุณเปิดดูได้ตลอด'},
       {no: '05', title: 'Scale & Iterate', desc: 'เราขยายสิ่งที่ได้ผล หยุดสิ่งที่ไม่ได้ผล และกลับมาทบทวนโมเดลทุกไตรมาสด้วยข้อมูลใหม่ ถ้าเหมาะ เราส่งต่อกระบวนการนี้ให้ทีมภายในของคุณดูแลต่อ'}
-    ]
-  const caseStudies = isEN ? [
-      {tag: 'SaaS · Bangkok', title: 'PLG Strategy Grows MRR 3x in 9 Months', desc: 'We designed a freemium model, a viral loop, and an in-product upsell flow tuned to convert free users into paying ones.', result: 'MRR up 3x'},
-      {tag: 'E-Commerce · Nationwide', title: 'CRO Lifts Conversion from 1.2% to 3.8%', desc: 'Twenty-four A/B experiments over three months across checkout, product pages, and the cart.', result: 'Conversion up 3.2x'},
-      {tag: 'Mobile App · Bangkok', title: 'Retention Improvement Grows LTV 2.4x', desc: 'A redesigned onboarding, a rethought push strategy, and lifecycle emails that were tested before rollout.', result: 'Day-30 Retention up 85%'}
-    ] : [
-      {tag: 'SaaS · กรุงเทพฯ', title: 'PLG Strategy เพิ่ม MRR 3x ใน 9 เดือน', desc: 'เราออกแบบโมเดล Freemium, Viral Loop และขั้นตอนชวนอัปเกรดในผลิตภัณฑ์ ที่ปรับให้เปลี่ยนผู้ใช้ฟรีเป็นผู้ใช้จ่ายเงิน', result: 'MRR เพิ่ม 3x'},
-      {tag: 'E-Commerce · ทั่วประเทศ', title: 'CRO เพิ่ม Conversion จาก 1.2% เป็น 3.8%', desc: 'A/B Test 24 การทดลองใน 3 เดือน ครอบคลุม Checkout หน้าสินค้า และตะกร้า', result: 'Conversion เพิ่ม 3.2x'},
-      {tag: 'Mobile App · กรุงเทพฯ', title: 'ปรับปรุง Retention เพิ่ม LTV 2.4x', desc: 'ออกแบบ Onboarding ใหม่ คิดกลยุทธ์ Push ใหม่ และทดสอบอีเมลตามช่วงชีวิตลูกค้าก่อนใช้จริง', result: 'Retention วันที่ 30 เพิ่ม 85%'}
     ]
   const faqs        = isEN ? [
       {q: 'Which channel should we start with?', a: 'It depends on your stage and your ideal customer profile (ICP). Early-stage products often start with content, community, and partnerships because they are cheap to test, and add paid once product-market fit shows in retention. The growth audit tells us which applies to you.'},
@@ -147,8 +127,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       badge={badge} title={title} subtitle={subtitle}
       heroDesc={heroDesc} heroBullets={heroBullets}
       whyTitle={whyTitle} whyDesc={whyDesc} whyPoints={whyPoints}
-      outcomes={outcomes} ctaTitle={ctaTitle} ctaDesc={ctaDesc}
-      features={features} steps={steps} caseStudies={caseStudies}
+      ctaTitle={ctaTitle} ctaDesc={ctaDesc}
+      features={features} steps={steps}
       faqs={faqs} related={related}
       color="var(--purple)" bg="var(--purple-bg)"
       heroImg="/images/services/growth-strategy/hero.jpg"

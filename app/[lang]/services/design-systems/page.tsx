@@ -53,28 +53,17 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       'จัดการเวอร์ชัน เขียนบันทึกการย้ายระบบ และวางขั้นตอนการมีส่วนร่วม เพื่อให้ระบบตามทันผลิตภัณฑ์',
     ]
   const whyPoints   = isEN ? [
-      'Teams with design systems ship new features 34% faster than those without, because nobody redraws a dropdown for the tenth time',
+      'In an experiment by Figma (2019), designers who had a design system completed their task 34% faster. Nobody has to redraw a dropdown for the tenth time',
       'Shared components remove the most common designer-developer handoff arguments: spacing, states, and what happens on hover or error',
       'Accessibility built into the component means you do not have to audit every new feature from scratch',
       'Tokenised design systems let you rebrand or white-label a product in days, not months, by changing values in one place',
       'A living documentation site keeps designers, developers, QA, and new hires working from the same current standard',
     ] : [
-      'ทีมที่มี Design System ออกฟีเจอร์ใหม่ได้เร็วกว่า 34% เพราะไม่มีใครต้องวาด Dropdown ใหม่เป็นรอบที่สิบ',
+      'การทดลองของ Figma (2019) พบว่านักออกแบบที่มี Design System ทำงานเสร็จเร็วกว่า 34% เพราะไม่ต้องวาด Dropdown ใหม่เป็นรอบที่สิบ',
       'Component ที่ใช้ร่วมกันช่วยตัดข้อถกเถียงที่พบบ่อยที่สุดตอนส่งงานระหว่างดีไซเนอร์กับนักพัฒนา เช่น ระยะห่าง State และสิ่งที่ต้องเกิดตอน Hover หรือเกิด Error',
       'Accessibility ที่ฝังอยู่ใน Component ทำให้ไม่ต้องไล่ตรวจทุกฟีเจอร์ใหม่ตั้งแต่ต้น',
       'Design System ที่ใช้ Token ช่วยให้เปลี่ยนแบรนด์หรือทำ White-label ได้ในไม่กี่วัน เพราะแก้ค่าที่จุดเดียว',
       'เว็บเอกสารที่อัปเดตอยู่เสมอ ทำให้ดีไซเนอร์ นักพัฒนา QA และคนที่เพิ่งเข้าทีม ใช้มาตรฐานล่าสุดตัวเดียวกัน',
-    ]
-  const outcomes    = isEN ? [
-      {stat: '34%', label: 'Faster Feature Shipping', desc: 'When teams reuse shared components'},
-      {stat: '0', label: 'Inconsistent Implementations', desc: 'One source of truth for every screen'},
-      {stat: 'Days', label: 'To Rebrand Entirely', desc: 'By changing design tokens'},
-      {stat: 'WCAG AA', label: 'Accessibility Standard', desc: 'Checked on every component'}
-    ] : [
-      {stat: '34%', label: 'ฟีเจอร์ออกเร็วขึ้น', desc: 'เมื่อทีมใช้ Component ร่วมกัน'},
-      {stat: '0', label: 'Inconsistent Implementation', desc: 'ทุกหน้าจออ้างอิงแหล่งเดียวกัน'},
-      {stat: 'ไม่กี่วัน', label: 'เปลี่ยนแบรนด์ทั้งระบบ', desc: 'ด้วยการแก้ Design Token'},
-      {stat: 'WCAG AA', label: 'Accessibility Standard', desc: 'ตรวจทุก Component'}
     ]
   const features    = isEN ? [
       {icon: 'ti-color-swatch', title: 'Design Token Architecture', desc: 'We define colour, typography, spacing, shadow, and motion as named tokens, kept in sync between Figma and code. Change a token once and every button, card, and form that uses it updates, which is also what makes theming, dark mode, and white-labelling practical.'},
@@ -103,15 +92,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       {no: '03', title: 'Component Build', desc: 'เราสร้าง Component ตามลำดับความสำคัญ ทั้งใน Figma และโค้ดไปพร้อมกัน แต่ละตัวมี State กรณีขอบ และ Test ครบ คุณจะได้ของที่ใช้ได้จริงทุกสองสามสัปดาห์ และเริ่มเอา Component รุ่นแรกๆ ไปใช้ในโปรเจกต์จริงได้เลย'},
       {no: '04', title: 'Documentation', desc: 'เราเขียนแนวปฏิบัติ ตัวอย่างการใช้ และกติกาเรื่องเนื้อหา แล้วเปิดเว็บเอกสาร แต่ละหน้าตอบคำถามที่คนถามกันจริงๆ ว่าตรงนี้ต้องใช้ Component ไหน และใช้อย่างไร'},
       {no: '05', title: 'Adoption & Training', desc: 'เราจัดอบรมให้ดีไซเนอร์และนักพัฒนา ช่วยย้ายหน้าจอจริงหนึ่งสองหน้าขึ้นมาอยู่บนระบบเป็นตัวอย่างให้หน้าอื่นทำตาม และวางขั้นตอนการมีส่วนร่วม เพื่อให้ทีมของคุณต่อยอดได้เองโดยไม่ต้องรอเรา'}
-    ]
-  const caseStudies = isEN ? [
-      {tag: 'FinTech · Bangkok', title: 'Design System Cuts Design Time 50%', desc: 'One team built a 120-component library that three separate products now share, so a fix or an improvement lands in all of them at once.', result: 'Feature delivery 50% faster'},
-      {tag: 'SaaS · Bangkok', title: 'Rebranded 5 Products in 2 Weeks', desc: 'A token architecture meant a full brand colour change took edits to a handful of tokens rather than a screen-by-screen redesign.', result: 'Rebrand done in 2 weeks'},
-      {tag: 'Healthcare · Bangkok', title: 'WCAG AA Compliance Across Every Component', desc: 'We designed an accessible component library for a patient portal, so every screen built from it meets the standard by default.', result: '100% WCAG AA passed'}
-    ] : [
-      {tag: 'FinTech · กรุงเทพฯ', title: 'Design System ลดเวลาออกแบบ 50%', desc: 'ทีมเดียวสร้าง Component Library 120 Component ที่ 3 ผลิตภัณฑ์ใช้ร่วมกัน แก้หรือปรับปรุงทีเดียวก็ถึงทุกผลิตภัณฑ์พร้อมกัน', result: 'ส่งฟีเจอร์เร็วขึ้น 50%'},
-      {tag: 'SaaS · กรุงเทพฯ', title: 'รีแบรนด์ 5 ผลิตภัณฑ์ใน 2 สัปดาห์', desc: 'เพราะวางโครงสร้าง Token ไว้ดี การเปลี่ยนสีแบรนด์ทั้งระบบเลยแก้แค่ไม่กี่ Token ไม่ต้องออกแบบใหม่ทีละหน้าจอ', result: 'รีแบรนด์เสร็จใน 2 สัปดาห์'},
-      {tag: 'Healthcare · กรุงเทพฯ', title: 'WCAG AA ครบทุก Component', desc: 'เราออกแบบ Component Library ที่ทุกคนเข้าถึงได้สำหรับ Patient Portal หน้าจอไหนที่สร้างจากชุดนี้จึงผ่านมาตรฐานตั้งแต่แรก', result: 'ผ่าน WCAG AA 100%'}
     ]
   const faqs        = isEN ? [
       {q: 'How is a design system different from a UI kit?', a: 'A UI kit is a Figma file of pre-drawn components. A design system adds the code version of those components, the tokens that drive them, the written guidelines, and the process for changing them. The kit helps one designer move faster; the system keeps designers, developers, and several products consistent over time.'},
@@ -147,8 +127,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       badge={badge} title={title} subtitle={subtitle}
       heroDesc={heroDesc} heroBullets={heroBullets}
       whyTitle={whyTitle} whyDesc={whyDesc} whyPoints={whyPoints}
-      outcomes={outcomes} ctaTitle={ctaTitle} ctaDesc={ctaDesc}
-      features={features} steps={steps} caseStudies={caseStudies}
+      ctaTitle={ctaTitle} ctaDesc={ctaDesc}
+      features={features} steps={steps}
       faqs={faqs} related={related}
       color="var(--accent)" bg="var(--purple-bg)"
       heroImg="/images/services/design-systems/hero.jpg"

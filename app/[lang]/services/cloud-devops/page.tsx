@@ -53,24 +53,13 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       'Managed services for databases, queues and storage remove whole categories of chores such as patching, backups and failover',
       'GitOps and Infrastructure as Code keep your environment in version control, so a lost region or a mistaken change can be rebuilt from the repository',
       'Running in more than one region reduces latency for overseas users and keeps the business running if one data centre has a bad day',
-      'FinOps habits such as right-sizing and reserved capacity typically bring cloud spend down by 20-35%',
+      'FinOps habits such as right-sizing and reserved capacity cut what you pay for capacity nobody is using',
     ] : [
       'Auto-scaling เพิ่มเซิร์ฟเวอร์เมื่อทราฟฟิกขึ้นและลดเมื่อลง ระบบไม่ล่มตอนคนเข้ามาก และไม่ต้องจ่ายค่าเครื่องที่ว่างอยู่',
       'Managed Service สำหรับฐานข้อมูล คิว และที่เก็บไฟล์ ตัดงานจุกจิกไปทั้งหมวด ทั้งการแพตช์ การสำรองข้อมูล และ Failover',
       'GitOps และ Infrastructure as Code เก็บสภาพแวดล้อมไว้ใน Version Control ถ้า Region ล่มหรือมีคนแก้ผิด ก็สร้างกลับจาก Repository ได้',
       'การรันมากกว่าหนึ่ง Region ลดความหน่วงให้ผู้ใช้ต่างประเทศ และทำให้ธุรกิจเดินต่อได้แม้ดาต้าเซ็นเตอร์หนึ่งมีปัญหา',
-      'นิสัยแบบ FinOps เช่น ปรับขนาดเครื่องให้พอดีและจองทรัพยากรล่วงหน้า มักลดค่า Cloud ได้ 20-35%',
-    ]
-  const outcomes    = isEN ? [
-      {stat: '99.99%', label: 'Uptime SLA', desc: 'Multi-AZ architecture'},
-      {stat: '35%', label: 'Cloud Cost Reduction', desc: 'With FinOps optimisation'},
-      {stat: '<5min', label: 'Deployment Time', desc: 'Automated CI/CD pipeline'},
-      {stat: '0', label: 'Manual Server Patches', desc: 'Fully automated updates'}
-    ] : [
-      {stat: '99.99%', label: 'Uptime SLA', desc: 'สถาปัตยกรรม Multi-AZ'},
-      {stat: '35%', label: 'ลดค่า Cloud', desc: 'ด้วยการปรับแบบ FinOps'},
-      {stat: '<5 นาที', label: 'เวลา Deploy', desc: 'CI/CD Pipeline อัตโนมัติ'},
-      {stat: '0', label: 'แพตช์เซิร์ฟเวอร์ด้วยมือ', desc: 'อัปเดตอัตโนมัติทั้งหมด'}
+      'นิสัยแบบ FinOps เช่น ปรับขนาดเครื่องให้พอดีและจองทรัพยากรล่วงหน้า ช่วยลดค่า Cloud ส่วนที่จ่ายไปโดยไม่ได้ใช้',
     ]
   const features    = isEN ? [
       {icon: 'ti-cloud', title: 'Cloud Architecture Design', desc: 'We choose services, network layout and account structure on AWS, GCP or Azure to fit your traffic pattern, budget and compliance needs, and we document the reasons so future engineers understand why it looks the way it does.'},
@@ -99,15 +88,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       {no: '03', title: 'IaC Setup', desc: 'เขียน Infrastructure as Code และ CI/CD Pipeline ชุดแรก เพื่อให้พื้นที่รองรับระบบพร้อมและสร้างใหม่ได้ทุกเมื่อ'},
       {no: '04', title: 'Migration & Testing', desc: 'ย้ายงานทีละชุดเล็กๆ ทดสอบทีละชั้น และเทียบประสิทธิภาพกับระบบเดิมก่อนปิดระบบเดิม'},
       {no: '05', title: 'Optimize & Monitor', desc: 'หลังย้ายเสร็จ เราปรับต้นทุน ความเร็ว และความปลอดภัยจากข้อมูลการใช้งานจริง และให้ระบบติดตาม 24/7 ทำงานต่อ โดยการแจ้งเตือนถึงคนจริงๆ'}
-    ]
-  const caseStudies = isEN ? [
-      {tag: 'E-Commerce · Nationwide', title: 'AWS Migration Cuts Infrastructure Cost 40%', desc: 'The shop ran as one monolith on virtual machines. We re-architected it into containerised microservices on EKS, so each part scales on its own and unused capacity is no longer paid for.', result: 'Cost down 40%, Uptime 99.99%'},
-      {tag: 'FinTech · Bangkok', title: 'CI/CD Pipeline Cuts Deployment Time 95%', desc: 'Releases used to be a 2-hour manual checklist done by a senior engineer. A tested pipeline now deploys in 5 minutes and rolls back automatically if checks fail.', result: 'Deployment Time down 95%'},
-      {tag: 'Healthcare · Nationwide', title: 'Multi-region Setup for 20 Hospitals', desc: 'A disaster recovery design with a recovery time objective under 1 hour and controls aligned to HIPAA, so hospital systems can fail over without losing patient records.', result: '99.99% Availability'}
-    ] : [
-      {tag: 'E-Commerce · ทั่วประเทศ', title: 'ย้ายไป AWS ลดต้นทุน Infrastructure 40%', desc: 'ร้านค้าออนไลน์เดิมเป็น Monolith บน Virtual Machine เรา Re-architect เป็น Microservices บน Container ใน EKS ให้แต่ละส่วนขยายได้เอง และไม่ต้องจ่ายค่ากำลังที่ไม่ได้ใช้', result: 'ต้นทุนลด 40%, Uptime 99.99%'},
-      {tag: 'FinTech · กรุงเทพฯ', title: 'CI/CD Pipeline ลดเวลา Deploy 95%', desc: 'เมื่อก่อนการปล่อยเวอร์ชันคือเช็กลิสต์ด้วยมือ 2 ชั่วโมงที่ต้องให้วิศวกรอาวุโสทำ ตอนนี้ Pipeline ที่ผ่านการทดสอบ Deploy ได้ใน 5 นาที และย้อนกลับเองถ้าตรวจไม่ผ่าน', result: 'เวลา Deploy ลด 95%'},
-      {tag: 'Healthcare · ทั่วประเทศ', title: 'ตั้งค่าหลาย Region สำหรับ 20 โรงพยาบาล', desc: 'ออกแบบระบบกู้คืนจากภัยพิบัติที่ RTO ต่ำกว่า 1 ชั่วโมง พร้อมมาตรการที่สอดคล้องกับ HIPAA ระบบโรงพยาบาลสลับไปใช้อีกฝั่งได้โดยไม่เสียเวชระเบียน', result: '99.99% Availability'}
     ]
   const faqs        = isEN ? [
       {q: 'AWS, GCP, or Azure — which is better?', a: 'It depends on what you run and what you already use. AWS has the widest range of services, GCP is strong for data and machine learning, and Azure fits companies already built around Microsoft products. We compare them against your workload and cost, and show you the numbers.'},
@@ -143,8 +123,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       badge={badge} title={title} subtitle={subtitle}
       heroDesc={heroDesc} heroBullets={heroBullets}
       whyTitle={whyTitle} whyDesc={whyDesc} whyPoints={whyPoints}
-      outcomes={outcomes} ctaTitle={ctaTitle} ctaDesc={ctaDesc}
-      features={features} steps={steps} caseStudies={caseStudies}
+      ctaTitle={ctaTitle} ctaDesc={ctaDesc}
+      features={features} steps={steps}
       faqs={faqs} related={related}
       color="var(--purple)" bg="var(--purple-bg)"
       heroImg="/images/services/cloud-devops/hero.jpg"

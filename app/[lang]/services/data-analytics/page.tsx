@@ -88,17 +88,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       'Predictive Model ที่สร้างจากข้อมูลย้อนหลังที่สะอาด พยากรณ์ความต้องการซื้อ ลูกค้าที่จะเลิกใช้ และรายได้ได้แม่นพอที่จะเอาไปใช้',
       'แหล่งข้อมูลเดียวที่ทุกคนเชื่อถือ จบปัญหาเถียงกันว่าตัวเลขใครถูก และไม่ต้องเสียหลายชั่วโมงไปกระทบยอดรายงาน',
     ]
-  const outcomes    = isEN ? [
-      {stat: '5x', label: 'Faster Decision Making', desc: 'With real-time dashboards'},
-      {stat: '40%', label: 'Reduction in Reporting Time', desc: 'Through automation'},
-      {stat: '25%', label: 'Revenue Impact', desc: 'From better data decisions'},
-      {stat: '90%', label: 'Data Accuracy', desc: 'After data cleaning and governance'}
-    ] : [
-      {stat: '5x', label: 'ตัดสินใจเร็วขึ้น', desc: 'ด้วย Real-time Dashboard'},
-      {stat: '40%', label: 'ลดเวลาทำรายงาน', desc: 'ด้วยระบบอัตโนมัติ'},
-      {stat: '25%', label: 'ผลต่อรายได้', desc: 'จากการใช้ข้อมูลตัดสินใจ'},
-      {stat: '90%', label: 'ความแม่นยำของข้อมูล', desc: 'หลังทำความสะอาดและวาง Governance'}
-    ]
   const features    = isEN ? [
       {icon: 'ti-layout-dashboard', title: 'Analytics Dashboard', desc: 'Live dashboards for sales, marketing and operations, each built around the questions that team asks every week. Clear numbers, plain labels and drill-downs, with no need to understand the data model.'},
       {icon: 'ti-database', title: 'Data Pipeline', desc: 'Pipelines that pull from your CRM, ERP, website, ad platforms and databases, clean and standardise the data, and load it into a warehouse on a schedule. Failures raise an alert instead of silently producing wrong numbers.'},
@@ -124,15 +113,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       {no: '02', title: 'Architecture Design', desc: 'ออกแบบ Data Architecture ให้เหมาะกับขนาด งบ และทักษะของทีม และบอกด้วยว่าอะไรที่เราตั้งใจยังไม่ทำตอนนี้'},
       {no: '03', title: 'Build & Integrate', desc: 'สร้าง Pipeline, Dashboard และรายงาน และส่งเวอร์ชันแรกที่ใช้ได้ภายในไม่กี่สัปดาห์ คุณจะได้ตอบสนองกับของจริง'},
       {no: '04', title: 'Train & Enable', desc: 'อบรมทีม ส่งมอบเอกสาร และตั้งกิจวัตรที่ทำให้ข้อมูลน่าเชื่อถือต่อไปหลังเราถอยออกมา'}
-    ]
-  const caseStudies = isEN ? [
-      {tag: 'FinTech · Bangkok', title: 'Real-time Dashboard for 50 branches', desc: 'Data from 8 systems consolidated into one dashboard, so head office sees how each of the 50 branches is performing as it happens rather than at month-end.', result: 'Report time reduced 85%'},
-      {tag: 'Retail · Nationwide', title: 'Customer Segmentation & Personalisation', desc: 'Customers were grouped into 12 segments from purchase behaviour, and each segment received offers matched to what it actually buys.', result: 'Revenue up 32%'},
-      {tag: 'Healthcare · Regional', title: 'Predictive Demand Planning', desc: 'A forecast looking 3 months ahead told purchasing what to order and when, which removed medicine stock-outs.', result: 'Stock-outs down 67%'}
-    ] : [
-      {tag: 'FinTech · กรุงเทพฯ', title: 'Dashboard Real-time สำหรับ 50 สาขา', desc: 'รวมข้อมูลจาก 8 ระบบไว้ใน Dashboard เดียว สำนักงานใหญ่เห็นผลงานของทั้ง 50 สาขาตามที่เกิดขึ้นจริง ไม่ต้องรอสิ้นเดือน', result: 'ลดเวลาทำรายงาน 85%'},
-      {tag: 'Retail · ทั่วประเทศ', title: 'Customer Segmentation & Personalization', desc: 'แบ่งลูกค้าเป็น 12 กลุ่มจากพฤติกรรมการซื้อ และส่งข้อเสนอที่ตรงกับสิ่งที่แต่ละกลุ่มซื้อจริง', result: 'รายได้เพิ่ม 32%'},
-      {tag: 'Healthcare · ภูมิภาค', title: 'Predictive Demand Planning', desc: 'พยากรณ์ล่วงหน้า 3 เดือน บอกฝ่ายจัดซื้อว่าต้องสั่งอะไรและเมื่อไหร่ ทำให้ยาไม่ขาดสต็อก', result: 'ยาขาดสต็อกลด 67%'}
     ]
   const faqs        = isEN ? [
       {q: 'What tools do you use?', a: 'We choose to fit your stack and budget: Looker Studio, Power BI or Metabase for dashboards, on top of BigQuery or Redshift. If you already pay for a tool that does the job, we use it.'},
@@ -441,8 +421,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       heroCtaLabel={isEN ? 'Get Started' : 'เริ่มต้นเลย'}
       postHeroSlot={postHeroSlot}
       whyTitle={whyTitle} whyDesc={whyDesc} whyPoints={whyPoints}
-      outcomes={outcomes} ctaTitle={ctaTitle} ctaDesc={ctaDesc}
-      features={features} steps={steps} caseStudies={caseStudies}
+      ctaTitle={ctaTitle} ctaDesc={ctaDesc}
+      features={features} steps={steps}
       faqs={faqs} related={related}
       color="var(--purple)" bg="var(--purple-bg)"
       whyImg="/images/services/data-analytics/why1.jpg"

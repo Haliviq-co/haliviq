@@ -32,7 +32,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
   const badge    = isEN ? 'Engineering / QA & Testing'  : 'Engineering / QA & Testing'
   const title    = isEN ? 'Software You Can'  : 'รับทดสอบระบบ'
   const subtitle = isEN ? 'Trust Every Time'    : 'ให้ซอฟต์แวร์เชื่อใจได้ทุกครั้ง'
-  const heroDesc = isEN ? 'Bugs in production cost 100x more to fix than bugs caught in testing. Haliviq runs QA programmes for Thai businesses that are about to launch or have just been burned by a bad release: we check the product the way your customers will use it, on real phones and browsers, and give you a prioritised list of what to fix before go-live. Hire us for a single project, such as a pre-launch audit, or keep us on a monthly retainer as your outsourced QA team.'  : 'บั๊กที่หลุดไปถึงระบบจริงมีต้นทุนแก้สูงกว่าบั๊กที่พบตอนทดสอบถึง 100 เท่า Haliviq วางโปรแกรม QA ให้ธุรกิจในไทยที่กำลังจะเปิดตัว หรือเพิ่งพบปัญหาจากการปล่อยเวอร์ชันที่พลาดมา เราจะลองใช้ผลิตภัณฑ์แบบที่ลูกค้าของคุณใช้จริง บนมือถือและเบราว์เซอร์จริง แล้วส่งรายการสิ่งที่ต้องแก้ก่อนเปิดตัวเรียงตามความสำคัญให้ จะจ้างเป็นโปรเจกต์เดียว เช่น ตรวจก่อนเปิดตัว หรือให้เราเป็นทีม QA ของคุณแบบรายเดือนก็ได้'
+  const heroDesc = isEN ? 'A bug caught in testing is a quick fix. The same bug after launch costs you customers too. Haliviq runs QA programmes for businesses that are about to launch or have just been burned by a bad release: we check the product the way your customers will use it, on real phones and browsers, and give you a prioritised list of what to fix before go-live. Hire us for a single project, such as a pre-launch audit, or keep us on a monthly retainer as your outsourced QA team.'  : 'บั๊กที่เจอตอนทดสอบแก้ได้เร็ว แต่ถ้าหลุดไปถึงลูกค้า คุณเสียทั้งเวลาและลูกค้า Haliviq วางโปรแกรม QA ให้ธุรกิจในไทยที่กำลังจะเปิดตัว หรือเพิ่งพบปัญหาจากการปล่อยเวอร์ชันที่พลาดมา เราจะลองใช้ผลิตภัณฑ์แบบที่ลูกค้าของคุณใช้จริง บนมือถือและเบราว์เซอร์จริง แล้วส่งรายการสิ่งที่ต้องแก้ก่อนเปิดตัวเรียงตามความสำคัญให้ จะจ้างเป็นโปรเจกต์เดียว เช่น ตรวจก่อนเปิดตัว หรือให้เราเป็นทีม QA ของคุณแบบรายเดือนก็ได้'
   const whyTitle = isEN ? 'Why QA is not optional'    : 'ทำไมต้องมี QA'
   const whyDesc  = isEN ? 'A single critical bug in production can cost more than an entire QA programme. A checkout that fails on one popular Android phone, a form that loses data, or a page that falls over during a campaign all cost sales on the day, and they cost trust for much longer. Beyond the direct cost, the reputational damage from public failures is nearly impossible to quantify, which is why we treat testing as part of the budget and not as an extra.'  : 'บั๊กร้ายแรงตัวเดียวบนระบบจริงอาจเสียหายมากกว่าค่า QA ทั้งโปรแกรม ลองนึกถึงหน้าชำระเงินที่ใช้ไม่ได้บนมือถือ Android รุ่นยอดนิยมรุ่นเดียว ฟอร์มที่ข้อมูลหาย หรือหน้าเว็บที่ล่มตอนมีแคมเปญ ทุกอย่างนี้เสียยอดขายในวันนั้น และเสียความไว้ใจไปอีกนาน ยังไม่นับชื่อเสียงที่เสียไปเมื่อปัญหาเกิดต่อหน้าสาธารณะ ซึ่งแทบวัดเป็นตัวเลขไม่ได้ เราจึงมองว่าการทดสอบเป็นส่วนหนึ่งของงบ ไม่ใช่ของแถม'
   const ctaTitle = isEN ? 'Ready to ship with confidence?'    : 'พร้อมปล่อยระบบอย่างมั่นใจหรือยัง?'
@@ -53,30 +53,19 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       'รายงานบั๊กที่มีขั้นตอนทำซ้ำ ภาพหน้าจอ และระดับความสำคัญ เขียนเป็นภาษาไทยหรืออังกฤษก็ได้',
     ]
   const whyPoints   = isEN ? [
-      'Automated test suites reduce regression testing time 80%, so a release no longer needs a week of people clicking through the same screens.',
+      'Automated test suites repeat the same checks at every release, so it no longer needs a week of people clicking through the same screens.',
       'Load testing before launch identifies capacity limits, which prevents the worst possible first impression on campaign day.',
       'Security testing is now a regulatory requirement in many industries, and a clean test report is easier to show an auditor than a promise.',
-      'Shift-left testing costs 10-100x less than finding bugs after release, because the person who wrote the code still remembers it.',
+      'Testing early costs less than finding bugs after release, because the person who wrote the code still remembers it.',
       'A well-tested codebase attracts better engineers who want to work on quality products, and keeps them from burning out on firefighting.',
       'Testing on real devices and browsers finds the problems that only appear on the phones your customers actually own.',
     ] : [
-      'ชุดทดสอบอัตโนมัติลดเวลา Regression Test ได้ 80% ปล่อยเวอร์ชันได้โดยไม่ต้องให้คนนั่งกดหน้าเดิมๆ กันทั้งสัปดาห์',
+      'ชุดทดสอบอัตโนมัติตรวจเรื่องเดิมซ้ำให้ทุกครั้ง ปล่อยเวอร์ชันได้โดยไม่ต้องให้คนนั่งกดหน้าเดิมๆ กันทั้งสัปดาห์',
       'ทดสอบโหลดก่อนเปิดตัวจะรู้ว่าระบบรับได้แค่ไหน ไม่ต้องล่มในวันแคมเปญ',
       'การทดสอบความปลอดภัยเป็นข้อบังคับในหลายอุตสาหกรรม และรายงานผลทดสอบที่สะอาดเอาไปแสดงผู้ตรวจสอบได้ง่ายกว่าคำสัญญา',
-      'ทดสอบตั้งแต่ต้นทางถูกกว่าไปพบบั๊กหลังปล่อย 10-100 เท่า เพราะคนเขียนโค้ดยังจำโค้ดตัวเองได้',
+      'ทดสอบตั้งแต่ต้นทางถูกกว่าไปพบบั๊กหลังปล่อย เพราะคนเขียนโค้ดยังจำโค้ดตัวเองได้',
       'โค้ดที่ทดสอบดีดึงดูดวิศวกรเก่งๆ ที่อยากทำงานกับสินค้าคุณภาพ และไม่ต้องเหนื่อยกับการวิ่งดับไฟทุกสัปดาห์',
       'ทดสอบบนอุปกรณ์และเบราว์เซอร์จริง จะพบปัญหาที่เกิดเฉพาะบนมือถือรุ่นที่ลูกค้าของคุณใช้อยู่จริงๆ',
-    ]
-  const outcomes    = isEN ? [
-      {stat: '80%', label: 'Faster Regression Testing', desc: 'With test automation'},
-      {stat: '100x', label: 'Cheaper to Fix Early', desc: 'vs production bugs'},
-      {stat: '0', label: 'Critical Bugs at Launch', desc: 'With full pre-launch QA'},
-      {stat: 'OWASP', label: 'Security Standard', desc: 'Top 10 vulnerabilities covered'}
-    ] : [
-      {stat: '80%', label: 'Regression Test เร็วขึ้น', desc: 'ด้วยการทดสอบอัตโนมัติ'},
-      {stat: '100x', label: 'ถูกกว่าแก้บั๊กหลังปล่อยจริง', desc: 'เทียบกับบั๊กบนระบบจริง'},
-      {stat: '0', label: 'บั๊กร้ายแรงตอนเปิดตัว', desc: 'เมื่อทำ QA เต็มรูปแบบก่อนเปิดตัว'},
-      {stat: 'OWASP', label: 'มาตรฐานความปลอดภัย', desc: 'ครอบคลุมช่องโหว่ 10 อันดับแรก'}
     ]
   const features    = isEN ? [
       {icon: 'ti-checklist', title: 'Manual & Exploratory Testing', desc: 'A tester works through every function against the requirements, then goes off-script: odd inputs, back buttons, slow connections, interrupted payments. This is how we find the edge cases automated scripts never think of. It suits new products and big changes, and you get a written list of findings ranked by how much they would hurt.'},
@@ -105,15 +94,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       {no: '03', title: 'Test Execution', desc: 'เรารันทดสอบด้วยมือ ทดสอบอัตโนมัติ ทดสอบประสิทธิภาพ และสแกนความปลอดภัยบนระบบ staging พร้อมบันทึกสิ่งที่พบไปเรื่อยๆ ทีมพัฒนาจะเริ่มแก้ได้ตั้งแต่ก่อนจบรอบ'},
       {no: '04', title: 'Bug Reporting & Tracking', desc: 'บั๊กแต่ละตัวมีขั้นตอนทำซ้ำ ภาพหน้าจอหรือคลิปบันทึก อุปกรณ์ที่ใช้ และระดับความสำคัญ เราเก็บรายการไว้ใน tracker ที่ทีมของคุณใช้อยู่แล้ว และตามจนแต่ละข้อแก้เสร็จและตรวจซ้ำแล้ว'},
       {no: '05', title: 'Regression & Sign-off', desc: 'หลังแก้บั๊ก เรารันชุดที่เกี่ยวข้องซ้ำ พร้อม Regression Test อีกรอบเพื่อดูว่าไม่มีอะไรพังเพิ่ม เราอนุมัติเมื่อผ่านเกณฑ์คุณภาพที่ตกลงกันครบ และส่งรายงานสรุปสั้นๆ ให้คุณเอาไปรายงานผู้บริหาร'}
-    ]
-  const caseStudies = isEN ? [
-      {tag: 'FinTech · Bangkok', title: 'Automated Tests Cut Regression Time 80%', desc: 'We built a 500-test suite in 6 weeks that runs on every pull request in 12 minutes, replacing a long manual regression cycle.', result: 'Release cycle reduced from 2 weeks to 3 days'},
-      {tag: 'E-Commerce · Nationwide', title: 'Load Test Prevents Flash Sale Crash', desc: 'Before launch we found the system crashed at 500 concurrent users. The team fixed the bottleneck and scaled in time for the sale.', result: '0 Downtime on Flash Sale day'},
-      {tag: 'Healthcare · Bangkok', title: 'Security Audit Finds 12 Critical Vulnerabilities', desc: 'An OWASP assessment before launch found and fixed vulnerabilities that could have exposed patient data.', result: '0 Security Incidents after launch'}
-    ] : [
-      {tag: 'FinTech · กรุงเทพฯ', title: 'ทดสอบอัตโนมัติลดเวลา Regression Test 80%', desc: 'เราสร้างชุดทดสอบ 500 รายการใน 6 สัปดาห์ รันทุก PR ใน 12 นาที มาแทนรอบ Regression ด้วยมือที่ใช้เวลานาน', result: 'รอบปล่อยเวอร์ชันลดจาก 2 สัปดาห์ เหลือ 3 วัน'},
-      {tag: 'E-Commerce · ทั่วประเทศ', title: 'ทดสอบโหลดกันระบบล่มช่วง Flash Sale', desc: 'ก่อนเปิดตัวเราพบว่าระบบล่มเมื่อมีผู้ใช้พร้อมกัน 500 คน ทีมจึงแก้คอขวดและขยายระบบได้ทันก่อนวัน Sale', result: 'ไม่มีระบบล่มในวัน Flash Sale'},
-      {tag: 'Healthcare · กรุงเทพฯ', title: 'ตรวจความปลอดภัยพบช่องโหว่ร้ายแรง 12 จุด', desc: 'ตรวจตามมาตรฐาน OWASP ก่อนเปิดตัว พบและแก้ช่องโหว่ที่อาจทำให้ข้อมูลผู้ป่วยรั่ว', result: 'ไม่มีเหตุด้านความปลอดภัยหลังเปิดตัว'}
     ]
   const faqs        = isEN ? [
       {q: 'What is the difference between manual and automated testing?', a: 'Manual testing suits exploratory work, UX checks and one-time scenarios, where a human eye and judgement matter. Automated testing suits regression and any check you repeat every release. Most projects need both, and we tell you which parts of your product belong in which group.'},
@@ -151,8 +131,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       badge={badge} title={title} subtitle={subtitle}
       heroDesc={heroDesc} heroBullets={heroBullets}
       whyTitle={whyTitle} whyDesc={whyDesc} whyPoints={whyPoints}
-      outcomes={outcomes} ctaTitle={ctaTitle} ctaDesc={ctaDesc}
-      features={features} steps={steps} caseStudies={caseStudies}
+      ctaTitle={ctaTitle} ctaDesc={ctaDesc}
+      features={features} steps={steps}
       faqs={faqs} related={related}
       color="var(--accent)" bg="var(--purple-bg)"
       heroImg="/images/services/qa-testing/hero.jpg"

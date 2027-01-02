@@ -70,17 +70,6 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       'ตำแหน่งแบรนด์ที่ชัดช่วยให้อธิบายราคาของสินค้าและบริการได้ง่ายขึ้น',
       'อัตลักษณ์เดียวกันใช้ได้ทั้งบนจอมือถือ ข้อความใน LINE และป้ายที่พิมพ์',
     ]
-  const outcomes = isEN ? [
-      {stat: '8', label: 'Individual services', desc: 'From research to team training'},
-      {stat: '5', label: 'Ready packages', desc: 'For launch, refresh and growth'},
-      {stat: '2', label: 'Languages by design', desc: 'Thai and English from the start'},
-      {stat: '1', label: 'System', desc: 'Brand and website built together'},
-    ] : [
-      {stat: '8', label: 'บริการเดี่ยว', desc: 'ตั้งแต่การวิจัยถึงการอบรมทีม'},
-      {stat: '5', label: 'แพ็กเกจรวม', desc: 'สำหรับเปิดตัว ปรับภาพลักษณ์ และเติบโต'},
-      {stat: '2', label: 'ภาษาตั้งแต่ต้น', desc: 'ออกแบบรองรับไทยและอังกฤษ'},
-      {stat: '1', label: 'ระบบเดียว', desc: 'แบรนด์และเว็บไซต์สร้างไปด้วยกัน'},
-    ]
   const features = isEN ? [
       {icon: 'ti-search', title: 'Market & Customer Research', desc: 'Interviews, a review of competitors and a look at your market, so decisions about the brand rest on evidence. Useful before a launch, a rebrand or entering a new market.'},
       {icon: 'ti-target', title: 'Brand Strategy & Positioning', desc: 'We agree who the brand is for, what it promises and how it differs from competitors, and write it as a short positioning statement and key messages.'},
@@ -227,7 +216,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       badge={badge} title={title} subtitle={subtitle}
       heroDesc={heroDesc} heroBullets={heroBullets}
       whyTitle={whyTitle} whyDesc={whyDesc} whyPoints={whyPoints}
-      outcomes={outcomes} ctaTitle={ctaTitle} ctaDesc={ctaDesc}
+      ctaTitle={ctaTitle} ctaDesc={ctaDesc}
       steps={steps}
       faqs={faqs} related={related}
       postHeroSlot={programs}

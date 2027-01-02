@@ -41,6 +41,10 @@ export default function ServiceDetails({ lang, color, whyTitle, whyDesc, whyPoin
               <p className="t-label mb-4">{en ? 'Why it matters' : 'ทำไมถึงสำคัญ'}</p>
               {whyTitle && <h2 className={h2}>{whyTitle}</h2>}
               {whyDesc && <p className="t-body text-[1.1rem] leading-relaxed opacity-90">{whyDesc}</p>}
+              <Link href={`${prefix}/work`} className="inline-flex items-center gap-2 mt-6 underline underline-offset-4" style={{ color: 'var(--accent)' }}>
+                {en ? 'See work we have done for clients' : 'ดูผลงานที่ทำให้ลูกค้าจริง'}
+                <i className="ti ti-arrow-right" style={{ fontSize: 15 }} aria-hidden="true" />
+              </Link>
             </div>
             {whyPoints && whyPoints.length > 0 && (
               <ul className="space-y-3">
