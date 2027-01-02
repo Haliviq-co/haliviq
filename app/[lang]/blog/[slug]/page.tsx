@@ -302,7 +302,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang; slug: 
             <div className="card-slider card-slider-3">
               {related.map((r) => (
                 <Link key={r.slug} href={`/${lang}/blog/${r.slug}`} className="group border border-[color:var(--line)] bg-[var(--bg)] rounded-3xl overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-                  <div className="relative w-full overflow-hidden" style={{ aspectRatio: '16/10' }}>
+                  <div className="relative w-full overflow-hidden" style={{ aspectRatio: '16/9' }}>
                     <img src={coverOf(r, lang)} alt={r[lang].title} loading="lazy" className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: r.cat === 'Case Study' ? 'center top' : 'center' }} />
                   </div>
                   <div className="p-6">

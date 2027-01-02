@@ -17,7 +17,7 @@ const gradients = [
 function ArticleImage({ src, i, top, alt }: { src: string; i: number; top?: boolean; alt?: string }) {
   const [broken, setBroken] = useState(false)
   return (
-    <div className="relative w-full rounded-xl lg:rounded-2xl overflow-hidden" style={{ aspectRatio: '16/10' }}>
+    <div className="relative w-full rounded-xl lg:rounded-2xl overflow-hidden" style={{ aspectRatio: '16/9' }}>
       {!broken ? (
         <img
           src={src}
