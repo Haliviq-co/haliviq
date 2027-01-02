@@ -1,3 +1,4 @@
+import { startPrice } from '@/lib/company'
 import type { Metadata } from 'next'
 import ServiceLayout from '@/components/service/ServiceLayout'
 import { type Lang } from '@/lib/i18n'
@@ -100,22 +101,22 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
     ]
   const faqs        = isEN ? [
       {q: 'Which ERP is best?', a: 'There is no single best one. SAP suits large enterprises with complex needs, Odoo suits growing SMEs that want flexibility and a lower licence cost, and Microsoft Dynamics fits organisations already living in the Microsoft ecosystem. We compare them against your processes, budget, and team, and recommend whichever fits, whoever the vendor is.'},
-      {q: 'How long does implementation take?', a: 'A basic ERP covering finance, sales, and inventory takes about 3-6 months. A full enterprise implementation across several entities or plants can take 12-18 months, depending on scope and how clean your existing data is. We phase the work by module so you get value early.'},
+      {q: 'How long does ERP implementation take?', a: 'About 3-4 months for one or two modules, 4-6 months for several modules, and 6-12 months in phases for a larger platform. A CRM usually takes 2-5 months. It depends on scope and how clean your existing data is.'},
       {q: 'Can you migrate our old data?', a: 'Yes. We map old fields to the new ones, write migration scripts, test them in a staging copy, reconcile totals against the source, and keep a rollback plan ready for cut-over day. Messy data is normal, and cleaning it is part of the job.'},
       {q: 'Will staff adopt the new system?', a: 'Adoption is planned from week one. We train by role, work with a champion in each department, and stay close during the first weeks after launch. We also build the workflows around how people already work wherever we can, so the new system feels like a shortcut and not extra homework.'},
       {q: 'Should we pick an ERP or a CRM first?', a: 'It depends where the pain is. If the problem is orders, stock, and month-end, start with ERP. If it is lost leads and unclear sales pipeline, start with CRM. Either way we design the first one so the second can plug in later without redoing your data.'},
       {q: 'Can the system connect to our accounting software, e-commerce store, or LINE?', a: 'Usually yes. We connect through APIs or standard connectors, and where none exist we build a small integration. Common links include accounting packages, online stores, payment gateways, shipping providers, and LINE or email for customer messages.'},
       {q: 'Can AI connect to the ERP we already use?', a: 'Often yes, but it depends on the ERP, its version and how it can be connected. We check that first, along with the data quality and who may see what. Then we start with one job, such as reading invoices into draft entries, measure it, and only then expand. A person still approves anything important.'},
-      {q: 'What does it cost?', a: 'Cost depends on the platform licences, number of modules and users, the amount of customisation, and how much data has to be migrated. We scope after the assessment and give a written estimate with the assumptions behind it, so you can see what moves the price.'}
+      {q: 'How much does an ERP or CRM cost?', a: `Our ERP packages start at ${startPrice('erp', 0, 'en')} and CRM packages at ${startPrice('crm', 0, 'en')}. The price moves with the number of modules and users, the customisation, the platform licence and how much data has to be migrated. You get a written estimate that shows what drives it.`}
     ] : [
       {q: 'ERP ตัวไหนดีที่สุด?', a: 'ไม่มีตัวที่ดีที่สุดตัวเดียว SAP เหมาะกับองค์กรใหญ่ที่ความต้องการซับซ้อน Odoo เหมาะกับ SME ที่กำลังโตและอยากได้ความยืดหยุ่นกับค่าลิขสิทธิ์ที่ต่ำกว่า ส่วน Microsoft Dynamics เหมาะกับองค์กรที่ใช้ผลิตภัณฑ์ Microsoft เป็นหลักอยู่แล้ว เราเทียบให้ตามขั้นตอนทำงาน งบประมาณ และทีมของคุณ แล้วแนะนำตัวที่เหมาะที่สุด ไม่ว่าจะเป็นของเจ้าไหน'},
-      {q: 'ใช้เวลาติดตั้งนานแค่ไหน?', a: 'ERP พื้นฐานที่ครอบคลุมการเงิน การขาย และสต็อก ใช้ราว 3-6 เดือน ระบบระดับองค์กรเต็มรูปแบบที่ครอบคลุมหลายนิติบุคคลหรือหลายโรงงานอาจถึง 12-18 เดือน ขึ้นอยู่กับขอบเขตและความสะอาดของข้อมูลเดิม เราแบ่งงานตาม Module คุณจะได้เห็นประโยชน์ตั้งแต่เนิ่นๆ'},
+      {q: 'ใช้เวลาติดตั้งนานแค่ไหน?', a: 'ERP 1–2 โมดูลใช้ราว 3–4 เดือน หลายโมดูล 4–6 เดือน และระบบใหญ่ทำเป็นช่วง 6–12 เดือน ส่วน CRM มักใช้ 2–5 เดือน ขึ้นกับขอบเขตและความเรียบร้อยของข้อมูลเดิม'},
       {q: 'ย้ายข้อมูลเก่าได้ไหม?', a: 'ได้ เราจับคู่ฟิลด์เก่ากับฟิลด์ใหม่ เขียนสคริปต์ย้ายข้อมูล ทดสอบในชุดจำลอง กระทบยอดรวมกับต้นทาง และเตรียมแผนย้อนกลับไว้ในวันสลับระบบ ข้อมูลรกเป็นเรื่องปกติ และการทำความสะอาดก็เป็นส่วนหนึ่งของงาน'},
       {q: 'พนักงานจะยอมใช้ระบบใหม่ไหม?', a: 'เราวางแผนเรื่องนี้ตั้งแต่สัปดาห์แรก อบรมตามบทบาท มีตัวแทนในแต่ละแผนกคอยช่วย และอยู่ใกล้ชิดช่วงสัปดาห์แรกๆ หลังเปิดใช้ เรายังออกแบบ Workflow ให้ใกล้กับวิธีที่คนทำงานอยู่แล้วเท่าที่ทำได้ ระบบใหม่จะรู้สึกเป็นทางลัด ไม่ใช่การบ้านเพิ่ม'},
       {q: 'ควรเริ่มจาก ERP หรือ CRM ก่อน?', a: 'ดูว่าปัญหาอยู่ตรงไหน ถ้าปัญหาคือออเดอร์ สต็อก และการปิดงวดบัญชี เริ่มที่ ERP ถ้าปัญหาคือลีดหาย และไม่เห็นภาพ Pipeline การขาย เริ่มที่ CRM ไม่ว่าเริ่มตัวไหน เราออกแบบให้อีกตัวต่อเข้ามาทีหลังได้โดยไม่ต้องทำข้อมูลใหม่'},
       {q: 'เชื่อมกับโปรแกรมบัญชี ร้านออนไลน์ หรือ LINE ได้ไหม?', a: 'ส่วนใหญ่ได้ เราเชื่อมผ่าน API หรือ Connector มาตรฐาน และถ้าไม่มีให้ใช้ ก็เขียนตัวเชื่อมเล็กๆ ขึ้นมา ที่เชื่อมบ่อยคือโปรแกรมบัญชี ร้านออนไลน์ Payment Gateway ผู้ให้บริการขนส่ง รวมถึง LINE หรืออีเมลสำหรับส่งข้อความหาลูกค้า'},
       {q: 'AI เชื่อมกับ ERP ที่ใช้อยู่ได้ไหม?', a: 'หลายกรณีทำได้ แต่ขึ้นกับ ERP ที่ใช้ รุ่น และช่องทางเชื่อมต่อ เราตรวจเรื่องนี้ก่อน รวมถึงคุณภาพข้อมูลและสิทธิ์ว่าใครเห็นอะไรได้ แล้วเริ่มจากหนึ่งงาน เช่น อ่านใบแจ้งหนี้เป็นรายการร่าง วัดผล แล้วค่อยขยาย รายการสำคัญยังให้คนอนุมัติเสมอ'},
-      {q: 'ค่าใช้จ่ายประมาณเท่าไหร่?', a: 'ขึ้นอยู่กับค่าลิขสิทธิ์ของแพลตฟอร์ม จำนวน Module และผู้ใช้ ปริมาณงานปรับแต่ง และปริมาณข้อมูลที่ต้องย้าย เราประเมินหลังขั้นตอนตรวจสถานะปัจจุบัน และให้ใบประเมินเป็นลายลักษณ์อักษรพร้อมสมมติฐาน คุณจะเห็นว่าอะไรทำให้ราคาขยับ'}
+      {q: 'ค่าใช้จ่ายประมาณเท่าไหร่?', a: `แพ็กเกจ ERP เริ่มต้นที่ ${startPrice('erp', 0, 'th')} และ CRM เริ่มต้นที่ ${startPrice('crm', 0, 'th')} ราคาขยับตามจำนวนโมดูลและผู้ใช้ งานปรับแต่ง ค่าลิขสิทธิ์ และข้อมูลที่ต้องย้าย เราให้ใบประเมินเป็นลายลักษณ์อักษร คุณจะเห็นว่าอะไรทำให้ราคาขยับ`}
     ]
   const related     = isEN ? [
       {label: 'Automation', href: '/services/automation'},
@@ -181,7 +182,7 @@ export default async function Page(props: { params: Promise<{ lang: Lang }> }) {
       whyTitle={whyTitle} whyDesc={whyDesc} whyPoints={whyPoints}
       ctaTitle={ctaTitle} ctaDesc={ctaDesc}
       features={features} steps={steps}
-      faqs={faqs} related={related}
+      faqs={faqs} showFaqs related={related}
       color="var(--accent)" bg="var(--purple-bg)"
       heroImg="/images/services/erp-crm/hero.jpg"
       whyImg="/images/services/erp-crm/why1.jpg"

@@ -1,3 +1,4 @@
+import { organizationLd } from '@/lib/company'
 import { t, type Lang } from '@/lib/i18n'
 import Navbar from '@/components/Navbar'
 import Hero from '@/components/Hero'
@@ -35,33 +36,7 @@ export default async function HomePage(props: { params: Promise<{ lang: string }
   const orgLd = {
     '@context': 'https://schema.org',
     '@graph': [
-      {
-        '@type': 'ProfessionalService',
-        '@id': 'https://www.haliviq.com/#organization',
-        name: 'Haliviq',
-        url: 'https://www.haliviq.com',
-        logo: 'https://www.haliviq.com/favicon.png',
-        image: 'https://www.haliviq.com/og/haliviq-og.png',
-        slogan: 'Human Ideas. Intelligent Future.',
-        description: lang === 'en'
-          ? 'A design and AI studio building UX/UI, websites, mobile apps, LINE mini apps and AI tools.'
-          : 'สตูดิโอดีไซน์และ AI ในกรุงเทพฯ ออกแบบและพัฒนา UX/UI, website, แอปมือถือ, LINE mini app และระบบ AI',
-        telephone: '+66909189009',
-        email: 'info@haliviq.com',
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: 'True Digital Park East, 101 Sukhumvit Road, Bang Chak, Phra Khanong',
-          addressLocality: 'Bangkok',
-          postalCode: '10260',
-          addressCountry: 'TH',
-        },
-        areaServed: [
-          ...['Bangkok', 'Nonthaburi', 'Pathum Thani', 'Samut Prakan', 'Samut Sakhon', 'Nakhon Pathom'].map((name) => ({ '@type': 'AdministrativeArea', name: `${name}, Thailand` })),
-          ...['TH', 'SG', 'MY', 'ID', 'VN', 'PH'].map((name) => ({ '@type': 'Country', name })),
-        ],
-        knowsAbout: ['UX/UI design', 'Artificial intelligence', 'Web development', 'Mobile app development', 'PDPA compliance'],
-        sameAs: [lang === 'en' ? 'https://www.facebook.com/haliviqco' : 'https://www.facebook.com/haliviq', lang === 'en' ? 'https://www.instagram.com/haliviq.co' : 'https://www.instagram.com/haliviq.asia', 'https://lin.ee/zyTrkx4'],
-      },
+      organizationLd(lang),
       {
         '@type': 'WebSite',
         '@id': 'https://www.haliviq.com/#website',

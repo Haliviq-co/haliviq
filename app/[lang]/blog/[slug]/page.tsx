@@ -1,3 +1,4 @@
+import { orgRef } from '@/lib/company'
 import { hasWorkPage } from '@/lib/work-links'
 import Link from 'next/link'
 import FAQ from '@/components/FAQ'
@@ -131,8 +132,8 @@ export default async function Page(props: { params: Promise<{ lang: Lang; slug: 
     datePublished: a.date,
     dateModified: a.updated ?? a.date,
     inLanguage: lang,
-    author: { '@type': 'Organization', name: 'Haliviq' },
-    publisher: { '@type': 'Organization', name: 'Haliviq', url: 'https://www.haliviq.com' },
+    author: orgRef,
+    publisher: orgRef,
     mainEntityOfPage: `https://www.haliviq.com/${lang}/blog/${a.slug}`,
   }
   const faqLd = l.faq?.length ? {

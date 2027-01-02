@@ -1,6 +1,9 @@
 import ServicePricing from '@/components/pricing/ServicePricing'
 import { PRICING, DISCOUNT_PCT } from '@/lib/pricing-data'
 import Link from 'next/link'
+import FAQ from '@/components/FAQ'
+import { orgRef } from '@/lib/company'
+import { TH_GUIDES } from '@/lib/th-service-guides'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import HeroScene from '@/components/service/HeroScene'
@@ -27,6 +30,8 @@ type Props = {
   heroCtaLabel?: string
   heroShowSecondaryCta?: boolean
   postHeroSlot?: React.ReactNode
+  /** With postHeroSlot: also show `faqs`. Set it when the slot has no FAQ of its own. */
+  showFaqs?: boolean
   /** Service slug: shows the iPhone + iPad demo from components/service/demo under the hero. */
   demo?: string
   /** Service keys from lib/pricing-data.ts; shows a package pricing section after the hero. */
@@ -63,7 +68,7 @@ function serviceLd(lang: Lang, title: string, desc: string, pricing?: string[]) 
     description: desc,
     serviceType: title,
     inLanguage: lang,
-    provider: { '@type': 'Organization', name: 'Haliviq', url: base },
+    provider: orgRef,
     areaServed: isEN ? ['United States', 'Thailand'] : ['Thailand'],
   }
   if (low) service.offers = { '@type': 'Offer', priceCurrency: isEN ? 'USD' : 'THB', price: low, url: `${base}/${lang}/pricing` }
@@ -88,7 +93,7 @@ export default function ServiceLayout({
   badge, title, subtitle, heroDesc, heroBullets,
   color='var(--purple)', bg='var(--purple-bg)',
   heroImg, whyImg, whyImg2, featureImg, processImg,
-  heroSlot, heroDark=false, heroMotion=false, heroVisual, heroShowBullets=false, heroCtaLabel, heroShowSecondaryCta=true, postHeroSlot, demo, pricing, guide,
+  heroSlot, heroDark=false, heroMotion=false, heroVisual, heroShowBullets=false, heroCtaLabel, heroShowSecondaryCta=true, postHeroSlot, showFaqs=false, demo, pricing, guide,
   whyTitle, whyDesc, whyPoints,
   features, steps, faqs, related,
   ctaTitle='อยากเริ่มโปรเจกต์กับเราไหม?',
@@ -217,6 +222,8 @@ export default function ServiceLayout({
         {pricing && pricing.length > 0 && <ServicePricing lang={lang as Lang} keys={pricing} />}
         {guide && lang === 'th' && <ServiceGuideTH guide={guide} />}
         {postHeroSlot}
+        {/* Pages with their own body section skip ServiceDetails, so their answers must be shown here. */}
+        {postHeroSlot && showFaqs && faqs && <FAQ lang={lang as Lang} h2={lang === 'en' ? 'Questions people ask' : 'คำถามที่พบบ่อย'} items={faqs} schema={!(lang === 'th' && guide && TH_GUIDES[guide]?.faq)} />}
         {!postHeroSlot && (
           <ServiceDetails lang={lang as Lang} color={color ?? 'var(--accent)'} whyTitle={whyTitle} whyDesc={whyDesc} whyPoints={whyPoints} features={features} steps={steps} faqs={faqs} related={related} />
         )}

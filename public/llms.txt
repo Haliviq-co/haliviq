@@ -31,10 +31,19 @@ Key facts:
 - [PDPA compliance](https://www.haliviq.com/en/services/pdpa-compliance)
 - [Cloud and DevOps](https://www.haliviq.com/en/services/cloud-devops)
 - [Data and analytics](https://www.haliviq.com/en/services/data-analytics)
+- [QA and software testing](https://www.haliviq.com/en/services/qa-testing)
 - [Support and maintenance](https://www.haliviq.com/en/services/support-maintenance)
 - [Digital transformation](https://www.haliviq.com/en/services/digital-transformation)
 - [Fix apps built with AI tools (Lovable, Bolt, Cursor, v0)](https://www.haliviq.com/en/services/finish-your-vibe-coded-app)
 - [All services](https://www.haliviq.com/en/services)
+
+## Guides
+- [Which calls should an AI receptionist answer?](https://www.haliviq.com/en/blog/ai-receptionist-which-calls)
+- [Repair or rebuild an AI-built app](https://www.haliviq.com/en/blog/vibe-coded-app-to-production)
+- [How to fix a Lovable app that breaks with real users](https://www.haliviq.com/en/blog/fix-lovable-app)
+- [How much does a restaurant website cost?](https://www.haliviq.com/en/blog/restaurant-website-cost)
+- [How to launch a LINE MINI App in Thailand](https://www.haliviq.com/en/blog/line-mini-app-guide)
+- [Test Case คืออะไร พร้อมเทมเพลต](https://www.haliviq.com/th/blog/how-to-write-test-cases)
 
 ## Website design in US cities
 - [All US cities](https://www.haliviq.com/en/web-design)
