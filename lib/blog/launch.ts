@@ -81,7 +81,7 @@ export const launchArticles: Article[] = [
           cta: {
             text: `อยากรู้ว่าร้านคุณควรเริ่มจากแบบไหน เล่าให้เราฟังได้ว่าตอนนี้รับออเดอร์หรือจองคิวยังไง`,
             label: `ดูบริการทำ LINE Mini App`,
-            path: `/services/line-mini-apps`,
+            path: `services/line-mini-apps`,
           },
         },
       ],
@@ -167,7 +167,7 @@ export const launchArticles: Article[] = [
           cta: {
             text: `Not sure which type fits? Tell us how you take orders or bookings today.`,
             label: `See our LINE Mini App service`,
-            path: `/services/line-mini-apps`,
+            path: `services/line-mini-apps`,
           },
         },
       ],
@@ -248,7 +248,7 @@ export const launchArticles: Article[] = [
           cta: {
             text: `มีแอปที่ทำกับ AI ค้างอยู่ ส่งมาให้ดูได้ว่าควรซ่อมหรือทำใหม่`,
             label: `ดูบริการช่วยจบแอปที่ทำด้วย AI`,
-            path: `/services/finish-your-vibe-coded-app`,
+            path: `services/finish-your-vibe-coded-app`,
           },
         },
       ],
@@ -320,7 +320,7 @@ export const launchArticles: Article[] = [
           cta: {
             text: `Have an AI-built app that is almost there? Show it to us and we will tell you whether to repair or rebuild.`,
             label: `Finish your AI-built app`,
-            path: `/services/finish-your-vibe-coded-app`,
+            path: `services/finish-your-vibe-coded-app`,
           },
         },
       ],
@@ -407,7 +407,7 @@ export const launchArticles: Article[] = [
           cta: {
             text: `อยากลองฟังว่า AI รับสายของร้านคุณจะคุยแบบไหน เล่าให้เราฟังได้ว่าลูกค้ามักโทรมาเรื่องอะไร`,
             label: `ดูบริการ AI รับสาย`,
-            path: `/services/ai-voice-agents`,
+            path: `services/ai-voice-agents`,
           },
         },
       ],
@@ -489,7 +489,7 @@ export const launchArticles: Article[] = [
           cta: {
             text: `Want to know how an AI receptionist would handle your calls? Tell us what people usually ring about.`,
             label: `See our AI receptionist service`,
-            path: `/services/ai-voice-agents`,
+            path: `services/ai-voice-agents`,
           },
         },
       ],
