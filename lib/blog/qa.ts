@@ -5,7 +5,7 @@ export const qaArticles: Article[] = [
     slug: 'how-to-write-test-cases',
     cat: 'Technology',
     date: '2026-12-15',
-    updated: '2026-12-27',
+    updated: '2027-01-02',
     readMin: 8,
     tags: ['test case', 'software testing', 'QA', 'test case template', 'regression testing'],
     related: ['accessibility-wcag', 'nextjs-perf', 'build-vs-buy'],
@@ -19,9 +19,19 @@ export const qaArticles: Article[] = [
         {
           h: 'Test Case คืออะไร และต่างจาก Test Scenario อย่างไร',
           p: [
+            'Test Case (เทสเคส หรือกรณีทดสอบ) คือรายการตรวจระบบหนึ่งเรื่อง ที่บอกว่าต้องเตรียมอะไร กรอกอะไร ทำอะไรทีละขั้น และต้องเห็นผลแบบไหนถึงจะถือว่าผ่าน',
             'Test Scenario คือเรื่องที่อยากตรวจในภาพกว้าง เช่น "ผู้ใช้ล็อกอินได้" ส่วน Test Case คือขั้นตอนที่ละเอียดพอจะรันได้จริง เช่น "กรอกอีเมลที่ลงทะเบียนแล้วกับรหัสผ่านที่ผิด แล้วกดเข้าสู่ระบบ ต้องเห็นข้อความแจ้งว่ารหัสผ่านไม่ถูกต้อง และยังอยู่หน้าเดิม"',
             'หนึ่ง Scenario มักแตกเป็นหลาย Test Case เพราะต้องครอบคลุมทั้งกรณีที่ผ่าน และกรณีที่ควรถูกปฏิเสธ ถ้าเขียนแค่ Scenario ทุกคนจะทดสอบไม่เหมือนกัน และผลที่ได้จะเทียบกันไม่ได้',
           ],
+          table: {
+            head: ['คำ', 'คืออะไร', 'ตัวอย่าง'],
+            rows: [
+              ['Test Scenario', 'เรื่องที่อยากตรวจ แบบกว้างๆ', 'ผู้ใช้ล็อกอินได้'],
+              ['Test Case', 'ขั้นตอนและผลที่ต้องได้ ของเรื่องย่อยหนึ่งเรื่อง', 'ใส่รหัสผิด ต้องเห็นข้อความเตือน'],
+              ['Test Script', 'โค้ดที่ทดสอบแทนคน', 'โปรแกรมเปิดหน้าล็อกอินและกรอกให้เอง'],
+              ['Test Suite', 'Test Case หลายข้อที่รันด้วยกันเป็นชุด', 'ชุดล็อกอินทั้งหมด 5 ข้อ'],
+            ],
+          },
         },
         {
           h: 'ช่องที่ Test Case ทุกข้อควรมี',
@@ -76,6 +86,19 @@ export const qaArticles: Article[] = [
           ],
         },
         {
+          h: 'ตัวอย่าง: Test Case หน้าชำระเงิน',
+          p: [
+            'หน้าชำระเงินควรเขียนให้ละเอียดกว่าหน้าอื่น เพราะพลาดแล้วกระทบเงินของลูกค้าโดยตรง ทดสอบด้วยโหมดทดสอบของผู้ให้บริการชำระเงิน อย่าใช้บัตรจริง',
+          ],
+          list: [
+            'PAY-001 จ่ายสำเร็จ: จ่ายยอด 500 บาท ต้องเห็นหน้ายืนยัน ยอดตรงกัน และสถานะออเดอร์เปลี่ยนเป็นชำระแล้ว',
+            'PAY-002 บัตรถูกปฏิเสธ: ใช้บัตรทดสอบที่จ่ายไม่ผ่าน ต้องเห็นเหตุผลที่อ่านเข้าใจ ของในตะกร้ายังอยู่ และลองใหม่ได้',
+            'PAY-003 กดจ่ายซ้ำ: กดปุ่มจ่ายสองครั้งติดกัน ต้องตัดเงินครั้งเดียว และมีออเดอร์เดียว',
+            'PAY-004 QR หมดอายุ: ปล่อยให้ QR พร้อมเพย์หมดเวลา ต้องแจ้งว่าหมดอายุและขอ QR ใหม่ได้',
+            'PAY-005 เน็ตหลุดหลังจ่าย: ปิดเน็ตก่อนหน้ายืนยันขึ้น แล้วเปิดใหม่ สถานะออเดอร์ต้องตรงกับเงินที่จ่ายจริง',
+          ],
+        },
+        {
           h: 'ข้อผิดพลาดที่เจอบ่อย',
           p: [
             'ข้อแรกคือผลที่คาดหวังกำกวม เช่น "ระบบทำงานปกติ" ซึ่งตรวจไม่ได้ว่าผ่านหรือไม่ ข้อที่สองคือรวมหลายเรื่องไว้ในข้อเดียว พอไม่ผ่านก็ไม่รู้ว่าพังตรงไหน ข้อที่สามคือ Test Case ไม่ถูกอัปเดตเมื่อหน้าจอเปลี่ยน สุดท้ายทีมเลิกเชื่อชุดทดสอบทั้งชุด',
@@ -117,6 +140,15 @@ export const qaArticles: Article[] = [
             'A test scenario is what you want to check, such as "a user can log in". A test case is a procedure precise enough to run: "enter a registered email with the wrong password and press Log in; an incorrect-password message appears and the page does not change".',
             'One scenario usually becomes several cases, because you need to cover both what should succeed and what should be refused. If you only write scenarios, everyone tests differently and the results cannot be compared.',
           ],
+          table: {
+            head: ['Term', 'What it is', 'Example'],
+            rows: [
+              ['Test scenario', 'The broad thing you want to check', 'A user can log in'],
+              ['Test case', 'The steps and expected result for one specific check', 'A wrong password shows an error'],
+              ['Test script', 'Code that runs the check for you', 'A program opens the page and fills in the form'],
+              ['Test suite', 'A group of cases you run together', 'All five login cases'],
+            ],
+          },
         },
         {
           h: 'The fields every test case needs',
@@ -168,6 +200,19 @@ export const qaArticles: Article[] = [
             'LOGIN-003 Empty fields: press Log in with nothing entered; both fields show an error and no request is sent to the server',
             'LOGIN-004 Leading space: enter " test@example.com"; the space is trimmed and login succeeds',
             'LOGIN-005 Repeated failures: five wrong passwords in a row; login is paused per policy and the retry time is shown',
+          ],
+        },
+        {
+          h: 'Example: payment page test cases',
+          p: [
+            'Write payment cases in more detail than the rest, because a miss here costs customers real money. Use your payment provider\'s test mode, never a real card.',
+          ],
+          list: [
+            'PAY-001 Successful payment: pay $50. The confirmation page shows the same amount and the order is marked as paid.',
+            'PAY-002 Declined card: use a test card that fails. The reason is easy to understand, the cart is still full and the customer can try again.',
+            'PAY-003 Double tap: press Pay twice quickly. The card is charged once and there is one order.',
+            'PAY-004 Expired session: leave the payment page open until it times out. The page says so and lets the customer start again.',
+            'PAY-005 Connection lost after paying: go offline before the confirmation appears, then reconnect. The order status matches what was actually charged.',
           ],
         },
         {
